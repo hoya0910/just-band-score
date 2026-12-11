@@ -166,9 +166,15 @@ button.sopt:hover{border-color:var(--ac)}
 .grp{display:flex;gap:6px;align-items:center}
 .zoom{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);width:44px;text-align:center}
 .app.noTray{grid-template-columns:150px minmax(0,1fr) 0}
+.app.noRail{grid-template-columns:0 minmax(0,1fr) 260px}.app.noRail.noTray{grid-template-columns:0 minmax(0,1fr) 0}
+.app.noRail .rail{visibility:hidden;overflow:hidden;border:0}
+.railhide{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 9px 0;min-height:36px;border-radius:11px;font-size:12px;font-weight:800;flex:none;white-space:nowrap;color:var(--mute)}
+.railhide svg,.railshow svg{width:18px;height:18px;flex:none}
+.railshow{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 16px;border-radius:23px;font-weight:900;font-size:14px;background:var(--pane)!important;border:1.5px solid var(--ac)!important;color:var(--ac)!important;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.railshow[hidden]{display:none!important}
 .app.noTray .tray{display:none}
 #bTray.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
-@media (max-width:900px){.app.noTray{grid-template-columns:112px minmax(0,1fr)}}
+@media (max-width:900px){.app.noTray{grid-template-columns:112px minmax(0,1fr)}.app.noRail,.app.noRail.noTray{grid-template-columns:0 minmax(0,1fr)}}
 .top button{white-space:nowrap}
 .shr button{white-space:nowrap;font-size:14px;padding:0 8px}
 @media (max-width:1150px){.nameBox span{display:none}.top{gap:4px}.top button{padding:0 7px;font-size:14px}.tools button{padding:0 7px}}
@@ -261,6 +267,7 @@ button.sopt:hover{border-color:var(--ac)}
 .tools button{border:0;background:transparent;min-height:46px;border-radius:11px;padding:0 20px;min-width:72px;font-size:15px;font-weight:700}
 .tools button.on{background:var(--ac);color:var(--acInk)}
 </style>
+<button type="button" id="railShow" class="railshow" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 10l2 2-2 2"/></svg>메뉴</button>
 <div class="app noTray" id="app">
 <header class="top">
 <div class="r1">
@@ -357,6 +364,7 @@ button.sopt:hover{border-color:var(--ac)}
 </style>
 <aside class="rail">
   <button type="button" id="mOpen" class="metopen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-2.6-15.5a1.4 1.4 0 0 0-2.8 0z"/><path d="M12 15l5-8"/><path d="M6.5 21h11"/></svg><span>메트로놈 열기</span></button>
+  <button type="button" id="railHide" class="railhide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></svg><span>메뉴 가리기</span></button>
   <button type="button" id="bImp" class="impbig" aria-label="이미지·PDF 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지 추가<small>PDF · 사진</small></span><b>+</b></button>
   <div class="list" id="list"></div>
   <div class="pact"><div class="vmw padd bw"><button id="bBlank" class="padd">빈 페이지 추가</button></div><button id="pUp">위로</button><button id="pDown">아래로</button><button id="pDup">복제</button><button id="pDel">삭제</button><p class="copy">© 2026 JUST PDF.<br>All rights reserved.<br>무단 복제·배포 금지</p></div>
@@ -1421,6 +1429,9 @@ $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
 $("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;metDevSave()});
 $("mFlashBtn").onclick=()=>{MET.flash=MET.flash==="all"?"dot":"all";metDevSave();metUI()};
 $("mClose").onclick=e=>{e.stopPropagation();vClose()};
+function setRail(off){$("app").classList.toggle("noRail",off);$("railShow").hidden=!off;try{localStorage.setItem("just-rail",off?"0":"1")}catch(e){}setTimeout(()=>renderStage(),60)}
+$("railHide").onclick=()=>setRail(true);$("railShow").onclick=()=>setRail(false);
+try{if(localStorage.getItem("just-rail")==="0")setRail(true)}catch(e){}
 $("mOpen").onclick=()=>{MET.off=false;metDevSave();metUI()};
 $("mPower").onclick=()=>{MET.off=!MET.off;if(MET.off&&MET.on)metStop();metDevSave();metUI()};
 $("mSndSel").addEventListener("change",e=>{MET.sound=e.target.value;metDevSave();metUI();
