@@ -102,6 +102,12 @@ button:disabled{opacity:.4}
 .bpick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border-radius:16px;min-height:0}
 .bpick canvas{width:100%;aspect-ratio:595/842;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .bpick b{font-size:17px}
+.sdlg{width:min(480px,100%)}
+.sopt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--chip);margin-top:10px;min-height:0}
+.sopt b{font-size:18px}.sopt span{font-size:13px;color:var(--mute);font-weight:500;line-height:1.4}
+button.sopt:hover{border-color:var(--ac)}
+.sjpg .row{justify-content:flex-start;margin-top:8px;gap:8px}
+.song .sh span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;flex:1}
 .msel{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mute);font-weight:700}
 .msel select{min-height:36px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:0 6px}
 .msel.vol input{width:80px;accent-color:var(--ac)}
@@ -246,7 +252,7 @@ button:disabled{opacity:.4}
   </div>
   <button type="button" id="bImp">이미지 추가</button>
   <input type="file" id="file" accept="application/pdf,image/*,.pdf,application/json,.json" multiple hidden>
-  <input type="file" id="wfile" accept="application/json,.json" hidden>
+  <input type="file" id="wfile" accept="application/pdf,.pdf,application/json,.json" hidden>
   <button id="bUndo" disabled aria-label="되돌리기" title="되돌리기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
   <div class="grp"><button id="zOut" aria-label="축소">−</button><span class="zoom" id="zv">100%</span><button id="zIn" aria-label="확대">+</button></div>
   <button id="bView">전체보기</button>
@@ -468,6 +474,14 @@ button:disabled{opacity:.4}
   <div class="bpick" id="bPick"><button data-bg="staff"><canvas></canvas><b>오선지</b></button><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button></div>
   <div class="row"><button id="bPickX">취소</button></div>
 </div></div>
+<div class="modal" id="mSaveAs"><div class="dlg sdlg">
+  <h2>어떻게 저장할까요?</h2>
+  <p>저장한 파일은 아이패드 '파일' 앱에 들어가요.</p>
+  <button class="sopt" id="saPdf"><b>PDF</b><span>파일 앱에서 바로 악보로 보여요. JUST PDF에서 다시 열면 메모·파트·메트로놈까지 그대로 수정할 수 있어요.</span></button>
+  <div class="sopt sjpg"><b>JPG 이미지</b><span>사진처럼 보거나 보내기 좋아요. (수정용으로 다시 열 수는 없어요)</span>
+    <div class="row"><button id="saJpg1">지금 페이지만</button><button id="saJpgAll">모든 페이지 (ZIP)</button></div></div>
+  <div class="row"><button id="saX">취소</button></div>
+</div></div>
 <div class="modal" id="mAsk"><div class="dlg">
   <h2 id="askT"></h2><p id="askP"></p>
   <input class="field" id="askIn" style="width:100%" enterkeyhint="done">
@@ -544,8 +558,11 @@ function doUndo(){const s=undo.pop();if(!s)return;const o=JSON.parse(s);S.pages=
 function loadImg(buf,mime){return new Promise((res,rej)=>{const u=URL.createObjectURL(new Blob([buf],{type:mime}));const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
 async function hydrate(r){if(SRC.has(r.id))return;if(r.kind==="pdf"){const doc=await pdfjsLib.getDocument({data:new Uint8Array(r.bytes.slice(0))}).promise;SRC.set(r.id,{...r,doc})}else{const img=await loadImg(r.bytes,r.mime);SRC.set(r.id,{...r,img})}}
 async function hydratePages(pages){for(const id of new Set(pages.map(p=>p.src).filter(Boolean))){if(SRC.has(id))continue;try{const r=await DB.get("src:"+id);if(r)await hydrate(r)}catch(e){}}}
-async function addFiles(files){
+async function addFiles(files,plain){
   files=[...files];
+  if(!plain){for(const f of files.filter(f=>/\.pdf$/i.test(f.name)||f.type==="application/pdf")){const o=await pdfProject(f);if(!o)continue;
+    const yes=await ask({title:"JUST PDF 작업 파일이에요",text:`'${o.project.name||f.name}'을(를) 메모·파트·메트로놈까지 수정할 수 있는 작업으로 열까요? '취소'를 누르면 지금 프로젝트에 페이지로만 붙여요.`,ok:"작업으로 열기"});
+    if(yes){files=files.filter(x=>x!==f);await importWork(f)}}}
   const works=files.filter(f=>/\.json$/i.test(f.name)||f.type==="application/json");
   if(works.length){files=files.filter(f=>!works.includes(f));for(const w of works)await importWork(w)}
   if(!files.length)return;
@@ -582,8 +599,11 @@ function drawBg(ctx,p,k){
     ctx.lineWidth=.6;ctx.strokeStyle="#9DB7D5";for(let y=72;y<H-36;y+=24){ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(W-36,y);ctx.stroke()}
     ctx.strokeStyle="#E8A0A0";ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(72,36);ctx.lineTo(72,H-36);ctx.stroke();
   }else if(p.bg==="staff"){
-    const L=20,Rr=W-20,sp=9,gap=86;let y=60;
-    while(y+4*sp<H-30){
+    const L=20,Rr=W-20,sp=9,gap=78,col="#5A5A5A";ctx.strokeStyle=col;ctx.fillStyle=col;
+    /* title line across the top */
+    ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(L,96);ctx.lineTo(Rr,96);ctx.stroke();
+    let y=150;
+    for(let row=0;row<8;row++){
       ctx.lineWidth=.7;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(L,y+i*sp);ctx.lineTo(Rr,y+i*sp);ctx.stroke()}
       ctx.save();ctx.translate(L+3,y+3*sp);ctx.scale(sp/250,-sp/250);ctx.fill(CLEF);ctx.restore();
       const x0=L+40,mw=(Rr-x0)/4;ctx.lineWidth=.9;
@@ -601,7 +621,7 @@ async function paint(p,cv,cssW,dprMax){
   else ctx.drawImage(s.img,0,0,cv.width,cv.height);
   return cv;
 }
-async function thumb(p){const k=p.src?p.src+":"+p.i:"blank2:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h);if(THUMB.has(k))return THUMB.get(k);const cv=await paint(p,document.createElement("canvas"),120,2);const u=cv.toDataURL("image/jpeg",.8);THUMB.set(k,u);return u}
+async function thumb(p){const k=p.src?p.src+":"+p.i:"blank3:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h);if(THUMB.has(k))return THUMB.get(k);const cv=await paint(p,document.createElement("canvas"),120,2);const u=cv.toDataURL("image/jpeg",.8);THUMB.set(k,u);return u}
 function drawStroke(ctx,st,W,H,k){
   const P=st.pts;if(!P.length)return;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
   if(st.hl){ctx.globalAlpha=.35;ctx.lineWidth=st.w*k;ctx.beginPath();ctx.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)ctx.lineTo(q[0]*W,q[1]*H);if(P.length===1)ctx.lineTo(P[0][0]*W+.1,P[0][1]*H);ctx.stroke();ctx.globalAlpha=1;return}
@@ -953,7 +973,7 @@ function boxPng(b){
   x.fillStyle=b.st==="line"?b.color:"#fff";x.textBaseline="middle";x.fillText(b.text,(.45+.12)*fs,c.height/2+fs*.03);
   return{c,get url(){return c.toDataURL("image/png")},w:c.width/k,h:c.height/k};
 }
-async function buildPdf(pages,onp){
+async function buildPdf(pages,onp,attach){
   const{PDFDocument}=PDFLib;const out=await PDFDocument.create();const docs=new Map();
   try{await document.fonts.load("800 20px Pretendard");await Promise.all(TFONTS.map(f=>document.fonts.load(`20px "${f[0]}"`,"가A")))}catch(e){}
   for(let n=0;n<pages.length;n++){
@@ -973,8 +993,9 @@ async function buildPdf(pages,onp){
     for(const t of p.texts||[]){if(!t.text.trim())continue;const r=txtPng(t,4);const im=await out.embedPng(r.c.toDataURL("image/png"));pg.drawImage(im,{x:t.x*p.w,y:p.h-t.y*p.h-r.h,width:r.w,height:r.h})}
     for(const b of p.boxes){if(!b.text.trim())continue;const r=boxPng(b);const im=await out.embedPng(r.url);pg.drawImage(im,{x:b.x*p.w,y:p.h-b.y*p.h-r.h,width:r.w,height:r.h})}
     if(p.ink&&p.ink.length){const c=document.createElement("canvas");c.width=Math.round(p.w*3);c.height=Math.round(p.h*3);inkTo(c.getContext("2d"),p,c.width,c.height);const im=await out.embedPng(c.toDataURL("image/png"));pg.drawImage(im,{x:0,y:0,width:p.w,height:p.h})}
-    onp((n+1)/pages.length);
+    if(onp)onp((n+1)/pages.length);
   }
+  if(attach){try{await out.attach(attach,"JUST-PDF-project.json",{mimeType:"application/json",description:"JUST PDF 작업 데이터 (다시 열어 수정용)"})}catch(e){}}
   return out.save();
 }
 let dl=null;try{window.claude?.use("downloads").then(d=>dl=d).catch(()=>{})}catch(e){}
@@ -1025,17 +1046,44 @@ async function workBlob(r){
   const out={app:"JUST BAND SCORE",type:"work",v:1,saved:Date.now(),project:{name:r.name,created:r.created,pages:r.pages,def:r.def,pen:r.pen,hl:r.hl,metDef:r.metDef},sources:src};
   return new Blob([JSON.stringify(out)],{type:"application/json"});
 }
-$("bSave").onclick=async()=>{
-  if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}
-  const b=$("bSave");b.disabled=true;toast("작업 파일 만드는 중…");
-  try{await saveNow();const r=rec();const blob=await workBlob(r);await saveFile({name:(r.name||"JUST_BAND_SCORE").replace(/[\\/:*?"<>|]/g,"")+".just.json",blob},false,"작업 파일")}
-  catch(e){toast("작업 파일 저장이 취소됐거나 실패했어요")}
-  b.disabled=false;
-};
+$("bSave").onclick=()=>{if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}closeMenus();$("mSaveAs").classList.add("on")};
+const saClose=()=>$("mSaveAs").classList.remove("on");
+$("saX").onclick=saClose;$("mSaveAs").addEventListener("click",e=>{if(e.target.id==="mSaveAs")saClose()});
+const baseName=()=>(S.name||"JUST_PDF").replace(/[\\/:*?"<>|]/g,"").trim()||"JUST_PDF";
+async function saBusy(fn,msg){document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=true);toast(msg);try{await saveNow();await fn()}catch(e){console.error(e);toast("저장이 취소됐거나 실패했어요")}document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=false);saClose()}
+/* PDF that shows the score anywhere and carries the editable project inside */
+$("saPdf").onclick=()=>saBusy(async()=>{const r=rec();await hydratePages(r.pages);const work=new Uint8Array(await (await workBlob(r)).arrayBuffer());
+  const bytes=await buildPdf(r.pages,null,work);await saveFile({name:baseName()+".pdf",blob:new Blob([bytes],{type:"application/pdf"})},false,"PDF")},"PDF 만드는 중…");
+async function pageJpg(p){const cv=await composite(p,Math.round(p.w*1.6),1.5);const out=document.createElement("canvas");out.width=cv.width;out.height=cv.height;const cx=out.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,out.width,out.height);cx.drawImage(cv,0,0);
+  return await new Promise(res=>out.toBlob(res,"image/jpeg",.92))}
+$("saJpg1").onclick=()=>saBusy(async()=>{const p=S.pages[S.cur];await hydratePages([p]);const bl=await pageJpg(p);await saveFile({name:`${baseName()}_${S.cur+1}.jpg`,blob:bl},false,"JPG")},"JPG 만드는 중…");
+$("saJpgAll").onclick=()=>saBusy(async()=>{await hydratePages(S.pages);
+  if(S.pages.length===1){await saveFile({name:baseName()+".jpg",blob:await pageJpg(S.pages[0])},false,"JPG");return}
+  const files=[];for(let i=0;i<S.pages.length;i++){toast(`JPG 만드는 중… ${i+1}/${S.pages.length}`);files.push({name:`${baseName()}_${String(i+1).padStart(2,"0")}.jpg`,data:new Uint8Array(await (await pageJpg(S.pages[i])).arrayBuffer())})}
+  await saveFile({name:baseName()+"_JPG.zip",blob:zipStore(files)},false,"JPG 묶음(ZIP)")},"JPG 만드는 중…");
+/* tiny uncompressed ZIP writer (JPGs are already compressed) */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const f of files){const nm=enc.encode(f.name),crc=crc32(f.data),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint32(14,crc,true);h.setUint32(18,f.data.length,true);h.setUint32(22,f.data.length,true);h.setUint16(26,nm.length,true);
+    parts.push(h.buffer,nm,f.data);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,f.data.length,true);c.setUint32(24,f.data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(c.buffer,nm);off+=30+nm.length+f.data.length}
+  const cs=cen.reduce((a,b)=>a+(b.byteLength||b.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e.buffer],{type:"application/zip"})}
+/* find the editable project inside a JUST PDF file */
+async function pdfProject(file){try{if(!(/\.pdf$/i.test(file.name)||file.type==="application/pdf")||!window.PDFLib)return null;const{PDFDocument,PDFName,PDFArray,PDFDict,decodePDFRawStream}=PDFLib;
+  const doc=await PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true,updateMetadata:false});
+  const names=doc.catalog.lookup(PDFName.of("Names"));if(!(names instanceof PDFDict))return null;const ef=names.lookup(PDFName.of("EmbeddedFiles"));if(!(ef instanceof PDFDict))return null;
+  const walk=node=>{const arr=node.lookup(PDFName.of("Names"));if(arr instanceof PDFArray){for(let i=0;i+1<arr.size();i+=2){let nm="";try{nm=arr.lookup(i).decodeText()}catch(e){}if(nm!=="JUST-PDF-project.json")continue;const efd=arr.lookup(i+1).lookup(PDFName.of("EF"));const st=efd&&efd.lookup(PDFName.of("F"));if(st)return decodePDFRawStream(st).decode()}}
+    const kids=node.lookup(PDFName.of("Kids"));if(kids instanceof PDFArray)for(let i=0;i<kids.size();i++){const r=walk(kids.lookup(i));if(r)return r}return null};
+  const u=walk(ef);if(!u)return null;const o=JSON.parse(new TextDecoder().decode(u));return o&&o.app==="JUST BAND SCORE"&&o.project?o:null}catch(e){return null}}
 $("bOpenWork").onclick=()=>{closeMenus();$("wfile").click()};
 async function importWork(file){
-  let o;try{o=JSON.parse(await file.text())}catch(e){toast("작업 파일을 읽을 수 없어요");return false}
-  if(!o||o.app!=="JUST BAND SCORE"||!o.project){toast("JUST BAND SCORE 작업 파일이 아니에요");return false}
+  let o=null;
+  if(/\.pdf$/i.test(file.name)||file.type==="application/pdf"){o=await pdfProject(file);if(!o){toast("JUST PDF로 저장한 PDF가 아니라서, 페이지로 불러올게요");await addFiles([file],true);return false}}
+  else{try{o=JSON.parse(await file.text())}catch(e){toast("작업 파일을 읽을 수 없어요");return false}}
+  if(!o||o.app!=="JUST BAND SCORE"||!o.project){toast("JUST PDF 작업 파일이 아니에요");return false}
   toast("작업 파일 여는 중…");
   const map={};
   for(const [old,x] of Object.entries(o.sources||{})){const id=uid();map[old]=id;const r={id,kind:x.kind,mime:x.mime,name:x.name,bytes:unb64(x.data)};try{await DB.put("src:"+id,r)}catch(e){}try{await hydrate(r)}catch(e){}}
