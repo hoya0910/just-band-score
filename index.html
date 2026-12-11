@@ -42,7 +42,27 @@ button:disabled{opacity:.4}
 .top{display:block!important;padding:0!important}
 .r1{display:flex;align-items:center;gap:8px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));flex-wrap:wrap;row-gap:8px}
 .metbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;padding:6px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));border-top:1px solid var(--line);white-space:nowrap}
-.metbar.off>*:not(.mpow){display:none}
+.metbar.off .mr2,.metbar.off .mr1>*:not(.mpow){display:none}
+.metbar{flex-direction:column;align-items:stretch!important;gap:8px!important}
+.mr1{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.mr2{display:flex;align-items:center;gap:10px;height:48px}
+.mr2>button{min-height:48px!important;min-width:96px}
+.mvolb{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--mute);min-width:150px}
+.mvolb input{width:110px;accent-color:var(--ac)}
+.mopts{display:flex;flex-direction:column;gap:4px}
+.mopts .msel{justify-content:space-between}
+.mopts select{min-height:30px!important}
+.mt3{gap:6px!important}
+.mt3 button{width:48px!important;min-height:76px!important;font-size:24px!important;border-radius:14px}
+.mbpm{min-width:156px!important;height:76px;border:1px solid var(--line);border-radius:16px;background:var(--chip);display:flex;flex-direction:column;justify-content:center}
+.mbpm b{font-size:44px!important;line-height:1}
+.mbpm span{font-size:11px!important}
+.mdots{flex:1;display:flex;gap:6px;height:48px}
+.mdots i{flex:1;height:48px!important;width:auto!important;border-radius:12px!important;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;color:var(--mute);transform:none!important;transition:background .05s,color .05s}
+.mdots i[data-a="2"]::after{display:none}
+.mdots i[data-a="2"]{border-color:var(--ac);color:var(--ink)}
+.mdots i.hit{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+.mdots i.hit[data-a="1"]{opacity:.75}
 .metbar.inview{background:#1B1D21;color:#EEF0F3;border-top:0;border-bottom:1px solid #2A2D33;position:relative;z-index:3;padding-top:max(8px,env(safe-area-inset-top))}
 .view .vbar{z-index:4}
 .view.withmet .vbar{position:relative;transform:none!important;box-shadow:none}
@@ -194,18 +214,25 @@ button:disabled{opacity:.4}
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div>
 </div>
 <div class="metbar" id="metbar">
+ <div class="mr1">
   <button id="mPower" class="mpow" title="메트로놈 가리기/보이기">메트로놈 가리기</button>
   <button id="mGo" class="pri mgo" aria-label="메트로놈 시작">▶ 시작</button>
-  <div class="msrc"><button id="mOn" class="mon" title="이 페이지 메트로놈 켜기/끄기">ON</button><div class="mseg2"><button id="mNewSong" title="이 페이지부터 새 곡 설정">새 곡</button><button id="mCont" title="앞 곡과 같은 설정으로 이어가기">Continue</button></div><span id="mSrc">곡 템포</span></div>
+  <button id="mOn" class="mon" title="이 페이지 메트로놈 켜기/끄기">ON</button>
+  <div class="mseg2"><button id="mNewSong" title="이 페이지부터 새 곡 설정">새 곡</button><button id="mCont" title="앞 곡과 같은 설정으로 이어가기">Continue</button></div>
   <button id="mTap">탭 템포</button>
   <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><div class="mbpm"><b id="mBpm">100</b><span id="mMark">BPM</span></div><button id="mPlus" aria-label="빠르게">+</button></div>
-  <input type="range" id="mRange" min="20" max="300" value="100" aria-label="빠르기">
-  <div class="mdots" id="mDots" title="점을 누르면 강세 → 보통 → 무음"></div>
-  <label class="msel">박자<select id="mSigSel"><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option><option value="custom">직접 입력…</option></select></label>
-  <label class="msel">비트<select id="mSubSel"><option value="1">4비트</option><option value="2">8비트</option><option value="4">16비트</option><option value="3">셋잇단</option></select></label>
-  <label class="msel">소리<select id="mSndSel"><option value="click">클릭</option><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option><option value="cow">카우벨</option><option value="voice">목소리</option></select></label>
-  <label class="msel vol">볼륨<input type="range" id="mVol" min="0" max="1" step="0.05" value="0.8" aria-label="메트로놈 볼륨"></label>
+  <div class="mopts">
+   <label class="msel">박자<select id="mSigSel"><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option><option value="custom">직접 입력…</option></select></label>
+   <label class="msel">비트<select id="mSubSel"><option value="1">4비트</option><option value="2">8비트</option><option value="4">16비트</option><option value="3">셋잇단</option></select></label>
+   <label class="msel">소리<select id="mSndSel"><option value="click">클릭</option><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option><option value="cow">카우벨</option><option value="voice">목소리</option></select></label>
+  </div>
+  <span id="mSrc" hidden></span><input type="range" id="mRange" min="20" max="300" value="100" hidden>
+ </div>
+ <div class="mr2">
+  <label class="mvolb">볼륨<input type="range" id="mVol" min="0" max="1" step="0.05" value="0.8" aria-label="메트로놈 볼륨"></label>
+  <div class="mdots" id="mDots" title="칸을 누르면 강세 → 보통 → 무음"></div>
   <button id="mFlashBtn" title="박마다 화면 전체 깜빡임">깜빡임</button>
+ </div>
 </div>
 </header>
 <div id="bflash" aria-hidden="true"></div>
@@ -1020,7 +1047,7 @@ function metUI(){
   if(![...sel.options].some(o=>o.value===sig)){const o=new Option(sig,sig);o.dataset.cust=1;sel.insertBefore(o,sel.lastElementChild)}
   sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;
   $("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mPower").textContent=MET.off?"메트로놈 보이기":"메트로놈 가리기";
-  $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박"></i>`).join("");
+  $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박">${i+1}</i>`).join("");
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
     const own=MET.src===MET.page&&MET.src>=0,first=MET.page===0&&MET.src<0,pg=S.pages[MET.page];
     $("mNewSong").classList.toggle("on",own||first);$("mCont").classList.toggle("on",!own&&!first);
