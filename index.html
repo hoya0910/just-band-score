@@ -56,7 +56,9 @@ button:disabled{opacity:.4}
 .mt3 button{width:48px!important;min-height:76px!important;font-size:24px!important;border-radius:14px}
 .mbpm{min-width:156px!important;height:76px;border:1px solid var(--line);border-radius:16px;background:var(--chip);display:flex;flex-direction:column;justify-content:center}
 .mbpm b{font-size:44px!important;line-height:1}
-.mbpm span{font-size:11px!important}
+.mbpm span{font-size:12px!important;color:var(--ac)!important;margin-top:4px}
+.mbpm{cursor:pointer;padding:0;touch-action:manipulation;transition:transform .06s,background .06s}
+.mbpm.tap{transform:scale(.96);background:var(--line)}
 .mdots{flex:1;display:flex;gap:6px;height:48px}
 .mdots i{flex:1;height:48px!important;width:auto!important;border-radius:12px!important;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;color:var(--mute);transform:none!important;transition:background .05s,color .05s}
 .mdots i[data-a="2"]::after{display:none}
@@ -252,8 +254,7 @@ button:disabled{opacity:.4}
   <button id="mPower" class="mpow" title="메트로놈 가리기/보이기">메트로놈 가리기</button>
   <button id="mGo" class="pri mgo" aria-label="메트로놈 시작">▶ 시작</button>
   <div class="mseg2"><button id="mNewSong" title="이 페이지부터 새 곡 설정">새 곡</button><button id="mCont" title="앞 곡과 같은 설정으로 이어가기">Continue</button></div>
-  <button id="mTap">탭 템포</button>
-  <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><div class="mbpm"><b id="mBpm">100</b><span id="mMark">BPM</span></div><button id="mPlus" aria-label="빠르게">+</button></div>
+  <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><button class="mbpm" id="mTap" aria-label="탭 템포: 박자에 맞춰 여러 번 누르세요"><b id="mBpm">100</b><span>탭 템포</span></button><button id="mPlus" aria-label="빠르게">+</button></div>
   <div class="mopts">
    <label class="msel">박자<select id="mSigSel"><option>1/4</option><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option><option value="custom">직접 입력…</option></select></label>
    <label class="msel">비트<select id="mSubSel"><option value="1">4비트</option><option value="2">8비트</option><option value="4">16비트</option><option value="3">셋잇단</option></select></label>
@@ -1123,7 +1124,7 @@ function metEdit(fn){fn(MET.cfg);if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc
 const MARKS=[[40,"Grave"],[60,"Largo"],[66,"Larghetto"],[76,"Adagio"],[108,"Andante"],[120,"Moderato"],[156,"Allegro"],[176,"Vivace"],[200,"Presto"],[999,"Prestissimo"]];
 const mark=b=>MARKS.find(m=>b<m[0])[1];
 function metUI(){
-  const c=MET.cfg;$("mBpm").textContent=c.bpm;$("mMark").textContent=mark(c.bpm);$("mRange").value=c.bpm;$("mVol").value=MET.vol;
+  const c=MET.cfg;$("mBpm").textContent=c.bpm;$("mRange").value=c.bpm;$("mVol").value=MET.vol;
   const sig=`${c.num}/${c.den}`,sel=$("mSigSel");
   [...sel.options].filter(o=>o.dataset.cust).forEach(o=>o.remove());
   if(![...sel.options].some(o=>o.value===sig)){const o=new Option(sig,sig);o.dataset.cust=1;sel.insertBefore(o,sel.lastElementChild)}
@@ -1241,7 +1242,7 @@ $("drumGrid").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;co
   closeMenus();toast(d?`${d.n} 드럼 · ♩${MET.cfg.bpm}`:"클릭 소리로 돌아왔어요");
   if(d&&!MET.on)metStart()};
 $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)return;const i=+d.dataset.i;metEdit(c=>{c.acc=c.acc.slice();c.acc[i]=c.acc[i]===1?2:c.acc[i]===2?0:1})});
-$("mTap").onclick=()=>{const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
+$("mTap").onpointerdown=e=>{e.preventDefault();const el=$("mTap");el.classList.add("tap");setTimeout(()=>el.classList.remove("tap"),90);const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
 $("mNewSong").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(MET.src===k||(k===0&&MET.src<0))return;snap();p.met=JSON.parse(JSON.stringify(MET.cfg));toast(`${k+1}쪽부터 새 곡이에요 · 템포를 바꾸면 이 곡에만 적용돼요`);save();renderThumbs();metSync(k)};
 $("mCont").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(k===0){toast("첫 페이지는 이어받을 앞 곡이 없어요");return}if(MET.src!==k)return;snap();delete p.met;toast(`${k+1}쪽은 앞 곡과 같은 설정으로 이어가요`);save();renderThumbs();metSync(k)};
 
