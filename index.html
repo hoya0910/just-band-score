@@ -217,7 +217,6 @@ button:disabled{opacity:.4}
  <div class="mr1">
   <button id="mPower" class="mpow" title="메트로놈 가리기/보이기">메트로놈 가리기</button>
   <button id="mGo" class="pri mgo" aria-label="메트로놈 시작">▶ 시작</button>
-  <button id="mOn" class="mon" title="이 페이지 메트로놈 켜기/끄기">ON</button>
   <div class="mseg2"><button id="mNewSong" title="이 페이지부터 새 곡 설정">새 곡</button><button id="mCont" title="앞 곡과 같은 설정으로 이어가기">Continue</button></div>
   <button id="mTap">탭 템포</button>
   <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><div class="mbpm"><b id="mBpm">100</b><span id="mMark">BPM</span></div><button id="mPlus" aria-label="빠르게">+</button></div>
@@ -240,6 +239,11 @@ button:disabled{opacity:.4}
 <style>
 .rail{grid-area:rail;background:var(--pane);border-right:1px solid var(--line);display:flex;flex-direction:column}
 .list{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px}
+.song{border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
+.song.alt{background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:var(--line)}
+.song.cur{box-shadow:0 0 0 2px var(--ac)}
+.sh{display:flex;align-items:baseline;gap:5px;padding:2px 4px 0;font-size:11px;white-space:nowrap}
+.sh b{font-weight:800}.sh span{color:var(--ac);font-weight:800}.sh i{margin-left:auto;font-style:normal;color:var(--mute)}
 .th{position:relative;border:2px solid transparent;border-radius:10px;padding:4px;background:var(--chip)}
 .th.on{border-color:var(--ac)}
 .th.drop{box-shadow:0 -4px 0 var(--ac)}
@@ -561,8 +565,13 @@ function drawSeg(ctx,st,i,W,H,k){
 function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p.ink||[])drawStroke(ctx,st,W,H,k)}
 
 function renderThumbs(){
-  $("list").innerHTML=S.pages.map((p,k)=>`<div class="th${k===S.cur?" on":""}" data-k="${k}"><img alt="" style="aspect-ratio:${p.w}/${p.h}"><span class="n">${k+1}</span>${p.met?`<span class="mt">♩${p.met.bpm}</span>`:(k>0?`<span class="mc">Continue</span>`:"")}<span class="mo ${p.metOff?"off":"on"}">${p.metOff?"OFF":"ON"}</span>${p.boxes.length?`<span class="c">${p.boxes.length}</span>`:""}<span class="hd" data-h="${k}" aria-label="끌어서 순서 바꾸기"><svg width="16" height="16" viewBox="0 0 16 16"><g fill="currentColor"><circle cx="5" cy="3" r="1.5"/><circle cx="11" cy="3" r="1.5"/><circle cx="5" cy="8" r="1.5"/><circle cx="11" cy="8" r="1.5"/><circle cx="5" cy="13" r="1.5"/><circle cx="11" cy="13" r="1.5"/></g></svg></span></div>`).join("");
-  [...$("list").children].forEach((el,k)=>thumb(S.pages[k]).then(u=>{const im=el.querySelector("img");if(im)im.src=u}).catch(()=>{}));
+  /* pages are grouped by song: a group starts at page 1 or at a page with its own tempo (새 곡); following pages continue it */
+  const P=S.pages,groups=[];
+  P.forEach((p,k)=>{if(k===0||p.met)groups.push({start:k,pages:[]});groups[groups.length-1].pages.push(k)});
+  const thHtml=k=>{const p=P[k];return `<div class="th${k===S.cur?" on":""}" data-k="${k}"><img alt="" style="aspect-ratio:${p.w}/${p.h}"><span class="n">${k+1}</span>${p.boxes.length?`<span class="c">${p.boxes.length}</span>`:""}<span class="hd" data-h="${k}" aria-label="끌어서 순서 바꾸기"><svg width="16" height="16" viewBox="0 0 16 16"><g fill="currentColor"><circle cx="5" cy="3" r="1.5"/><circle cx="11" cy="3" r="1.5"/><circle cx="5" cy="8" r="1.5"/><circle cx="11" cy="8" r="1.5"/><circle cx="5" cy="13" r="1.5"/><circle cx="11" cy="13" r="1.5"/></g></svg></span></div>`};
+  $("list").innerHTML=groups.map((g,gi)=>{const e=metEff(g.start).cfg;const cur=g.pages.includes(S.cur);
+    return `<div class="song${gi%2?" alt":""}${cur?" cur":""}"><div class="sh"><b>곡 ${gi+1}</b><span>♩${e.bpm} · ${e.num}/${e.den}</span><i>${g.pages.length}장</i></div>${g.pages.map(thHtml).join("")}</div>`}).join("");
+  $("list").querySelectorAll(".th").forEach(el=>{const k=+el.dataset.k;thumb(P[k]).then(u=>{const im=el.querySelector("img");if(im)im.src=u}).catch(()=>{})});
   $("list").querySelector(".on")?.scrollIntoView({block:"nearest"});
   ["pUp","pDown","pDup","pDel"].forEach(id=>$(id).disabled=!S.pages.length);
 }
@@ -1051,7 +1060,7 @@ function metUI(){
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
     const own=MET.src===MET.page&&MET.src>=0,first=MET.page===0&&MET.src<0,pg=S.pages[MET.page];
     $("mNewSong").classList.toggle("on",own||first);$("mCont").classList.toggle("on",!own&&!first);
-    const on=!(pg&&pg.metOff);$("mOn").textContent=on?"ON":"OFF";$("mOn").classList.toggle("on",on);$("mOn").classList.toggle("off",!on)}
+}
   else $("mSrc").textContent="기본 템포";
   $("mGo").textContent=MET.on?"■ 정지":"▶ 시작";$("mGo").classList.toggle("on",MET.on);
   $("vMet").classList.toggle("on",MET.on);$("vMet").textContent=MET.on?`♩ ${c.bpm} 정지`:`♩ ${c.bpm}`;
@@ -1082,7 +1091,7 @@ function beatFx(b,lvl,at){const c=MET.ctx,delay=Math.max(0,(at-c.currentTime)*10
   setTimeout(()=>{if(!MET.on)return;[...$("mDots").children].forEach((x,i)=>x.classList.toggle("hit",i===b));["mGo","vMet"].forEach(id=>{const e=$(id);e.classList.add("beat");setTimeout(()=>e.classList.remove("beat"),90)});
     if(MET.flash==="all"&&lvl>0){const f=$("bflash");f.classList.add("go");f.style.opacity=lvl===3?1:.6;setTimeout(()=>{f.classList.remove("go");f.style.opacity=0},Math.min(120,60000/MET.cfg.bpm*.3))}},delay);
   if(MET.sound==="voice"&&lvl>0)setTimeout(()=>{if(MET.on)say(WORDS[b]||String(b+1),lvl===3)},Math.max(0,delay-MET.vLat*1000))}
-const pageOn=()=>{const p=S.pages[V.on?V.i:S.cur];return !(p&&p.metOff)};
+const pageOn=()=>true;
 function sched(){
   const c=MET.ctx;
   if(MET.next<c.currentTime-.03){const step=60/MET.cfg.bpm/MET.cfg.sub;const miss=Math.ceil((c.currentTime-MET.next)/step);for(let i=0;i<miss;i++){MET.step++;if(MET.step>=MET.cfg.sub){MET.step=0;MET.beat=(MET.beat+1)%MET.cfg.num}}MET.next+=miss*step}
@@ -1126,7 +1135,7 @@ $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)retu
 $("mTap").onclick=()=>{const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
 $("mNewSong").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(MET.src===k||(k===0&&MET.src<0))return;snap();p.met=JSON.parse(JSON.stringify(MET.cfg));toast(`${k+1}쪽부터 새 곡이에요 · 템포를 바꾸면 이 곡에만 적용돼요`);save();renderThumbs();metSync(k)};
 $("mCont").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(k===0){toast("첫 페이지는 이어받을 앞 곡이 없어요");return}if(MET.src!==k)return;snap();delete p.met;toast(`${k+1}쪽은 앞 곡과 같은 설정으로 이어가요`);save();renderThumbs();metSync(k)};
-$("mOn").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;snap();p.metOff=!p.metOff;toast(`${k+1}쪽 메트로놈 ${p.metOff?"OFF":"ON"}`);save();renderThumbs();metUI()};
+
 try{speechSynthesis.onvoiceschanged=()=>{MET.voice=undefined}}catch(e){}
 metUI();
 
