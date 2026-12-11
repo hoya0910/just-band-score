@@ -318,6 +318,10 @@ button.sopt:hover{border-color:var(--ac)}
 <div id="bflash" aria-hidden="true"></div>
 
 <style>
+.metopen{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 8px 0;min-height:46px;border-radius:14px;font-weight:900;font-size:13px;flex:none;border:1.5px solid var(--ac)!important;color:var(--ac)!important;background:transparent!important;white-space:nowrap}
+.metopen[hidden]{display:none!important}
+.metopen svg{width:22px;height:22px;flex:none}
+.metbar.off:not(.inview){display:none!important}
 .impbig{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:10px 8px 4px;padding:10px 6px;min-height:0;border-radius:14px;background:var(--ac)!important;color:var(--acInk)!important;border:none!important;font-weight:900;font-size:14px;text-align:center;flex:none;white-space:nowrap}
 .impbig svg{width:30px;height:30px;flex:none}.impbig span{display:flex;flex-direction:column;line-height:1.15}.impbig small{font-size:10px;font-weight:700;opacity:.75}
 .impbig b{position:absolute;top:4px;right:8px;font-size:20px;line-height:1}
@@ -343,6 +347,7 @@ button.sopt:hover{border-color:var(--ac)}
 .pact .padd{grid-column:1/-1;background:var(--chip);border-style:dashed}
 </style>
 <aside class="rail">
+  <button type="button" id="mOpen" class="metopen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-2.6-15.5a1.4 1.4 0 0 0-2.8 0z"/><path d="M12 15l5-8"/><path d="M6.5 21h11"/></svg><span>메트로놈 열기</span></button>
   <button type="button" id="bImp" class="impbig" aria-label="이미지·PDF 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지 추가<small>PDF · 사진</small></span><b>+</b></button>
   <div class="list" id="list"></div>
   <div class="pact"><div class="vmw padd bw"><button id="bBlank" class="padd">빈 페이지 추가</button></div><button id="pUp">위로</button><button id="pDown">아래로</button><button id="pDup">복제</button><button id="pDel">삭제</button><p class="copy">© 2026 JUST PDF.<br>All rights reserved.<br>무단 복제·배포 금지</p></div>
@@ -1249,7 +1254,7 @@ function metUI(){
   [...sel.options].filter(o=>o.dataset.cust).forEach(o=>o.remove());
   if(![...sel.options].some(o=>o.value===sig)){const o=new Option(sig,sig);o.dataset.cust=1;sel.insertBefore(o,sel.lastElementChild)}
   sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;{let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k],off=!!(p&&p.metOff);$("mPgOn").classList.toggle("on",!off);$("mPgOn").innerHTML=`이 페이지 <b>${off?"OFF":"ON"}</b>`}{const d=drumOf(c);$("mDrumLbl").textContent=d?d.n:"드럼비트";$("mDrum").classList.toggle("on",!!d);$("drumGrid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",(x.dataset.d||"")===(c.drum||"")&&!!d))}
-  $("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mPower").textContent=MET.off?"메트로놈 보이기":"메트로놈 가리기";
+  $("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mOpen").hidden=!MET.off;$("mPower").textContent=MET.off?"메트로놈 보이기":"메트로놈 가리기";
   $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박">${i+1}</i>`).join("");
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
     const own=MET.src===MET.page&&MET.src>=0,first=MET.page===0&&MET.src<0,pg=S.pages[MET.page];
@@ -1401,6 +1406,7 @@ hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
 $("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;metDevSave()});
 $("mFlashBtn").onclick=()=>{MET.flash=MET.flash==="all"?"dot":"all";metDevSave();metUI()};
+$("mOpen").onclick=()=>{MET.off=false;metDevSave();metUI()};
 $("mPower").onclick=()=>{MET.off=!MET.off;if(MET.off&&MET.on)metStop();metDevSave();metUI()};
 $("mSndSel").addEventListener("change",e=>{MET.sound=e.target.value;metDevSave();metUI();
   if(!MET.on){try{try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}MET.ctx=MET.ctx||new (window.AudioContext||window.webkitAudioContext)();MET.ctx.resume();play(MET.ctx.currentTime+.02,3)}catch(x){}}});
