@@ -96,7 +96,7 @@ button:disabled{opacity:.4}
 </style>
 <div class="app noTray" id="app">
 <header class="top">
-  <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><small class="by">@superman_hoya</small></div>
+  <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
     <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">작업 파일 열기</button><button id="bExp">PDF로 내보내기</button></div></div>
   <div class="pn"><div class="nameBox"><span>파일명</span><input id="pname" aria-label="파일명" enterkeyhint="done"><button id="bSave" class="pri">저장</button></div><span class="saved" id="saved"></span></div>
@@ -140,11 +140,12 @@ button:disabled{opacity:.4}
 .th .hd{position:absolute;right:4px;bottom:4px;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--pane);touch-action:none;cursor:grab;color:var(--mute)}
 .pact{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;border-top:1px solid var(--line)}
 .pact button{font-size:13px;padding:0 6px}
+.pact .copy{grid-column:1/-1;margin:4px 0 0;font-size:9px;line-height:1.35;color:var(--mute);opacity:.7;text-align:center}
 .pact .padd{grid-column:1/-1;background:var(--chip);border-style:dashed}
 </style>
 <aside class="rail">
   <div class="list" id="list"></div>
-  <div class="pact"><button id="bBlank" class="padd">빈 페이지 추가</button><button id="pUp">위로</button><button id="pDown">아래로</button><button id="pDup">복제</button><button id="pDel">삭제</button></div>
+  <div class="pact"><button id="bBlank" class="padd">빈 페이지 추가</button><button id="pUp">위로</button><button id="pDown">아래로</button><button id="pDup">복제</button><button id="pDel">삭제</button><p class="copy">© 2026 JUST PDF.<br>All rights reserved.<br>무단 복제·배포 금지</p></div>
 </aside>
 
 <style>
