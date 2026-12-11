@@ -86,7 +86,7 @@ button:disabled{opacity:.4}
 .mdrum svg{width:26px;height:26px}
 .mdpick{min-height:26px;height:26px;padding:0 8px;border-radius:9px;font-size:11px;font-weight:800}
 .mdrum.on{background:#E5484D;border-color:#E5484D;color:#fff}
-.drm{right:0;left:auto;width:390px;max-width:calc(100vw - 24px);padding:12px}
+.drm{right:0;left:auto;width:460px;max-width:calc(100vw - 24px);padding:12px}
 .drm h4{margin:0 0 10px}.drm small{font-weight:600;color:var(--mute);margin-left:6px}
 .dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px;max-height:min(62vh,520px);overflow:auto}
 .drow{display:flex;align-items:center;gap:5px}.drow span{flex:1;font-weight:800;font-size:13px;display:flex;flex-direction:column;line-height:1.15}.drow span small{font-size:10px;color:var(--mute);margin:0}
@@ -1178,39 +1178,47 @@ function metReanchor(){if(!MET.on||!MET.ctx)return;const now=MET.ctx.currentTime
   const f=fut[0];MET.next=f.t;MET.beat=f.beat;MET.step=f.step;sched()}
 /* drum grooves: m=[num,den], r=steps per beat, rows: k kick, s snare, h closed hat, o open hat, p pedal hat, y ride, c crash.  X loud, x normal, g ghost */
 const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4], "r": 4, "k": "X.......x.x.....", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x.", "c": "X..............."},
- "ballad2":{"n": "발라드 2", "g": "발라드", "v": 2, "m": [4, 4], "r": 4, "k": "X.....x...x.....", "h": "x.x.x.x.x.x.x.x.", "rm": "....X.......X..."},
- "pop":{"n": "팝 1", "g": "팝", "v": 1, "m": [4, 4], "r": 4, "k": "X......xX.......", "s": "....X.......X...", "h": "xgxgxgxgxgxgxgxg"},
- "pop2":{"n": "팝 2", "g": "팝", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x.X.......", "s": "....X.......X...", "h": "x.x.x.x.x.x.x...", "o": "..............x."},
- "rock":{"n": "락 1", "g": "락", "v": 1, "m": [4, 4], "r": 2, "k": "X...xx..", "s": "..X...X.", "h": "xxxxxxxx"},
- "rock2":{"n": "락 2", "g": "락", "v": 2, "m": [4, 4], "r": 2, "k": "X..xX.x.", "s": "..X...X.", "y": "xxxxxxxx", "c": "X......."},
- "funk":{"n": "펑키 1", "g": "펑키", "v": 1, "m": [4, 4], "r": 4, "k": "X.x....x..x..x..", "s": "....X..g.g..X..g", "h": "xxxxxxxxxxxxxx.x", "o": "..............x."},
+ "ballad2":{"n": "발라드 2", "g": "발라드", "v": 2, "m": [4, 4], "r": 4, "k": "X.....x...x.....", "rm": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
+ "ballad3":{"n": "발라드 3", "g": "발라드", "v": 3, "m": [4, 4], "r": 4, "k": "X......x..x.....", "s": "....X.......X...", "h": "xgxgxgxgxgxgxgxg"},
+ "pop":{"n": "팝 1", "g": "팝", "v": 1, "m": [4, 4], "r": 4, "k": "X......xX.......", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
+ "pop2":{"n": "팝 2", "g": "팝", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x.X.......", "s": "....X.......X...", "h": "xgxgxgxgxgxgxgxg"},
+ "pop3":{"n": "팝 3", "g": "팝", "v": 3, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "....X.......X...", "h": "x.x.x.x.x.x.x...", "o": "..............x."},
+ "rock":{"n": "락 1", "g": "락", "v": 1, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "h": "xxxxxxxx"},
+ "rock2":{"n": "락 2", "g": "락", "v": 2, "m": [4, 4], "r": 2, "k": "X...xx..", "s": "..X...X.", "h": "xxxxxxxx"},
+ "rock3":{"n": "락 3", "g": "락", "v": 3, "m": [4, 4], "r": 2, "k": "X..xX.x.", "s": "..X...X.", "y": "xxxxxxxx", "c": "X......."},
+ "funk":{"n": "펑키 1", "g": "펑키", "v": 1, "m": [4, 4], "r": 4, "k": "X.x....x..x..x..", "s": "....X..g.g..X..g", "h": "xxxxxxxxxxxxxxxx"},
  "funk2":{"n": "펑키 2", "g": "펑키", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x...X..x..", "s": "....X.g..g.gX...", "h": "xxxxxx.xxxxxxx.x", "o": "......x.......x."},
- "disco":{"n": "디스코 1", "g": "디스코", "v": 1, "m": [4, 4], "r": 4, "k": "X...x...x...x...", "s": "....X.......X...", "h": "x...x...x...x...", "o": "..x...x...x...x."},
- "disco2":{"n": "디스코 2", "g": "디스코", "v": 2, "m": [4, 4], "r": 4, "k": "X...x...x...x...", "s": "....X.......X..g", "h": "xx.xxx.xxx.xxx.x", "o": "..x...x...x...x."},
+ "funk3":{"n": "펑키 3", "g": "펑키", "v": 3, "m": [4, 4], "r": 4, "k": "X.....xX..x.....", "s": "..g.X..g.g.gX.g.", "h": "x.x.x.x.x.x.x.x."},
+ "disco":{"n": "디스코 1", "g": "디스코", "v": 1, "m": [4, 4], "r": 4, "k": "X.......X.x.....", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
+ "disco2":{"n": "디스코 2", "g": "디스코", "v": 2, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "....X.......X...", "h": "x...x...x...x...", "o": "..x...x...x...x."},
+ "disco3":{"n": "디스코 3", "g": "디스코", "v": 3, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "....X.......X..g", "h": "xx.xxx.xxx.xxx.x", "o": "..x...x...x...x."},
  "rnb":{"n": "R&B 1", "g": "R&B", "v": 1, "m": [4, 4], "r": 4, "k": "X......x.xx.....", "s": "....X..g....X...", "h": "x.xxx.x.x.xxx.x."},
  "rnb2":{"n": "R&B 2", "g": "R&B", "v": 2, "m": [4, 4], "r": 4, "k": "X.......X..x....", "s": "........X.......", "h": "xxg.xxg.xxg.xxg."},
+ "rnb3":{"n": "R&B 3", "g": "R&B", "v": 3, "m": [4, 4], "r": 4, "k": "X..x......X.....", "s": "....X.......X...", "h": "xgxgxgxgxgxgxgxg"},
  "hiphop":{"n": "힙합 1", "g": "힙합", "v": 1, "m": [4, 4], "r": 4, "k": "X......x..X.....", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
  "hiphop2":{"n": "힙합 2", "g": "힙합", "v": 2, "m": [4, 4], "r": 4, "k": "X......X...X....", "s": "........X.......", "h": "xxxxxxxxxxxxxxxx"},
+ "hiphop3":{"n": "힙합 3", "g": "힙합", "v": 3, "m": [4, 4], "r": 4, "k": "X.x.......X..x..", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
  "shuffle":{"n": "셔플 1", "g": "셔플", "v": 1, "m": [4, 4], "r": 3, "k": "X..x..x..x..", "s": "...X.....X..", "h": "x.xx.xx.xx.x"},
  "shuffle2":{"n": "셔플 2", "g": "셔플", "v": 2, "m": [4, 4], "r": 3, "k": "X.....X..x..", "s": "...X.....X.g", "h": "x.xx.xx.xx.x"},
- "swing":{"n": "스윙 1", "g": "스윙", "v": 1, "m": [4, 4], "r": 3, "k": "g..g..g..g..", "s": "...........g", "p": "...x.....x..", "y": "X..x.xx..x.x"},
- "swing2":{"n": "스윙 2", "g": "스윙", "v": 2, "m": [4, 4], "r": 3, "k": "g.....g.....", "s": "..g.....g..g", "p": "...x.....x..", "y": "X..x.xx..x.x"},
- "bossa":{"n": "보사노바 1", "g": "보사노바", "v": 1, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "h": "x.x.x.x.x.x.x.x.", "rm": "x..x..x...x..x.."},
- "bossa2":{"n": "보사노바 2", "g": "보사노바", "v": 2, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "y": "x.x.x.x.x.x.x.x.", "rm": "..x..x...x..x..."},
- "samba":{"n": "삼바 1", "g": "삼바", "v": 1, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "h": "xgxgxgxgxgxgxgxg", "rm": "x..x..x...x.x..."},
+ "shuffle3":{"n": "셔플 3", "g": "셔플", "v": 3, "m": [4, 4], "r": 3, "k": "X........x..", "s": "..g..gX....g", "h": "x.xx.xx.xx.x"},
+ "swing":{"n": "스윙 1", "g": "스윙", "v": 1, "m": [4, 4], "r": 3, "k": "g..g..g..g..", "s": "...........g", "y": "X..x.xx..x.x", "p": "...x.....x.."},
+ "swing2":{"n": "스윙 2", "g": "스윙", "v": 2, "m": [4, 4], "r": 3, "k": "g.....g.....", "s": "..g.....g..g", "y": "X..x.xx..x.x", "p": "...x.....x.."},
+ "swing3":{"n": "스윙 3", "g": "스윙", "v": 3, "m": [4, 4], "r": 3, "k": "X.....x.....", "y": "X..x.xX..x.x", "p": "...x.....x.."},
+ "bossa":{"n": "보사노바 1", "g": "보사노바", "v": 1, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "rm": "x..x..x...x..x..", "h": "x.x.x.x.x.x.x.x."},
+ "bossa2":{"n": "보사노바 2", "g": "보사노바", "v": 2, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "rm": "..x..x...x..x...", "y": "x.x.x.x.x.x.x.x."},
+ "bossa3":{"n": "보사노바 3", "g": "보사노바", "v": 3, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "rm": "x..x..x...x..x..", "h": "xgxgxgxgxgxgxgxg"},
+ "samba":{"n": "삼바 1", "g": "삼바", "v": 1, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "rm": "x..x..x...x.x...", "h": "xgxgxgxgxgxgxgxg"},
  "samba2":{"n": "삼바 2", "g": "삼바", "v": 2, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "s": "..g..g.g..g..g.g", "h": "xxxxxxxxxxxxxxxx"},
- "reggae":{"n": "레게 1", "g": "레게", "v": 1, "m": [4, 4], "r": 4, "k": "........X.......", "h": "x.x.x.x.x.x.x.x.", "rm": "........X......."},
- "reggae2":{"n": "레게 2", "g": "레게", "v": 2, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "........X.......", "h": "..x...x...x...x."},
+ "samba3":{"n": "삼바 3", "g": "삼바", "v": 3, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "s": "g.gxg.gxg.gxg.gx", "h": "x.x.x.x.x.x.x.x."},
  "country":{"n": "컨트리 1", "g": "컨트리", "v": 1, "m": [4, 4], "r": 4, "k": "X.......X.......", "s": "ggggXgggggggXggg"},
  "country2":{"n": "컨트리 2", "g": "컨트리", "v": 2, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "h": "xxxxxxxx"},
- "house":{"n": "하우스·EDM 1", "g": "하우스·EDM", "v": 1, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "....X.......X...", "o": "..x...x...x...x."},
- "house2":{"n": "하우스·EDM 2", "g": "하우스·EDM", "v": 2, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "....X.......X...", "h": "xgxgxgxgxgxgxgxg", "o": "..x...x...x...x."},
- "trot":{"n": "트로트 1", "g": "트로트", "v": 1, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "h": "x.x.x.x."},
- "trot2":{"n": "트로트 2", "g": "트로트", "v": 2, "m": [4, 4], "r": 4, "k": "X...X..xX...X...", "s": "....X.......X...", "h": "x.xxx.xxx.xxx.xx"},
+ "country3":{"n": "컨트리 3", "g": "컨트리", "v": 3, "m": [4, 4], "r": 2, "k": "X..xX...", "rm": "..X...X.", "h": "xxxxxxxx"},
  "waltz":{"n": "3/4 드럼 1", "g": "3/4 드럼", "v": 1, "m": [3, 4], "r": 2, "k": "X.....", "s": "..x.x.", "h": "xxxxxx"},
- "waltz2":{"n": "3/4 드럼 2", "g": "3/4 드럼", "v": 2, "m": [3, 4], "r": 4, "k": "X...........", "h": "x.x.x.x.x.x.", "rm": "....x...x..."},
+ "waltz2":{"n": "3/4 드럼 2", "g": "3/4 드럼", "v": 2, "m": [3, 4], "r": 4, "k": "X...........", "rm": "....x...x...", "h": "x.x.x.x.x.x."},
+ "waltz3":{"n": "3/4 드럼 3", "g": "3/4 드럼", "v": 3, "m": [3, 4], "r": 2, "k": "X.....", "s": "....X.", "h": "xxxxxx"},
  "six8":{"n": "6/8 1", "g": "6/8", "v": 1, "m": [6, 8], "r": 1, "k": "X..x..", "s": "...X..", "h": "xxxxxx"},
- "six82":{"n": "6/8 2", "g": "6/8", "v": 2, "m": [6, 8], "r": 2, "k": "X.....x.....", "s": "......X.....", "h": "x.x.x.xxx.x."}};
+ "six82":{"n": "6/8 2", "g": "6/8", "v": 2, "m": [6, 8], "r": 2, "k": "X.....x.....", "s": "......X.....", "h": "x.x.x.xxx.x."},
+ "six83":{"n": "6/8 3", "g": "6/8", "v": 3, "m": [6, 8], "r": 1, "k": "X..x.x", "s": "...X..", "h": "xxxxxx"}};
 const DLV={X:1,x:.75,g:.28};
 const METAL=[205.3,304.4,369.6,522.7,540,800];
 function metal(c,t,out,dur,mul,bpF,hpF){const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=bpF;bp.Q.value=.6;const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=hpF;bp.connect(hp).connect(out);METAL.forEach(f=>osc(c,t,"square",f*mul,bp,dur))}
