@@ -100,7 +100,7 @@ button:disabled{opacity:.4}
   <div class="vmw"><button id="bFile">파일 ▾</button>
     <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">작업 파일 열기</button><button id="bExp">PDF로 내보내기</button></div></div>
   <div class="pn"><div class="nameBox"><span>파일명</span><input id="pname" aria-label="파일명" enterkeyhint="done"><button id="bSave" class="pri">저장</button></div><span class="saved" id="saved"></span></div>
-  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="sel" class="on">선택</button><button data-tool="pen">펜</button><button data-tool="hl">형광펜</button><button data-tool="er">지우개</button></div>
+  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜</button><button data-tool="hl">형광펜</button><button data-tool="er">지우개</button></div>
  <div class="pop" id="penPop" hidden>
   <h3 id="penT">펜</h3>
   <div class="prev"><svg id="penPv" width="180" height="40" viewBox="0 0 180 40"><path d="M8 28 C40 6, 70 34, 100 18 S150 10, 172 22" fill="none" stroke-linecap="round"/></svg></div>
@@ -114,7 +114,7 @@ button:disabled{opacity:.4}
   <button id="clrInk" style="width:100%">이 페이지 메모 모두 지우기</button>
  </div>
   </div>
-  <button type="button" id="bImp">+ PDF·사진</button>
+  <button type="button" id="bImp">이미지 추가</button>
   <input type="file" id="file" accept="application/pdf,image/*,.pdf,application/json,.json" multiple hidden>
   <input type="file" id="wfile" accept="application/json,.json" hidden>
   <button id="bUndo" disabled aria-label="되돌리기" title="되돌리기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
@@ -475,8 +475,9 @@ function renderAll(){if(document.activeElement!==$("pname"))$("pname").value=S.n
 
 /* ---------- tools ---------- */
 $("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tool;
-  const pop=$("penPop");if(t==="sel")pop.hidden=true;else pop.hidden=S.tool===t?!pop.hidden:false;
-  S.tool=t;S.armed=null;S.sel=null;renderBoxes();renderTray()});
+  const pop=$("penPop");
+  if(S.tool===t){S.tool="sel";pop.hidden=true}else{S.tool=t;pop.hidden=false}
+S.armed=null;S.sel=null;renderBoxes();renderTray()});
 function closeMenus(e){document.querySelectorAll(".vmw").forEach(w=>{if(e&&w.contains(e.target))return;w.querySelectorAll(".vmenu,.pop").forEach(m=>m.hidden=true)})}
 document.addEventListener("click",e=>closeMenus(e));
 $("pc").innerHTML=PENC.map(c=>`<button data-c="${c}" style="--c:${c}" aria-label="펜 색상 ${c}"></button>`).join("");
