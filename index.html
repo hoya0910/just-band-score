@@ -261,7 +261,7 @@ button:disabled{opacity:.4}
   <button id="mPower" class="mpow" title="메트로놈 가리기/보이기">메트로놈 가리기</button>
   <button id="mGo" class="pri mgo" aria-label="메트로놈 시작">▶ 시작</button>
   <div class="mseg2"><button id="mNewSong" title="이 페이지부터 새 곡 설정">새 곡</button><button id="mCont" title="앞 곡과 같은 설정으로 이어가기">Continue</button></div>
-  <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><button class="mbpm" id="mTap" aria-label="탭 템포: 박자에 맞춰 여러 번 누르거나, 누른 채 위아래로 밀어 템포 조절"><b id="mBpm">100</b><span>탭 템포</span></button><button id="mPlus" aria-label="빠르게">+</button></div>
+  <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><button class="mbpm" id="mTap" aria-label="탭 템포: 박자에 맞춰 여러 번 누르거나, 누른 채 위·오른쪽으로 밀면 빠르게, 아래·왼쪽으로 밀면 느리게"><b id="mBpm">100</b><span>탭 템포</span></button><button id="mPlus" aria-label="빠르게">+</button></div>
   <div class="mopts">
    <label class="msel">박자<select id="mSigSel"><option>1/4</option><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option><option value="custom">직접 입력…</option></select></label>
    <label class="msel">비트<select id="mSubSel"><option value="1">4비트</option><option value="2">8비트</option><option value="4">16비트</option><option value="3">셋잇단</option></select></label>
@@ -1212,16 +1212,22 @@ const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4]
  "six8":{"n": "6/8 1", "g": "6/8", "v": 1, "m": [6, 8], "r": 1, "k": "X..x..", "s": "...X..", "h": "xxxxxx"},
  "six82":{"n": "6/8 2", "g": "6/8", "v": 2, "m": [6, 8], "r": 2, "k": "X.....x.....", "s": "......X.....", "h": "x.x.x.xxx.x."}};
 const DLV={X:1,x:.75,g:.28};
+const METAL=[205.3,304.4,369.6,522.7,540,800];
+function metal(c,t,out,dur,mul,bpF,hpF){const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=bpF;bp.Q.value=.6;const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=hpF;bp.connect(hp).connect(out);METAL.forEach(f=>osc(c,t,"square",f*mul,bp,dur))}
+function cymEnv(c,t,peak,dec,att){const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+(att||.003));g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(c.destination);return g}
 function drumHit(t,ins,l){const c=MET.ctx,v=MET.vol*l;
   switch(ins){
     case"k":{const g=env(c,t,v*1.1,.32);osc(c,t,"sine",150,g,.3,42);const g2=env(c,t,v*.35,.02);noise(c,t,g2,"lowpass",1800,.02);break}
     case"s":{const g=env(c,t,v*.75,.18);noise(c,t,g,"bandpass",1900,.18,.7);const g2=env(c,t,v*.45,.09);osc(c,t,"triangle",210,g2,.09,160);break}
-    case"h":{const g=env(c,t,v*.42,.045);noise(c,t,g,"highpass",7500,.05);break}
-    case"p":{const g=env(c,t,v*.3,.06);noise(c,t,g,"highpass",6000,.06);break}
-    case"o":{const g=env(c,t,v*.38,.3);noise(c,t,g,"highpass",6500,.3);break}
-    case"y":{const g=env(c,t,v*.32,.45);noise(c,t,g,"highpass",5200,.45);const g2=env(c,t,v*.09,.5);osc(c,t,"square",3150,g2,.5);osc(c,t,"square",4720,g2,.5);break}
+    case"h":{const g=cymEnv(c,t,v*.5,.06);metal(c,t,g,.07,1.5,10000,7000);const g2=env(c,t,v*.12,.03);noise(c,t,g2,"highpass",9000,.03);break}
+    case"p":{const g=cymEnv(c,t,v*.36,.07);metal(c,t,g,.08,1.4,9000,6500);break}
+    case"o":{ /* open hat: metallic ring with a soft sizzle tail */
+      const g=cymEnv(c,t,v*.46,.42);metal(c,t,g,.45,1.5,10000,7000);const g2=cymEnv(c,t,v*.14,.35);noise(c,t,g2,"highpass",8500,.36);break}
+    case"y":{ /* ride: ping + bell + wash */
+      const g=cymEnv(c,t,v*.3,.7);metal(c,t,g,.72,2.2,8000,5000);const b=cymEnv(c,t,v*.13,.5);osc(c,t,"sine",2960,b,.5);osc(c,t,"sine",4480,b,.5);const w=cymEnv(c,t,v*.07,.6);noise(c,t,w,"highpass",7000,.6);break}
     case"rm":{const g=env(c,t,v*.6,.05);osc(c,t,"triangle",1750,g,.05,1400);const g2=env(c,t,v*.35,.03);noise(c,t,g2,"bandpass",2600,.03,1.5);break}
-    case"c":{const g=env(c,t,v*.4,1.1);noise(c,t,g,"highpass",4200,1.1);break}}}
+    case"c":{ /* crash: bright metal swell + long noise wash */
+      const g=cymEnv(c,t,v*.38,1.6,.008);metal(c,t,g,1.6,1.15,7000,4000);const w=cymEnv(c,t,v*.34,1.5,.006);noise(c,t,w,"highpass",5500,1.2);break}}}
 const drumOf=cf=>cf.drum&&DRUMS[cf.drum];
 const stepsOf=cf=>{const d=drumOf(cf);return d?d.r:cf.sub};
 const pageOn=()=>true;
@@ -1254,8 +1260,8 @@ function metClock(on){
 function metToggle(){MET.on?metStop():metStart()}
 /* hold the tempo box and slide up/down to change the tempo (up = faster) */
 let TD=null;
-function tapDragStart(e){const el=$("mTap");TD={y:e.clientY,b0:MET.cfg.bpm,moved:false,id:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch(x){}}
-$("mTap").addEventListener("pointermove",e=>{if(!TD||e.pointerId!==TD.id)return;const dy=TD.y-e.clientY;
+function tapDragStart(e){const el=$("mTap");TD={y:e.clientY,x:e.clientX,b0:MET.cfg.bpm,moved:false,id:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch(x){}}
+$("mTap").addEventListener("pointermove",e=>{if(!TD||e.pointerId!==TD.id)return;const dy=(TD.y-e.clientY)+(e.clientX-TD.x);
   if(!TD.moved){if(Math.abs(dy)<10)return;TD.moved=true;MET.taps=[];setBpm(TD.b0);$("mTap").classList.add("drag")}
   const v=Math.max(20,Math.min(300,Math.round(TD.b0+dy/4)));if(v!==MET.cfg.bpm)setBpm(v)});
 ["pointerup","pointercancel"].forEach(ev=>$("mTap").addEventListener(ev,()=>{if(TD&&TD.moved)toast(`템포 ${MET.cfg.bpm}`);TD=null;$("mTap").classList.remove("drag")}));
