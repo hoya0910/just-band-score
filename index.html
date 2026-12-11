@@ -111,6 +111,7 @@ button:disabled{opacity:.4}
 .sopt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--chip);margin-top:10px;min-height:0}
 .sopt b{font-size:18px}.sopt span{font-size:13px;color:var(--mute);font-weight:500;line-height:1.4}
 button.sopt:hover{border-color:var(--ac)}
+.sopt[hidden]{display:none!important}
 .sjpg .row{justify-content:flex-start;margin-top:8px;gap:8px}
 .song .sh span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;flex:1}
 .msel{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mute);font-weight:700}
@@ -485,6 +486,7 @@ button.sopt:hover{border-color:var(--ac)}
   <button class="sopt" id="saPdf"><b>PDF</b><span>파일 앱에서 바로 악보로 보여요. JUST PDF에서 다시 열면 메모·파트·메트로놈까지 그대로 수정할 수 있어요.</span></button>
   <div class="sopt sjpg"><b>JPG 이미지</b><span>사진처럼 보거나 보내기 좋아요. (수정용으로 다시 열 수는 없어요)</span>
     <div class="row"><button id="saJpg1">지금 페이지만</button><button id="saJpgAll">모든 페이지 (ZIP)</button></div></div>
+  <div id="saReady" hidden><p id="saReadyT" style="margin:14px 0 0;color:var(--ink);font-weight:700"></p><button class="pri" id="saGo" style="width:100%;min-height:54px;font-size:18px;margin-top:10px">파일에 저장하기</button></div>
   <div class="row"><button id="saX">취소</button></div>
 </div></div>
 <div class="modal" id="mAsk"><div class="dlg">
@@ -1031,9 +1033,13 @@ async function makeFile(){
 }
 async function saveFile(f,_s,what){
   what=what||"PDF";
-  if(dl){await dl.save({filename:f.name,data:f.blob});$("expMsg").textContent=`${what}을(를) 저장했어요. 아이패드 '파일' 앱에서 확인해 주세요.`;toast(`${what}을(를) 저장했어요`)}
-  else{const a=document.createElement("a"),u=URL.createObjectURL(f.blob);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-    $("expMsg").textContent=`${what}을(를) 내려받았어요. '파일' 앱 > 다운로드 폴더에서 확인해 주세요.`;toast(`${what}을(를) 내려받았어요`)}
+  if(dl){await dl.save({filename:f.name,data:f.blob});$("expMsg").textContent=`${what}을(를) 저장했어요. 아이패드 '파일' 앱에서 확인해 주세요.`;toast(`${what}을(를) 저장했어요`);return}
+  let file=null;try{file=new File([f.blob],f.name,{type:f.blob.type||"application/octet-stream"})}catch(e){}
+  let canShare=false;try{canShare=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+  if(canShare){try{await navigator.share({files:[file]});toast(`'파일에 저장'을 고르면 ${what}이(가) 저장돼요`);return}catch(e){if(e&&e.name==="AbortError"){toast("저장을 취소했어요");return}}}
+  /* fallback: force a real download instead of opening the file in the browser */
+  const a=document.createElement("a"),u=URL.createObjectURL(new Blob([f.blob],{type:"application/octet-stream"}));a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  $("expMsg").textContent=`${what}을(를) 내려받았어요. '파일' 앱 > 다운로드 폴더에서 확인해 주세요.`;toast(`${what}을(를) 내려받았어요`)
 }
 /* share sheet works only when the app runs on its own (not inside Claude's frame) */
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -1051,21 +1057,27 @@ async function workBlob(r){
   const out={app:"JUST BAND SCORE",type:"work",v:1,saved:Date.now(),project:{name:r.name,created:r.created,pages:r.pages,def:r.def,pen:r.pen,hl:r.hl,metDef:r.metDef},sources:src};
   return new Blob([JSON.stringify(out)],{type:"application/json"});
 }
-$("bSave").onclick=()=>{if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}closeMenus();$("mSaveAs").classList.add("on")};
+$("bSave").onclick=()=>{if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}closeMenus();saReset();$("mSaveAs").classList.add("on")};
+function saReset(){$("saReady").hidden=true;document.querySelectorAll("#mSaveAs .sopt").forEach(x=>x.hidden=false)}
+let SAF=null;
+function offer(f,what){if(dl){return saveFile(f,false,what).then(saClose)}
+  SAF={f,what};document.querySelectorAll("#mSaveAs .sopt").forEach(x=>x.hidden=true);$("saReadyT").textContent=`${what} 준비됐어요 · ${f.name}`;$("saReady").hidden=false;KEEP=true}
+let KEEP=false;
+$("saGo").onclick=()=>{if(!SAF)return;const{f,what}=SAF;saveFile(f,false,what).finally(()=>{SAF=null;saClose()})};
 const saClose=()=>$("mSaveAs").classList.remove("on");
 $("saX").onclick=saClose;$("mSaveAs").addEventListener("click",e=>{if(e.target.id==="mSaveAs")saClose()});
 const baseName=()=>(S.name||"JUST_PDF").replace(/[\\/:*?"<>|]/g,"").trim()||"JUST_PDF";
-async function saBusy(fn,msg){document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=true);toast(msg);try{await saveNow();await fn()}catch(e){console.error(e);toast("저장이 취소됐거나 실패했어요")}document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=false);saClose()}
+async function saBusy(fn,msg){KEEP=false;document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=true);toast(msg);try{await saveNow();await fn()}catch(e){console.error(e);toast("저장 파일을 만들지 못했어요")}document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=false);if(!KEEP)saClose()}
 /* PDF that shows the score anywhere and carries the editable project inside */
 $("saPdf").onclick=()=>saBusy(async()=>{const r=rec();await hydratePages(r.pages);const work=new Uint8Array(await (await workBlob(r)).arrayBuffer());
-  const bytes=await buildPdf(r.pages,null,work);await saveFile({name:baseName()+".pdf",blob:new Blob([bytes],{type:"application/pdf"})},false,"PDF")},"PDF 만드는 중…");
+  const bytes=await buildPdf(r.pages,null,work);await offer({name:baseName()+".pdf",blob:new Blob([bytes],{type:"application/pdf"})},"PDF")},"PDF 만드는 중…");
 async function pageJpg(p){const cv=await composite(p,Math.round(p.w*1.6),1.5);const out=document.createElement("canvas");out.width=cv.width;out.height=cv.height;const cx=out.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,out.width,out.height);cx.drawImage(cv,0,0);
   return await new Promise(res=>out.toBlob(res,"image/jpeg",.92))}
-$("saJpg1").onclick=()=>saBusy(async()=>{const p=S.pages[S.cur];await hydratePages([p]);const bl=await pageJpg(p);await saveFile({name:`${baseName()}_${S.cur+1}.jpg`,blob:bl},false,"JPG")},"JPG 만드는 중…");
+$("saJpg1").onclick=()=>saBusy(async()=>{const p=S.pages[S.cur];await hydratePages([p]);const bl=await pageJpg(p);await offer({name:`${baseName()}_${S.cur+1}.jpg`,blob:bl},"JPG")},"JPG 만드는 중…");
 $("saJpgAll").onclick=()=>saBusy(async()=>{await hydratePages(S.pages);
-  if(S.pages.length===1){await saveFile({name:baseName()+".jpg",blob:await pageJpg(S.pages[0])},false,"JPG");return}
+  if(S.pages.length===1){await offer({name:baseName()+".jpg",blob:await pageJpg(S.pages[0])},"JPG");return}
   const files=[];for(let i=0;i<S.pages.length;i++){toast(`JPG 만드는 중… ${i+1}/${S.pages.length}`);files.push({name:`${baseName()}_${String(i+1).padStart(2,"0")}.jpg`,data:new Uint8Array(await (await pageJpg(S.pages[i])).arrayBuffer())})}
-  await saveFile({name:baseName()+"_JPG.zip",blob:zipStore(files)},false,"JPG 묶음(ZIP)")},"JPG 만드는 중…");
+  await offer({name:baseName()+"_JPG.zip",blob:zipStore(files)},"JPG 묶음(ZIP)")},"JPG 만드는 중…");
 /* tiny uncompressed ZIP writer (JPGs are already compressed) */
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
