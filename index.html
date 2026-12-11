@@ -230,17 +230,22 @@ button.sopt:hover{border-color:var(--ac)}
 .thbtn{width:42px;min-height:36px;padding:0!important;display:grid;place-items:center;margin-left:6px;border-radius:10px;background:conic-gradient(from 200deg,#F87171,#FBBF24,#A3E635,#34D399,#38BDF8,#818CF8,#E879F9,#F87171)!important;border:none!important}
 .thbtn svg{width:24px;height:24px;background:var(--pane);color:var(--ink);border-radius:50%;padding:3px}
 .thw .vmenu{right:0;left:auto;top:calc(100% + 8px)}
-.sq{width:88px;height:88px;min-height:88px!important;padding:0!important;border-radius:14px;flex:none}
+.sq{width:64px;height:64px;min-height:64px!important;padding:0!important;border-radius:14px;flex:none}
 .sqA{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:800}
-.sqA b{font-size:30px;line-height:1;font-weight:900;font-family:Georgia,serif}
+.sqA b{font-size:24px;line-height:1;font-weight:900;font-family:Georgia,serif}
 .sqA.on b{color:inherit}
 .vsq{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--chip);overflow:hidden}
 .vsq .vmain{flex:1;min-height:0!important;border:0!important;border-radius:0!important;background:var(--ac)!important;color:var(--acInk)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:900;padding:0!important}
 .vsq .vmain svg{width:22px;height:22px}
-.vopt{display:flex;height:28px;flex:none}
-.vopt button{flex:1;min-height:0!important;height:28px;white-space:nowrap;letter-spacing:-.02em;border:0!important;border-radius:0!important;padding:0!important;font-size:9.5px;font-weight:800;background:transparent!important;color:var(--mute)}
+.r1{position:relative;padding-right:calc(150px + max(14px,env(safe-area-inset-right)))!important}
+.vcorner{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));bottom:10px;width:136px;border-radius:16px}
+.vcorner .vmain{font-size:16px!important;gap:4px!important;flex-direction:row!important}
+.vcorner .vmain svg{width:24px;height:24px}
+.vopt{display:flex;height:34px;flex:none}
+.vopt button{flex:1;min-height:0!important;height:34px;display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;letter-spacing:-.02em;border:0!important;border-radius:0!important;padding:0!important;font-size:9.5px;font-weight:800;background:transparent!important;color:var(--mute)}
 .vopt button+button{border-left:1px solid var(--line)!important}
-.vopt button b{font-size:11px;color:var(--ink)}
+.vopt button b{font-size:18px;color:var(--ink);font-weight:900}.vopt button small{font-size:9px;margin:0}
+.vopt #bViewPg{flex:.8}.vopt #bViewMet{flex:1.2;font-size:11px}
 #bViewMet.on{color:var(--acInk)!important;background:var(--ac)!important;opacity:.85}
 .metbar .mview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:156px;min-height:76px!important;font-size:20px!important;font-weight:800;border-radius:16px;background:var(--ac);color:var(--acInk);border-color:var(--ac)}
 .metbar .mview svg{width:26px;height:26px}
@@ -285,8 +290,8 @@ button.sopt:hover{border-color:var(--ac)}
   <div class="urgrp"><button id="bUndo" disabled aria-label="되돌리기" title="되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>되돌리기</span></button><button id="bRedo" disabled aria-label="앞으로" title="앞으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>앞으로</span></button></div>
   <div class="grp"><button id="zOut" aria-label="축소">−</button><span class="zoom" id="zv">100%</span><button id="zIn" aria-label="확대">+</button></div>
   <button id="bTray" class="sq sqA"><b>A</b><span>파트편곡</span></button>
-  <div class="sq vsq"><button id="bView" class="vmain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체보기</span></button>
-   <div class="vopt"><button id="bViewPg" title="한 화면에 보일 페이지 수"><b id="vPgLbl">1</b>페이지</button><button id="bViewMet" title="전체보기에 메트로놈 포함">메트로놈</button></div></div>
+  <div class="vsq vcorner"><button id="bView" class="vmain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체보기</span></button>
+   <div class="vopt"><button id="bViewPg" title="한 화면에 보일 페이지 수 (누를 때마다 1→2→3→4)"><b id="vPgLbl">1</b><small>페이지</small></button><button id="bViewMet" title="전체보기에 메트로놈 포함">메트로놈</button></div></div>
 </div>
 <div class="metbar" id="metbar">
  <div class="mr1">
