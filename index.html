@@ -70,7 +70,15 @@ button:disabled{opacity:.4}
 .mdots i.hit[data-a="1"]{opacity:.75}
 .metbar.inview{background:#1B1D21;color:#EEF0F3;border-top:0;border-bottom:1px solid #2A2D33;position:relative;z-index:3;padding-top:max(8px,env(safe-area-inset-top))}
 .view .vbar{z-index:4}
-.view.withmet .vbar{position:relative;transform:none!important;box-shadow:none}
+.view.withmet .vbar{display:none!important}
+.mclose{display:none}
+.metbar.inview .mclose{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:96px;min-height:76px!important;border-radius:16px;font-size:26px;font-weight:900;line-height:1;background:#2C2F36;border:1px solid #3A3E46;color:#fff;flex:none}
+.metbar.inview .mclose span{font-size:15px}
+.metbar.inview #mPower{display:none}
+.metbar.inview{padding-top:max(6px,env(safe-area-inset-top))!important}
+.metbar.inview .mr1{padding-top:6px!important;padding-bottom:4px!important}
+.metbar.inview .mr2{padding-bottom:6px!important}
+.view.withmet .vb{padding-top:4px!important;align-items:flex-start!important}
 .metbar.off{justify-content:flex-start}
 .mpow{font-size:12px!important}
 .metbar.off .mpgon{display:none}
@@ -295,6 +303,7 @@ button.sopt:hover{border-color:var(--ac)}
 </div>
 <div class="metbar" id="metbar">
  <div class="mr1">
+  <button id="mClose" class="mclose" aria-label="전체보기 닫기">✕<span>닫기</span></button>
   <div class="mpow mpcol"><button id="mPower" title="메트로놈 가리기/보이기">메트로놈 가리기</button><button id="mPgOn" class="mpgon on" title="이 페이지에서 메트로놈 소리 켜기/끄기">이 페이지 <b>ON</b></button></div>
   <button id="mGo" class="pri mgo" aria-label="메트로놈 시작">▶ 시작</button>
   <div class="mseg2"><button id="mNewSong" title="이 페이지부터 새 곡 설정">새 곡</button><button id="mCont" title="앞 곡과 같은 설정으로 이어가기">Continue</button></div>
@@ -1406,6 +1415,7 @@ hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
 $("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;metDevSave()});
 $("mFlashBtn").onclick=()=>{MET.flash=MET.flash==="all"?"dot":"all";metDevSave();metUI()};
+$("mClose").onclick=e=>{e.stopPropagation();vClose()};
 $("mOpen").onclick=()=>{MET.off=false;metDevSave();metUI()};
 $("mPower").onclick=()=>{MET.off=!MET.off;if(MET.off&&MET.on)metStop();metDevSave();metUI()};
 $("mSndSel").addEventListener("change",e=>{MET.sound=e.target.value;metDevSave();metUI();
