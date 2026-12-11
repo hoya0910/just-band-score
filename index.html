@@ -230,6 +230,18 @@ button.sopt:hover{border-color:var(--ac)}
 .thbtn{width:42px;min-height:36px;padding:0!important;display:grid;place-items:center;margin-left:6px;border-radius:10px;background:conic-gradient(from 200deg,#F87171,#FBBF24,#A3E635,#34D399,#38BDF8,#818CF8,#E879F9,#F87171)!important;border:none!important}
 .thbtn svg{width:24px;height:24px;background:var(--pane);color:var(--ink);border-radius:50%;padding:3px}
 .thw .vmenu{right:0;left:auto;top:calc(100% + 8px)}
+.sq{width:88px;height:88px;min-height:88px!important;padding:0!important;border-radius:14px;flex:none}
+.sqA{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:800}
+.sqA b{font-size:30px;line-height:1;font-weight:900;font-family:Georgia,serif}
+.sqA.on b{color:inherit}
+.vsq{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--chip);overflow:hidden}
+.vsq .vmain{flex:1;min-height:0!important;border:0!important;border-radius:0!important;background:var(--ac)!important;color:var(--acInk)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:900;padding:0!important}
+.vsq .vmain svg{width:22px;height:22px}
+.vopt{display:flex;height:28px;flex:none}
+.vopt button{flex:1;min-height:0!important;height:28px;white-space:nowrap;letter-spacing:-.02em;border:0!important;border-radius:0!important;padding:0!important;font-size:9.5px;font-weight:800;background:transparent!important;color:var(--mute)}
+.vopt button+button{border-left:1px solid var(--line)!important}
+.vopt button b{font-size:11px;color:var(--ink)}
+#bViewMet.on{color:var(--acInk)!important;background:var(--ac)!important;opacity:.85}
 .metbar .mview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:156px;min-height:76px!important;font-size:20px!important;font-weight:800;border-radius:16px;background:var(--ac);color:var(--acInk);border-color:var(--ac)}
 .metbar .mview svg{width:26px;height:26px}
 .tools{display:flex;background:var(--chip);border-radius:14px;padding:3px;gap:2px}
@@ -272,9 +284,9 @@ button.sopt:hover{border-color:var(--ac)}
   <input type="file" id="wfile" accept="application/pdf,.pdf,application/json,.json" hidden>
   <div class="urgrp"><button id="bUndo" disabled aria-label="되돌리기" title="되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>되돌리기</span></button><button id="bRedo" disabled aria-label="앞으로" title="앞으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>앞으로</span></button></div>
   <div class="grp"><button id="zOut" aria-label="축소">−</button><span class="zoom" id="zv">100%</span><button id="zIn" aria-label="확대">+</button></div>
-  <button id="bViewPg">페이지 <b id="vPgLbl">1</b></button>
-  <button id="bViewMet">메트로놈+전체보기</button>
-  <button id="bTray">파트편곡</button>
+  <button id="bTray" class="sq sqA"><b>A</b><span>파트편곡</span></button>
+  <div class="sq vsq"><button id="bView" class="vmain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체보기</span></button>
+   <div class="vopt"><button id="bViewPg" title="한 화면에 보일 페이지 수"><b id="vPgLbl">1</b>페이지</button><button id="bViewMet" title="전체보기에 메트로놈 포함">메트로놈</button></div></div>
 </div>
 <div class="metbar" id="metbar">
  <div class="mr1">
@@ -289,7 +301,6 @@ button.sopt:hover{border-color:var(--ac)}
   </div>
   <div class="vmw dwrap"><button id="mDrum" class="mdrum" aria-label="드럼비트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="8" ry="3"/><path d="M4 10v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 13l4 5M20 13l-4 5M12 13v6"/><path d="M15 2l-4 6M20 3l-6 5"/></svg><span id="mDrumLbl">드럼비트</span></button>
    <div class="vmenu drm" id="drumMenu" hidden><h4>드럼비트 <small>메트로놈 템포에 맞춰 연주</small></h4><div class="dgrid" id="drumGrid"></div></div></div>
-  <button id="bView" class="mview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>전체보기</button>
   <span id="mSrc" hidden></span><input type="range" id="mRange" min="20" max="300" value="100" hidden>
  </div>
  <div class="mr2">
@@ -620,10 +631,10 @@ function drawBg(ctx,p,k){
     ctx.lineWidth=.6;ctx.strokeStyle="#9DB7D5";for(let y=72;y<H-36;y+=24){ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(W-36,y);ctx.stroke()}
     ctx.strokeStyle="#E8A0A0";ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(72,36);ctx.lineTo(72,H-36);ctx.stroke();
   }else if(p.bg==="staff"){
-    const L=20,Rr=W-20,sp=9,gap=78,col="#5A5A5A";ctx.strokeStyle=col;ctx.fillStyle=col;
+    const L=20,Rr=W-20,sp=10.5,gap=80,col="#5A5A5A";ctx.strokeStyle=col;ctx.fillStyle=col;
     /* title line across the top */
-    ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(L,96);ctx.lineTo(Rr,96);ctx.stroke();
-    let y=150;
+    {const half=(Rr-(L+40))/4;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(W/2-half,96);ctx.lineTo(W/2+half,96);ctx.stroke()}
+    let y=140;
     for(let row=0;row<8;row++){
       ctx.lineWidth=.7;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(L,y+i*sp);ctx.lineTo(Rr,y+i*sp);ctx.stroke()}
       ctx.save();ctx.translate(L+3,y+3*sp);ctx.scale(sp/250,-sp/250);ctx.fill(CLEF);ctx.restore();
@@ -642,7 +653,7 @@ async function paint(p,cv,cssW,dprMax){
   else ctx.drawImage(s.img,0,0,cv.width,cv.height);
   return cv;
 }
-async function thumb(p){const k=p.src?p.src+":"+p.i:"blank3:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h);if(THUMB.has(k))return THUMB.get(k);const cv=await paint(p,document.createElement("canvas"),120,2);const u=cv.toDataURL("image/jpeg",.8);THUMB.set(k,u);return u}
+async function thumb(p){const k=p.src?p.src+":"+p.i:"blank4:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h);if(THUMB.has(k))return THUMB.get(k);const cv=await paint(p,document.createElement("canvas"),120,2);const u=cv.toDataURL("image/jpeg",.8);THUMB.set(k,u);return u}
 function drawStroke(ctx,st,W,H,k){
   const P=st.pts;if(!P.length)return;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
   if(st.hl){ctx.globalAlpha=.35;ctx.lineWidth=st.w*k;ctx.beginPath();ctx.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)ctx.lineTo(q[0]*W,q[1]*H);if(P.length===1)ctx.lineTo(P[0][0]*W+.1,P[0][1]*H);ctx.stroke();ctx.globalAlpha=1;return}
@@ -1197,7 +1208,7 @@ applyTheme();
 DB.get("theme").then(t=>{if(t&&(t.l!==TH.l||t.a!==TH.a)){Object.assign(TH,t);applyTheme()}}).catch(()=>{});
 
 /* ---------- edit tray toggle ---------- */
-function setTray(show){$("app").classList.toggle("noTray",!show);$("bTray").textContent="파트편곡";$("bTray").classList.toggle("on",show);try{localStorage.setItem("just-tray",show?"1":"0")}catch(e){}}
+function setTray(show){$("app").classList.toggle("noTray",!show);$("bTray").classList.toggle("on",show);try{localStorage.setItem("just-tray",show?"1":"0")}catch(e){}}
 $("bTray").onclick=()=>setTray($("app").classList.contains("noTray"));
 try{setTray(localStorage.getItem("just-tray")==="1")}catch(e){setTray(false)}
 
@@ -1456,7 +1467,10 @@ let wasFs=false;
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(fsEl()){wasFs=true;return}if(wasFs&&V.on){wasFs=false;vClose()}wasFs=false}));
 V.pref=(()=>{try{const v=localStorage.getItem("just-viewpg");return ["1","2","3","4"].includes(v)?v:"1"}catch(e){return "1"}})();
 const pgLbl=()=>{$("vPgLbl").textContent=V.pref};pgLbl();
-$("bView").onclick=()=>vOpen(V.pref,false);$("bViewMet").onclick=()=>vOpen(V.pref,true);
+V.met=(()=>{try{return localStorage.getItem("just-viewmet")==="1"}catch(e){return false}})();
+const vmLbl=()=>{$("bViewMet").classList.toggle("on",V.met);$("bViewMet").textContent="메트로놈"};vmLbl();
+$("bView").onclick=()=>vOpen(V.pref,V.met);
+$("bViewMet").onclick=()=>{V.met=!V.met;try{localStorage.setItem("just-viewmet",V.met?"1":"0")}catch(e){}vmLbl();toast(V.met?"전체보기에 메트로놈을 함께 띄워요":"전체보기에서 메트로놈을 숨겨요")};
 $("bViewPg").onclick=()=>{V.pref=String(+V.pref%4+1);try{localStorage.setItem("just-viewpg",V.pref)}catch(x){}pgLbl();toast(`전체보기를 ${V.pref}페이지씩 열어요`)};
 $("vX").onclick=vClose;
 let sw=null,swiped=0;
