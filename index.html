@@ -1491,7 +1491,7 @@ $("bViewPg").onclick=()=>{V.pref=String(+V.pref%4+1);try{localStorage.setItem("j
 $("vX").onclick=vClose;
 let sw=null,swiped=0,pinch=null;
 /* a touch shows the 종료 button for a few seconds */
-function vExitShow(){const b=$("vExit");b.classList.add("show");clearTimeout(vExitShow.t);vExitShow.t=setTimeout(()=>b.classList.remove("show"),3200)}
+function vExitToggle(){$("vExit").classList.toggle("show")}
 $("vExit").onclick=e=>{e.stopPropagation();$("vExit").classList.remove("show");vClose()};
 /* drag the whole view down to dismiss it, revealing the normal screen */
 function vDrag(dy){const v=$("view"),d=Math.max(0,dy);
@@ -1500,7 +1500,7 @@ function vDragEnd(dy,fast){const v=$("view");v.classList.remove("drag");v.classL
   if(dy>innerHeight*.22||(fast&&dy>60)){v.style.transform=`translateY(${innerHeight}px)`;v.style.opacity="0";setTimeout(()=>{vClose();vReset()},220)}
   else{v.style.transform="";v.style.opacity="";v.style.borderRadius="";setTimeout(()=>v.classList.remove("snap"),240)}}
 function vReset(){const v=$("view");v.style.boxShadow="";v.classList.remove("snap","drag");v.style.transform="";v.style.opacity="";v.style.borderRadius="";$("vb").style.transform=""}
-$("vb").addEventListener("pointerdown",e=>{vExitShow();if(V.m==="all"||pinch)return;sw={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,mode:null}});
+$("vb").addEventListener("pointerdown",e=>{if(V.m==="all"||pinch)return;sw={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,mode:null}});
 $("vb").addEventListener("pointermove",e=>{if(!sw||e.pointerId!==sw.id||pinch)return;e.preventDefault();const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
   if(!sw.mode&&Math.hypot(dx,dy)>12)sw.mode=dy>0&&dy>Math.abs(dx)*1.2?"down":"swipe";
   if(sw.mode==="down")vDrag(dy)});
@@ -1511,7 +1511,7 @@ function swEnd(e){if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=
 $("vb").addEventListener("pointerup",swEnd);$("vb").addEventListener("pointercancel",e=>{if(sw&&sw.mode==="down")vDragEnd(0,false);sw=null});
 /* two-finger pinch-in closes the view */
 (()=>{const vw=$("view"),dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-  vw.addEventListener("touchstart",e=>{if(!V.on||e.touches.length!==2)return;e.preventDefault();if(sw&&sw.mode==="down")vDragEnd(0,false);sw=null;pinch={d:dist(e.touches)||1,k:1};vExitShow()},{passive:false});
+  vw.addEventListener("touchstart",e=>{if(!V.on||e.touches.length!==2)return;e.preventDefault();if(sw&&sw.mode==="down")vDragEnd(0,false);sw=null;pinch={d:dist(e.touches)||1,k:1}},{passive:false});
   vw.addEventListener("touchmove",e=>{if(!pinch||e.touches.length<2)return;e.preventDefault();pinch.k=Math.min(1.05,dist(e.touches)/pinch.d);$("vb").style.transform=`scale(${Math.max(.5,pinch.k)})`;$("vb").style.opacity=String(Math.max(.4,pinch.k))},{passive:false});
   const end=e=>{if(!pinch||(e.touches&&e.touches.length>=2))return;const k=pinch.k;pinch=null;swiped=Date.now();
     if(k<.75){$("vb").style.transition="transform .18s,opacity .18s";$("vb").style.transform="scale(.4)";$("vb").style.opacity="0";setTimeout(()=>{vClose();$("vb").style.transition="";$("vb").style.opacity="";vReset()},180)}
@@ -1521,7 +1521,7 @@ $("vb").addEventListener("click",e=>{
   if(Date.now()-swiped<400)return;
   if(V.m==="all"){const t=e.target.closest(".vt");if(t){V.i=+t.dataset.k;V.m="1";vRender()}return}
   const r=$("vb").getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
-  if(x<.35)vStep(-1);else if(x>.65)vStep(1);else $("view").classList.toggle("clean");
+  if(x<.35)vStep(-1);else if(x>.65)vStep(1);else{$("view").classList.toggle("clean");vExitToggle()}
   $("vb").focus({preventScroll:true});
 });
 let vrz;new ResizeObserver(()=>{if(!V.on)return;clearTimeout(vrz);vrz=setTimeout(vRender,150)}).observe($("vb"));
