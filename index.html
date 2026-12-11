@@ -58,6 +58,8 @@ button:disabled{opacity:.4}
 .mbpm b{font-size:44px!important;line-height:1}
 .mbpm span{font-size:12px!important;color:var(--ac)!important;margin-top:4px}
 .mbpm{cursor:pointer;padding:0;touch-action:manipulation;transition:transform .06s,background .06s}
+.mbpm{touch-action:none!important}
+.mbpm.drag{background:var(--line);box-shadow:0 0 0 2px var(--ac)}
 .mbpm.tap{transform:scale(.96);background:var(--line)}
 .mdots{flex:1;display:flex;gap:6px;height:48px}
 .mdots i{flex:1;height:48px!important;width:auto!important;border-radius:12px!important;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;color:var(--mute);transform:none!important;transition:background .05s,color .05s}
@@ -89,7 +91,7 @@ button:disabled{opacity:.4}
 .dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
 .dgrid button{min-height:46px;border-radius:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 .dgrid button small{font-size:10px;color:var(--mute);font-weight:700;margin:0}
-.dgrid button.on{background:#E5484D;border-color:#E5484D;color:#fff}.dgrid button.on small{color:#fff}
+.dgrid button.on{background:#E5484D!important;border-color:#E5484D!important;color:#fff!important}.dgrid button.on small{color:#fff}
 .dgrid button.off{grid-column:1/-1;min-height:40px}
 .bdlg{width:min(620px,100%)}
 .bpick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
@@ -255,13 +257,13 @@ button:disabled{opacity:.4}
   <button id="mPower" class="mpow" title="메트로놈 가리기/보이기">메트로놈 가리기</button>
   <button id="mGo" class="pri mgo" aria-label="메트로놈 시작">▶ 시작</button>
   <div class="mseg2"><button id="mNewSong" title="이 페이지부터 새 곡 설정">새 곡</button><button id="mCont" title="앞 곡과 같은 설정으로 이어가기">Continue</button></div>
-  <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><button class="mbpm" id="mTap" aria-label="탭 템포: 박자에 맞춰 여러 번 누르세요"><b id="mBpm">100</b><span>탭 템포</span></button><button id="mPlus" aria-label="빠르게">+</button></div>
+  <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><button class="mbpm" id="mTap" aria-label="탭 템포: 박자에 맞춰 여러 번 누르거나, 누른 채 위아래로 밀어 템포 조절"><b id="mBpm">100</b><span>탭 템포</span></button><button id="mPlus" aria-label="빠르게">+</button></div>
   <div class="mopts">
    <label class="msel">박자<select id="mSigSel"><option>1/4</option><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option><option value="custom">직접 입력…</option></select></label>
    <label class="msel">비트<select id="mSubSel"><option value="1">4비트</option><option value="2">8비트</option><option value="4">16비트</option><option value="3">셋잇단</option></select></label>
    <label class="msel">소리<select id="mSndSel"><option value="click">클릭</option><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option><option value="cow">카우벨</option></select></label>
   </div>
-  <div class="vmw dwrap"><button id="mDrum" class="mdrum" aria-label="드럼비트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="8" ry="3"/><path d="M4 10v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 13l4 5M20 13l-4 5M12 13v6"/><path d="M15 2l-4 6M20 3l-6 5"/></svg><span id="mDrumLbl">드럼비트</span></button><button id="mDrumPick" class="mdpick">장르 ▾</button>
+  <div class="vmw dwrap"><button id="mDrum" class="mdrum" aria-label="드럼비트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="8" ry="3"/><path d="M4 10v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 13l4 5M20 13l-4 5M12 13v6"/><path d="M15 2l-4 6M20 3l-6 5"/></svg><span id="mDrumLbl">드럼비트</span></button>
    <div class="vmenu drm" id="drumMenu" hidden><h4>드럼비트 <small>메트로놈 템포에 맞춰 연주</small></h4><div class="dgrid" id="drumGrid"></div></div></div>
   <span id="mSrc" hidden></span><input type="range" id="mRange" min="20" max="300" value="100" hidden>
  </div>
@@ -1129,7 +1131,7 @@ function metUI(){
   const sig=`${c.num}/${c.den}`,sel=$("mSigSel");
   [...sel.options].filter(o=>o.dataset.cust).forEach(o=>o.remove());
   if(![...sel.options].some(o=>o.value===sig)){const o=new Option(sig,sig);o.dataset.cust=1;sel.insertBefore(o,sel.lastElementChild)}
-  sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;{const d=drumOf(c);$("mDrumLbl").textContent=d?d.n:(DRUMS[c.dpick]?DRUMS[c.dpick].n+" 꺼짐":"드럼 꺼짐");$("mDrum").classList.toggle("on",!!d);$("drumGrid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",(x.dataset.d||"")===(c.drum||"")&&!!d))}
+  sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;{const d=drumOf(c);$("mDrumLbl").textContent=d?d.n:"드럼비트";$("mDrum").classList.toggle("on",!!d);$("drumGrid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",(x.dataset.d||"")===(c.drum||"")&&!!d))}
   $("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mPower").textContent=MET.off?"메트로놈 보이기":"메트로놈 가리기";
   $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박">${i+1}</i>`).join("");
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
@@ -1221,6 +1223,13 @@ function metClock(on){
   catch(e){clearInterval(MET.timer);MET.timer=setInterval(sched,25)}
 }
 function metToggle(){MET.on?metStop():metStart()}
+/* hold the tempo box and slide up/down to change the tempo (up = faster) */
+let TD=null;
+function tapDragStart(e){const el=$("mTap");TD={y:e.clientY,b0:MET.cfg.bpm,moved:false,id:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch(x){}}
+$("mTap").addEventListener("pointermove",e=>{if(!TD||e.pointerId!==TD.id)return;const dy=TD.y-e.clientY;
+  if(!TD.moved){if(Math.abs(dy)<10)return;TD.moved=true;MET.taps=[];setBpm(TD.b0);$("mTap").classList.add("drag")}
+  const v=Math.max(20,Math.min(300,Math.round(TD.b0+dy/4)));if(v!==MET.cfg.bpm)setBpm(v)});
+["pointerup","pointercancel"].forEach(ev=>$("mTap").addEventListener(ev,()=>{if(TD&&TD.moved)toast(`템포 ${MET.cfg.bpm}`);TD=null;$("mTap").classList.remove("drag")}));
 const setBpm=v=>metEdit(c=>c.bpm=Math.max(20,Math.min(300,Math.round(v))));
 $("mGo").onclick=()=>{metSync(V.on?V.i:S.cur);metToggle()};$("vMet").onclick=e=>{e.stopPropagation();metToggle()};
 let holdT;function hold(btn,d){const go=()=>setBpm(MET.cfg.bpm+d);btn.onclick=go;btn.onpointerdown=()=>{clearTimeout(holdT);holdT=setTimeout(function rep(){go();holdT=setTimeout(rep,70)},450)};["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(holdT)))}
@@ -1236,14 +1245,14 @@ $("mSigSel").addEventListener("change",async e=>{
   const m=/^(\d{1,2})\/(2|4|8|16)$/.exec(sig);if(!m||+m[1]<1||+m[1]>16){toast("박자 형식이 맞지 않아요");metUI();return}
   metEdit(c=>{c.num=+m[1];c.den=+m[2];c.acc=accFor(c.num,c.den)});MET.beat=0;MET.step=0});
 $("mSubSel").addEventListener("change",e=>metEdit(c=>c.sub=+e.target.value));
-$("drumGrid").innerHTML=Object.entries(DRUMS).map(([k,d])=>`<button data-d="${k}">${d.n}<small>${d.m[0]}/${d.m[1]} · ${d.r===3?"셋잇단":d.r===4?"16비트":d.r===2?"8비트":"8분"}</small></button>`).join("")+`<button data-d="" class="off">드럼 끄기</button>`;
-$("mDrumPick").onclick=e=>{e.stopPropagation();const w=$("drumMenu").hidden;closeMenus();$("drumMenu").hidden=!w};
+$("drumGrid").innerHTML=Object.entries(DRUMS).map(([k,d])=>`<button data-d="${k}">${d.n}<small>${d.m[0]}/${d.m[1]} · ${d.r===3?"셋잇단":d.r===4?"16비트":d.r===2?"8비트":"8분"}</small></button>`).join("")+`<button data-d="" class="off">드럼 끄기 (클릭 소리)</button>`;
+
 function drumSet(k){const d=DRUMS[k];metEdit(c=>{c.drum=k||"";if(k)c.dpick=k;if(d&&(c.num!==d.m[0]||c.den!==d.m[1])){c.num=d.m[0];c.den=d.m[1];c.acc=accFor(c.num,c.den)}});MET.bar=0}
-$("mDrum").onclick=e=>{e.stopPropagation();closeMenus();const c=MET.cfg;if(drumOf(c)){drumSet("");toast("드럼 꺼짐 · 클릭 소리")}else{const k=DRUMS[c.dpick]?c.dpick:"ballad";drumSet(k);toast(`드럼 켜짐 · ${DRUMS[k].n}`)}};
+$("mDrum").onclick=e=>{e.stopPropagation();const w=$("drumMenu").hidden;closeMenus();$("drumMenu").hidden=!w};
 $("drumGrid").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;const k=btn.dataset.d,d=DRUMS[k];
   drumSet(k);closeMenus();toast(d?`${d.n} 드럼 켜짐 · ♩${MET.cfg.bpm}`:"드럼 꺼짐 · 클릭 소리")};
 $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)return;const i=+d.dataset.i;metEdit(c=>{c.acc=c.acc.slice();c.acc[i]=c.acc[i]===1?2:c.acc[i]===2?0:1})});
-$("mTap").onpointerdown=e=>{e.preventDefault();const el=$("mTap");el.classList.add("tap");setTimeout(()=>el.classList.remove("tap"),90);const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
+$("mTap").onpointerdown=e=>{e.preventDefault();const el=$("mTap");tapDragStart(e);el.classList.add("tap");setTimeout(()=>el.classList.remove("tap"),90);const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
 $("mNewSong").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(MET.src===k||(k===0&&MET.src<0))return;snap();p.met=JSON.parse(JSON.stringify(MET.cfg));toast(`${k+1}쪽부터 새 곡이에요 · 템포를 바꾸면 이 곡에만 적용돼요`);save();renderThumbs();metSync(k)};
 $("mCont").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(k===0){toast("첫 페이지는 이어받을 앞 곡이 없어요");return}if(MET.src!==k)return;snap();delete p.met;toast(`${k+1}쪽은 앞 곡과 같은 설정으로 이어가요`);save();renderThumbs();metSync(k)};
 
