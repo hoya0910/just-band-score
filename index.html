@@ -258,7 +258,7 @@ button.sopt:hover{border-color:var(--ac)}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">작업 파일 열기</button><button id="bExp">PDF로 내보내기</button></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button></div></div>
   <div class="pn"><div class="nameBox"><span>파일명</span><input id="pname" aria-label="파일명" enterkeyhint="done"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <span class="brk"></span>
@@ -459,7 +459,7 @@ button.sopt:hover{border-color:var(--ac)}
 .lempty{text-align:center;color:var(--mute);padding:60px 0}
 </style>
 <section class="lib" id="lib">
-  <div class="lh"><h1>내 보관함</h1><button id="lClose">작업으로 돌아가기</button><button id="lOpen">작업 파일 열기</button><button class="pri" id="lNew">새 프로젝트</button></div>
+  <div class="lh"><h1>내 보관함</h1><button id="lClose">작업으로 돌아가기</button><button id="lOpen">파일에서 열기</button><button class="pri" id="lNew">새 프로젝트</button></div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -1065,7 +1065,7 @@ async function prebuild(){
   if(tok===buildTok)busy(false);
 }
 const curName=()=>{let n=$("fname").value.trim()||"JUST_BAND_SCORE";if(!/\.pdf$/i.test(n))n+=".pdf";return n};
-$("bExp").onclick=()=>{closeMenus();if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}openExport(rec())};
+$("bExp")&&($("bExp").onclick=()=>{closeMenus();if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}openExport(rec())});
 $("expX").onclick=()=>{buildTok++;$("mExp").classList.remove("on")};
 async function makeFile(){
   await hydratePages(expRec.pages);
