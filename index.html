@@ -38,7 +38,34 @@ button:disabled{opacity:.4}
 <style>
 .app{display:grid;height:100%;grid-template-columns:150px minmax(0,1fr) 260px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top top" "rail stage tray"}
 .top{grid-area:top;display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:var(--pane);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.top{flex-wrap:nowrap}
+.top{display:block!important;padding:0!important}
+.r1{display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));flex-wrap:nowrap}
+.metbar{display:flex;align-items:center;gap:8px;padding:6px 14px 8px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.metbar::-webkit-scrollbar{display:none}
+.metbar>*{flex:none}
+.metbar button{min-height:38px;padding:0 10px;font-size:13px}
+.metbar .mgo{min-width:78px}
+.mt3{display:flex;align-items:center;gap:4px}
+.mt3 button{width:36px;padding:0;font-size:18px}
+.mbpm{text-align:center;line-height:1;min-width:58px}.mbpm b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.mbpm span{font-size:9px;color:var(--mute);font-weight:700}
+#mRange{width:120px;accent-color:var(--ac)}
+.msel{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mute);font-weight:700}
+.msel select{min-height:36px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:0 6px}
+.msel.vol input{width:80px;accent-color:var(--ac)}
+#mSigSel{width:72px}#mSubSel{width:80px}#mSndSel{width:96px}#mFlash{width:100px}
+@media (max-width:1250px){#mRange{display:none}.msel.vol input{width:64px}.metbar{gap:6px}}
+.msrc{display:flex;align-items:center;gap:6px;margin-left:auto;padding-left:6px}
+.msrc span{font-size:11px;color:var(--mute);font-weight:700}
+#mMute.on,#vMet.on,.metbar .mgo.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
+.mgo.beat,#vMet.beat{filter:brightness(1.3)}
+#bflash{position:fixed;inset:0;pointer-events:none;z-index:28;background:var(--ac);opacity:0;transition:opacity .16s ease-out}
+#bflash.go{transition:none}
+.mdots{display:flex;gap:5px;align-items:center}
+.mdots i{width:18px;height:18px;border-radius:50%;background:var(--chip);border:2px solid var(--line);cursor:pointer;position:relative;transition:transform .06s}
+.mdots i[data-a="2"]{border-color:var(--ac)}
+.mdots i[data-a="2"]::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ac);opacity:.55}
+.mdots i[data-a="0"]{opacity:.3;border-style:dashed}
+.mdots i.hit{background:var(--ac);border-color:var(--ac);transform:scale(1.2)}
 .pn{display:flex;align-items:center;gap:8px;flex:1 1 260px;max-width:460px;min-width:200px}
 .pn .nameBox{flex:1}
 .sp{flex:0 0 0}
@@ -82,33 +109,6 @@ button:disabled{opacity:.4}
 .thr button{width:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid var(--line)}
 .thr button.on{box-shadow:0 0 0 3px var(--ac);border-color:var(--pane)}
 .vmw{position:relative}
-.met{width:310px;padding:12px 14px;right:auto;left:50%;transform:translateX(-50%);display:block!important;max-height:calc(100vh - 90px);overflow-y:auto}.met[hidden]{display:none!important}
-.met button{text-align:center!important;background:var(--chip)!important;border:1px solid var(--line)!important;color:var(--ink)}
-.met button.pri,.met .mseg button.on,#mMute.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
-.met h5{margin:10px 0 5px;font-size:11px;color:var(--mute);font-weight:700}
-.msrc{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
-.msrc span{font-size:12px;color:var(--mute);font-weight:700;line-height:1.3}
-.msrc button{min-height:32px;font-size:12px;padding:0 8px;white-space:nowrap}
-.mtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mtop button{width:52px;font-size:22px;padding:0}
-.mbpm{text-align:center;line-height:1}.mbpm b{display:block;font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.mbpm span{font-size:11px;color:var(--mute);font-weight:700}
-#mRange,#mVol{width:100%;accent-color:var(--ac);height:34px}
-.mdots{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:4px 0 2px}
-.mdots i{width:24px;height:24px;border-radius:50%;background:var(--chip);border:2px solid var(--line);cursor:pointer;position:relative;transition:transform .06s}
-.mdots i[data-a="2"]{border-color:var(--ac)}
-.mdots i[data-a="2"]::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ac);opacity:.55}
-.mdots i[data-a="0"]{opacity:.3;border-style:dashed}
-.mdots i.hit{background:var(--ac);border-color:var(--ac);transform:scale(1.18)}
-.mhint{margin:0 0 4px;text-align:center;font-size:10px;color:var(--mute)}
-.mseg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.mseg.three{grid-template-columns:repeat(3,1fr)}
-.mseg button{min-height:34px;padding:0;font-size:13px}
-.mvol{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);font-weight:700;white-space:nowrap;margin-top:8px}
-.mvol button{min-height:32px;font-size:12px;padding:0 8px}
-.mrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.mrow button{min-height:46px}
-#bMet.on,#vMet.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
-#bMet.beat,#vMet.beat{filter:brightness(1.3)}
 .th .mt{position:absolute;left:8px;top:8px;background:var(--ac);color:var(--acInk);font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px}
 .fmenu{left:0;right:auto}
 .pop{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:290px;background:var(--pane);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
@@ -125,6 +125,7 @@ button:disabled{opacity:.4}
 </style>
 <div class="app noTray" id="app">
 <header class="top">
+<div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
     <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">작업 파일 열기</button><button id="bExp">PDF로 내보내기</button></div></div>
@@ -150,26 +151,26 @@ button:disabled{opacity:.4}
   <div class="grp"><button id="zOut" aria-label="축소">−</button><span class="zoom" id="zv">100%</span><button id="zIn" aria-label="확대">+</button></div>
   <div class="vmw"><button id="bView">전체보기</button>
     <div class="vmenu" id="vMenu" hidden><button data-m="1">한 장 보기</button><button data-m="2">두 장 보기</button><button data-m="all">모두 보기</button></div></div>
-  <div class="vmw"><button id="bMet">메트로놈</button>
-    <div class="vmenu met" id="metMenu" hidden>
-      <div class="msrc"><span id="mSrc">곡 템포</span><button id="mSong">이 쪽부터 새 곡</button></div>
-      <div class="mtop"><button id="mMinus" aria-label="느리게">−</button><div class="mbpm"><b id="mBpm">100</b><span id="mMark">BPM</span></div><button id="mPlus" aria-label="빠르게">+</button></div>
-      <input type="range" id="mRange" min="20" max="300" value="100" aria-label="빠르기">
-      <div class="mdots" id="mDots"></div>
-      <p class="mhint">점을 누르면 강세 → 보통 → 무음으로 바뀌어요</p>
-      <h5>박자</h5>
-      <div class="mseg" id="mSig"><button data-s="2/4">2/4</button><button data-s="3/4">3/4</button><button data-s="4/4">4/4</button><button data-s="6/8">6/8</button><button data-s="5/4">5/4</button><button data-s="7/8">7/8</button><button data-s="12/8">12/8</button><button id="mSigCustom">직접</button></div>
-      <h5>세분</h5>
-      <div class="mseg four" id="mSub"><button data-v="1">없음</button><button data-v="2">8분</button><button data-v="3">셋잇단</button><button data-v="4">16분</button></div>
-      <h5>소리</h5>
-      <div class="mseg three" id="mSnd"><button data-v="click">클릭</button><button data-v="wood">우드블록</button><button data-v="beep">비프</button><button data-v="hat">하이햇</button><button data-v="cow">카우벨</button><button data-v="rim">림샷</button></div>
-      <div class="mvol"><span>볼륨</span><input type="range" id="mVol" min="0" max="1" step="0.05" value="0.8" aria-label="메트로놈 볼륨"><button id="mMute" title="소리 없이 불빛만">불빛만</button></div>
-      <div class="mrow"><button id="mTap">탭 템포</button><button id="mGo" class="pri">시작</button></div>
-    </div></div>
   <button id="bTray">편집 메뉴</button>
   <div class="vmw"><button id="bTheme">테마</button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div>
+</div>
+<div class="metbar" id="metbar">
+  <button id="mGo" class="pri mgo" aria-label="메트로놈 시작">▶ 시작</button>
+  <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><div class="mbpm"><b id="mBpm">100</b><span id="mMark">BPM</span></div><button id="mPlus" aria-label="빠르게">+</button></div>
+  <input type="range" id="mRange" min="20" max="300" value="100" aria-label="빠르기">
+  <div class="mdots" id="mDots" title="점을 누르면 강세 → 보통 → 무음"></div>
+  <label class="msel">박자<select id="mSigSel"><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option><option value="custom">직접 입력…</option></select></label>
+  <label class="msel">세분<select id="mSubSel"><option value="1">없음</option><option value="2">8분</option><option value="3">셋잇단</option><option value="4">16분</option></select></label>
+  <label class="msel">소리<select id="mSndSel"><option value="click">클릭</option><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option><option value="cow">카우벨</option><option value="voice">목소리</option></select></label>
+  <label class="msel vol">볼륨<input type="range" id="mVol" min="0" max="1" step="0.05" value="0.8" aria-label="메트로놈 볼륨"></label>
+  <label class="msel">깜빡임<select id="mFlash"><option value="dot">박자 점만</option><option value="all">악보 전체</option></select></label>
+  <button id="mMute" title="소리 없이 불빛만">불빛만</button>
+  <button id="mTap">탭 템포</button>
+  <div class="msrc"><span id="mSrc">곡 템포</span><button id="mSong">이 쪽부터 새 곡</button></div>
+</div>
 </header>
+<div id="bflash" aria-hidden="true"></div>
 
 <style>
 .rail{grid-area:rail;background:var(--pane);border-right:1px solid var(--line);display:flex;flex-direction:column}
@@ -880,8 +881,8 @@ try{setTray(localStorage.getItem("just-tray")==="1")}catch(e){setTray(false)}
    Editing always writes to that source, so every following page of the same song changes too. */
 const MDEF=()=>({bpm:100,num:4,den:4,sub:1,acc:[2,1,1,1]});
 const MET={vol:.8,sound:"click",mute:false,on:false,ctx:null,next:0,beat:0,step:0,timer:null,taps:[],cfg:MDEF(),src:-1,page:0,noise:null};
-try{const o=JSON.parse(localStorage.getItem("just-met2")||"{}");["vol","sound","mute"].forEach(k=>{if(k in o)MET[k]=o[k]})}catch(e){}
-function metDevSave(){try{localStorage.setItem("just-met2",JSON.stringify({vol:MET.vol,sound:MET.sound,mute:MET.mute}))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem("just-met2")||"{}");["vol","sound","mute","flash"].forEach(k=>{if(k in o)MET[k]=o[k]});if(MET.sound==="rim")MET.sound="voice"}catch(e){}
+function metDevSave(){try{localStorage.setItem("just-met2",JSON.stringify({vol:MET.vol,sound:MET.sound,mute:MET.mute,flash:MET.flash}))}catch(e){}}
 function accFor(num,den){return Array.from({length:num},(_,i)=>i===0?2:(den===8&&num%3===0&&i%3===0)?2:1)}
 function metEff(k){for(let i=Math.min(k,S.pages.length-1);i>=0;i--){if(S.pages[i]&&S.pages[i].met)return{src:i,cfg:S.pages[i].met}}if(!S.metDef)S.metDef=MDEF();return{src:-1,cfg:S.metDef}}
 function songRange(src){const P=S.pages;let a=src<0?0:src,b=a;while(b+1<P.length&&!P[b+1].met)b++;if(src<0){b=a;while(b+1<P.length&&!P[b+1].met)b++}return[a,b]}
@@ -896,73 +897,82 @@ function metEdit(fn){fn(MET.cfg);if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc
 const MARKS=[[40,"Grave"],[60,"Largo"],[66,"Larghetto"],[76,"Adagio"],[108,"Andante"],[120,"Moderato"],[156,"Allegro"],[176,"Vivace"],[200,"Presto"],[999,"Prestissimo"]];
 const mark=b=>MARKS.find(m=>b<m[0])[1];
 function metUI(){
-  const c=MET.cfg;$("mBpm").textContent=c.bpm;$("mMark").textContent=`BPM · ${mark(c.bpm)}`;$("mRange").value=c.bpm;$("mVol").value=MET.vol;
-  const sig=`${c.num}/${c.den}`;let hit=false;
-  $("mSig").querySelectorAll("button[data-s]").forEach(b=>{const on=b.dataset.s===sig;hit=hit||on;b.classList.toggle("on",on)});
-  $("mSigCustom").classList.toggle("on",!hit);$("mSigCustom").textContent=hit?"직접":sig;
-  $("mSub").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.v===c.sub));
-  $("mSnd").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===MET.sound));
+  const c=MET.cfg;$("mBpm").textContent=c.bpm;$("mMark").textContent=mark(c.bpm);$("mRange").value=c.bpm;$("mVol").value=MET.vol;
+  const sig=`${c.num}/${c.den}`,sel=$("mSigSel");
+  [...sel.options].filter(o=>o.dataset.cust).forEach(o=>o.remove());
+  if(![...sel.options].some(o=>o.value===sig)){const o=new Option(sig,sig);o.dataset.cust=1;sel.insertBefore(o,sel.lastElementChild)}
+  sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;$("mFlash").value=MET.flash||"dot";
   $("mMute").classList.toggle("on",MET.mute);
   $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박"></i>`).join("");
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
     const own=MET.src===MET.page&&MET.src>=0;$("mSong").textContent=own?"앞 곡 따라가기":"이 쪽부터 새 곡"}
   else $("mSrc").textContent="기본 템포";
-  $("mGo").textContent=MET.on?"정지":"시작";
-  $("bMet").classList.toggle("on",MET.on);$("bMet").textContent=MET.on?`♩ ${c.bpm}`:"메트로놈";
+  $("mGo").textContent=MET.on?"■ 정지":"▶ 시작";$("mGo").classList.toggle("on",MET.on);
   $("vMet").classList.toggle("on",MET.on);$("vMet").textContent=MET.on?`♩ ${c.bpm} 정지`:`♩ ${c.bpm}`;
 }
-/* sounds: all synthesized, no files */
+/* sounds: synthesized. Pitch order: strong beat highest, normal beat middle, subdivision lowest */
 function noiseBuf(c){if(MET.noise)return MET.noise;const b=c.createBuffer(1,c.sampleRate*.25,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return MET.noise=b}
 function env(c,t,peak,dec){const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(c.destination);return g}
 function osc(c,t,type,f,g,dur,f2){const o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);o.connect(g);o.start(t);o.stop(t+dur+.02)}
 function noise(c,t,g,ft,fq,dur,q){const n=c.createBufferSource();n.buffer=noiseBuf(c);const f=c.createBiquadFilter();f.type=ft;f.frequency.value=fq;if(q)f.Q.value=q;n.connect(f).connect(g);n.start(t);n.stop(t+dur)}
-function play(t,lvl){ /* lvl: 3 strong, 2 normal, 1 subdivision */
-  if(MET.mute)return;const c=MET.ctx,v=MET.vol*(lvl===3?.9:lvl===2?.6:.32),hi=lvl===3;
-  switch(MET.sound){
-    case"wood":{const g=env(c,t,v,.09);osc(c,t,"sine",hi?1250:lvl===2?950:1450,g,.09,hi?900:700);break}
-    case"beep":{const g=env(c,t,v*.7,.08);osc(c,t,"sine",hi?1480:lvl===2?990:1760,g,.08);break}
-    case"hat":{const g=env(c,t,v*1.2,hi?.09:.045);noise(c,t,g,"highpass",hi?6000:8000,.1);break}
-    case"cow":{const g=env(c,t,v*.55,hi?.22:.14);const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=hi?900:760;bp.connect(g);osc(c,t,"square",hi?587:540,bp,.22);osc(c,t,"square",hi?870:800,bp,.22);break}
-    case"rim":{const g=env(c,t,v,.06);noise(c,t,g,"bandpass",hi?2600:2000,.06,3);osc(c,t,"triangle",hi?1900:1500,g,.04);break}
-    default:{const g=env(c,t,v*.55,.05);osc(c,t,"square",hi?1760:lvl===2?1100:1400,g,.05)}
+const P3=(lvl,a,b,c)=>lvl===3?a:lvl===2?b:c;
+function play(t,lvl,snd){ /* lvl: 3 strong, 2 normal, 1 subdivision */
+  if(MET.mute)return;const c=MET.ctx,v=MET.vol*P3(lvl,.9,.6,.3);
+  switch(snd||MET.sound){
+    case"wood":{const g=env(c,t,v,.09);osc(c,t,"sine",P3(lvl,1300,950,700),g,.09,P3(lvl,950,700,520));break}
+    case"beep":{const g=env(c,t,v*.7,.08);osc(c,t,"sine",P3(lvl,1480,990,660),g,.08);break}
+    case"hat":{const g=env(c,t,v*1.2,P3(lvl,.1,.06,.035));noise(c,t,g,"highpass",P3(lvl,5000,7000,9000),.1);break}
+    case"cow":{const g=env(c,t,v*.55,P3(lvl,.22,.15,.08));const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=P3(lvl,950,780,620);bp.connect(g);osc(c,t,"square",P3(lvl,620,540,450),bp,.22);osc(c,t,"square",P3(lvl,910,800,660),bp,.22);break}
+    default:{const g=env(c,t,v*.55,.05);osc(c,t,"square",P3(lvl,1760,1100,700),g,.05)}
   }
 }
-function flash(b,delay){setTimeout(()=>{if(!MET.on)return;[...$("mDots").children].forEach((x,i)=>x.classList.toggle("hit",i===b));["bMet","vMet"].forEach(id=>{const e=$(id);e.classList.add("beat");setTimeout(()=>e.classList.remove("beat"),90)})},delay)}
+/* voice count: uses the device's English voice, fired early by the measured speaking delay */
+const WORDS=["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen"];
+MET.vLat=MET.vLat||.18;
+function pickVoice(){if(MET.voice!==undefined)return MET.voice;try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));MET.voice=vs.find(v=>/Samantha|Ava|Allison|Google US|Daniel|Karen/i.test(v.name))||vs[0]||null}catch(e){MET.voice=null}return MET.voice}
+function say(word,strong){if(MET.mute||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);const v=pickVoice();if(v)u.voice=v;u.lang="en-US";u.rate=Math.min(2.2,Math.max(1.1,MET.cfg.bpm/80));u.volume=Math.min(1,MET.vol*(strong?1:.85));u.pitch=strong?1.15:1;
+  const t0=performance.now();u.onstart=()=>{const d=(performance.now()-t0)/1000;if(d>0&&d<.8)MET.vLat=MET.vLat*.7+d*.3};speechSynthesis.speak(u)}catch(e){}}
+function beatFx(b,lvl,at){const c=MET.ctx,delay=Math.max(0,(at-c.currentTime)*1000);
+  setTimeout(()=>{if(!MET.on)return;[...$("mDots").children].forEach((x,i)=>x.classList.toggle("hit",i===b));["mGo","vMet"].forEach(id=>{const e=$(id);e.classList.add("beat");setTimeout(()=>e.classList.remove("beat"),90)});
+    if(MET.flash==="all"&&lvl>0){const f=$("bflash");f.classList.add("go");f.style.opacity=lvl===3?.32:.16;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.classList.remove("go");f.style.opacity=0}))}},delay);
+  if(MET.sound==="voice"&&lvl>0)setTimeout(()=>{if(MET.on)say(WORDS[b]||String(b+1),lvl===3)},Math.max(0,delay-MET.vLat*1000))}
 function sched(){
   const c=MET.ctx;
-  while(MET.next<c.currentTime+.12){
+  while(MET.next<c.currentTime+.15){
     const cf=MET.cfg,b=MET.beat,st=MET.step,a=cf.acc[b]??1;
-    if(st===0){if(a>0)play(MET.next,a===2?3:2);flash(b,Math.max(0,(MET.next-c.currentTime)*1000))}
-    else if(a>0)play(MET.next,1);
+    if(st===0){const lvl=a===2?3:a===1?2:0;if(lvl&&MET.sound!=="voice")play(MET.next,lvl);beatFx(b,lvl,MET.next)}
+    else if(a>0)play(MET.next,1,MET.sound==="voice"?"click":null);
     MET.next+=60/cf.bpm/cf.sub;MET.step++;
     if(MET.step>=cf.sub){MET.step=0;MET.beat=(MET.beat+1)%cf.num}
   }
 }
 function metStart(){try{MET.ctx=MET.ctx||new (window.AudioContext||window.webkitAudioContext)();MET.ctx.resume();
   const o=MET.ctx.createOscillator(),g=MET.ctx.createGain();g.gain.value=0;o.connect(g).connect(MET.ctx.destination);o.start();o.stop(MET.ctx.currentTime+.01)}catch(e){toast("이 기기에서는 소리를 낼 수 없어요");return}
-  MET.on=true;MET.beat=0;MET.step=0;MET.next=MET.ctx.currentTime+.08;clearInterval(MET.timer);MET.timer=setInterval(sched,20);sched();metUI()}
-function metStop(){MET.on=false;clearInterval(MET.timer);[...$("mDots").children].forEach(x=>x.classList.remove("hit"));metUI()}
+  if(MET.sound==="voice"&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+  MET.on=true;MET.beat=0;MET.step=0;MET.next=MET.ctx.currentTime+(MET.sound==="voice"?.35:.08);clearInterval(MET.timer);MET.timer=setInterval(sched,20);sched();metUI()}
+function metStop(){MET.on=false;clearInterval(MET.timer);try{speechSynthesis.cancel()}catch(e){}[...$("mDots").children].forEach(x=>x.classList.remove("hit"));$("bflash").style.opacity=0;metUI()}
 function metToggle(){MET.on?metStop():metStart()}
 const setBpm=v=>metEdit(c=>c.bpm=Math.max(20,Math.min(300,Math.round(v))));
-$("bMet").onclick=e=>{e.stopPropagation();const w=$("metMenu").hidden;closeMenus();metSync(V.on?V.i:S.cur);$("metMenu").hidden=!w};
-$("mGo").onclick=metToggle;$("vMet").onclick=e=>{e.stopPropagation();metToggle()};
+$("mGo").onclick=()=>{metSync(V.on?V.i:S.cur);metToggle()};$("vMet").onclick=e=>{e.stopPropagation();metToggle()};
 let holdT;function hold(btn,d){const go=()=>setBpm(MET.cfg.bpm+d);btn.onclick=go;btn.onpointerdown=()=>{clearTimeout(holdT);holdT=setTimeout(function rep(){go();holdT=setTimeout(rep,70)},450)};["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(holdT)))}
 hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
 $("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;metDevSave()});
 $("mMute").onclick=()=>{MET.mute=!MET.mute;metDevSave();metUI()};
-$("mSnd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;MET.sound=b.dataset.v;metDevSave();metUI();
-  if(!MET.on){try{MET.ctx=MET.ctx||new (window.AudioContext||window.webkitAudioContext)();MET.ctx.resume();const m=MET.mute;MET.mute=false;play(MET.ctx.currentTime+.02,3);MET.mute=m}catch(x){}}});
-$("mSig").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
-  let sig=b.dataset.s;if(!sig){const v=await ask({title:"박자 직접 입력",text:"예: 5/8, 9/8, 11/4 (1~16 / 2·4·8·16)",input:`${MET.cfg.num}/${MET.cfg.den}`,ok:"적용"});if(!v)return;sig=v.replace(/\s/g,"")}
-  const m=/^(\d{1,2})\/(2|4|8|16)$/.exec(sig);if(!m||+m[1]<1||+m[1]>16){toast("박자 형식이 맞지 않아요");return}
+$("mFlash").addEventListener("change",e=>{MET.flash=e.target.value;metDevSave()});
+$("mSndSel").addEventListener("change",e=>{MET.sound=e.target.value;metDevSave();metUI();
+  if(!MET.on){try{MET.ctx=MET.ctx||new (window.AudioContext||window.webkitAudioContext)();MET.ctx.resume();const m=MET.mute;MET.mute=false;if(MET.sound==="voice")say("One",true);else play(MET.ctx.currentTime+.02,3);MET.mute=m}catch(x){}}});
+$("mSigSel").addEventListener("change",async e=>{
+  let sig=e.target.value;if(sig==="custom"){const v=await ask({title:"박자 직접 입력",text:"예: 5/8, 9/8, 11/4 (1~16 / 2·4·8·16)",input:`${MET.cfg.num}/${MET.cfg.den}`,ok:"적용"});if(!v){metUI();return}sig=v.replace(/\s/g,"")}
+  const m=/^(\d{1,2})\/(2|4|8|16)$/.exec(sig);if(!m||+m[1]<1||+m[1]>16){toast("박자 형식이 맞지 않아요");metUI();return}
   metEdit(c=>{c.num=+m[1];c.den=+m[2];c.acc=accFor(c.num,c.den)});MET.beat=0;MET.step=0});
-$("mSub").addEventListener("click",e=>{const b=e.target.closest("button");if(b)metEdit(c=>c.sub=+b.dataset.v)});
+$("mSubSel").addEventListener("change",e=>metEdit(c=>c.sub=+e.target.value));
 $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)return;const i=+d.dataset.i;metEdit(c=>{c.acc=c.acc.slice();c.acc[i]=c.acc[i]===2?1:c.acc[i]===1?0:2})});
 $("mTap").onclick=()=>{const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
 $("mSong").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;snap();
   if(MET.src===k){delete p.met;toast(`${k+1}쪽은 앞 곡 템포를 따라가요`)}else{p.met=JSON.parse(JSON.stringify(MET.cfg));toast(`${k+1}쪽부터 새 곡 템포를 정했어요`)}
   save();renderThumbs();metSync(k)};
+try{speechSynthesis.onvoiceschanged=()=>{MET.voice=undefined}}catch(e){}
 metUI();
 
 /* ---------- full view + page turner ---------- */
