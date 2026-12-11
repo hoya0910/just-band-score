@@ -331,9 +331,9 @@ button.sopt:hover{border-color:var(--ac)}
 .metopen[hidden]{display:none!important}
 .metopen svg{width:22px;height:22px;flex:none}
 .metbar.off:not(.inview){display:none!important}
-.impbig{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:10px 8px 4px;padding:10px 6px;min-height:0;border-radius:14px;background:var(--ac)!important;color:var(--acInk)!important;border:none!important;font-weight:900;font-size:14px;text-align:center;flex:none;white-space:nowrap}
-.impbig svg{width:30px;height:30px;flex:none}.impbig span{display:flex;flex-direction:column;line-height:1.15}.impbig small{font-size:10px;font-weight:700;opacity:.75}
-.impbig b{position:absolute;top:4px;right:8px;font-size:20px;line-height:1}
+.impbig{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:8px 10px 4px;padding:6px 4px;min-height:0;border-radius:12px;background:var(--ac)!important;color:var(--acInk)!important;border:none!important;font-weight:900;font-size:11px;text-align:center;flex:none;white-space:nowrap}
+.impbig svg{width:21px;height:21px;flex:none}.impbig span{display:flex;flex-direction:column;line-height:1.1}.impbig small{font-size:8px;font-weight:700;opacity:.75}
+.impbig b{position:absolute;top:3px;right:7px;font-size:15px;line-height:1}
 .rail{grid-area:rail;background:var(--pane);border-right:1px solid var(--line);display:flex;flex-direction:column}
 .list{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px}
 .song{border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
@@ -655,14 +655,14 @@ function drawBg(ctx,p,k){
     ctx.lineWidth=.6;ctx.strokeStyle="#9DB7D5";for(let y=72;y<H-36;y+=24){ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(W-36,y);ctx.stroke()}
     ctx.strokeStyle="#E8A0A0";ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(72,36);ctx.lineTo(72,H-36);ctx.stroke();
   }else if(p.bg==="staff"){
-    const L=20,Rr=W-20,sp=10.5,gap=80,col="#5A5A5A";ctx.strokeStyle=col;ctx.fillStyle=col;
+    const L=20,Rr=W-20,sp=5.6,gap=80,col="#5A5A5A";ctx.strokeStyle=col;ctx.fillStyle=col;
     /* title line across the top */
-    {const half=(Rr-(L+40))/4;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(W/2-half,96);ctx.lineTo(W/2+half,96);ctx.stroke()}
+    {const half=(Rr-(L+28))/4;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(W/2-half,96);ctx.lineTo(W/2+half,96);ctx.stroke()}
     let y=140;
     for(let row=0;row<8;row++){
       ctx.lineWidth=.7;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(L,y+i*sp);ctx.lineTo(Rr,y+i*sp);ctx.stroke()}
       ctx.save();ctx.translate(L+3,y+3*sp);ctx.scale(sp/250,-sp/250);ctx.fill(CLEF);ctx.restore();
-      const x0=L+40,mw=(Rr-x0)/4;ctx.lineWidth=.9;
+      const x0=L+28,mw=(Rr-x0)/4;ctx.lineWidth=.9;
       for(let m=1;m<=4;m++){const x=x0+mw*m;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+4*sp);ctx.stroke()}
       y+=gap;
     }
@@ -677,7 +677,7 @@ async function paint(p,cv,cssW,dprMax){
   else ctx.drawImage(s.img,0,0,cv.width,cv.height);
   return cv;
 }
-async function thumb(p){const k=p.src?p.src+":"+p.i:"blank4:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h);if(THUMB.has(k))return THUMB.get(k);const cv=await paint(p,document.createElement("canvas"),120,2);const u=cv.toDataURL("image/jpeg",.8);THUMB.set(k,u);return u}
+async function thumb(p){const k=p.src?p.src+":"+p.i:"blank5:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h);if(THUMB.has(k))return THUMB.get(k);const cv=await paint(p,document.createElement("canvas"),120,2);const u=cv.toDataURL("image/jpeg",.8);THUMB.set(k,u);return u}
 function drawStroke(ctx,st,W,H,k){
   const P=st.pts;if(!P.length)return;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
   if(st.hl){ctx.globalAlpha=.35;ctx.lineWidth=st.w*k;ctx.beginPath();ctx.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)ctx.lineTo(q[0]*W,q[1]*H);if(P.length===1)ctx.lineTo(P[0][0]*W+.1,P[0][1]*H);ctx.stroke();ctx.globalAlpha=1;return}
@@ -697,9 +697,12 @@ function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p
 function renderThumbs(){
   /* pages are grouped by song: a group starts at page 1 or at a page with its own tempo (새 곡); following pages continue it */
   const P=S.pages,groups=[];
-  P.forEach((p,k)=>{if(k===0||p.met)groups.push({start:k,pages:[]});groups[groups.length-1].pages.push(k)});
-  const thHtml=k=>{const p=P[k];return `<div class="th${k===S.cur?" on":""}" data-k="${k}"><img alt="" style="aspect-ratio:${p.w}/${p.h}"><span class="n">${k+1}</span>${p.metOff?"":`<span class="mon">ON</span>`}${p.boxes.length?`<span class="c">${p.boxes.length}</span>`:""}<span class="hd" data-h="${k}" aria-label="끌어서 순서 바꾸기"><svg width="16" height="16" viewBox="0 0 16 16"><g fill="currentColor"><circle cx="5" cy="3" r="1.5"/><circle cx="11" cy="3" r="1.5"/><circle cx="5" cy="8" r="1.5"/><circle cx="11" cy="8" r="1.5"/><circle cx="5" cy="13" r="1.5"/><circle cx="11" cy="13" r="1.5"/></g></svg></span></div>`};
-  $("list").innerHTML=groups.map((g,gi)=>{const e=metEff(g.start).cfg;const cur=g.pages.includes(S.cur);
+  /* pages with the metronome on are boxed by song; pages without it are listed on their own */
+  P.forEach((p,k)=>{const last=groups[groups.length-1];
+    if(!p.metOn){groups.push({solo:true,pages:[k]});return}
+    if(last&&!last.solo&&!p.met&&last.pages[last.pages.length-1]===k-1)last.pages.push(k);else groups.push({start:k,pages:[k]})});
+  const thHtml=k=>{const p=P[k];return `<div class="th${k===S.cur?" on":""}" data-k="${k}"><img alt="" style="aspect-ratio:${p.w}/${p.h}"><span class="n">${k+1}</span>${p.metOn?`<span class="mon">ON</span>`:""}${p.boxes.length?`<span class="c">${p.boxes.length}</span>`:""}</div>`};
+  let gn=0;$("list").innerHTML=groups.map(g=>{if(g.solo)return thHtml(g.pages[0]);const gi=gn++;const e=metEff(g.start).cfg;const cur=g.pages.includes(S.cur);
     return `<div class="song${gi%2?" alt":""}${cur?" cur":""}"><div class="sh"><span>♩${e.bpm} · ${e.num}/${e.den}${e.drum&&DRUMS[e.drum]?" · 🥁"+DRUMS[e.drum].n:""}</span><i>${g.pages.length}장</i></div>${g.pages.map(thHtml).join("")}</div>`}).join("");
   $("list").querySelectorAll(".th").forEach(el=>{const k=+el.dataset.k;thumb(P[k]).then(u=>{const im=el.querySelector("img");if(im)im.src=u}).catch(()=>{})});
   $("list").querySelector(".on")?.scrollIntoView({block:"nearest"});
@@ -1254,7 +1257,9 @@ function metSync(k){
   if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc=accFor(MET.cfg.num,MET.cfg.den);
   metUI();
 }
-function metEdit(fn){fn(MET.cfg);if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc=accFor(MET.cfg.num,MET.cfg.den);if(MET.beat>=MET.cfg.num)MET.beat=0;if(MET.step>=stepsOf(MET.cfg))MET.step=0;metReanchor();save();metUI();renderThumbs()}
+/* setting up the metronome on a page switches that page's metronome on */
+function pgMetOn(){let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k];if(p&&!p.metOn){p.metOn=true;return true}return false}
+function metEdit(fn){pgMetOn();fn(MET.cfg);if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc=accFor(MET.cfg.num,MET.cfg.den);if(MET.beat>=MET.cfg.num)MET.beat=0;if(MET.step>=stepsOf(MET.cfg))MET.step=0;metReanchor();save();metUI();renderThumbs()}
 const MARKS=[[40,"Grave"],[60,"Largo"],[66,"Larghetto"],[76,"Adagio"],[108,"Andante"],[120,"Moderato"],[156,"Allegro"],[176,"Vivace"],[200,"Presto"],[999,"Prestissimo"]];
 const mark=b=>MARKS.find(m=>b<m[0])[1];
 function metUI(){
@@ -1262,7 +1267,7 @@ function metUI(){
   const sig=`${c.num}/${c.den}`,sel=$("mSigSel");
   [...sel.options].filter(o=>o.dataset.cust).forEach(o=>o.remove());
   if(![...sel.options].some(o=>o.value===sig)){const o=new Option(sig,sig);o.dataset.cust=1;sel.insertBefore(o,sel.lastElementChild)}
-  sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;{let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k],off=!!(p&&p.metOff);$("mPgOn").classList.toggle("on",!off);$("mPgOn").innerHTML=`이 페이지 <b>${off?"OFF":"ON"}</b>`}{const d=drumOf(c);$("mDrumLbl").textContent=d?d.n:"드럼비트";$("mDrum").classList.toggle("on",!!d);$("drumGrid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",(x.dataset.d||"")===(c.drum||"")&&!!d))}
+  sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;{let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k],off=!(p&&p.metOn);$("mPgOn").classList.toggle("on",!off);$("mPgOn").innerHTML=`이 페이지 <b>${off?"OFF":"ON"}</b>`}{const d=drumOf(c);$("mDrumLbl").textContent=d?d.n:"드럼비트";$("mDrum").classList.toggle("on",!!d);$("drumGrid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",(x.dataset.d||"")===(c.drum||"")&&!!d))}
   $("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mOpen").hidden=!MET.off;$("mPower").textContent=MET.off?"메트로놈 보이기":"메트로놈 가리기";
   $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박">${i+1}</i>`).join("");
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
@@ -1365,7 +1370,7 @@ function drumHit(t,ins,l){const c=MET.ctx,v=MET.vol*l;
       const g=cymEnv(c,t,v*.38,1.6,.008);metal(c,t,g,1.6,1.15,7000,4000);const w=cymEnv(c,t,v*.34,1.5,.006);noise(c,t,w,"highpass",5500,1.2);break}}}
 const drumOf=cf=>cf.drum&&DRUMS[cf.drum];
 const stepsOf=cf=>{const d=drumOf(cf);return d?d.r:cf.sub};
-const pageOn=()=>{const p=S.pages[MET.page];return !(p&&p.metOff)};
+const pageOn=()=>{const p=S.pages[MET.page];return !!(p&&p.metOn)};
 function sched(){
   const c=MET.ctx;
   if(MET.next<c.currentTime+.005){const n=stepsOf(MET.cfg),step=60/MET.cfg.bpm/n;const miss=Math.ceil((c.currentTime-MET.next)/step);for(let i=0;i<miss;i++){MET.step++;if(MET.step>=n){MET.step=0;MET.beat=(MET.beat+1)%MET.cfg.num}}MET.next+=miss*step}
@@ -1409,7 +1414,7 @@ $("mTap").addEventListener("pointermove",e=>{if(!TD||e.pointerId!==TD.id)return;
   const v=Math.max(20,Math.min(300,Math.round(TD.b0+dy/4)));if(v!==MET.cfg.bpm)setBpm(v)});
 ["pointerup","pointercancel"].forEach(ev=>$("mTap").addEventListener(ev,()=>{if(TD&&TD.moved)toast(`템포 ${MET.cfg.bpm}`);TD=null;$("mTap").classList.remove("drag")}));
 const setBpm=v=>metEdit(c=>c.bpm=Math.max(20,Math.min(300,Math.round(v))));
-$("mGo").onclick=()=>{if(MET.preview){MET.preview=false;clearTimeout(MET.pvT);metUI();return}metSync(V.on?V.i:S.cur);metToggle()};$("vMet").onclick=e=>{e.stopPropagation();metToggle()};
+$("mGo").onclick=()=>{if(MET.preview){MET.preview=false;clearTimeout(MET.pvT);metUI();return}metSync(V.on?V.i:S.cur);if(!MET.on&&pgMetOn()){save();renderThumbs();metUI()}metToggle()};$("vMet").onclick=e=>{e.stopPropagation();metToggle()};
 let holdT;function hold(btn,d){const go=()=>setBpm(MET.cfg.bpm+d);btn.onclick=go;btn.onpointerdown=()=>{clearTimeout(holdT);holdT=setTimeout(function rep(){go();holdT=setTimeout(rep,70)},450)};["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(holdT)))}
 hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
@@ -1435,10 +1440,10 @@ $("drumGrid").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;co
   /* listen right away: if not playing, a 2-bar preview; if already playing, it just switches */
   if(!MET.on||MET.preview){clearTimeout(MET.pvT);if(!MET.on){MET.preview=true;metStart()}else{MET.beat=0;MET.step=0;metReanchor()}
     MET.pvT=setTimeout(()=>{if(MET.preview)metStop()},(MET.cfg.num*60/MET.cfg.bpm)*2*1000+150);metUI()}};
-$("mPgOn").onclick=()=>{const k=V.on?V.i:S.cur,p=S.pages[k];if(!p){toast("페이지가 없어요");return}snap();p.metOff=!p.metOff;save();renderThumbs();metUI();toast(`${k+1}쪽 메트로놈 ${p.metOff?"OFF":"ON"}`)};
+$("mPgOn").onclick=()=>{const k=V.on?V.i:S.cur,p=S.pages[k];if(!p){toast("페이지가 없어요");return}snap();p.metOn=!p.metOn;save();renderThumbs();metUI();toast(`${k+1}쪽 메트로놈 ${p.metOn?"ON":"OFF"}`)};
 $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)return;const i=+d.dataset.i;metEdit(c=>{c.acc=c.acc.slice();c.acc[i]=c.acc[i]===1?2:c.acc[i]===2?0:1})});
 $("mTap").onpointerdown=e=>{e.preventDefault();const el=$("mTap");tapDragStart(e);el.classList.add("tap");setTimeout(()=>el.classList.remove("tap"),90);const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
-$("mNewSong").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(MET.src===k||(k===0&&MET.src<0))return;snap();p.met=JSON.parse(JSON.stringify(MET.cfg));toast(`${k+1}쪽부터 새 곡이에요 · 템포를 바꾸면 이 곡에만 적용돼요`);save();renderThumbs();metSync(k)};
+$("mNewSong").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(!p.metOn){p.metOn=true;save();renderThumbs();metUI()}if(MET.src===k||(k===0&&MET.src<0))return;snap();p.met=JSON.parse(JSON.stringify(MET.cfg));toast(`${k+1}쪽부터 새 곡이에요 · 템포를 바꾸면 이 곡에만 적용돼요`);save();renderThumbs();metSync(k)};
 $("mCont").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(k===0){toast("첫 페이지는 이어받을 앞 곡이 없어요");return}if(MET.src!==k)return;snap();delete p.met;toast(`${k+1}쪽은 앞 곡과 같은 설정으로 이어가요`);save();renderThumbs();metSync(k)};
 
 
