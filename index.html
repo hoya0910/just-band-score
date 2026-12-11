@@ -86,9 +86,13 @@ button:disabled{opacity:.4}
 .mdrum svg{width:26px;height:26px}
 .mdpick{min-height:26px;height:26px;padding:0 8px;border-radius:9px;font-size:11px;font-weight:800}
 .mdrum.on{background:#E5484D;border-color:#E5484D;color:#fff}
-.drm{right:0;left:auto;width:340px;padding:12px}
+.drm{right:0;left:auto;width:390px;max-width:calc(100vw - 24px);padding:12px}
 .drm h4{margin:0 0 10px}.drm small{font-weight:600;color:var(--mute);margin-left:6px}
-.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px;max-height:min(62vh,520px);overflow:auto}
+.drow{display:flex;align-items:center;gap:5px}.drow span{flex:1;font-weight:800;font-size:13px;display:flex;flex-direction:column;line-height:1.15}.drow span small{font-size:10px;color:var(--mute);margin:0}
+.drow button{min-height:38px!important;width:42px;flex:none;font-size:15px}
+#drumGrid .drow button{border:1px solid var(--line)!important;background:var(--chip)!important;border-radius:10px}
+#drumGrid button.on{background:#E5484D!important;border-color:#E5484D!important;color:#fff!important}
 .dgrid button{min-height:46px;border-radius:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 .dgrid button small{font-size:10px;color:var(--mute);font-weight:700;margin:0}
 .dgrid button.on{background:#E5484D!important;border-color:#E5484D!important;color:#fff!important}.dgrid button.on small{color:#fff}
@@ -1139,7 +1143,7 @@ function metUI(){
     $("mNewSong").classList.toggle("on",own||first);$("mCont").classList.toggle("on",!own&&!first);
 }
   else $("mSrc").textContent="기본 템포";
-  $("mGo").textContent=MET.on?"■ 정지":"▶ 시작";$("mGo").classList.toggle("on",MET.on);
+  $("mGo").textContent=MET.on&&!MET.preview?"■ 정지":"▶ 시작";$("mGo").classList.toggle("on",MET.on&&!MET.preview);
   $("vMet").classList.toggle("on",MET.on);$("vMet").textContent=MET.on?`♩ ${c.bpm} 정지`:`♩ ${c.bpm}`;
 }
 /* sounds: synthesized. Pitch order: strong beat highest, normal beat middle, subdivision lowest */
@@ -1173,16 +1177,40 @@ function metReanchor(){if(!MET.on||!MET.ctx)return;const now=MET.ctx.currentTime
   fut.forEach(e=>{clearTimeout(e.tm);e.nodes.forEach(n=>{try{n.stop(0)}catch(x){}})});MET.q=MET.q.filter(e=>e.t<=now);MET.vq=MET.vq.filter(e=>e.t<=now);
   const f=fut[0];MET.next=f.t;MET.beat=f.beat;MET.step=f.step;sched()}
 /* drum grooves: m=[num,den], r=steps per beat, rows: k kick, s snare, h closed hat, o open hat, p pedal hat, y ride, c crash.  X loud, x normal, g ghost */
-const DRUMS={
- ballad:{n:"발라드",m:[4,4],r:4,k:"X.......x.x.....",s:"....X.......X...",h:"x.x.x.x.x.x.x.x.",c:"X..............."},
- funk:{n:"펑키",m:[4,4],r:4,k:"X.x....x..x..x..",s:"....X..g.g..X..g",h:"xxxxxxxxxxxxxx.x",o:"..............x."},
- disco:{n:"디스코",m:[4,4],r:4,k:"X...x...x...x...",s:"....X.......X...",h:"x...x...x...x...",o:"..x...x...x...x."},
- rock:{n:"4비트 락",m:[4,4],r:2,k:"X...xx..",s:"..X...X.",h:"xxxxxxxx"},
- waltz:{n:"3/4 드럼",m:[3,4],r:2,k:"X.....",s:"..x.x.",h:"xxxxxx"},
- six8:{n:"6/8",m:[6,8],r:1,k:"X..x..",s:"...X..",h:"xxxxxx"},
- shuffle:{n:"셔플",m:[4,4],r:3,k:"X..x..x..x..",s:"...X.....X..",h:"x.xx.xx.xx.x"},
- swing:{n:"스윙",m:[4,4],r:3,k:"g..g..g..g..",s:"...........g",y:"X..x.xx..x.x",p:"...x.....x.."},
- rnb:{n:"R&B",m:[4,4],r:4,k:"X......x.xx.....",s:"....X..g....X...",h:"x.xxx.x.x.xxx.x."}};
+const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4], "r": 4, "k": "X.......x.x.....", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x.", "c": "X..............."},
+ "ballad2":{"n": "발라드 2", "g": "발라드", "v": 2, "m": [4, 4], "r": 4, "k": "X.....x...x.....", "h": "x.x.x.x.x.x.x.x.", "rm": "....X.......X..."},
+ "pop":{"n": "팝 1", "g": "팝", "v": 1, "m": [4, 4], "r": 4, "k": "X......xX.......", "s": "....X.......X...", "h": "xgxgxgxgxgxgxgxg"},
+ "pop2":{"n": "팝 2", "g": "팝", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x.X.......", "s": "....X.......X...", "h": "x.x.x.x.x.x.x...", "o": "..............x."},
+ "rock":{"n": "락 1", "g": "락", "v": 1, "m": [4, 4], "r": 2, "k": "X...xx..", "s": "..X...X.", "h": "xxxxxxxx"},
+ "rock2":{"n": "락 2", "g": "락", "v": 2, "m": [4, 4], "r": 2, "k": "X..xX.x.", "s": "..X...X.", "y": "xxxxxxxx", "c": "X......."},
+ "funk":{"n": "펑키 1", "g": "펑키", "v": 1, "m": [4, 4], "r": 4, "k": "X.x....x..x..x..", "s": "....X..g.g..X..g", "h": "xxxxxxxxxxxxxx.x", "o": "..............x."},
+ "funk2":{"n": "펑키 2", "g": "펑키", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x...X..x..", "s": "....X.g..g.gX...", "h": "xxxxxx.xxxxxxx.x", "o": "......x.......x."},
+ "disco":{"n": "디스코 1", "g": "디스코", "v": 1, "m": [4, 4], "r": 4, "k": "X...x...x...x...", "s": "....X.......X...", "h": "x...x...x...x...", "o": "..x...x...x...x."},
+ "disco2":{"n": "디스코 2", "g": "디스코", "v": 2, "m": [4, 4], "r": 4, "k": "X...x...x...x...", "s": "....X.......X..g", "h": "xx.xxx.xxx.xxx.x", "o": "..x...x...x...x."},
+ "rnb":{"n": "R&B 1", "g": "R&B", "v": 1, "m": [4, 4], "r": 4, "k": "X......x.xx.....", "s": "....X..g....X...", "h": "x.xxx.x.x.xxx.x."},
+ "rnb2":{"n": "R&B 2", "g": "R&B", "v": 2, "m": [4, 4], "r": 4, "k": "X.......X..x....", "s": "........X.......", "h": "xxg.xxg.xxg.xxg."},
+ "hiphop":{"n": "힙합 1", "g": "힙합", "v": 1, "m": [4, 4], "r": 4, "k": "X......x..X.....", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
+ "hiphop2":{"n": "힙합 2", "g": "힙합", "v": 2, "m": [4, 4], "r": 4, "k": "X......X...X....", "s": "........X.......", "h": "xxxxxxxxxxxxxxxx"},
+ "shuffle":{"n": "셔플 1", "g": "셔플", "v": 1, "m": [4, 4], "r": 3, "k": "X..x..x..x..", "s": "...X.....X..", "h": "x.xx.xx.xx.x"},
+ "shuffle2":{"n": "셔플 2", "g": "셔플", "v": 2, "m": [4, 4], "r": 3, "k": "X.....X..x..", "s": "...X.....X.g", "h": "x.xx.xx.xx.x"},
+ "swing":{"n": "스윙 1", "g": "스윙", "v": 1, "m": [4, 4], "r": 3, "k": "g..g..g..g..", "s": "...........g", "p": "...x.....x..", "y": "X..x.xx..x.x"},
+ "swing2":{"n": "스윙 2", "g": "스윙", "v": 2, "m": [4, 4], "r": 3, "k": "g.....g.....", "s": "..g.....g..g", "p": "...x.....x..", "y": "X..x.xx..x.x"},
+ "bossa":{"n": "보사노바 1", "g": "보사노바", "v": 1, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "h": "x.x.x.x.x.x.x.x.", "rm": "x..x..x...x..x.."},
+ "bossa2":{"n": "보사노바 2", "g": "보사노바", "v": 2, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "y": "x.x.x.x.x.x.x.x.", "rm": "..x..x...x..x..."},
+ "samba":{"n": "삼바 1", "g": "삼바", "v": 1, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "h": "xgxgxgxgxgxgxgxg", "rm": "x..x..x...x.x..."},
+ "samba2":{"n": "삼바 2", "g": "삼바", "v": 2, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "s": "..g..g.g..g..g.g", "h": "xxxxxxxxxxxxxxxx"},
+ "reggae":{"n": "레게 1", "g": "레게", "v": 1, "m": [4, 4], "r": 4, "k": "........X.......", "h": "x.x.x.x.x.x.x.x.", "rm": "........X......."},
+ "reggae2":{"n": "레게 2", "g": "레게", "v": 2, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "........X.......", "h": "..x...x...x...x."},
+ "country":{"n": "컨트리 1", "g": "컨트리", "v": 1, "m": [4, 4], "r": 4, "k": "X.......X.......", "s": "ggggXgggggggXggg"},
+ "country2":{"n": "컨트리 2", "g": "컨트리", "v": 2, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "h": "xxxxxxxx"},
+ "house":{"n": "하우스·EDM 1", "g": "하우스·EDM", "v": 1, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "....X.......X...", "o": "..x...x...x...x."},
+ "house2":{"n": "하우스·EDM 2", "g": "하우스·EDM", "v": 2, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "....X.......X...", "h": "xgxgxgxgxgxgxgxg", "o": "..x...x...x...x."},
+ "trot":{"n": "트로트 1", "g": "트로트", "v": 1, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "h": "x.x.x.x."},
+ "trot2":{"n": "트로트 2", "g": "트로트", "v": 2, "m": [4, 4], "r": 4, "k": "X...X..xX...X...", "s": "....X.......X...", "h": "x.xxx.xxx.xxx.xx"},
+ "waltz":{"n": "3/4 드럼 1", "g": "3/4 드럼", "v": 1, "m": [3, 4], "r": 2, "k": "X.....", "s": "..x.x.", "h": "xxxxxx"},
+ "waltz2":{"n": "3/4 드럼 2", "g": "3/4 드럼", "v": 2, "m": [3, 4], "r": 4, "k": "X...........", "h": "x.x.x.x.x.x.", "rm": "....x...x..."},
+ "six8":{"n": "6/8 1", "g": "6/8", "v": 1, "m": [6, 8], "r": 1, "k": "X..x..", "s": "...X..", "h": "xxxxxx"},
+ "six82":{"n": "6/8 2", "g": "6/8", "v": 2, "m": [6, 8], "r": 2, "k": "X.....x.....", "s": "......X.....", "h": "x.x.x.xxx.x."}};
 const DLV={X:1,x:.75,g:.28};
 function drumHit(t,ins,l){const c=MET.ctx,v=MET.vol*l;
   switch(ins){
@@ -1192,6 +1220,7 @@ function drumHit(t,ins,l){const c=MET.ctx,v=MET.vol*l;
     case"p":{const g=env(c,t,v*.3,.06);noise(c,t,g,"highpass",6000,.06);break}
     case"o":{const g=env(c,t,v*.38,.3);noise(c,t,g,"highpass",6500,.3);break}
     case"y":{const g=env(c,t,v*.32,.45);noise(c,t,g,"highpass",5200,.45);const g2=env(c,t,v*.09,.5);osc(c,t,"square",3150,g2,.5);osc(c,t,"square",4720,g2,.5);break}
+    case"rm":{const g=env(c,t,v*.6,.05);osc(c,t,"triangle",1750,g,.05,1400);const g2=env(c,t,v*.35,.03);noise(c,t,g2,"bandpass",2600,.03,1.5);break}
     case"c":{const g=env(c,t,v*.4,1.1);noise(c,t,g,"highpass",4200,1.1);break}}}
 const drumOf=cf=>cf.drum&&DRUMS[cf.drum];
 const stepsOf=cf=>{const d=drumOf(cf);return d?d.r:cf.sub};
@@ -1204,7 +1233,7 @@ function sched(){
     const cf=MET.cfg,d=drumOf(cf),n=stepsOf(cf),b=MET.beat,st=MET.step,a=cf.acc[b]??1;
     NODES=[];const entry={t:MET.next,beat:b,step:st,nodes:NODES};
     if(d){const i=b*n+st;if(st===0)beatFx(b,a===2?3:2,MET.next);
-      for(const ins of "kshopyc"){const row=d[ins];if(!row)continue;const ch=row[i%row.length];if(ch==="X"&&ins==="c"&&(MET.bar||0)%4)continue;if(DLV[ch])drumHit(MET.next,ins,DLV[ch])}}
+      for(const ins of ["k","s","rm","h","o","p","y","c"]){const row=d[ins];if(!row)continue;const ch=row[i%row.length];if(ch==="X"&&ins==="c"&&(MET.bar||0)%4)continue;if(DLV[ch])drumHit(MET.next,ins,DLV[ch])}}
     else if(st===0){const lvl=a===2?3:a===1?2:0;if(lvl)play(MET.next,lvl);beatFx(b,lvl,MET.next)}
     else if(a>0)play(MET.next,1);
     MET.q.push(entry);NODES=null;
@@ -1215,7 +1244,7 @@ function sched(){
 function metStart(){try{MET.ctx=MET.ctx||new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"});MET.ctx.resume();
   const o=MET.ctx.createOscillator(),g=MET.ctx.createGain();g.gain.value=0;o.connect(g).connect(MET.ctx.destination);o.start();o.stop(MET.ctx.currentTime+.01)}catch(e){toast("이 기기에서는 소리를 낼 수 없어요");return}
   MET.on=true;MET.beat=0;MET.step=0;MET.bar=0;MET.q=[];MET.vq=[];MET.next=MET.ctx.currentTime+.08;metClock(true);sched();metUI()}
-function metStop(){MET.on=false;metClock(false);(MET.q||[]).forEach(e=>{clearTimeout(e.tm);e.nodes.forEach(n=>{try{n.stop(0)}catch(x){}})});MET.q=[];MET.vq=[];[...$("mDots").children].forEach(x=>x.classList.remove("hit"));$("bflash").style.opacity=0;metUI()}
+function metStop(){MET.on=false;MET.preview=false;clearTimeout(MET.pvT);metClock(false);(MET.q||[]).forEach(e=>{clearTimeout(e.tm);e.nodes.forEach(n=>{try{n.stop(0)}catch(x){}})});MET.q=[];MET.vq=[];[...$("mDots").children].forEach(x=>x.classList.remove("hit"));$("bflash").style.opacity=0;metUI()}
 let clockW=null;
 function metClock(on){
   if(!on){if(clockW)clockW.postMessage("stop");clearInterval(MET.timer);return}
@@ -1231,7 +1260,7 @@ $("mTap").addEventListener("pointermove",e=>{if(!TD||e.pointerId!==TD.id)return;
   const v=Math.max(20,Math.min(300,Math.round(TD.b0+dy/4)));if(v!==MET.cfg.bpm)setBpm(v)});
 ["pointerup","pointercancel"].forEach(ev=>$("mTap").addEventListener(ev,()=>{if(TD&&TD.moved)toast(`템포 ${MET.cfg.bpm}`);TD=null;$("mTap").classList.remove("drag")}));
 const setBpm=v=>metEdit(c=>c.bpm=Math.max(20,Math.min(300,Math.round(v))));
-$("mGo").onclick=()=>{metSync(V.on?V.i:S.cur);metToggle()};$("vMet").onclick=e=>{e.stopPropagation();metToggle()};
+$("mGo").onclick=()=>{if(MET.preview){MET.preview=false;clearTimeout(MET.pvT);metUI();return}metSync(V.on?V.i:S.cur);metToggle()};$("vMet").onclick=e=>{e.stopPropagation();metToggle()};
 let holdT;function hold(btn,d){const go=()=>setBpm(MET.cfg.bpm+d);btn.onclick=go;btn.onpointerdown=()=>{clearTimeout(holdT);holdT=setTimeout(function rep(){go();holdT=setTimeout(rep,70)},450)};["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(holdT)))}
 hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
@@ -1245,12 +1274,16 @@ $("mSigSel").addEventListener("change",async e=>{
   const m=/^(\d{1,2})\/(2|4|8|16)$/.exec(sig);if(!m||+m[1]<1||+m[1]>16){toast("박자 형식이 맞지 않아요");metUI();return}
   metEdit(c=>{c.num=+m[1];c.den=+m[2];c.acc=accFor(c.num,c.den)});MET.beat=0;MET.step=0});
 $("mSubSel").addEventListener("change",e=>metEdit(c=>c.sub=+e.target.value));
-$("drumGrid").innerHTML=Object.entries(DRUMS).map(([k,d])=>`<button data-d="${k}">${d.n}<small>${d.m[0]}/${d.m[1]} · ${d.r===3?"셋잇단":d.r===4?"16비트":d.r===2?"8비트":"8분"}</small></button>`).join("")+`<button data-d="" class="off">드럼 끄기 (클릭 소리)</button>`;
+{const feel=d=>d.r===3?"셋잇단":d.r===4?"16비트":d.r===2?"8비트":"8분",gs=[];Object.entries(DRUMS).forEach(([k,d])=>{let g=gs.find(x=>x.g===d.g);if(!g)gs.push(g={g:d.g,m:d.m,vs:[]});g.vs.push([k,d])});
+ $("drumGrid").innerHTML=gs.map(g=>`<div class="drow"><span>${g.g}<small>${g.m[0]}/${g.m[1]}</small></span>${g.vs.map(([k,d])=>`<button data-d="${k}" title="${d.n} · ${feel(d)}">${d.v}</button>`).join("")}</div>`).join("")+`<button data-d="" class="off">드럼 끄기 (클릭 소리)</button>`}
 
 function drumSet(k){const d=DRUMS[k];metEdit(c=>{c.drum=k||"";if(k)c.dpick=k;if(d&&(c.num!==d.m[0]||c.den!==d.m[1])){c.num=d.m[0];c.den=d.m[1];c.acc=accFor(c.num,c.den)}});MET.bar=0}
 $("mDrum").onclick=e=>{e.stopPropagation();const w=$("drumMenu").hidden;closeMenus();$("drumMenu").hidden=!w};
 $("drumGrid").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;const k=btn.dataset.d,d=DRUMS[k];
-  drumSet(k);closeMenus();toast(d?`${d.n} 드럼 켜짐 · ♩${MET.cfg.bpm}`:"드럼 꺼짐 · 클릭 소리")};
+  drumSet(k);metUI();if(!d){closeMenus();if(MET.preview)metStop();toast("드럼 꺼짐 · 클릭 소리");return}
+  /* listen right away: if not playing, a 2-bar preview; if already playing, it just switches */
+  if(!MET.on||MET.preview){clearTimeout(MET.pvT);if(!MET.on){MET.preview=true;metStart()}else{MET.beat=0;MET.step=0;metReanchor()}
+    MET.pvT=setTimeout(()=>{if(MET.preview)metStop()},(MET.cfg.num*60/MET.cfg.bpm)*2*1000+150);metUI()}};
 $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)return;const i=+d.dataset.i;metEdit(c=>{c.acc=c.acc.slice();c.acc[i]=c.acc[i]===1?2:c.acc[i]===2?0:1})});
 $("mTap").onpointerdown=e=>{e.preventDefault();const el=$("mTap");tapDragStart(e);el.classList.add("tap");setTimeout(()=>el.classList.remove("tap"),90);const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
 $("mNewSong").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(MET.src===k||(k===0&&MET.src<0))return;snap();p.met=JSON.parse(JSON.stringify(MET.cfg));toast(`${k+1}쪽부터 새 곡이에요 · 템포를 바꾸면 이 곡에만 적용돼요`);save();renderThumbs();metSync(k)};
