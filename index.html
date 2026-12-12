@@ -80,6 +80,27 @@ html:not(.phone) header.top .vcorner .vopt #bViewMet.on{background:var(--ac)!imp
 html:not(.phone) header.top .vcorner .vmain{font-size:20px!important;letter-spacing:-.03em}
 .saOrig{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;margin:2px 0 10px;border-radius:14px;background:var(--chip);border:1px solid var(--line);color:var(--ink)}
 .saOrig svg{flex:none;color:var(--ac)}.saOrig span{display:flex;flex-direction:column;gap:2px}.saOrig b{font-size:15px;font-weight:900}.saOrig small{font-size:11.5px;color:var(--mute);font-weight:600;line-height:1.35}
+
+.piano{grid-area:stage;align-self:end;z-index:30;display:flex;flex-direction:column;background:var(--pane);border-top:1px solid var(--line);box-shadow:0 -10px 26px rgba(0,0,0,.35);height:190px;user-select:none;-webkit-user-select:none;touch-action:none}
+.piano[hidden]{display:none!important}
+.pnbar{display:flex;align-items:center;gap:8px;padding:6px 10px;flex:none;font-size:12px;font-weight:800;color:var(--mute)}
+.pnbar button{min-height:30px;padding:0 12px;border-radius:9px;font-weight:800;background:var(--chip);border:1px solid var(--line);color:var(--ink)}
+.pnbar #pnLbl{min-width:84px;text-align:center;color:var(--ink)}
+.pnvol{display:flex;align-items:center;gap:4px;margin-left:8px}.pnvol input{width:90px;accent-color:var(--ac)}
+.pnsus{display:flex;align-items:center;gap:4px;margin-left:6px}.pnsus input{accent-color:var(--ac);width:16px;height:16px}
+.pnbar .pnx{margin-left:auto;background:var(--ac);color:var(--acInk);border-color:var(--ac)}
+.pnkeys{position:relative;flex:1;display:flex;padding:0 6px 6px;min-height:0}
+.pnkeys .w{flex:1;position:relative;background:linear-gradient(#fff,#f1f1f1);border:1px solid #9a9a9a;border-top:0;border-radius:0 0 7px 7px;margin:0 1px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:10px;font-weight:800;color:#8a8a8a}
+.pnkeys .w.on{background:linear-gradient(color-mix(in srgb,var(--ac) 55%,#fff),var(--ac));color:var(--acInk)}
+.pnkeys .b{position:absolute;top:0;height:60%;background:linear-gradient(#333,#111);border-radius:0 0 5px 5px;z-index:2;box-shadow:0 3px 4px rgba(0,0,0,.45)}
+.pnkeys .b.on{background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 60%,#000))}
+.app.pnOn .stage{padding-bottom:214px!important}
+.view .piano{display:none!important}
+html.phone .piano{height:150px}html.phone .pnvol,html.phone .pnsus{display:none}html.phone .app.pnOn .stage{padding-bottom:170px!important}
+.toast{pointer-events:none!important}body.pnOn .toast{bottom:214px!important}html.phone body.pnOn .toast{bottom:170px!important}
+.ladd span{white-space:nowrap}.ladd{font-size:12px;gap:4px}
+html.phone header.top .r1>.sq{width:40px!important;height:40px!important;min-height:40px!important}html.phone header.top .r1>.sq svg{width:18px!important;height:18px!important}html.phone header.top .r1>.toolw.toolw{flex:1 1 calc(100% - 150px)!important;min-width:0!important;width:auto!important;max-width:none!important}html.phone header.top .r1>.toolw .tools{width:100%!important}
+#bPiano.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
 </style>
 </head>
 <body>
@@ -439,7 +460,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-23:00</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-23:15</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -471,6 +492,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <div class="grp"><button id="zOut" aria-label="축소">−</button><span class="zoom" id="zv">100%</span><button id="zIn" aria-label="확대">+</button></div>
   <button id="bTray" class="sq sqA"><b>A</b><span>파트편곡</span></button>
   <button id="bInsImg" class="sq sqA sqI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지삽입</span></button>
+  <button id="bPiano" class="sq sqA sqI" title="피아노 건반 열기/닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M8 4v16M14 4v16M6 4v9h4V4M12 4v9h4V4M18 4v9"/></svg><span>피아노</span></button>
   <input type="file" id="insFile" accept="image/*" hidden>
   <div class="vsq vcorner"><button id="bView" class="vmain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체보기</span></button>
    <div class="vopt"><button id="bViewPg" title="한 화면에 보일 페이지 수 (누를 때마다 1→2→3→4)"><b id="vPgLbl">1</b><small>페이지</small></button><button id="bViewMet" title="전체보기에 메트로놈 포함">메트로놈</button></div></div>
@@ -619,6 +641,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .stack i{position:absolute;left:34px;height:3px;width:52px;background:#D5D8DD;border-radius:2px}
 .drag-over{outline:3px dashed var(--ac);outline-offset:-10px}
 </style>
+<div class="piano" id="piano" hidden><div class="pnbar"><button id="pnDn" aria-label="낮은 옥타브">◀</button><span id="pnLbl">C3 – C6</span><button id="pnUp" aria-label="높은 옥타브">▶</button><label class="pnvol" title="피아노 볼륨"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="pnVol" min="0" max="1" step="0.05" value="0.8"></label><label class="pnsus"><input type="checkbox" id="pnSus"> 서스테인</label><button id="pnX" class="pnx">닫기</button></div><div class="pnkeys" id="pnKeys"></div></div>
 <main class="stage" id="stage">
   <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><button id="sbMore" class="sbmore">크기 수정</button></div></div>
   <div class="hint" id="hint"><span id="hintT"></span><button id="hintX">취소</button></div>
@@ -1601,6 +1624,39 @@ document.addEventListener("keydown",e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="z"){e.preventDefault();if(e.shiftKey)doRedo();else doUndo()}
   if(e.key==="Escape"){S.armed=null;S.sel=null;renderBoxes();renderTray()}
 });
+
+
+/* ---------- piano keyboard (work area only) ---------- */
+const PN={ctx:null,lo:48,oct:3,act:new Map(),held:new Map(),sus:false,vol:.8,bus:null};
+try{const o=JSON.parse(localStorage.getItem("just-piano")||"{}");if(o.lo)PN.lo=o.lo;if(o.vol!=null)PN.vol=o.vol;if(o.on)setTimeout(()=>pnShow(true),0)}catch(e){}
+function pnSave(){try{localStorage.setItem("just-piano",JSON.stringify({lo:PN.lo,vol:PN.vol,on:!$("piano").hidden}))}catch(e){}}
+function pnCtx(){if(!PN.ctx){const C=window.AudioContext||window.webkitAudioContext;PN.ctx=new C({latencyHint:"interactive"});const c=PN.ctx,comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;PN.bus=c.createGain();PN.bus.gain.value=PN.vol;PN.bus.connect(comp);comp.connect(c.destination)}if(PN.ctx.state!=="running")PN.ctx.resume().catch(()=>{});return PN.ctx}
+const PNAME=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+function pnOn(m){const c=pnCtx(),t=c.currentTime+.005,f=440*Math.pow(2,(m-69)/12);pnOff(m,true);
+  const g=c.createGain(),lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(Math.min(16000,f*14),t);lp.frequency.exponentialRampToValueAtTime(Math.min(9000,f*4),t+1.2);lp.Q.value=.3;
+  const amp=.32*Math.pow(Math.max(.25,1-(m-48)/80),.6),dec=Math.max(1.4,7-(m-36)*.09);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.004);g.gain.exponentialRampToValueAtTime(amp*.45,t+.25);g.gain.exponentialRampToValueAtTime(.0005,t+dec);
+  const nodes=[];[[1,1],[2,.42],[3,.2],[4,.11],[5,.05],[6,.03]].forEach(([h,a],i)=>{if(f*h>15000)return;const o=c.createOscillator(),og=c.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*h*(1+h*h*.0004);o.detune.value=(i%2?2.5:-2.5);og.gain.setValueAtTime(a,t);og.gain.exponentialRampToValueAtTime(a*.02+.0001,t+dec/(1+h*.6));o.connect(og);og.connect(lp);o.start(t);o.stop(t+dec+.1);nodes.push(o)});
+  /* hammer */const n=c.createBufferSource(),b=c.createBuffer(1,Math.round(c.sampleRate*.03),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);n.buffer=b;const nf=c.createBiquadFilter();nf.type="bandpass";nf.frequency.value=Math.min(5000,f*3);const ng=c.createGain();ng.gain.value=amp*.35;n.connect(nf);nf.connect(ng);ng.connect(lp);n.start(t);
+  lp.connect(g);g.connect(PN.bus);PN.act.set(m,{g,nodes,t,dec});pnMark(m,true)}
+function pnOff(m,now){const v=PN.act.get(m);if(!v)return;const c=PN.ctx,t=c.currentTime;const r=now?.03:.35;try{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(Math.max(.0001,v.g.gain.value),t);v.g.gain.exponentialRampToValueAtTime(.0001,t+r);v.nodes.forEach(o=>{try{o.stop(t+r+.05)}catch(e){}})}catch(e){}PN.act.delete(m);if(!now)pnMark(m,false)}
+function pnRel(m){if(PN.sus){pnMark(m,false);return}pnOff(m)}
+function pnMark(m,on){const k=$("pnKeys").querySelector(`[data-m="${m}"]`);if(k)k.classList.toggle("on",on)}
+function pnBuild(){const K=$("pnKeys");const hi=PN.lo+PN.oct*12;let wh=[];for(let m=PN.lo;m<=hi;m++)if(![1,3,6,8,10].includes(m%12))wh.push(m);
+  K.innerHTML=wh.map(m=>`<div class="w" data-m="${m}">${m%12===0?"C"+(Math.floor(m/12)-1):""}</div>`).join("");
+  const W=100/wh.length;for(let m=PN.lo;m<=hi;m++){if(![1,3,6,8,10].includes(m%12))continue;const left=wh.indexOf(m-1);if(left<0)continue;const d=document.createElement("div");d.className="b";d.dataset.m=m;d.style.left=`calc(6px + (100% - 12px) * ${(left+1)*W/100} - (100% - 12px) * ${W*.3/100})`;d.style.width=`calc((100% - 12px) * ${W*.6/100})`;K.appendChild(d)}
+  $("pnLbl").textContent=`C${Math.floor(PN.lo/12)-1} – C${Math.floor(hi/12)-1}`}
+function pnShow(on){$("piano").hidden=!on;document.body.classList.toggle("pnOn",on);$("app").classList.toggle("pnOn",on);$("bPiano").classList.toggle("on",on);if(on){PN.oct=document.documentElement.classList.contains("phone")?2:3;pnBuild()}else{[...PN.act.keys()].forEach(m=>pnOff(m))}pnSave()}
+$("bPiano").onclick=e=>{e.stopPropagation();pnShow($("piano").hidden);if(!$("piano").hidden)pnCtx()};
+$("pnX").onclick=()=>pnShow(false);
+$("pnUp").onclick=()=>{PN.lo=Math.min(84,PN.lo+12);pnBuild();pnSave()};$("pnDn").onclick=()=>{PN.lo=Math.max(24,PN.lo-12);pnBuild();pnSave()};
+$("pnVol").value=PN.vol;$("pnVol").oninput=e=>{PN.vol=+e.target.value;if(PN.bus)PN.bus.gain.value=PN.vol;pnSave()};
+$("pnSus").onchange=e=>{PN.sus=e.target.checked;if(!PN.sus)[...PN.act.keys()].forEach(m=>{if(![...PN.held.values()].includes(m))pnOff(m)})};
+(()=>{const K=$("pnKeys");const keyAt=(x,y)=>{const el=document.elementFromPoint(x,y);const k=el&&el.closest&&el.closest("#pnKeys [data-m]");return k?+k.dataset.m:null};
+  K.addEventListener("pointerdown",e=>{e.preventDefault();try{K.setPointerCapture(e.pointerId)}catch(x){}const m=keyAt(e.clientX,e.clientY);if(m==null)return;PN.held.set(e.pointerId,m);pnOn(m)});
+  K.addEventListener("pointermove",e=>{if(!PN.held.has(e.pointerId))return;const m=keyAt(e.clientX,e.clientY),o=PN.held.get(e.pointerId);if(m==null||m===o)return;pnRel(o);PN.held.set(e.pointerId,m);pnOn(m)});
+  const up=e=>{const m=PN.held.get(e.pointerId);if(m==null)return;PN.held.delete(e.pointerId);if(![...PN.held.values()].includes(m))pnRel(m)};
+  K.addEventListener("pointerup",up);K.addEventListener("pointercancel",up);K.addEventListener("contextmenu",e=>e.preventDefault())})();
 
 /* ---------- thumbnails ---------- */
 let td=null;
