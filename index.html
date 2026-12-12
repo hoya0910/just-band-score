@@ -518,7 +518,7 @@ button.sopt:hover{border-color:var(--ac)}
 </section>
 
 <style>
-.modal{position:fixed;inset:0;background:rgba(10,12,15,.45);display:none;place-items:center;z-index:20;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(10,12,15,.45);display:none;place-items:center;z-index:300;padding:20px}
 .modal.on{display:grid}
 .dlg{background:var(--pane);border-radius:20px;padding:24px;width:min(440px,100%);box-shadow:0 30px 60px rgba(0,0,0,.3)}
 .dlg h2{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
@@ -825,7 +825,7 @@ async function insertImage(file){const p=page();if(!p){toast("먼저 페이지�
   }catch(e){console.error(e);toast("이미지를 넣지 못했어요 · 조금 작은 사진으로 다시 해 주세요")}}
 /* crop picker: returns the chosen area as fractions of the image, or null */
 let CR=null;
-function cropOpenLoading(){$("cLoad").hidden=false;$("cWrap").style.visibility="hidden";$("cGo").disabled=true;$("mCrop").classList.add("on");$("cX").onclick=()=>cropClose()}
+function cropOpenLoading(){try{closeMenus()}catch(e){}["penPop","txtPop"].forEach(id=>{const el=$(id);if(el)el.hidden=true});$("cLoad").hidden=false;$("cWrap").style.visibility="hidden";$("cGo").disabled=true;$("mCrop").classList.add("on");$("cX").onclick=()=>cropClose()}
 function cropClose(){$("mCrop").classList.remove("on");$("cLoad").hidden=true}
 function cropAsk(url,start){return new Promise(res=>{CR={...(start||{x:.05,y:.05,w:.9,h:.9}),res};$("cImg").onload=()=>{$("cLoad").hidden=true;$("cWrap").style.visibility="";$("cGo").disabled=false;cropDraw()};$("cImg").src=url;$("mCrop").classList.add("on");if($("cImg").complete&&$("cImg").naturalWidth)$("cImg").onload();
   const done=v=>{$("mCrop").classList.remove("on");const r=CR&&CR.res;CR=null;r&&r(v)};
@@ -1551,7 +1551,7 @@ function drumSynth(c,t,ins,v){
       const g=cymEnv(c,t,v*.38,1.6,.008);metal(c,t,g,1.6,1.15,7000,4000);const w=cymEnv(c,t,v*.34,1.5,.006);noise(c,t,w,"highpass",5500,1.2);break}}}
 const drumOf=cf=>cf.drum&&DRUMS[cf.drum];
 const stepsOf=cf=>{const d=drumOf(cf);return d?d.r:cf.sub};
-const pageOn=()=>metOnAt(MET.page);
+const pageOn=()=>!S.pages.length||metOnAt(MET.page);
 function sched(){
   const c=MET.ctx;if(c.state!=="running"){metKeepAlive();if(c.state!=="running")return}
   if(MET.next<c.currentTime+.005){const n=stepsOf(MET.cfg),step=60/MET.cfg.bpm/n;const miss=Math.ceil((c.currentTime-MET.next)/step);for(let i=0;i<miss;i++){MET.step++;if(MET.step>=n){MET.step=0;MET.beat=(MET.beat+1)%MET.cfg.num}}MET.next+=miss*step}
