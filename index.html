@@ -292,7 +292,7 @@ button.sopt:hover{border-color:var(--ac)}
 <button type="button" id="railShow" class="railshow" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 10l2 2-2 2"/></svg><span>메뉴 보기</span></button>
 <header class="top">
 <div class="r1">
-  <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div></div>
+  <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
     <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button></div></div>
   <div class="pn"><div class="nameBox"><span>파일명</span><input id="pname" aria-label="파일명" enterkeyhint="done"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
@@ -384,13 +384,19 @@ button.sopt:hover{border-color:var(--ac)}
 .pact button{font-size:13px;padding:0 6px}
 .pact .copy{grid-column:1/-1;margin:4px 0 0;font-size:9px;line-height:1.35;color:var(--mute);opacity:.7;text-align:center}
 .pact .padd{grid-column:1/-1;background:var(--chip);border-style:dashed}
+/* smaller page buttons tucked at the very bottom */
+.pact{grid-template-columns:1fr 1fr!important;gap:4px!important;padding:6px 6px max(6px,env(safe-area-inset-bottom))!important;margin-top:auto}
+.pact button{min-height:30px!important;white-space:nowrap;font-size:11.5px!important;padding:0 2px!important;border-radius:9px!important}
+.pact .vmw.padd,.pact .padd{min-height:36px!important;font-size:12px!important}
+.pact .vmw.padd{padding:0!important}
+.bcopy{margin:2px 0 0;font-size:8px;line-height:1.25;color:var(--mute);opacity:.75;white-space:nowrap;font-weight:500;letter-spacing:0}
 </style>
 <aside class="rail">
   <button type="button" id="mOpen" class="metopen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-2.6-15.5a1.4 1.4 0 0 0-2.8 0z"/><path d="M12 15l5-8"/><path d="M6.5 21h11"/></svg><span>메트로놈 열기</span></button>
   <button type="button" id="railHide" class="railhide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></svg><span>메뉴 가리기</span></button>
   <button type="button" id="bImp" class="impbig" aria-label="이미지·PDF 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지 추가<small>PDF·사진 → 새 페이지</small></span><b>+</b></button>
   <div class="list" id="list"></div>
-  <div class="pact"><div class="vmw padd bw"><button id="bBlank" class="padd">빈 페이지 추가</button></div><button id="pUp">위로</button><button id="pDown">아래로</button><button id="pDup">복제</button><button id="pDel">삭제</button><p class="copy">© 2026 JUST PDF.<br>All rights reserved.<br>무단 복제·배포 금지</p></div>
+  <div class="pact"><div class="vmw padd bw"><button id="bBlank" class="padd">빈 페이지 추가</button></div><button id="pUp">위로</button><button id="pDown">아래로</button><button id="pDup">복제</button><button id="pDel">삭제</button></div>
 </aside>
 
 <style>
