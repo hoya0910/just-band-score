@@ -237,6 +237,7 @@ header.top .r1>.toolw{flex:1 1 auto!important;min-width:0}
 header.top .r1 .tools{width:100%;justify-content:space-between}
 header.top .r1 .tools button{flex:1 1 auto!important;min-height:48px!important;font-size:15px!important;border-radius:11px!important}
 header.top .r1 .tools button.on{background:var(--ac)!important;color:var(--acInk)!important;box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 45%,transparent)}
+.tools button.twh:not(.on){color:#fff;text-shadow:0 0 6px rgba(255,255,255,.35)}
 .tools button .tdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px;vertical-align:1px;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .toolw,.urgrp,.r1>.vmw,.r1>.sq,.tools button{flex:none!important}
@@ -357,7 +358,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
     <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
-  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
+  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
  <div class="pop" id="txtPop" hidden>
   <h3>텍스트</h3>
   <p class="note">페이지를 누르면 그 자리에 글상자가 생기고 키보드가 열려요. 쓴 글은 끌어서 옮기고, 한 번 더 누르면 고칠 수 있어요.</p>
@@ -785,7 +786,7 @@ const COLORS=["#000000","#0E9F8E","#6E5BD8","#E8645A","#2F7DD1","#F5B83D","#8A91
 const DEF=()=>({v:2,size:16,color:"#000000",st:"line",r:"sq"});
 const PENC=["#16181D","#E8645A","#2F7DD1","#0E9F8E","#6E5BD8","#F5B83D"];
 const S={pid:null,name:"",created:0,pages:[],cur:0,sel:null,armed:null,zoom:1,tool:"sel",finger:false,
-  def:DEF(),pen:{c:"#16181D",w:2},hl:{c:"#F5B83D",w:7}};
+  def:DEF(),pen:{c:"#16181D",w:2},hl:{c:"#F5B83D",w:7},wh:{c:"#FFFFFF",w:20}};
 const SRC=new Map(),THUMB=new Map(),undo=[];
 const uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -889,7 +890,13 @@ async function thumb(p){
   const sig=JSON.stringify([(p.ink||[]).length,(p.ink||[]).reduce((a,st)=>a+(st.pts?st.pts.length:0),0),p.objs||[],(p.texts||[]).map(t=>[t.text,t.x,t.y,t.size,t.c]),(p.boxes||[]).map(b=>[b.text,b.x,b.y])]);
   const k=(p.src?p.src+":"+p.i:"blank7:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h))+":"+sig.length+":"+hashStr(sig);
   if(THUMB.has(k))return THUMB.get(k);
-  const cv=await composite(p,120,2);const u=cv.toDataURL("image/jpeg",.82);if(ready){THUMB.set(k,u);if(THUMB.size>300)THUMB.delete(THUMB.keys().next().value)}return u}
+  const cv=await composite(p,120,2);
+  /* a page that comes out completely white although it has a score means the iPad had no room to draw yet: don't keep it, try again shortly */
+  let blank=false;if(p.src){try{const d=cv.getContext("2d").getImageData(0,0,cv.width,cv.height).data;blank=true;for(let i=0;i<d.length;i+=16)if(d[i]<235||d[i+1]<235||d[i+2]<235){blank=false;break}}catch(e){}}
+  const u=cv.toDataURL("image/jpeg",.82);cv.width=0;cv.height=0;
+  if(ready&&!blank){THUMB.set(k,u);if(THUMB.size>300)THUMB.delete(THUMB.keys().next().value)}else{const tr=(TNTRY.get(p)||0)+1;TNTRY.set(p,tr);if(tr<6)setTimeout(()=>{const ix=S.pages.indexOf(p);if(ix<0)return;thumb(p).then(u2=>{const im=document.querySelector(`#list .th[data-k="${ix}"] img`);if(im)im.src=u2}).catch(()=>{})},1500*tr)}
+  return u}
+const TNTRY=new WeakMap();
 function hashStr(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h}
 /* keep the current page's sidebar picture in step with edits */
 function thumbRefresh(){clearTimeout(thumbRefresh.t);thumbRefresh.t=setTimeout(()=>{const p=page();if(!p)return;const k=S.cur;thumb(p).then(u=>{const im=document.querySelector(`#list .th[data-k="${k}"] img`);if(im&&S.pages[k]===p)im.src=u}).catch(()=>{})},500)}
@@ -897,12 +904,12 @@ function drawStroke(ctx,st,W,H,k){
   const P=st.pts;if(!P.length)return;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
   if(st.hl){ctx.globalAlpha=.35;ctx.lineWidth=st.w*k;ctx.beginPath();ctx.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)ctx.lineTo(q[0]*W,q[1]*H);if(P.length===1)ctx.lineTo(P[0][0]*W+.1,P[0][1]*H);ctx.stroke();ctx.globalAlpha=1;return}
   for(let i=0;i<P.length;i++)drawSeg(ctx,st,i,W,H,k);
-  if(P.length>1){const a=P[P.length-2],b=P[P.length-1];ctx.lineWidth=st.w*k*(.45+.9*b[2]);ctx.beginPath();ctx.moveTo((a[0]+b[0])/2*W,(a[1]+b[1])/2*H);ctx.lineTo(b[0]*W,b[1]*H);ctx.stroke()}
+  if(P.length>1){const a=P[P.length-2],b=P[P.length-1];ctx.lineWidth=st.w*k*(st.wh?1:(.45+.9*b[2]));ctx.beginPath();ctx.moveTo((a[0]+b[0])/2*W,(a[1]+b[1])/2*H);ctx.lineTo(b[0]*W,b[1]*H);ctx.stroke()}
 }
 function drawSeg(ctx,st,i,W,H,k){
   const P=st.pts;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
-  if(i===0){ctx.beginPath();ctx.arc(P[0][0]*W,P[0][1]*H,st.w*k*(.45+.9*P[0][2])*.5,0,7);ctx.fill();return}
-  const a=P[i-1],b=P[i];ctx.lineWidth=st.w*k*(.45+.9*(a[2]+b[2])/2);ctx.beginPath();
+  if(i===0){ctx.beginPath();ctx.arc(P[0][0]*W,P[0][1]*H,st.w*k*(st.wh?1:(.45+.9*P[0][2]))*.5,0,7);ctx.fill();return}
+  const a=P[i-1],b=P[i];ctx.lineWidth=st.w*k*(st.wh?1:(.45+.9*(a[2]+b[2])/2));ctx.beginPath();
   if(i===1){ctx.moveTo(a[0]*W,a[1]*H);ctx.lineTo((a[0]+b[0])/2*W,(a[1]+b[1])/2*H)}
   else{const z=P[i-2];ctx.moveTo((z[0]+a[0])/2*W,(z[1]+a[1])/2*H);ctx.quadraticCurveTo(a[0]*W,a[1]*H,(a[0]+b[0])/2*W,(a[1]+b[1])/2*H)}
   ctx.stroke();
@@ -935,7 +942,7 @@ async function renderStage(){
   const paper=$("paper");paper.style.width=cssW+"px";paper.style.height=cssH+"px";
   renderBoxes();renderInk();
   const tok=++rTok;
-  try{const cv=await paint(p,document.createElement("canvas"),cssW,2.5);if(tok!==rTok)return;cv.className="pg";paper.querySelector("canvas.pg")?.remove();paper.prepend(cv)}catch(e){}
+  try{const cv=await paint(p,document.createElement("canvas"),cssW,2.5);if(tok!==rTok){cv.width=0;cv.height=0;return}cv.className="pg";const old=paper.querySelector("canvas.pg");if(old){old.remove();old.width=0;old.height=0}paper.prepend(cv)}catch(e){}
 }
 function renderInk(){const p=page(),c=$("ink");if(!p)return;const dpr=Math.min(devicePixelRatio||1,2.5),W=Math.round($("paper").clientWidth*dpr),H=Math.round($("paper").clientHeight*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}inkTo(c.getContext("2d"),p,W,H)}
 function renderBoxes(){
@@ -1040,10 +1047,11 @@ function renderTray(){
   try{$("dotPen").style.background=S.pen.c;$("dotHl").style.background=S.hl.c}catch(e){}
   $("finger").classList.toggle("on",S.finger);
   if(penMode){
-    const er=S.tool==="er",o=S.tool==="hl"?S.hl:S.pen;
-    $("penT").textContent=er?"지우개":S.tool==="hl"?"형광펜":S.tool==="ln"?"직선":"펜";$("penOpts").hidden=er;
-    $("penNote").textContent=er?"지우고 싶은 메모 위를 문지르면 그 선이 통째로 지워져요.":S.finger?"손가락과 펜슬 모두로 그릴 수 있어요. 페이지 이동은 썸네일을 눌러 주세요.":"애플펜슬로 쓰고, 손가락으로는 화면을 움직여요. 쓰는 동안 손바닥이 닿아도 괜찮아요.";
-    const pv=$("penPv").querySelector("path");pv.setAttribute("stroke",er?"#C5CAD1":o.c);pv.setAttribute("stroke-width",er?14:Math.max(1.5,o.w*1.6));pv.setAttribute("stroke-opacity",S.tool==="hl"?.35:1);
+    if(!S.wh)S.wh={c:"#FFFFFF",w:14};const er=S.tool==="er",wh=S.tool==="wh",o=S.tool==="hl"?S.hl:wh?S.wh:S.pen;
+    $("penT").textContent=er?"지우개":wh?"화이트":S.tool==="hl"?"형광펜":S.tool==="ln"?"직선":"펜";$("penOpts").hidden=er;
+    $("pc").style.display=wh?"none":"";if($("pc").previousElementSibling)$("pc").previousElementSibling.style.display=wh?"none":"";$("pw").max=wh?40:10;
+    $("penNote").textContent=wh?"악보 위를 문지르면 하얗게 덮여 원래 그림까지 안 보여요. 되돌리려면 지우개로 문지르면 돼요.":er?"지우고 싶은 메모 위를 문지르면 그 선이 통째로 지워져요. 악보 그림은 그대로 남아요.":S.finger?"손가락과 펜슬 모두로 그릴 수 있어요. 페이지 이동은 썸네일을 눌러 주세요.":"애플펜슬로 쓰고, 손가락으로는 화면을 움직여요. 쓰는 동안 손바닥이 닿아도 괜찮아요.";
+    const pv=$("penPv").querySelector("path");pv.setAttribute("stroke",er?"#C5CAD1":wh?"#FFFFFF":o.c);pv.setAttribute("stroke-width",er?14:Math.max(1.5,o.w*1.6));pv.setAttribute("stroke-opacity",S.tool==="hl"?.35:1);
     $("pc").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.c===o.c));$("pw").value=o.w;$("pwV").textContent=o.w;
   }
   const b=box(),v=b||S.def;
@@ -1069,8 +1077,8 @@ S.armed=null;S.sel=null;renderBoxes();renderTray()});
 function closeMenus(e){document.querySelectorAll(".vmw").forEach(w=>{if(e&&w.contains(e.target))return;w.querySelectorAll(".vmenu,.pop").forEach(m=>m.hidden=true)})}
 document.addEventListener("click",e=>closeMenus(e));
 $("pc").innerHTML=PENC.map(c=>`<button data-c="${c}" style="--c:${c}" aria-label="펜 색상 ${c}"></button>`).join("");
-$("pc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;(S.tool==="hl"?S.hl:S.pen).c=b.dataset.c;renderTray();save()});
-$("pw").addEventListener("input",e=>{(S.tool==="hl"?S.hl:S.pen).w=+e.target.value;renderTray()});
+$("pc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||S.tool==="wh")return;(S.tool==="hl"?S.hl:S.pen).c=b.dataset.c;renderTray();save()});
+$("pw").addEventListener("input",e=>{if(!S.wh)S.wh={c:"#FFFFFF",w:14};(S.tool==="hl"?S.hl:S.tool==="wh"?S.wh:S.pen).w=+e.target.value;renderTray()});
 $("pw").addEventListener("change",save);
 $("finger").onclick=()=>{S.finger=!S.finger;renderTray()};
 $("clrInk").onclick=()=>{const p=page();if(!p||!(p.ink||[]).length)return;snap();p.ink=[];renderInk();save();toast("이 페이지 메모를 지웠어요 · 되돌리기로 복구할 수 있어요")};
@@ -1111,7 +1119,7 @@ pap.addEventListener("pointerdown",e=>{
   $("penPop").hidden=true;
   p.ink=p.ink||[];snap();
   if(mode==="er"){ink={er:true,id:e.pointerId,changed:false};eraseAt(inkPt(e));return}
-  const o=mode==="hl"?S.hl:S.pen;const st={c:o.c,w:o.w,hl:mode==="hl",pts:[inkPt(e)]};
+  if(!S.wh)S.wh={c:"#FFFFFF",w:14};const o=mode==="hl"?S.hl:mode==="wh"?S.wh:S.pen;const st={c:mode==="wh"?"#FFFFFF":o.c,w:o.w,hl:mode==="hl",pts:[inkPt(e)]};if(mode==="wh")st.wh=true;
   if(mode==="ln"){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true};return}
   ink={st,id:e.pointerId};
   if(!st.hl)drawSeg(ic.getContext("2d"),st,0,ic.width,ic.height,ic.width/p.w);
@@ -1937,7 +1945,7 @@ async function composite(p,cssW,dprMax){
   await objsTo(ctx,p,k);
   for(const t of p.texts||[]){if(!t.text.trim())continue;const r=txtPng(t,Math.max(2,k));ctx.drawImage(r.c,t.x*cv.width,t.y*cv.height,r.w*k,r.h*k)}
   for(const b of p.boxes){if(!b.text.trim())continue;const r=boxPng(b);ctx.drawImage(r.c,b.x*cv.width,b.y*cv.height,r.w*k,r.h*k)}
-  if(p.ink&&p.ink.length){const t=document.createElement("canvas");t.width=cv.width;t.height=cv.height;inkTo(t.getContext("2d"),p,t.width,t.height);ctx.drawImage(t,0,0)}
+  if(p.ink&&p.ink.length){const t=document.createElement("canvas");t.width=cv.width;t.height=cv.height;inkTo(t.getContext("2d"),p,t.width,t.height);ctx.drawImage(t,0,0);t.width=0;t.height=0}
   return cv;
 }
 const vStepN=()=>V.m==="2"?2:V.m==="3"?3:V.m==="4"?4:1;
@@ -1962,7 +1970,7 @@ async function vRender(){
   setTimeout(async()=>{for(const k of [...idx.map(x=>x+n),...idx.map(x=>x-n)]){if(tok!==V.tok)return;const p=P[k];if(!p)continue;const sc=Math.min((W-(cols-1)*6)/cols/p.w,(H-(rows-1)*6)/rows/p.h);try{await vComp(p,p.w*sc)}catch(e){}}},120);
 }
 const VCACHE=new Map();
-async function vComp(p,cw){const key=p.id+":"+Math.round(cw);if(VCACHE.has(key))return VCACHE.get(key);const cv=await composite(p,cw,2.5);VCACHE.set(key,cv);if(VCACHE.size>24)VCACHE.delete(VCACHE.keys().next().value);return cv}
+async function vComp(p,cw){const key=p.id+":"+Math.round(cw);if(VCACHE.has(key))return VCACHE.get(key);const cv=await composite(p,cw,2.5);VCACHE.set(key,cv);while(VCACHE.size>6){const k0=VCACHE.keys().next().value,c0=VCACHE.get(k0);VCACHE.delete(k0);if(c0&&!c0.isConnected){c0.width=0;c0.height=0}}return cv}
 function vStep(d){
   const P=S.pages;
   if(V.m==="all"){$("vb").scrollBy({top:d*$("vb").clientHeight*.85,behavior:"smooth"});return}
@@ -1975,7 +1983,7 @@ function vOpen(m,withMet){
   if(S.pid)saveNow();
   vReset();$("vExit").classList.remove("show");try{const vc=document.querySelector(".vcorner");if(vc&&vc.offsetHeight)$("view").style.setProperty("--vcH",vc.offsetHeight+"px")}catch(e){}V.on=true;V.m=m||"1";V.i=S.cur-(S.cur%vStepN());
   const vw=$("view");clearTimeout(vOpen.h);if(V.m!=="all")vw.classList.add("clean");else vw.classList.remove("clean");vw.classList.add("on");
-  vw.appendChild($("bflash"));VCACHE.clear();
+  vw.appendChild($("bflash"));VCACHE.forEach(c=>{if(!c.isConnected){c.width=0;c.height=0}});VCACHE.clear();
   if(!withMet){try{const f=vw.requestFullscreen||vw.webkitRequestFullscreen;if(f){const r=f.call(vw);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
   vzReset();$("vb").focus({preventScroll:true});vRender();
   $("vhelp").style.display="";clearTimeout(vOpen.t);vOpen.t=setTimeout(()=>$("vhelp").style.display="none",4000);
