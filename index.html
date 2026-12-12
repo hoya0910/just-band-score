@@ -112,6 +112,21 @@ html.lightL .lp{background:#111!important}
 html.lightL #metTog,html.lightL #metTog span,html.lightL .mbpm span{color:color-mix(in srgb,var(--ac) 40%,#111)!important}
 .pnst{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 html.lightL .tools button.twh:not(.on){color:#111!important;text-shadow:none!important}
+/* piano button sits right of 드럼비트; the header copy shows only while the metronome bar is hidden */
+#metbar .mpiano{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tH,62px)!important;min-height:0;width:78px;border-radius:14px!important;font-size:12px;font-weight:800;color:var(--mute);background:var(--chip);border:1px solid var(--line)}
+#metbar .mpiano svg{width:24px;height:24px}
+#metbar .mpiano.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
+#metbar.inview .mpiano{display:none!important}
+#app:not(.metOff) #bPiano{display:none!important}
+@media (max-width:1100px){#metbar .mpiano{width:60px;font-size:10.5px}}
+html.phone #metbar .mpiano{order:6;width:56px!important;height:42px!important;font-size:9.5px}
+/* tap tempo a little narrower */
+#metbar#metbar#metbar .mt3{flex:1 1 150px!important;max-width:280px!important}
+/* top tools: each one its own clearly separated button */
+html:not(.phone) header.top .r1 .tools{gap:6px!important;padding:5px!important}
+header.top .r1 .tools button{border:1px solid var(--line)!important}
+header.top .r1 .tools button:not(.on){background:var(--pane)!important}
+html.phone header.top .r1 .tools{gap:4px!important;padding:3px!important}
 </style>
 </head>
 <body>
@@ -471,7 +486,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:15</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:25</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1688,8 +1703,9 @@ function pnBuild(){const K=$("pnKeys");const W=pnKW();PN.W=W;let wh=[];for(let m
 function pnGo(lo,smooth){const K=$("pnKeys");PN.lo=Math.max(PNLO,Math.min(PNHI-12,lo));const i=PN.wh.indexOf(PN.lo);if(i<0)return;const x=i*PN.W;try{K.scrollTo({left:x,behavior:smooth?"smooth":"auto"})}catch(e){K.scrollLeft=x}setTimeout(pnLbl,smooth?350:0)}
 function pnVis(){const K=$("pnKeys");if(!PN.wh)return[PN.lo,PN.lo+24];const a=Math.max(0,Math.floor(K.scrollLeft/PN.W)),b=Math.min(PN.wh.length-1,Math.floor((K.scrollLeft+K.clientWidth-1)/PN.W));return[PN.wh[a],PN.wh[b]]}
 function pnLbl(){const[a,b]=pnVis();const nm=m=>SFN[m%12].replace("b","♭")+(Math.floor(m/12)-1);$("pnLbl").textContent=`${nm(a)} – ${nm(b)}`}
-function pnShow(on){$("piano").hidden=!on;document.body.classList.toggle("pnOn",on);$("app").classList.toggle("pnOn",on);$("bPiano").classList.toggle("on",on);if(on){pnBuild();$("pnW").value=Math.round(PN.W);pnInsUI();pnWarm()}else{[...PN.act.keys()].forEach(m=>pnOff(m))}pnSave()}
-$("bPiano").onclick=e=>{e.stopPropagation();pnShow($("piano").hidden);if(!$("piano").hidden)pnCtx()};
+function pnShow(on){$("piano").hidden=!on;document.body.classList.toggle("pnOn",on);$("app").classList.toggle("pnOn",on);$("bPiano").classList.toggle("on",on);try{$("bPiano2").classList.toggle("on",on)}catch(e){}if(on){pnBuild();$("pnW").value=Math.round(PN.W);pnInsUI();pnWarm()}else{[...PN.act.keys()].forEach(m=>pnOff(m))}pnSave()}
+(()=>{const dw=document.querySelector("#metbar .dwrap");if(!dw)return;const b=document.createElement("button");b.type="button";b.id="bPiano2";b.className="mpiano";b.setAttribute("aria-label","피아노");b.innerHTML=$("bPiano").querySelector("svg").outerHTML+"<span>피아노</span>";dw.after(b)})();
+const pnTog=e=>{e.stopPropagation();pnShow($("piano").hidden);if(!$("piano").hidden)pnCtx()};$("bPiano").onclick=pnTog;try{$("bPiano2").onclick=pnTog}catch(e){}
 $("pnX").onclick=()=>pnShow(false);
 $("pnUp").onclick=()=>{pnGo(PN.lo+12,true);pnSave();setTimeout(pnWarm,400)};$("pnDn").onclick=()=>{pnGo(PN.lo-12,true);pnSave();setTimeout(pnWarm,400)};
 $("pnW").oninput=e=>{const v=+e.target.value;const[a]=pnVis();PN.kw=v;PN.lo=Math.round(a/12)*12;pnBuild();pnSave();clearTimeout(pnW.t);pnW.t=setTimeout(pnWarm,300)};
