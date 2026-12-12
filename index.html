@@ -398,6 +398,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 </style>
 <div id="audWarn" class="audwarn" hidden>⚠ 소리가 잠깐 끊겼어요 · 화면을 한 번 누르면(클릭) 바로 다시 울려요</div>
 <div class="app noTray" id="app">
+<button type="button" id="metTog" class="railshow mettog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 18H5z"/><path d="M12 15l5-9"/></svg><span>메트로놈 가리기</span></button>
 <button type="button" id="railShow" class="railshow" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 10l2 2-2 2"/></svg><span>메뉴 보기</span></button>
 <header class="top">
 <div class="r1">
@@ -787,6 +788,28 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .vbar{position:absolute;left:0;right:0;top:0;z-index:2;box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#1B1D21;transition:margin .2s}
 .view.clean .vbar{transform:translateY(-130%);box-shadow:none!important;visibility:hidden}
 .vhelp{display:none!important}
+/* metronome toggle sits right above 메뉴 가리기 (same size); 메뉴 가리기 moves down one slot */
+.mettog{left:9px;top:0}
+.mettog.off{background:var(--ac)!important;color:var(--acInk)!important}
+#app .rail .railhide{margin-top:44px!important}
+#metbar #mPower,#app>#mOpen{display:none!important}
+/* ON on top, 새 곡 · Continue under it, against the left edge */
+#metbar#metbar .mgrid{grid-template-columns:auto auto}
+#metbar#metbar .mgrid #mPgOn{grid-column:1/-1}
+/* settings button (박자·비트·소리 inside) */
+#metbar .swrap{flex:none;position:relative}
+#metbar .mset{height:var(--tH)!important;min-height:var(--tH)!important;width:76px;border-radius:14px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--chip);font-weight:900;font-size:12px}
+#metbar .mset small{font-size:9.5px;font-weight:700;color:var(--mute);white-space:nowrap}
+#metbar#metbar .setm{right:0;left:auto;width:240px;padding:14px}
+#metbar#metbar .setm .mopts{display:flex!important;flex-direction:column!important;gap:10px}
+#metbar#metbar .setm .mbox{width:100%!important;min-width:0!important;height:auto!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;padding:6px 10px!important}
+#metbar#metbar .setm .mbox span{font-size:13px!important}
+#metbar#metbar .setm .mbox select{width:130px!important;font-size:14px!important;min-height:38px!important}
+/* start and tap tempo take the room */
+#metbar#metbar .mgo{flex:1.2 1 150px!important;max-width:none!important}
+#metbar#metbar .mt3{flex:1.5 1 200px!important;max-width:none!important}
+#metbar .dwrap{margin-left:0}
+@media (max-width:900px){.mettog{width:94px}}
 /* sidebar bottom: add page + duplicate / delete */
 #app .pact{grid-template-columns:1fr 1fr!important}
 #app .pact [hidden]{display:none!important}
@@ -924,7 +947,7 @@ function toolPrep(){for(const k of ["pen","hl","wh","er","nh"]){S[k]=S[k]||{};co
 function toolSave(){try{localStorage.setItem("just-tools",JSON.stringify({pen:S.pen,hl:S.hl,wh:S.wh,er:S.er,nh:S.nh}))}catch(e){}}
 const nhOn=()=>S.tool==="nh";
 const tobj=()=>S.tool==="hl"?S.hl:S.tool==="wh"?S.wh:S.tool==="er"?S.er:S.tool==="nh"?S.nh:S.pen;
-function subbarUI(){if(S.tool==="nh")S.tool="pen";const t=S.tool;let on=["pen","hl","ln","er","wh"].includes(t);try{if(V.on)on=false}catch(e){}$("subbar").hidden=!on;$("app").classList.toggle("sbOn",on);$("app").classList.toggle("metOff",!$("mOpen").hidden);if(!on)return;toolPrep();const o=tobj(),nh=t==="nh";
+function subbarUI(){if(S.tool==="nh")S.tool="pen";const t=S.tool;let on=["pen","hl","ln","er","wh"].includes(t);try{if(V.on)on=false}catch(e){}$("subbar").hidden=!on;$("app").classList.toggle("sbOn",on);$("app").classList.toggle("metOff",!!MET.off);if(!on)return;toolPrep();const o=tobj(),nh=t==="nh";
   $("sbT").textContent=t==="pen"?"펜":nh?"음표머리":t==="hl"?"형광펜":t==="ln"?"직선":t==="er"?"지우개":"화이트";
   const col=t==="er"?"#9AA1AC":t==="wh"?"#FFFFFF":o.c,mx=Math.max(...o.ws);
   if(!nh)$("sbW").innerHTML=o.ws.map((w,i)=>{const d=Math.round(5+15*w/mx);const mark=t==="hl"?`<i class="hlb" style="height:${d}px;background:${col}"></i>`:`<i style="width:${d}px;height:${d}px;background:${col}"></i>`;
@@ -934,8 +957,9 @@ function subbarUI(){if(S.tool==="nh")S.tool="pen";const t=S.tool;let on=["pen","
   sbPlace()}
 /* the sub-window hangs right under the chosen tool */
 function vcFit(){const vc=document.querySelector("header.top .vcorner");if(!vc)return;const off=$("app").classList.contains("metOff");
-  if(!off){vc.style.height="";vc.querySelector(".vmain").style.height="";return}
-  const st=$("stage").getBoundingClientRect(),t=vc.getBoundingClientRect(),h=Math.max(70,Math.round(st.top-t.top-6));vc.style.height=h+"px";vc.querySelector(".vmain").style.setProperty("height",(h-40)+"px","important")}
+  if(!off){vc.style.height="";vc.querySelector(".vmain").style.height="";$("stage").style.paddingTop="";return}
+  $("stage").style.paddingTop="";const st=$("stage").getBoundingClientRect(),t=vc.getBoundingClientRect(),room=Math.round(st.top-t.top-6),h=Math.max(112,room);
+  vc.style.height=h+"px";vc.querySelector(".vmain").style.setProperty("height",(h-40)+"px","important");if(h>room)$("stage").style.paddingTop=(24+h-room)+"px"}
 addEventListener("resize",()=>{try{vcFit()}catch(e){}});
 function sbPlace(){try{vcFit()}catch(e){}const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on")||$("tools").querySelector('[data-tool="pen"]');if(!b)return;const r=b.getBoundingClientRect(),inn=sb.querySelector(".sbin");inn.style.marginLeft="0px";
   const sr=sb.getBoundingClientRect(),w=inn.offsetWidth,cx=r.left+r.width/2;const mo=$("mOpen");let min=0;if(!mo.hidden&&mo.offsetWidth){const mr=mo.getBoundingClientRect();if(mr.top<sr.bottom&&mr.bottom>sr.top)min=mr.right-sr.left-10+12}
@@ -1913,7 +1937,7 @@ function metUI(){
   [...sel.options].filter(o=>o.dataset.cust).forEach(o=>o.remove());
   if(![...sel.options].some(o=>o.value===sig)){const o=new Option(sig,sig);o.dataset.cust=1;sel.insertBefore(o,sel.lastElementChild)}
   sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;{let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k],off=!(p&&metOnAt(k));$("mPgOn").classList.toggle("on",!off);$("mPgOn").innerHTML=`이 페이지 <b>${off?"OFF":"ON"}</b>`}{const d=drumOf(c);$("mDrumLbl").textContent=d?d.n:"드럼비트";$("mDrum").classList.toggle("on",!!d);$("drumGrid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",(x.dataset.d||"")===(c.drum||"")&&!!d))}
-  try{setTimeout(()=>{try{$("app").classList.toggle("metOff",!$("mOpen").hidden);sbPlace()}catch(e){}},0)}catch(e){}$("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mOpen").hidden=!MET.off;$("mPower").innerHTML=MET.off?"메트로놈 보이기":`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 18H5z"/><path d="M12 15l5-9"/></svg><span class="lgx">메트로놈 </span>가리기`;
+  try{setTimeout(()=>{try{$("app").classList.toggle("metOff",!!MET.off);sbPlace();try{window.__setSum&&__setSum()}catch(e){}}catch(e){}},0)}catch(e){}$("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mOpen").hidden=true;try{$("metTog").querySelector("span").textContent=MET.off?"메트로놈 열기":"메트로놈 가리기";$("metTog").classList.toggle("off",!!MET.off)}catch(e){}$("mPower").innerHTML=MET.off?"메트로놈 보이기":`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 18H5z"/><path d="M12 15l5-9"/></svg><span class="lgx">메트로놈 </span>가리기`;
   $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박">${i+1}</i>`).join("");
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
     const pg=S.pages[MET.page],cont=!!(pg&&pg.cont&&MET.page>0);
@@ -2085,6 +2109,13 @@ try{const mr1=$("metbar").querySelector(".mr1"),g=document.createElement("div");
 try{const mq=matchMedia("(max-width:1100px)"),fitVol=()=>{const v=document.querySelector(".mvol2"),g=document.querySelector("#metbar .mgrid"),r2=document.querySelector("#metbar .mr2");if(!v||!g||!r2)return;
   if(mq.matches&&!$("metbar").classList.contains("inview")){if(v.parentElement!==r2)r2.insertBefore(v,r2.firstChild)}else if(v.parentElement!==g)g.insertBefore(v,$("mNewSong"))};
   fitVol();mq.addEventListener?mq.addEventListener("change",fitVol):mq.addListener(fitVol);window.__fitVol=fitVol}catch(e){}
+try{const mr1=$("metbar").querySelector(".mr1"),mo=$("metbar").querySelector(".mopts");const w=document.createElement("div");w.className="vmw swrap";
+  w.innerHTML='<button id="mSet" class="mset" aria-label="메트로놈 설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>설정</span><small id="mSetSum"></small></button><div class="vmenu setm" id="setMenu" hidden><h4>메트로놈 설정</h4></div>';
+  mr1.insertBefore(w,mo);w.querySelector("#setMenu").appendChild(mo);
+  $("mSet").onclick=e=>{e.stopPropagation();const m=$("setMenu"),open=m.hidden;closeMenus(e);m.hidden=!open};
+  const sum=()=>{try{$("mSetSum").textContent=`${$("mSigSel").selectedOptions[0].text} · ${$("mSubSel").selectedOptions[0].text}`}catch(x){}};sum();["mSigSel","mSubSel","mSndSel"].forEach(id=>$(id).addEventListener("change",()=>setTimeout(sum,0)));window.__setSum=sum;
+  /* volume lives next to the beat boxes */
+  const r2=$("metbar").querySelector(".mr2"),v=document.querySelector(".mvol2");if(v&&r2)r2.insertBefore(v,r2.firstChild);window.__fitVol=()=>{}}catch(e){console.error(e)}
 try{$("app").appendChild($("metbar"));$("app").appendChild($("mOpen"));$("app").appendChild($("subbar"))}catch(e){}
 function metRebuild(){const C=window.AudioContext||window.webkitAudioContext;try{if(MET.ctx&&MET.ctx.state!=="closed"){const r=MET.ctx.close();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
   try{MET.ctx=new C({latencyHint:"playback"})}catch(e){return}
@@ -2133,11 +2164,12 @@ $("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;metDevSave()});
 $("mFlashBtn").onclick=()=>{MET.flash=MET.flash==="all"?"dot":"all";metDevSave();metUI()};
 $("vMClose").onclick=e=>{e.stopPropagation();vClose()};
 $("mClose").onclick=e=>{e.stopPropagation();vClose()};
-function railPos(){const r=document.querySelector(".rail");if(r)$("railShow").style.top=(r.offsetTop+8)+"px"}addEventListener("resize",railPos);
+function railPos(){const r=document.querySelector(".rail");if(r){$("metTog").style.top=(r.offsetTop+6)+"px";$("railShow").style.top=(r.offsetTop+44)+"px"}}addEventListener("resize",railPos);setTimeout(railPos,0);setTimeout(railPos,600);
 function setRail(off){$("app").classList.toggle("noRail",off);$("railShow").hidden=!off;railPos();try{localStorage.setItem("just-rail",off?"0":"1")}catch(e){}setTimeout(()=>renderStage(),60)}
 $("railHide").onclick=()=>setRail(true);$("railShow").onclick=()=>setRail(false);
 try{if(localStorage.getItem("just-rail")==="0")setRail(true)}catch(e){}
 $("mOpen").onclick=()=>{MET.off=false;metDevSave();metUI()};
+$("metTog").onclick=()=>{MET.off=!MET.off;if(MET.off&&MET.on)metStop();metDevSave();metUI();setTimeout(()=>{try{railPos();vcFit()}catch(e){}},30)};
 $("mPower").onclick=()=>{MET.off=!MET.off;if(MET.off&&MET.on)metStop();metDevSave();metUI()};
 $("mSndSel").addEventListener("change",e=>{MET.sound=e.target.value;metDevSave();metUI();
   if(!MET.on){try{try{if(IS_TOUCH&&navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}MET.ctx=MET.ctx||new (window.AudioContext||window.webkitAudioContext)();MET.ctx.resume();play(MET.ctx.currentTime+.02,3)}catch(x){}}});
