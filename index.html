@@ -787,6 +787,50 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .vbar{position:absolute;left:0;right:0;top:0;z-index:2;box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#1B1D21;transition:margin .2s}
 .view.clean .vbar{transform:translateY(-130%);box-shadow:none!important;visibility:hidden}
 .vhelp{display:none!important}
+/* ---- metronome bar, evenly laid out ---- */
+#metbar{--tH:72px}
+#metbar .mr1{justify-content:flex-start!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
+#metbar #mPower{align-self:flex-start;flex:none;min-height:34px!important;padding:0 14px!important;border-radius:14px!important;font-size:12.5px!important;font-weight:900;border:1.5px solid var(--ac)!important;color:var(--ac)!important;background:transparent!important;margin-right:4px}
+#metbar.inview #mPower{display:none}
+#metbar .mgrid{display:grid;grid-template-columns:auto auto;grid-auto-rows:calc(var(--tH)/2 - 2px);gap:4px;flex:none}
+#metbar .mgrid>*{min-height:0!important;height:100%;font-size:12px!important;padding:0 10px!important;border-radius:10px!important;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+#metbar .mgrid .mvol2{background:var(--chip);border:1px solid var(--line);padding:0 8px!important}
+#metbar .mgrid .mvol2 input{width:58px!important}
+#metbar .mgrid #mNewSong,#metbar .mgrid #mCont{background:var(--chip)}
+#metbar .mgrid #mNewSong.on,#metbar .mgrid #mCont.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+#metbar .mgo{height:var(--tH)!important;min-height:var(--tH)!important;flex:none}
+#metbar .mt3{height:var(--tH);flex:none}
+#metbar .mt3 button{height:var(--tH)!important;min-height:var(--tH)!important}
+#metbar .mopts{display:contents!important}
+#metbar .mbox{flex:none;display:flex!important;flex-direction:column!important;justify-content:center;align-items:stretch;gap:5px;height:var(--tH);padding:0 8px;border:1px solid var(--line);border-radius:14px;background:var(--chip);min-width:78px}
+#metbar .mbox span{font-size:11px;font-weight:800;color:var(--mute);text-align:center}
+#metbar .mbox select{min-height:32px!important;max-width:none!important;width:100%;font-size:13px!important;text-align:center;text-align-last:center;background:var(--pane)}
+#metbar .dwrap{flex:none}
+#metbar .mdrum{height:var(--tH)!important;min-height:var(--tH)!important;width:78px!important;min-width:78px!important;border-radius:14px!important}
+#metbar #mPower{display:flex;align-items:center;gap:5px}
+#metbar:not(.inview) .mgo{width:118px!important;min-width:118px!important;font-size:21px!important}
+#metbar:not(.inview) .mbpm{width:112px!important;min-width:112px!important}
+#metbar:not(.inview) .mbox{width:84px}
+#metbar .mr2 .mvol2{flex:none;display:flex;align-items:center;gap:5px;height:40px;padding:0 10px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
+#metbar .mgrid:not(:has(.mvol2)) #mPgOn{grid-column:1/-1}
+@media (max-width:1100px){#metbar#metbar{--tH:62px!important}#metbar#metbar .mbox{width:auto!important;min-width:56px!important;padding:0 3px!important;gap:3px!important}
+ #metbar#metbar .mbox select{font-size:11px!important;padding:0 1px!important;min-height:28px!important}#metbar#metbar .mbox span{font-size:10px!important}
+ #metbar#metbar #mPower span.lgx,#metbar#metbar #mPower{font-size:0!important}#metbar#metbar #mPower{padding:0 9px!important}#metbar#metbar #mPower svg{width:18px;height:18px}
+ #metbar#metbar .mgo{width:80px!important;min-width:80px!important;font-size:17px!important;padding:0 2px!important}
+ #metbar#metbar .mbpm{width:80px!important;min-width:80px!important}#metbar#metbar .mbpm b{font-size:30px!important}#metbar#metbar .mbpm small{font-size:9.5px!important}
+ #metbar#metbar .mt3 button:not(.mbpm){width:28px!important;min-width:28px!important;padding:0!important}
+ #metbar#metbar .mdrum{width:56px!important;min-width:56px!important;font-size:10px!important}
+ #metbar#metbar .mgrid>*{padding:0 5px!important;font-size:10.5px!important}#metbar#metbar .mgrid .mvol2 input{width:40px!important}
+ #metbar#metbar .mr1{gap:4px!important}}
+@media (max-width:1250px){#metbar:not(.inview){--tH:64px}#metbar:not(.inview) .lgx{display:none}
+ #metbar:not(.inview) .mbox{min-width:58px;padding:0 4px;gap:3px}#metbar:not(.inview) .mbox select{font-size:11.5px!important;padding:0 2px!important;min-height:30px!important}
+ #metbar:not(.inview) .mdrum{width:58px!important;min-width:58px!important;font-size:10.5px!important}
+ #metbar:not(.inview) .mgo{min-width:84px!important;width:84px!important;font-size:18px!important;padding:0 4px!important}
+ #metbar:not(.inview) .mbpm{min-width:84px!important;width:84px!important}#metbar:not(.inview) .mbpm b{font-size:32px!important}
+ #metbar:not(.inview) .mt3 button:not(.mbpm){width:30px!important;min-width:30px!important}
+ #metbar:not(.inview) .mgrid>*{padding:0 6px!important;font-size:11px!important}#metbar:not(.inview) .mgrid .mvol2 input{width:44px!important}
+ #metbar:not(.inview) #mPower{padding:0 10px!important;font-size:12px!important}#metbar:not(.inview) .mr1{gap:5px!important}}
+@media (max-width:1100px){#metbar .mgrid .mvol2 input{width:44px!important}#metbar #mPower{font-size:11.5px!important}}
 /* big square 전체보기 in the top-right corner, its page/metronome options right under it, using the space beside the metronome */
 header.top .vcorner{position:absolute!important;right:max(10px,env(safe-area-inset-right))!important;top:calc(var(--sat) + 8px)!important;bottom:auto!important;width:122px!important;height:auto!important;margin:0!important;display:flex!important;flex-direction:column!important;border-radius:18px!important;box-shadow:0 8px 22px rgba(0,0,0,.35);z-index:3}
 header.top .vcorner .vmain{flex:none!important;height:122px!important;flex-direction:column!important;gap:8px!important;font-size:19px!important;font-weight:900!important;letter-spacing:-.02em}
@@ -1848,7 +1892,7 @@ function metUI(){
   [...sel.options].filter(o=>o.dataset.cust).forEach(o=>o.remove());
   if(![...sel.options].some(o=>o.value===sig)){const o=new Option(sig,sig);o.dataset.cust=1;sel.insertBefore(o,sel.lastElementChild)}
   sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;{let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k],off=!(p&&metOnAt(k));$("mPgOn").classList.toggle("on",!off);$("mPgOn").innerHTML=`이 페이지 <b>${off?"OFF":"ON"}</b>`}{const d=drumOf(c);$("mDrumLbl").textContent=d?d.n:"드럼비트";$("mDrum").classList.toggle("on",!!d);$("drumGrid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",(x.dataset.d||"")===(c.drum||"")&&!!d))}
-  try{setTimeout(()=>{try{$("app").classList.toggle("metOff",!$("mOpen").hidden);sbPlace()}catch(e){}},0)}catch(e){}$("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mOpen").hidden=!MET.off;$("mPower").textContent=MET.off?"메트로놈 보이기":"메트로놈 가리기";
+  try{setTimeout(()=>{try{$("app").classList.toggle("metOff",!$("mOpen").hidden);sbPlace()}catch(e){}},0)}catch(e){}$("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mOpen").hidden=!MET.off;$("mPower").innerHTML=MET.off?"메트로놈 보이기":`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 18H5z"/><path d="M12 15l5-9"/></svg><span class="lgx">메트로놈 </span>가리기`;
   $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박">${i+1}</i>`).join("");
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
     const pg=S.pages[MET.page],cont=!!(pg&&pg.cont&&MET.page>0);
@@ -2010,6 +2054,16 @@ function metKeepAlive(e){const c=MET.ctx;if(!c||!MET.on)return;if(c.state==="clo
    watchdog: if the audio clock stops moving (iOS interruption, audio route change, zombie context),
    resume it; if that fails, build a fresh audio context and carry on from the same beat */
 window.__JMET=MET;
+/* metronome bar order: [가리기] [이 페이지 ON · 볼륨 / 새 곡 · Continue] [시작] [− 템포 +] [박자] [비트] [소리] [드럼비트] */
+try{const mr1=$("metbar").querySelector(".mr1"),g=document.createElement("div");g.className="mgrid";
+  const vol=document.querySelector(".mvol2");g.append($("mPgOn"),vol,$("mNewSong"),$("mCont"));
+  mr1.insertBefore($("mPower"),$("mClose").nextSibling);mr1.insertBefore(g,$("mGo"));
+  document.querySelectorAll("#metbar .mpcol,#metbar .mseg2").forEach(x=>x.remove());
+  document.querySelectorAll("#metbar .msel").forEach(l=>{l.classList.add("mbox");const t=l.firstChild;if(t&&t.nodeType===3){const sp=document.createElement("span");sp.textContent=t.textContent.trim();l.replaceChild(sp,t)}})}catch(e){console.error(e)}
+/* narrow screens: volume moves down next to the beat boxes so the top row fits */
+try{const mq=matchMedia("(max-width:1100px)"),fitVol=()=>{const v=document.querySelector(".mvol2"),g=document.querySelector("#metbar .mgrid"),r2=document.querySelector("#metbar .mr2");if(!v||!g||!r2)return;
+  if(mq.matches&&!$("metbar").classList.contains("inview")){if(v.parentElement!==r2)r2.insertBefore(v,r2.firstChild)}else if(v.parentElement!==g)g.insertBefore(v,$("mNewSong"))};
+  fitVol();mq.addEventListener?mq.addEventListener("change",fitVol):mq.addListener(fitVol);window.__fitVol=fitVol}catch(e){}
 try{$("app").appendChild($("metbar"));$("app").appendChild($("mOpen"));$("app").appendChild($("subbar"))}catch(e){}
 function metRebuild(){const C=window.AudioContext||window.webkitAudioContext;try{if(MET.ctx&&MET.ctx.state!=="closed"){const r=MET.ctx.close();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
   try{MET.ctx=new C({latencyHint:"playback"})}catch(e){return}
@@ -2042,7 +2096,15 @@ $("mTap").addEventListener("pointermove",e=>{if(!TD||e.pointerId!==TD.id)return;
   const v=Math.max(20,Math.min(300,Math.round(TD.b0+dy/4)));if(v!==MET.cfg.bpm)setBpm(v)});
 ["pointerup","pointercancel"].forEach(ev=>$("mTap").addEventListener(ev,()=>{if(TD&&TD.moved)toast(`템포 ${MET.cfg.bpm}`);TD=null;$("mTap").classList.remove("drag")}));
 const setBpm=v=>metEdit(c=>c.bpm=Math.max(20,Math.min(300,Math.round(v))));
-$("mGo").onclick=()=>{metSync(V.on?V.i:S.cur);if(!MET.on&&pgMetOn()){save();renderThumbs();metUI()}metToggle()};$("vMet").onclick=e=>{e.stopPropagation();$("mGo").click()};
+$("mGo").onclick=()=>{
+  /* one press always stops: never re-sync first (that could stop and immediately restart silently) */
+  if(MET.on){metStop();try{MET.vq&&(MET.vq.length=0);if(MET.raf){cancelAnimationFrame(MET.raf);MET.raf=0}}catch(e){}metUI();return}
+  metSync(V.on?V.i:S.cur);if(pgMetOn()){save();renderThumbs();metUI()}metToggle()};
+/* hold the tempo number to type a tempo directly */
+(()=>{let t=null,sx=0,sy=0;const el=$("mTap");
+  el.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;clearTimeout(t);t=setTimeout(async()=>{t=null;const v=await ask({title:"템포 입력",text:"20 ~ 300 사이 숫자",input:String(MET.cfg.bpm),ok:"적용"});const n=parseInt(v,10);if(n>=20&&n<=300){setBpm(n);toast(`템포 ${n}`)}},650)});
+  el.addEventListener("pointermove",e=>{if(t&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){clearTimeout(t);t=null}});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,()=>{clearTimeout(t);t=null}))})();$("vMet").onclick=e=>{e.stopPropagation();$("mGo").click()};
 let holdT;function hold(btn,d){const go=()=>setBpm(MET.cfg.bpm+d);btn.onclick=go;btn.onpointerdown=()=>{clearTimeout(holdT);holdT=setTimeout(function rep(){go();holdT=setTimeout(rep,70)},450)};["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(holdT)))}
 hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
@@ -2128,7 +2190,7 @@ function vmcFit(){requestAnimationFrame(()=>{const v=$("view"),mb=$("metbar");if
   const c=$("vMClose");c.style.top=(a.top-vr.top)+"px";c.style.height=Math.max(56,b.bottom-a.top)+"px"})}
 addEventListener("resize",()=>{try{vmcFit()}catch(e){}});
 function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}
-  const mb=$("metbar");$("view").classList.toggle("withmet",!!withMet);if(withMet){mb.classList.add("inview");$("view").insertBefore(mb,$("vb"));setTimeout(vmcFit,30);if(MET.off){MET.off=false;metUI()}}
+  const mb=$("metbar");$("view").classList.toggle("withmet",!!withMet);if(withMet){mb.classList.add("inview");try{window.__fitVol&&__fitVol()}catch(e){}$("view").insertBefore(mb,$("vb"));setTimeout(vmcFit,30);if(MET.off){MET.off=false;metUI()}}
   if(!S.pages.length){toast("볼 페이지가 없어요");return}
   if(S.pid)saveNow();
   vReset();$("vExit").classList.remove("show");try{vmcFit()}catch(e){}V.on=true;V.m=m||"1";V.i=S.cur-(S.cur%vStepN());
@@ -2138,7 +2200,7 @@ function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}
   vzReset();$("vb").focus({preventScroll:true});vRender();
   $("vhelp").style.display="";clearTimeout(vOpen.t);vOpen.t=setTimeout(()=>$("vhelp").style.display="none",4000);
 }
-function vClose(){vzReset();setTimeout(()=>{try{subbarUI()}catch(e){}},50);document.body.appendChild($("bflash"));const mb=$("metbar");if(mb.classList.contains("inview")){mb.classList.remove("inview");$("app").appendChild(mb)}V.on=false;V.tok++;$("view").classList.remove("on");try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}S.cur=Math.min(V.i,S.pages.length-1);S.sel=null;renderAll()}
+function vClose(){vzReset();setTimeout(()=>{try{subbarUI()}catch(e){}},50);document.body.appendChild($("bflash"));const mb=$("metbar");if(mb.classList.contains("inview")){mb.classList.remove("inview");try{window.__fitVol&&__fitVol()}catch(e){}$("app").appendChild(mb)}V.on=false;V.tok++;$("view").classList.remove("on");try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}S.cur=Math.min(V.i,S.pages.length-1);S.sel=null;renderAll()}
 function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
 let wasFs=false;
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(fsEl()){wasFs=true;return}if(wasFs&&V.on&&!V.keepFs){wasFs=false;vClose()}V.keepFs=false;wasFs=false}));
