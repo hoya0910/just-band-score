@@ -861,7 +861,11 @@ pap.addEventListener("touchstart",e=>{
 const blockMove=e=>{if(penDown||ink||[...e.touches].some(t=>t.touchType==="stylus"))e.preventDefault()};let moveOn=false;
 function holdScroll(on){if(on&&!moveOn){pap.addEventListener("touchmove",blockMove,{passive:false});moveOn=true}else if(!on&&moveOn){pap.removeEventListener("touchmove",blockMove);moveOn=false}}
 pap.addEventListener("pointerdown",e=>{
-  const p=page();if(!p)return;const mode=inkMode(e);if(!mode)return;
+  const p=page();if(!p)return;
+  /* Apple Pencil touches don't produce a click on iPad, so place staves / start text right on pointer-down */
+  if(S.tool==="stf"&&!e.target.closest(".ob,.bx,.tx")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();placeStaff(e);return}
+  if(S.tool==="txt"&&e.pointerType==="pen"&&!e.target.closest(".tx,.bx,.ob")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();txtCreate(e);return}
+  const mode=inkMode(e);if(!mode)return;
   if(e.pointerType==="touch"&&(!S.finger||penDown))return;
   if(ink)return;
   e.preventDefault();e.stopPropagation();
@@ -993,6 +997,7 @@ $("layer").addEventListener("pointermove",e=>{
 function endDrag(){if(!drag)return;if(drag.moved)save();else if(drag.was){setTray(true);$("selTxt").focus();$("selTxt").select()}drag=null}
 $("layer").addEventListener("pointerup",e=>{if(odrag){objUp(e);return}if(tdrag)txtUp(e);else endDrag()});$("layer").addEventListener("pointercancel",()=>{tdrag=null;endDrag()});
 $("layer").addEventListener("click",e=>{
+  if(Date.now()-(pap.lastPlace||0)<500)return;
   if(S.tool==="stf"){placeStaff(e);return}
   if(e.target.closest(".bx,.tx,.ob"))return;
   if(S.tool==="txt"){txtCreate(e);return}
