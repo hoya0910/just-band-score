@@ -1417,6 +1417,9 @@ const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4]
  "rock":{"n": "락 1", "g": "락", "v": 1, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "h": "xxxxxxxx"},
  "rock2":{"n": "락 2", "g": "락", "v": 2, "m": [4, 4], "r": 2, "k": "X...xx..", "s": "..X...X.", "h": "xxxxxxxx"},
  "rock3":{"n": "락 3", "g": "락", "v": 3, "m": [4, 4], "r": 2, "k": "X..xX.x.", "s": "..X...X.", "y": "xxxxxxxx", "c": "X......."},
+ "rock4":{"n": "4비트 락 1", "g": "4비트 락", "v": 1, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "o": "x.x.x.x."},
+ "rock42":{"n": "4비트 락 2", "g": "4비트 락", "v": 2, "m": [4, 4], "r": 2, "k": "X..xX...", "s": "..X...X.", "o": "x.x.x.x."},
+ "rock43":{"n": "4비트 락 3", "g": "4비트 락", "v": 3, "m": [4, 4], "r": 2, "k": "X...X.x.", "s": "..X...X.", "o": "X.x.X.x.", "c": "X......."},
  "funk":{"n": "펑키 1", "g": "펑키", "v": 1, "m": [4, 4], "r": 4, "k": "X.x....x..x..x..", "s": "....X..g.g..X..g", "h": "xxxxxxxxxxxxxxxx"},
  "funk2":{"n": "펑키 2", "g": "펑키", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x...X..x..", "s": "....X.g..g.gX...", "h": "xxxxxx.xxxxxxx.x", "o": "......x.......x."},
  "funk3":{"n": "펑키 3", "g": "펑키", "v": 3, "m": [4, 4], "r": 4, "k": "X.....xX..x.....", "s": "..g.X..g.g.gX.g.", "h": "x.x.x.x.x.x.x.x."},
@@ -1441,9 +1444,6 @@ const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4]
  "samba":{"n": "삼바 1", "g": "삼바", "v": 1, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "rm": "x..x..x...x.x...", "h": "xgxgxgxgxgxgxgxg"},
  "samba2":{"n": "삼바 2", "g": "삼바", "v": 2, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "s": "..g..g.g..g..g.g", "h": "xxxxxxxxxxxxxxxx"},
  "samba3":{"n": "삼바 3", "g": "삼바", "v": 3, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "s": "g.gxg.gxg.gxg.gx", "h": "x.x.x.x.x.x.x.x."},
- "country":{"n": "컨트리 1", "g": "컨트리", "v": 1, "m": [4, 4], "r": 4, "k": "X.......X.......", "s": "ggggXgggggggXggg"},
- "country2":{"n": "컨트리 2", "g": "컨트리", "v": 2, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "h": "xxxxxxxx"},
- "country3":{"n": "컨트리 3", "g": "컨트리", "v": 3, "m": [4, 4], "r": 2, "k": "X..xX...", "rm": "..X...X.", "h": "xxxxxxxx"},
  "waltz":{"n": "3/4 드럼 1", "g": "3/4 드럼", "v": 1, "m": [3, 4], "r": 2, "k": "X.....", "s": "..x.x.", "h": "xxxxxx"},
  "waltz2":{"n": "3/4 드럼 2", "g": "3/4 드럼", "v": 2, "m": [3, 4], "r": 4, "k": "X...........", "rm": "....x...x...", "h": "x.x.x.x.x.x."},
  "waltz3":{"n": "3/4 드럼 3", "g": "3/4 드럼", "v": 3, "m": [3, 4], "r": 2, "k": "X.....", "s": "....X.", "h": "xxxxxx"},
@@ -1456,14 +1456,14 @@ function metal(c,t,out,dur,mul,bpF,hpF){const bp=c.createBiquadFilter();bp.type=
 function cymEnv(c,t,peak,dec,att){const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+(att||.003));g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(c.destination);return g}
 /* drums are rendered once into short samples, so each hit is a single sound file instead of 6-10 live oscillators
    (keeps the iPad audio thread light, which is what made long drum grooves stall) */
-const DLEN={k:.36,s:.22,rm:.07,h:.09,p:.1,o:.46,y:.76,c:1.7};let DBUF=null,DBUSY=null;
+const DLEN={k:.36,s:.22,rm:.07,h:.09,p:.1,o:.46,y:1.6,y2:1.6,c:1.7};let DBUF=null,DBUSY=null;
 function drumPrep(){if(DBUF||DBUSY||!MET.ctx)return;const sr=MET.ctx.sampleRate,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)return;
   const keep=NODES;NODES=null;const out={};
   DBUSY=Promise.all(Object.keys(DLEN).map(ins=>{try{const oc=new OC(1,Math.ceil(sr*DLEN[ins]),sr);drumSynth(oc,0.001,ins,1);
       const p=oc.startRendering();return(p&&p.then?p:new Promise(res=>{oc.oncomplete=e=>res(e.renderedBuffer)})).then(b=>{out[ins]=b}).catch(()=>{})}catch(e){return Promise.resolve()}}))
     .then(()=>{if(Object.keys(out).length===Object.keys(DLEN).length)DBUF=out;DBUSY=null});NODES=keep}
 function drumHit(t,ins,l){const c=MET.ctx;
-  if(DBUF&&DBUF[ins]){const src=c.createBufferSource(),g=c.createGain();src.buffer=DBUF[ins];g.gain.value=MET.vol*l;src.connect(g).connect(c.destination);src.start(Math.max(t,c.currentTime));if(NODES)NODES.push(src);return}
+  if(DBUF&&DBUF[ins]){const src=c.createBufferSource(),g=c.createGain();const key=ins==="y"&&DBUF.y2&&Math.random()<.5?"y2":ins;src.buffer=DBUF[key];g.gain.value=MET.vol*l*("hopy".includes(ins)?.9+Math.random()*.2:1);src.connect(g).connect(c.destination);src.start(Math.max(t,c.currentTime));if(NODES)NODES.push(src);return}
   drumPrep();drumSynth(c,t,ins,MET.vol*l)}
 function drumSynth(c,t,ins,v){
   switch(ins){
@@ -1473,8 +1473,15 @@ function drumSynth(c,t,ins,v){
     case"p":{const g=cymEnv(c,t,v*.36,.07);metal(c,t,g,.08,1.4,9000,6500);break}
     case"o":{ /* open hat: metallic ring with a soft sizzle tail */
       const g=cymEnv(c,t,v*.46,.42);metal(c,t,g,.45,1.5,10000,7000);const g2=cymEnv(c,t,v*.14,.35);noise(c,t,g2,"highpass",8500,.36);break}
-    case"y":{ /* ride: ping + bell + wash */
-      const g=cymEnv(c,t,v*.3,.7);metal(c,t,g,.72,2.2,8000,5000);const b=cymEnv(c,t,v*.13,.5);osc(c,t,"sine",2960,b,.5);osc(c,t,"sine",4480,b,.5);const w=cymEnv(c,t,v*.07,.6);noise(c,t,w,"highpass",7000,.6);break}
+    case"y":case"y2":{ /* ride: stick "ping", a cloud of inharmonic partials that decay at different rates, and a soft wash.
+       Rendered twice with different random partial mixes so consecutive hits don't sound identical */
+      const bus=c.createGain();bus.gain.value=v*.2;const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=11000;bus.connect(lp).connect(c.destination);
+      const P=[2953,3346,3902,4410,4982,5605,6120,6870,7564,8212,9050,10130];
+      P.forEach((f0,i)=>{const o=c.createOscillator(),g=c.createGain(),f=f0*(1+(Math.random()-.5)*.04),a=(.35+Math.random()*.65)/(1+i*.08),dec=1.5-i*.07+Math.random()*.2;
+        o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dec);o.connect(g).connect(bus);o.start(t);o.stop(t+dec+.05)});
+      const pg=cymEnv(c,t,v*.28,.035);noise(c,t,pg,"bandpass",6200,.04,.9);
+      const wg=cymEnv(c,t,v*.06,1.1,.01);noise(c,t,wg,"highpass",6500,1.1);
+      const bg=cymEnv(c,t,v*.05,.6);osc(c,t,"sine",2950,bg,.6);break}
     case"rm":{const g=env(c,t,v*.6,.05);osc(c,t,"triangle",1750,g,.05,1400);const g2=env(c,t,v*.35,.03);noise(c,t,g2,"bandpass",2600,.03,1.5);break}
     case"c":{ /* crash: bright metal swell + long noise wash */
       const g=cymEnv(c,t,v*.38,1.6,.008);metal(c,t,g,1.6,1.15,7000,4000);const w=cymEnv(c,t,v*.34,1.5,.006);noise(c,t,w,"highpass",5500,1.2);break}}}
