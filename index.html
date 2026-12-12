@@ -90,7 +90,7 @@ html:not(.phone) header.top .vcorner .vmain{font-size:20px!important;letter-spac
 .pnvol{display:flex;align-items:center;gap:4px;margin-left:8px}.pnvol input{width:90px;accent-color:var(--ac)}
 .pnins{display:flex;gap:3px;margin-left:6px;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:2px}.pnbar .pnins button{min-height:28px;padding:0 9px;border:0;background:transparent;border-radius:8px;font-size:12px;font-weight:900;color:var(--mute)}.pnbar .pnins button.on{background:var(--ac);color:var(--acInk)}.pnst{font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap}
 .pncr{margin-left:auto;font-size:9.5px;font-weight:600;opacity:.6;white-space:nowrap}html.phone .pncr{display:none}html.phone .pnbar .pnx{margin-left:auto}.pnbar .pnx{margin-left:8px;background:var(--ac);color:var(--acInk);border-color:var(--ac)}
-.pnkeys{position:relative;flex:1;display:flex;padding:0 6px 6px;min-height:0}
+.pnkeys,.pnkeys *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pnkeys{position:relative;flex:1;display:flex;padding:0 6px 6px;min-height:0}
 .pnkeys .w{flex:1;position:relative;background:linear-gradient(#fff,#f1f1f1);border:1px solid #9a9a9a;border-top:0;border-radius:0 0 7px 7px;margin:0 1px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:10px;font-weight:800;color:#8a8a8a}
 .pnkeys .w.on{background:linear-gradient(color-mix(in srgb,var(--ac) 55%,#fff),var(--ac));color:var(--acInk)}
 .pnkeys .b{position:absolute;top:0;height:60%;background:linear-gradient(#333,#111);border-radius:0 0 5px 5px;z-index:2;box-shadow:0 3px 4px rgba(0,0,0,.45)}
@@ -461,7 +461,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-23:35</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-23:45</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -642,7 +642,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .stack i{position:absolute;left:34px;height:3px;width:52px;background:#D5D8DD;border-radius:2px}
 .drag-over{outline:3px dashed var(--ac);outline-offset:-10px}
 </style>
-<div class="piano" id="piano" hidden><div class="pnbar"><button id="pnDn" aria-label="낮은 옥타브">◀</button><span id="pnLbl">C3 – C6</span><button id="pnUp" aria-label="높은 옥타브">▶</button><label class="pnvol" title="피아노 볼륨"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="pnVol" min="0" max="1" step="0.05" value="0.8"></label><div class="pnins" id="pnIns"><button data-i="ap" title="어쿠스틱 피아노">AP</button><button data-i="ep" title="일렉트릭 피아노">EP</button><button data-i="ag" title="어쿠스틱 기타">AG</button><button data-i="eg" title="일렉 기타">EG</button><button data-i="bg" title="베이스 기타">BG</button></div><span class="pnst" id="pnSt"></span><small class="pncr" title="FluidR3 GM soundfont by Frank Wen, CC BY 3.0">음원 FluidR3 GM · CC BY 3.0</small><button id="pnX" class="pnx">닫기</button></div><div class="pnkeys" id="pnKeys"></div></div>
+<div class="piano" id="piano" hidden><div class="pnbar"><button id="pnDn" aria-label="낮은 옥타브">◀</button><span id="pnLbl">C3 – C6</span><button id="pnUp" aria-label="높은 옥타브">▶</button><label class="pnvol" title="피아노 볼륨"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="pnVol" min="0" max="1" step="0.05" value="0.8"></label><div class="pnins" id="pnIns"><button data-i="ap" title="어쿠스틱 피아노">AP</button><button data-i="ep" title="일렉트릭 피아노">EP</button><button data-i="ag" title="클래식 기타">AG</button><button data-i="eg" title="디스토션 일렉 기타">EG</button><button data-i="bg" title="베이스 기타">BG</button></div><span class="pnst" id="pnSt"></span><small class="pncr" title="FluidR3 GM soundfont by Frank Wen, CC BY 3.0">음원 FluidR3 GM · CC BY 3.0</small><button id="pnX" class="pnx">닫기</button></div><div class="pnkeys" id="pnKeys"></div></div>
 <main class="stage" id="stage">
   <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><button id="sbMore" class="sbmore">크기 수정</button></div></div>
   <div class="hint" id="hint"><span id="hintT"></span><button id="hintX">취소</button></div>
@@ -1642,11 +1642,11 @@ function pnSave(){try{localStorage.setItem("just-piano",JSON.stringify({lo:PN.lo
 function pnCtx(){if(!PN.ctx){const C=window.AudioContext||window.webkitAudioContext;PN.ctx=new C({latencyHint:"interactive"});const c=PN.ctx,comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;PN.bus=c.createGain();PN.bus.gain.value=PN.vol;PN.bus.connect(comp);comp.connect(c.destination)}if(PN.ctx.state!=="running")PN.ctx.resume().catch(()=>{});return PN.ctx}
 const PNAME=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 /* recorded instruments (FluidR3 GM soundfont, CC BY 3.0) kept on this device after the first load */
-const PINS={ap:{f:"acoustic_grand_piano",n:"어쿠스틱 피아노",rel:.55,min:.25,g:1},ep:{f:"electric_piano_1",n:"일렉트릭 피아노",rel:.45,min:.2,g:1.1},ag:{f:"acoustic_guitar_steel",n:"어쿠스틱 기타",rel:1.4,min:.6,g:1.15},eg:{f:"electric_guitar_clean",n:"일렉 기타",rel:.9,min:.4,g:1.1},bg:{f:"electric_bass_finger",n:"베이스 기타",rel:.18,min:.12,g:1.3}};
+const PINS={ap:{f:"acoustic_grand_piano",n:"어쿠스틱 피아노",rel:.55,min:.25,g:1},ep:{f:"electric_piano_1",n:"일렉트릭 피아노",rel:.45,min:.2,g:1.1},ag:{f:"acoustic_guitar_nylon",n:"클래식 기타",rel:1.4,min:.6,g:1.2},eg:{f:"distortion_guitar",n:"디스토션 일렉 기타",rel:.45,min:.3,g:.8},bg:{f:"electric_bass_finger",n:"베이스 기타",rel:.18,min:.12,g:1.3}};
 const SFN=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];const sfName=m=>SFN[m%12]+(Math.floor(m/12)-1);
 async function pnLoad(ins){if(PN.sf[ins])return PN.sf[ins];if(PN.load[ins])return PN.load[ins];
-  PN.load[ins]=(async()=>{let map=null;try{map=await DB.get("sf:"+ins)}catch(e){}
-    if(!map){pnStat("소리 불러오는 중…");const t=await (await fetch("sf/"+PINS[ins].f+"-mp3.js")).text();map={};t.replace(/"([A-G]b?\d)":\s*"data:audio\/mp3;base64,([^"]+)"/g,(_,k,v)=>{map[k]=v});if(Object.keys(map).length<20)throw new Error("bad soundfont");try{await DB.put("sf:"+ins,map)}catch(e){}}
+  PN.load[ins]=(async()=>{let map=null;try{map=await DB.get("sf:"+PINS[ins].f)}catch(e){}
+    if(!map){pnStat("소리 불러오는 중…");const t=await (await fetch("sf/"+PINS[ins].f+"-mp3.js")).text();map={};t.replace(/"([A-G]b?\d)":\s*"data:audio\/mp3;base64,([^"]+)"/g,(_,k,v)=>{map[k]=v});if(Object.keys(map).length<20)throw new Error("bad soundfont");try{await DB.put("sf:"+PINS[ins].f,map)}catch(e){}}
     PN.sf[ins]=map;pnStat("");return map})().catch(e=>{PN.load[ins]=null;pnStat("인터넷 연결 후 다시 눌러 주세요");throw e});return PN.load[ins]}
 function pnStat(t){try{$("pnSt").textContent=t}catch(e){}}
 async function pnBuf(ins,m){const k=ins+":"+m;if(PN.buf.has(k))return PN.buf.get(k);const map=await pnLoad(ins);let b64=map[sfName(m)];if(!b64)return null;
@@ -1681,10 +1681,18 @@ $("pnVol").value=PN.vol;$("pnVol").oninput=e=>{PN.vol=+e.target.value;if(PN.bus)
 function pnInsUI(){$("pnIns").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.i===PN.ins))}
 $("pnIns").onclick=e=>{const b=e.target.closest("button");if(!b)return;pnCtx();PN.ins=b.dataset.i;if(PN.ins==="bg"&&PN.lo>36){PN.lo=36;pnBuild()}else if(PN.ins!=="bg"&&PN.lo<48&&PN.lo===36){PN.lo=48;pnBuild()}pnInsUI();pnSave();toast(PINS[PN.ins].n);pnWarm()};
 (()=>{const K=$("pnKeys");const keyAt=(x,y)=>{const el=document.elementFromPoint(x,y);const k=el&&el.closest&&el.closest("#pnKeys [data-m]");return k?+k.dataset.m:null};
-  K.addEventListener("pointerdown",e=>{e.preventDefault();try{K.setPointerCapture(e.pointerId)}catch(x){}const m=keyAt(e.clientX,e.clientY);if(m==null)return;PN.held.set(e.pointerId,m);pnOn(m)});
-  K.addEventListener("pointermove",e=>{if(!PN.held.has(e.pointerId))return;const m=keyAt(e.clientX,e.clientY),o=PN.held.get(e.pointerId);if(m==null||m===o)return;pnRel(o);PN.held.set(e.pointerId,m);pnOn(m)});
-  const up=e=>{const m=PN.held.get(e.pointerId);if(m==null)return;PN.held.delete(e.pointerId);if(![...PN.held.values()].includes(m))pnRel(m)};
-  K.addEventListener("pointerup",up);K.addEventListener("pointercancel",up);K.addEventListener("contextmenu",e=>e.preventDefault())})();
+  const down=(id,x,y)=>{const m=keyAt(x,y);if(m==null)return;PN.held.set(id,m);pnOn(m)};
+  const move=(id,x,y)=>{if(!PN.held.has(id))return;const m=keyAt(x,y),o=PN.held.get(id);if(m==null||m===o)return;PN.held.set(id,m);if(![...PN.held.values()].includes(o))pnRel(o);pnOn(m)};
+  const lift=id=>{const m=PN.held.get(id);if(m==null)return;PN.held.delete(id);if(![...PN.held.values()].includes(m))pnRel(m)};
+  /* fingers and Apple Pencil: touch events straight away (no gesture delay on iPad) */
+  K.addEventListener("touchstart",e=>{e.preventDefault();for(const t of e.changedTouches)down("t"+t.identifier,t.clientX,t.clientY)},{passive:false});
+  K.addEventListener("touchmove",e=>{e.preventDefault();for(const t of e.changedTouches)move("t"+t.identifier,t.clientX,t.clientY)},{passive:false});
+  ["touchend","touchcancel"].forEach(ev=>K.addEventListener(ev,e=>{e.preventDefault();for(const t of e.changedTouches)lift("t"+t.identifier)},{passive:false}));
+  /* mouse / trackpad */
+  K.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;e.preventDefault();try{K.setPointerCapture(e.pointerId)}catch(x){}down("p"+e.pointerId,e.clientX,e.clientY)});
+  K.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;move("p"+e.pointerId,e.clientX,e.clientY)});
+  K.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")return;lift("p"+e.pointerId)});K.addEventListener("pointercancel",e=>{if(e.pointerType!=="mouse")return;lift("p"+e.pointerId)});
+  K.addEventListener("contextmenu",e=>e.preventDefault())})();
 
 /* ---------- thumbnails ---------- */
 let td=null;
