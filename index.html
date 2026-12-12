@@ -138,6 +138,25 @@ html.phone header.top .r1 .tools{gap:4px!important;padding:3px!important}
 #toolRow .urgrp{flex:none!important;display:flex;gap:6px;order:0!important;margin:0!important}
 #toolRow .urgrp button{min-height:46px;min-width:46px}
 @media (max-width:900px){#toolRow .tools button{font-size:13.5px!important;padding:0 8px!important}}
+/* icons inside tools: shown only in the row used while the metronome is closed */
+.tools .tic{display:none}
+#toolRow .tools .tic{display:inline-grid;place-items:center;margin-right:6px;vertical-align:-4px}
+#toolRow .tools .tic svg{width:20px;height:20px}
+#toolRow .tools [data-tool="ln"]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#toolRow .tools [data-tool="ln"]::after{content:"";display:block;width:34px;height:3px;border-radius:2px;background:currentColor;transform:rotate(-8deg)}
+#toolRow .tools .clef{font-size:27px;line-height:0;vertical-align:-5px;margin-right:2px}
+#toolRow .tools [data-tool="txt"]{font-family:Pretendard,system-ui,sans-serif!important;font-weight:900!important;font-size:22px!important;letter-spacing:0}
+#toolRow .tools button.twh:not(.on){color:var(--ink)!important;text-shadow:none!important}
+#toolRow .tools button{display:inline-flex;align-items:center;justify-content:center}
+/* undo/redo: same box as the tools */
+#toolRow .urgrp{background:var(--chip);padding:5px;border-radius:14px;gap:6px}
+#toolRow .urgrp button{min-height:46px!important;height:46px;min-width:58px;padding:0 12px!important;border-radius:11px!important;border:1px solid var(--line)!important;background:var(--pane);display:grid;place-items:center}
+#toolRow .urgrp button svg{width:24px;height:24px}
+#toolRow .urgrp button:disabled{opacity:.45}
+#toolRow .tools button{min-width:max-content!important;flex:1 0 auto!important}
+@media (max-width:1000px){#toolRow{gap:6px;padding-right:8px}#toolRow .tools{gap:4px!important;padding:4px!important}#toolRow .tools button{font-size:12.5px!important;padding:0 6px!important;min-height:42px!important}
+ #toolRow .tools .tic{margin-right:3px}#toolRow .tools .tic svg{width:15px;height:15px}#toolRow .tools .clef{font-size:21px}#toolRow .tools [data-tool="txt"]{font-size:18px!important}
+ #toolRow .tools [data-tool="ln"]::after{width:24px;height:2.5px}#toolRow .urgrp{padding:4px;gap:4px}#toolRow .urgrp button{min-width:42px;height:42px;min-height:42px!important;padding:0 8px!important}#toolRow .urgrp button svg{width:20px;height:20px}}
 </style>
 </head>
 <body>
@@ -497,10 +516,10 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:35</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:50</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
-  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
+  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
  <div class="pop" id="txtPop" hidden>
   <h3>텍스트</h3>
   <p class="note">페이지를 누르면 그 자리에 글상자가 생기고 키보드가 열려요. 쓴 글은 끌어서 옮기고, 한 번 더 누르면 고칠 수 있어요.</p>
@@ -1675,7 +1694,7 @@ document.addEventListener("keydown",e=>{
 (()=>{const app=$("app"),tw=document.querySelector("header.top .toolw"),ug=document.querySelector("header.top .urgrp");if(!tw||!ug)return;
   const TR=document.createElement("div");TR.id="toolRow";TR.className="toolrow";TR.hidden=true;app.appendChild(TR);
   const p1=document.createComment("tools"),p2=document.createComment("undo");tw.before(p1);ug.before(p2);
-  const fit=()=>{const vc=document.querySelector("header.top .vcorner");if(!vc)return;const r=vc.getBoundingClientRect(),a=TR.getBoundingClientRect();TR.style.paddingRight=Math.max(12,Math.round(a.right-r.left+10))+"px"};
+  const fit=()=>{const vc=document.querySelector("header.top .vcorner");if(!vc)return;const r=vc.getBoundingClientRect(),a=TR.getBoundingClientRect();TR.style.paddingRight=Math.max(12,Math.round(a.right-r.left+10))+"px";let pl=12;for(const id of ["metTog","railShow"]){const e=$(id);if(!e||e.offsetParent===null)continue;const b=e.getBoundingClientRect();if(b.width&&b.bottom>a.top&&b.top<a.bottom)pl=Math.max(pl,Math.round(b.right-a.left+10))}TR.style.paddingLeft=pl+"px"};
   function trApply(){let vOn=false;try{vOn=V.on}catch(e){}const want=app.classList.contains("metOff")&&!document.documentElement.classList.contains("phone")&&!vOn;
     if(want&&tw.parentElement!==TR){TR.append(tw,ug);TR.hidden=false}else if(!want&&tw.parentElement===TR){p1.after(tw);p2.after(ug);TR.hidden=true}
     if(want)requestAnimationFrame(()=>{fit();try{vcFit()}catch(e){}try{sbPlace()}catch(e){}try{railPos()}catch(e){}})}
