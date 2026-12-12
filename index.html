@@ -373,7 +373,7 @@ button.sopt:hover{border-color:var(--ac)}
 <aside class="rail">
   <button type="button" id="mOpen" class="metopen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-2.6-15.5a1.4 1.4 0 0 0-2.8 0z"/><path d="M12 15l5-8"/><path d="M6.5 21h11"/></svg><span>메트로놈 열기</span></button>
   <button type="button" id="railHide" class="railhide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></svg><span>메뉴 가리기</span></button>
-  <button type="button" id="bImp" class="impbig" aria-label="이미지·PDF 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지 추가<small>PDF · 사진</small></span><b>+</b></button>
+  <button type="button" id="bImp" class="impbig" aria-label="이미지·PDF 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지 추가<small>PDF·사진 → 새 페이지</small></span><b>+</b></button>
   <div class="list" id="list"></div>
   <div class="pact"><div class="vmw padd bw"><button id="bBlank" class="padd">빈 페이지 추가</button></div><button id="pUp">위로</button><button id="pDown">아래로</button><button id="pDup">복제</button><button id="pDel">삭제</button><p class="copy">© 2026 JUST PDF.<br>All rights reserved.<br>무단 복제·배포 금지</p></div>
 </aside>
@@ -659,7 +659,9 @@ function snap(){undo.push(JSON.stringify({pages:S.pages,cur:S.cur}));if(undo.len
 function doUndo(){const s=undo.pop();if(!s)return;redo.push(JSON.stringify({pages:S.pages,cur:S.cur}));$("bRedo").disabled=false;const o=JSON.parse(s);S.pages=o.pages;S.cur=Math.min(o.cur,Math.max(0,o.pages.length-1));S.sel=null;$("bUndo").disabled=!undo.length;renderAll();save()}
 
 /* ---------- sources ---------- */
-function loadImg(buf,mime){return new Promise((res,rej)=>{const u=URL.createObjectURL(new Blob([buf],{type:mime}));const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
+async function loadImg(buf,mime){const blob=new Blob([buf],{type:mime||"image/jpeg"});
+  try{return await loadPic(URL.createObjectURL(blob))}catch(e){}
+  const du=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)});return await loadPic(du)}
 async function hydrate(r){if(SRC.has(r.id))return;if(r.kind==="pdf"){const doc=await pdfjsLib.getDocument({data:new Uint8Array(r.bytes.slice(0))}).promise;SRC.set(r.id,{...r,doc})}else{const img=await loadImg(r.bytes,r.mime);SRC.set(r.id,{...r,img})}}
 async function hydratePages(pages){for(const id of new Set(pages.map(p=>p.src).filter(Boolean))){if(SRC.has(id))continue;try{const r=await DB.get("src:"+id);if(r)await hydrate(r)}catch(e){}}}
 async function addFiles(files,plain){
@@ -686,7 +688,7 @@ async function addFiles(files,plain){
         const im=SRC.get(id).img;add.push({id:uid(),src:id,i:0,w:595,h:595*im.naturalHeight/im.naturalWidth,boxes:[],ink:[]});
         try{await DB.put("src:"+id,r)}catch(e){}
       }
-    }catch(e){toast(`${f.name} 을(를) 열 수 없어요`)}
+    }catch(e){toast(/heic|heif/i.test(f.type+f.name)?`${f.name} · HEIC 사진은 사진 앱에서 JPG로 공유해 주세요`:`${f.name} 을(를) 열 수 없어요`)}
   }
   const was=S.pages.length,at=was?S.cur+1:0;S.pages.splice(at,0,...add);S.cur=at;S.sel=null;
   if(!was&&add.length&&/^새 프로젝트/.test(S.name))S.name=files[0].name.replace(/\.[^.]+$/,"");
@@ -798,15 +800,15 @@ function placeStaff(e){const p=page();if(!p)return;const r=$("layer").getBoundin
   o.x=Math.max(0,Math.min(1-w,(e.clientX-r.left)/r.width-.04));o.y=Math.max(0,Math.min(1-stfH(o)/p.h,(e.clientY-r.top)/r.height-stfH(o)/p.h/2));
   p.objs.push(o);S.osel=o.id;S.tool="sel";renderBoxes();renderTray();save();toast("오선을 넣었어요 · 끌어서 옮기고, 동그라미로 크기를, 네모로 길이를 바꿔요")}
 /* load a picture reliably on iPad: object URL (no giant data URL), onload + decode(), with a timeout */
-function loadImg(url){return new Promise((res,rej)=>{const i=new Image();let done=false;const ok=()=>{if(!done&&i.naturalWidth){done=true;res(i)}};
+function loadPic(url){return new Promise((res,rej)=>{const i=new Image();let done=false;const ok=()=>{if(!done&&i.naturalWidth){done=true;res(i)}};
   i.onload=ok;i.onerror=()=>{if(!done){done=true;rej(new Error("decode"))}};i.src=url;
   if(i.decode)i.decode().then(ok).catch(()=>{});setTimeout(()=>{if(!done){if(i.naturalWidth)ok();else{done=true;rej(new Error("timeout"))}}},15000)})}
 async function insertImage(file){const p=page();if(!p){toast("먼저 페이지를 불러오거나 빈 페이지를 추가해 주세요");return}
   let ou=URL.createObjectURL(file),im;
   cropOpenLoading();
-  try{im=await loadImg(ou)}catch(e1){try{URL.revokeObjectURL(ou)}catch(x){}
+  try{im=await loadPic(ou)}catch(e1){try{URL.revokeObjectURL(ou)}catch(x){}
     /* some sandboxes block blob: images — fall back to a data URL */
-    try{ou=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});im=await loadImg(ou)}catch(e){cropClose();try{if(ou.startsWith("blob:"))URL.revokeObjectURL(ou)}catch(x){}toast(/heic|heif/i.test(file.type+file.name)?"HEIC 사진은 열 수 없어요 · 사진 앱에서 JPG로 공유해 주세요":"이 사진을 열 수 없어요 · 다른 사진으로 해 주세요");return}}
+    try{ou=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});im=await loadPic(ou)}catch(e){cropClose();try{if(ou.startsWith("blob:"))URL.revokeObjectURL(ou)}catch(x){}toast(/heic|heif/i.test(file.type+file.name)?"HEIC 사진은 열 수 없어요 · 사진 앱에서 JPG로 공유해 주세요":"이 사진을 열 수 없어요 · 다른 사진으로 해 주세요");return}}
   const cr=await cropAsk(ou);if(!cr){try{if(ou.startsWith("blob:"))URL.revokeObjectURL(ou)}catch(x){}return}
   try{
     const png=/png|gif|webp/i.test(file.type),W0=im.naturalWidth,H0=im.naturalHeight;
@@ -839,7 +841,7 @@ function cropDraw(){if(!CR)return;const b=$("cBox");b.style.left=CR.x*100+"%";b.
       if(d.c.includes("n"))t=Math.max(0,Math.min(bt-m,o.y+dy));if(d.c.includes("s"))bt=Math.min(1,Math.max(t+m,o.y+o.h+dy));x=l;y=t;w=r-l;h=bt-t}
     Object.assign(CR,{x,y,w,h});cropDraw()});
   const up=e=>{if(d&&e.pointerId===d.id)d=null};box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up)})();
-async function recrop(o){const p=page(),base=o.orig||o.src;let im;cropOpenLoading();try{im=await loadImg(base)}catch(e){cropClose();toast("원본을 열 수 없어요");return}
+async function recrop(o){const p=page(),base=o.orig||o.src;let im;cropOpenLoading();try{im=await loadPic(base)}catch(e){cropClose();toast("원본을 열 수 없어요");return}
   const cr=await cropAsk(base,o.orig?o.crop:null);if(!cr)return;
   const sx=cr.x*im.naturalWidth,sy=cr.y*im.naturalHeight,sw=Math.max(1,cr.w*im.naturalWidth),sh=Math.max(1,cr.h*im.naturalHeight),sc=Math.min(1,1600/Math.max(sw,sh)),cv=document.createElement("canvas");
   cv.width=Math.round(sw*sc);cv.height=Math.round(sh*sc);cv.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);
