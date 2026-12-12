@@ -1374,7 +1374,7 @@ function metUI(){
     $("mNewSong").classList.toggle("on",own||first);$("mCont").classList.toggle("on",!own&&!first);
 }
   else $("mSrc").textContent="기본 템포";
-  $("mGo").textContent=MET.on&&!MET.preview?"■ 정지":"▶ 시작";$("mGo").classList.toggle("on",MET.on&&!MET.preview);
+  $("mGo").textContent=MET.on?"■ 정지":"▶ 시작";$("mGo").classList.toggle("on",MET.on);
   $("vMet").classList.toggle("on",MET.on);$("vMet").textContent=MET.on?`♩ ${c.bpm} 정지`:`♩ ${c.bpm}`;
 }
 /* sounds: synthesized. Pitch order: strong beat highest, normal beat middle, subdivision lowest */
@@ -1547,7 +1547,7 @@ $("mTap").addEventListener("pointermove",e=>{if(!TD||e.pointerId!==TD.id)return;
   const v=Math.max(20,Math.min(300,Math.round(TD.b0+dy/4)));if(v!==MET.cfg.bpm)setBpm(v)});
 ["pointerup","pointercancel"].forEach(ev=>$("mTap").addEventListener(ev,()=>{if(TD&&TD.moved)toast(`템포 ${MET.cfg.bpm}`);TD=null;$("mTap").classList.remove("drag")}));
 const setBpm=v=>metEdit(c=>c.bpm=Math.max(20,Math.min(300,Math.round(v))));
-$("mGo").onclick=()=>{if(MET.preview){MET.preview=false;clearTimeout(MET.pvT);metUI();return}metSync(V.on?V.i:S.cur);if(!MET.on&&pgMetOn()){save();renderThumbs();metUI()}metToggle()};$("vMet").onclick=e=>{e.stopPropagation();metToggle()};
+$("mGo").onclick=()=>{metSync(V.on?V.i:S.cur);if(!MET.on&&pgMetOn()){save();renderThumbs();metUI()}metToggle()};$("vMet").onclick=e=>{e.stopPropagation();metToggle()};
 let holdT;function hold(btn,d){const go=()=>setBpm(MET.cfg.bpm+d);btn.onclick=go;btn.onpointerdown=()=>{clearTimeout(holdT);holdT=setTimeout(function rep(){go();holdT=setTimeout(rep,70)},450)};["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(holdT)))}
 hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
@@ -1573,10 +1573,10 @@ $("mSubSel").addEventListener("change",e=>metEdit(c=>c.sub=+e.target.value));
 function drumSet(k){const d=DRUMS[k];metEdit(c=>{c.drum=k||"";if(k)c.dpick=k;if(d&&(c.num!==d.m[0]||c.den!==d.m[1])){c.num=d.m[0];c.den=d.m[1];c.acc=accFor(c.num,c.den)}});MET.bar=0}
 $("mDrum").onclick=e=>{e.stopPropagation();const w=$("drumMenu").hidden;closeMenus();$("drumMenu").hidden=!w};
 $("drumGrid").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;const k=btn.dataset.d,d=DRUMS[k];
-  drumSet(k);metUI();if(!d){closeMenus();if(MET.preview)metStop();toast("드럼 꺼짐 · 클릭 소리");return}
+  drumSet(k);metUI();if(!d){closeMenus();toast("드럼 꺼짐 · 클릭 소리");return}
   /* listen right away: if not playing, a 2-bar preview; if already playing, it just switches */
-  if(!MET.on||MET.preview){clearTimeout(MET.pvT);if(!MET.on){MET.preview=true;metStart()}else{MET.beat=0;MET.step=0;metReanchor()}
-    MET.pvT=setTimeout(()=>{if(MET.preview)metStop()},(MET.cfg.num*60/MET.cfg.bpm)*2*1000+150);metUI()}};
+  /* picking a groove plays it right away and keeps playing until ■ 정지 */
+  if(!MET.on){metSync(V.on?V.i:S.cur);metStart()}metUI()};
 $("mPgOn").onclick=()=>{const k=V.on?V.i:S.cur,p=S.pages[k];if(!p){toast("페이지가 없어요");return}snap();p.metOn=!metOnAt(k);save();renderThumbs();metUI();toast(`${k+1}쪽 메트로놈 ${p.metOn?"ON":"OFF"}`)};
 $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)return;const i=+d.dataset.i;metEdit(c=>{c.acc=c.acc.slice();c.acc[i]=c.acc[i]===1?2:c.acc[i]===2?0:1})});
 $("mTap").onpointerdown=e=>{e.preventDefault();const el=$("mTap");tapDragStart(e);el.classList.add("tap");setTimeout(()=>el.classList.remove("tap"),90);const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
