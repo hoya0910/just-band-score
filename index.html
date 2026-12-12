@@ -843,7 +843,7 @@ function subbarUI(){const t=S.tool;let on=["pen","hl","ln","er","wh","nh"].inclu
   $("sbW").hidden=nh;$("sbMore").hidden=nh;$("sbSz").hidden=!nh;$("sbNhF").hidden=!nh;
   if(!nh)$("sbW").innerHTML=o.ws.map((w,i)=>{const d=Math.round(5+15*w/mx);const mark=t==="hl"?`<i class="hlb" style="height:${d}px;background:${col}"></i>`:`<i style="width:${d}px;height:${d}px;background:${col}"></i>`;
     return `<button data-wi="${i}"${i===o.wi?' class="on"':""} title="${["가늘게","보통","굵게"][i]}">${mark}<small>${+w.toFixed(1)}</small></button>`}).join("");
-  else{$("sbSzR").value=o.w;$("sbSzV").innerHTML=`<i class="nhd${o.hollow?" hol":""}" style="width:${Math.round(o.w*2.6)}px;height:${Math.round(o.w*2)}px;--c:${col}"></i>${(+o.w).toFixed(1)}`;$("sbNhF").textContent=o.hollow?"○ 빈 머리":"● 채운 머리"}
+  else{$("sbSzR").value=o.w;$("sbSzV").innerHTML=`<i class="nhd${o.hollow?" hol":""}" style="width:${Math.round(o.w*2.6)}px;height:${Math.round(o.w*2)}px;--c:${col}"></i>${(+o.w).toFixed(1)}`;$("sbNhF").textContent=o.hollow?"톡 치면 ○":"톡 치면 ●"}
   const cs=t==="hl"?HLC:PENC;$("sbC").hidden=t==="er"||t==="wh";
   $("sbC").innerHTML=cs.map(c=>`<button data-c="${c}"${c===o.c?' class="on"':""} style="background:${c}" aria-label="색 ${c}"></button>`).join("");
   $("sbNh").hidden=!(t==="pen"||nh);$("sbNh").classList.toggle("on",nh);sbPlace()}
@@ -854,7 +854,7 @@ function sbPlace(){const sb=$("subbar");if(sb.hidden)return;const b=$("tools").q
 addEventListener("resize",()=>{try{sbPlace()}catch(e){}});
 $("sbW").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-wi]");if(!b)return;const o=tobj(),i=+b.dataset.wi;if(o.wi===i){$("penPop").hidden=!$("penPop").hidden;renderTray();return}o.wi=i;o.w=o.ws[i];toolSave();renderTray()};
 $("sbC").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-c]");if(!b)return;const o=tobj();o.c=b.dataset.c;toolSave();renderTray()};
-$("sbNh").onclick=e=>{e.stopPropagation();toolPrep();$("penPop").hidden=true;S.tool=S.tool==="nh"?"pen":"nh";renderTray();if(S.tool==="nh")toast("악보를 톡 치면 음표머리가 바로 찍혀요")};
+$("sbNh").onclick=e=>{e.stopPropagation();toolPrep();$("penPop").hidden=true;S.tool=S.tool==="nh"?"pen":"nh";renderTray();if(S.tool==="nh")toast("대충 칠하면 ● 검은 머리, 동그랗게 그리면 ○ 2분음표 머리가 생겨요")};
 $("sbSzR").addEventListener("input",e=>{e.stopPropagation();toolPrep();S.nh.w=+e.target.value;S.nh.ws[S.nh.wi]=S.nh.w;toolSave();subbarUI()});
 $("sbSz").addEventListener("click",e=>e.stopPropagation());
 $("sbNhF").onclick=e=>{e.stopPropagation();S.nh.hollow=!S.nh.hollow;toolSave();renderTray()};
@@ -1224,7 +1224,7 @@ pap.addEventListener("pointerdown",e=>{
   if(S.tool==="stf"&&!e.target.closest(".ob,.bx,.tx")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();placeStaff(e);return}
   if(S.tool==="txt"&&e.pointerType==="pen"&&!e.target.closest(".tx,.bx,.ob")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();txtCreate(e);return}
   const mode=inkMode(e);if(!mode)return;
-  if(mode==="nh"){if(e.target.closest(".ob,.bx,.tx"))return;e.preventDefault();e.stopPropagation();toolPrep();const q=inkPt(e);snap();p.ink=p.ink||[];p.ink.push({nh:true,c:S.nh.c,w:S.nh.w,hollow:!!S.nh.hollow,pts:[[q[0],q[1],.5]]});renderInk();save();pap.lastPlace=Date.now();return}
+  if(mode==="nh"){if(e.target.closest(".ob,.bx,.tx"))return;e.preventDefault();e.stopPropagation();toolPrep();try{pap.setPointerCapture(e.pointerId)}catch(x){}if(e.pointerType==="pen")penDown=true;holdScroll(true);ink={nhg:true,id:e.pointerId,pts:[inkPt(e)]};pap.lastPlace=Date.now();return}
   if(e.pointerType==="touch"&&(!S.finger||penDown))return;
   if(ink)return;
   e.preventDefault();e.stopPropagation();
@@ -1243,6 +1243,7 @@ pap.addEventListener("pointermove",e=>{
   if(!ink||e.pointerId!==ink.id)return;e.preventDefault();e.stopPropagation();
   const evs=e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e];
   if(ink.er){for(const ev of evs)eraseAt(inkPt(ev));return}
+  if(ink.nhg){const p=page(),ctx=ic.getContext("2d");for(const ev of evs)ink.pts.push(inkPt(ev));inkTo(ctx,p,ic.width,ic.height);ctx.save();ctx.strokeStyle="rgba(120,120,130,.55)";ctx.lineWidth=2*(devicePixelRatio||1);ctx.lineCap=ctx.lineJoin="round";ctx.beginPath();ink.pts.forEach((q,i)=>{const x=q[0]*ic.width,y=q[1]*ic.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.restore();return}
   if(ink.ln){const p=page(),a=ink.st.pts[0],q=inkPt(e);let x=q[0],y=q[1];
     /* snap to level / upright when close */
     const dx=(x-a[0])*p.w,dy=(y-a[1])*p.h,ang=Math.abs(Math.atan2(dy,dx)*180/Math.PI);
@@ -1253,8 +1254,17 @@ pap.addEventListener("pointermove",e=>{
     if(!ink.st.hl)drawSeg(ctx,ink.st,P.length-1,ic.width,ic.height,k)}
   if(ink.st.hl){inkTo(ctx,p,ic.width,ic.height);drawStroke(ctx,ink.st,ic.width,ic.height,k)}
 },true);
+/* note-head gesture: a scribble/colouring becomes a black head (4분·8분·16분), a drawn ring becomes a half-note head, a tap uses the ●/○ choice */
+function nhClassify(p,P){const ar=p.h/p.w;let x0=1,x1=0,y0=1,y1=0,cx=0,cy=0,L=0;
+  P.forEach((q,i)=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);cx+=q[0];cy+=q[1];if(i)L+=Math.hypot(q[0]-P[i-1][0],(q[1]-P[i-1][1])*ar)});
+  cx/=P.length;cy/=P.length;const bw=x1-x0,bh=(y1-y0)*ar,size=Math.max(bw,bh);
+  if(size<6/p.w)return{x:P[0][0],y:P[0][1],tap:true};
+  const mx=(x0+x1)/2,my=(y0+y1)/2,per=2*(bw+bh),closed=Math.hypot(P[0][0]-P[P.length-1][0],(P[0][1]-P[P.length-1][1])*ar)<size*.45;
+  const r=Math.min(bw,bh)/2,inner=P.filter(q=>Math.hypot(q[0]-mx,(q[1]-my)*ar)<r*.45).length/P.length;
+  const ring=closed&&L<per*1.35&&inner<.12;return{x:mx,y:my,hollow:ring}}
 function endInk(e){if(!ink||e.pointerId!==ink.id)return;e.stopPropagation();const p=page();
-  if(ink.st&&ink.ln&&Math.hypot(ink.st.pts[1][0]-ink.st.pts[0][0],ink.st.pts[1][1]-ink.st.pts[0][1])<.004){undo.pop();renderInk()}
+  if(ink.nhg){const c=nhClassify(p,ink.pts);snap();p.ink=p.ink||[];p.ink.push({nh:true,c:S.nh.c,w:S.nh.w,hollow:c.tap?!!S.nh.hollow:c.hollow,pts:[[c.x,c.y,.5]]});renderInk();save();thumbRefresh()}
+  else if(ink.st&&ink.ln&&Math.hypot(ink.st.pts[1][0]-ink.st.pts[0][0],ink.st.pts[1][1]-ink.st.pts[0][1])<.004){undo.pop();renderInk()}
   else if(ink.st){p.ink.push(ink.st);renderInk();if(ink.st.wh)whiteFlatten(p);save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
   ink=null;pap.lastInk=Date.now();setTimeout(()=>{if(!ink&&!penDown)holdScroll(false)},300);if(e.pointerType==="pen")setTimeout(()=>penDown=false,250)}
 pap.addEventListener("pointerup",endInk,true);pap.addEventListener("pointercancel",endInk,true);
