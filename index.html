@@ -334,7 +334,7 @@ button.sopt:hover{border-color:var(--ac)}
 <div class="metbar" id="metbar">
  <div class="mr1">
   <button id="mClose" class="mclose" aria-label="전체보기 닫기">✕<span>닫기</span></button>
-  <div class="mpow mpcol"><button id="mPower" title="메트로놈 가리기/보이기">메트로놈 가리기</button><div class="mpgrow"><button id="mPgOn" class="mpgon on" title="이 페이지에서 메트로놈 소리 켜기/끄기">이 페이지 <b>ON</b></button><label class="mvolb mvol2" title="볼륨"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="mVol" min="0" max="1" step="0.05" value="0.8" aria-label="메트로놈 볼륨"></label></div></div>
+  <div class="mpow mpcol"><button id="mPower" title="메트로놈 가리기/보이기">메트로놈 가리기</button><div class="mpgrow"><label class="mvolb mvol2" title="볼륨"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="mVol" min="0" max="1" step="0.05" value="0.8" aria-label="메트로놈 볼륨"></label><button id="mPgOn" class="mpgon on" title="이 페이지에서 메트로놈 소리 켜기/끄기">이 페이지 <b>ON</b></button></div></div>
   <button id="mGo" class="pri mgo" aria-label="메트로놈 시작">▶ 시작</button>
   <div class="mseg2"><button id="mNewSong" title="이 페이지부터 새 곡 설정">새 곡</button><button id="mCont" title="앞 곡과 같은 설정으로 이어가기">Continue</button></div>
   <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><button class="mbpm" id="mTap" aria-label="탭 템포: 박자에 맞춰 여러 번 누르거나, 누른 채 위·오른쪽으로 밀면 빠르게, 아래·왼쪽으로 밀면 느리게"><b id="mBpm">100</b><span>탭 템포</span></button><button id="mPlus" aria-label="빠르게">+</button></div>
@@ -390,6 +390,10 @@ button.sopt:hover{border-color:var(--ac)}
 .pact .vmw.padd{padding:0!important}
 /* volume sits beside 이 페이지 ON; beat row a little lower */
 .mpgrow{display:flex;align-items:center;gap:8px}
+/* full view: same order, stacked to save width so the bar stays one line */
+@media (max-width:1100px){.metbar.inview .mpgrow{flex-direction:column;gap:4px;align-items:stretch}}
+.metbar.inview .mvol2{justify-content:center}
+.metbar.inview .mgo{min-width:120px!important;padding:0 14px!important}
 .mvol2{min-width:0!important;gap:5px!important;font-size:11px}
 .mvol2 input{width:62px!important}.mr1{gap:6px!important}.mpcol button{padding:0 8px!important}
 .mr2,.mdots,.mdots i{height:40px!important}.mr2>button{min-height:40px!important}
