@@ -1400,7 +1400,7 @@ function play(t,lvl,snd){ /* lvl: 3 strong, 2 normal, 1 subdivision */
 function beatFx(b,lvl,at){MET.vq.push({t:at,b,lvl});if(!MET.raf)MET.raf=requestAnimationFrame(visLoop)}
 function visLoop(){MET.raf=0;if(!MET.on||!MET.ctx)return;const now=MET.ctx.currentTime-(MET.ctx.outputLatency||0);
   while(MET.vq.length&&MET.vq[0].t<=now){const e=MET.vq.shift();
-    [...$("mDots").children].forEach((x,i)=>x.classList.toggle("hit",i===e.b));["mGo","vMet"].forEach(id=>{const el=$(id);el.classList.add("beat");setTimeout(()=>el.classList.remove("beat"),90)});
+    [...$("mDots").children].forEach((x,i)=>x.classList.toggle("hit",i===e.b));
     if(MET.flash==="all"&&e.lvl>0){const f=$("bflash");f.classList.add("go");f.style.opacity=e.lvl===3?1:.6;setTimeout(()=>{f.classList.remove("go");f.style.opacity=0},Math.min(120,60000/MET.cfg.bpm*.3))}}
   MET.raf=requestAnimationFrame(visLoop)}
 /* cancel notes that are scheduled but not yet heard (after a tempo/beat change) and resume from the first of them */
