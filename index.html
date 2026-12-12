@@ -204,8 +204,8 @@ button.sopt:hover{border-color:var(--ac)}
 .railshow[hidden]{display:none!important}
 .app.noTray .tray{display:none}
 /* ---- one-line header, metronome beside the sidebar (sidebar height never changes) ---- */
-.app{grid-template-rows:auto auto minmax(0,1fr)!important;grid-template-areas:"top top top" "rail met met" "rail stage tray"!important}
-.rail{grid-row:2/4!important}
+.app{grid-template-rows:auto auto auto minmax(0,1fr)!important;grid-template-areas:"top top top" "rail sub sub" "rail met met" "rail stage tray"!important}
+.rail{grid-row:2/5!important}
 .metbar:not(.inview){grid-area:met;border-top:0!important;border-bottom:1px solid var(--line);background:var(--pane)}
 .r1{flex-wrap:nowrap!important;padding-top:calc(var(--sat) + 8px)!important;padding-bottom:8px!important;gap:6px!important;padding-right:max(10px,env(safe-area-inset-right))!important}
 .lg{width:112px!important;height:36px!important}
@@ -239,10 +239,16 @@ header.top .r1 .tools button{flex:1 1 auto!important;min-height:48px!important;f
 header.top .r1 .tools button.on{background:var(--ac)!important;color:var(--acInk)!important;box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 45%,transparent)}
 .tools button.twh:not(.on){color:#fff;text-shadow:0 0 6px rgba(255,255,255,.35)}
 header.top{position:relative;z-index:60}
-.subbar{position:fixed;z-index:55;left:0;top:0;display:block}
+.subbar{grid-area:sub;position:relative;z-index:5;display:block;background:var(--pane);border-bottom:1px solid var(--line);padding:5px 10px 6px;min-width:0}
+.subbar .sbin{display:inline-flex;height:44px!important;padding:3px 8px!important;gap:7px!important;box-shadow:none!important;background:var(--chip)!important;border-radius:14px!important;max-width:100%}
+.subbar .sbin::before{top:-6px!important;background:var(--chip)!important}
+.subbar .sbw button{width:46px!important;min-height:36px!important}
+.subbar .sbc button{width:27px!important;height:27px!important;min-height:27px!important}
+.subbar .sbmore{min-height:34px!important;font-size:11.5px!important;padding:0 10px!important}
+.subbar .sbt{font-size:12px!important}
 .sbin::before{content:"";position:absolute;top:-7px;left:var(--ax,50%);width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
 .sbin{position:relative}
-.app.sbOn #penPop{margin-top:72px}
+.app.sbOn #penPop{margin-top:58px}
 .subbar[hidden]{display:none}
 .sbin{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:18px;background:color-mix(in srgb,var(--pane) 94%,transparent);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.35);height:58px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .sbt{font-weight:900;font-size:13px;color:var(--ac);padding:0 4px;white-space:nowrap}
@@ -757,7 +763,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .vbar{position:absolute;left:0;right:0;top:0;z-index:2;box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#1B1D21;transition:margin .2s}
 .view.clean .vbar{transform:translateY(-130%);box-shadow:none!important;visibility:hidden}
 .vhelp{display:none!important}
-@media (max-width:900px){.app{grid-template-columns:112px minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;grid-template-areas:"top top" "rail met" "rail stage" "tray tray"!important}.app.noRail,.app.noRail.noTray{grid-template-columns:0 minmax(0,1fr)!important}header.top .r1{flex-wrap:wrap!important}.metbar:not(.inview) .mr1{flex-wrap:wrap!important}}
+@media (max-width:900px){.app{grid-template-columns:112px minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto!important;grid-template-areas:"top top" "rail sub" "rail met" "rail stage" "tray tray"!important}.app.noRail,.app.noRail.noTray{grid-template-columns:0 minmax(0,1fr)!important}header.top .r1{flex-wrap:wrap!important}.metbar:not(.inview) .mr1{flex-wrap:wrap!important}}
 .view:not(.isall) .vbar{display:none!important}
 .vbar{transition:transform .2s}
 .view.isall{background:#111214}
@@ -818,8 +824,8 @@ function subbarUI(){const t=S.tool;let on=["pen","hl","ln","er","wh"].includes(t
   const cs=t==="hl"?HLC:PENC;$("sbC").hidden=t==="er"||t==="wh";
   $("sbC").innerHTML=cs.map(c=>`<button data-c="${c}"${c===o.c?' class="on"':""} style="background:${c}" aria-label="색 ${c}"></button>`).join("");sbPlace()}
 /* the sub-window hangs right under the chosen tool */
-function sbPlace(){const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on");if(!b)return;const r=b.getBoundingClientRect(),w=sb.offsetWidth;
-  const left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2));sb.style.left=left+"px";sb.style.top=(r.bottom+10)+"px";sb.querySelector(".sbin").style.setProperty("--ax",(r.left+r.width/2-left)+"px")}
+function sbPlace(){const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on");if(!b)return;const r=b.getBoundingClientRect(),inn=sb.querySelector(".sbin");inn.style.marginLeft="0px";
+  const sr=sb.getBoundingClientRect(),w=inn.offsetWidth,cx=r.left+r.width/2;const ml=Math.max(0,Math.min(sr.width-20-w,cx-sr.left-10-w/2));inn.style.marginLeft=ml+"px";inn.style.setProperty("--ax",(cx-(sr.left+10+ml))+"px")}
 addEventListener("resize",()=>{try{sbPlace()}catch(e){}});
 $("sbW").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-wi]");if(!b)return;const o=tobj(),i=+b.dataset.wi;if(o.wi===i){$("penPop").hidden=!$("penPop").hidden;renderTray();return}o.wi=i;o.w=o.ws[i];toolSave();renderTray()};
 $("sbC").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-c]");if(!b)return;const o=tobj();o.c=b.dataset.c;toolSave();renderTray()};
@@ -967,12 +973,12 @@ function drawSeg(ctx,st,i,W,H,k){
   else{const z=P[i-2];ctx.moveTo((z[0]+a[0])/2*W,(z[1]+a[1])/2*H);ctx.quadraticCurveTo(a[0]*W,a[1]*H,(a[0]+b[0])/2*W,(a[1]+b[1])/2*H)}
   ctx.stroke();
 }
-function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p.ink||[])if(!st.wh)drawStroke(ctx,st,W,H,k)}
+function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p.ink||[])if(!st.wh)drawStroke(ctx,st,W,H,k);for(const st of p.ink||[])if(st.wh)drawStroke(ctx,st,W,H,k)}
 /* 화이트 strokes are painted into the page picture itself, so everything added later sits on top */
 /* 화이트 = real erase: shortly after the last white stroke, everything on the page so far (score, pen, highlighter,
    staves, pictures, text) is merged with the white into one new page picture, like an original. Part boxes stay editable. */
-function whiteFlatten(p){clearTimeout(whiteFlatten.t);whiteFlatten.t=setTimeout(()=>whiteBake(p).catch(e=>console.error(e)),700)}
-async function whiteBake(p){if(ink||!S.pages.includes(p)||!(p.ink||[]).some(st=>st.wh))return;
+function whiteFlatten(p){clearTimeout(whiteFlatten.t);whiteFlatten.t=setTimeout(()=>{if(ink){whiteFlatten(p);return}whiteBake(p).catch(e=>console.error(e))},450)}
+async function whiteBake(p){if(ink){whiteFlatten(p);return}if(!S.pages.includes(p)||!(p.ink||[]).some(st=>st.wh))return;
   const s0=SRC.get(p.src);let W=1600;if(s0&&s0.kind==="img"&&s0.img)W=Math.min(2400,Math.max(1200,s0.img.naturalWidth||1600));else if(s0&&s0.kind==="pdf")W=Math.round(p.w*3);
   const cv=document.createElement("canvas"),ctx=cv.getContext("2d");
   /* paint() also lays the white on the picture; draw the score without white first */
@@ -984,7 +990,8 @@ async function whiteBake(p){if(ink||!S.pages.includes(p)||!(p.ink||[]).some(st=>
   const blob=await new Promise(res=>cv.toBlob(res,"image/jpeg",.93));cv.width=0;cv.height=0;if(!blob)return;
   const buf=await blob.arrayBuffer(),id=uid(),r={id,kind:"img",mime:"image/jpeg",bytes:buf,name:"page"};
   await hydrate(r);try{await DB.put("src:"+id,r)}catch(e){}
-  if(ink||!S.pages.includes(p))return;
+  if(!S.pages.includes(p))return;if(ink){whiteFlatten(p);return}
+  const nowWh=p.ink.filter(st=>st.wh).length;if(nowWh!==keep.filter(st=>st.wh).length||p.ink.length!==keep.length){whiteFlatten(p);return}
   snap();p.src=id;p.i=0;p.ink=[];p.objs=[];p.texts=[];if(S.osel)S.osel=null;delete p.r0;
   save();if(page()===p)renderAll();else renderThumbs()}
 function whiteTo(ctx,p,W,H){const k=W/p.w;for(const st of p.ink||[])if(st.wh)drawStroke(ctx,st,W,H,k)}
@@ -1215,7 +1222,7 @@ pap.addEventListener("pointermove",e=>{
 },true);
 function endInk(e){if(!ink||e.pointerId!==ink.id)return;e.stopPropagation();const p=page();
   if(ink.st&&ink.ln&&Math.hypot(ink.st.pts[1][0]-ink.st.pts[0][0],ink.st.pts[1][1]-ink.st.pts[0][1])<.004){undo.pop();renderInk()}
-  else if(ink.st){p.ink.push(ink.st);renderInk();if(ink.st.wh){renderStage();whiteFlatten(p)}save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
+  else if(ink.st){p.ink.push(ink.st);renderInk();if(ink.st.wh)whiteFlatten(p);save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
   ink=null;pap.lastInk=Date.now();setTimeout(()=>{if(!ink&&!penDown)holdScroll(false)},300);if(e.pointerType==="pen")setTimeout(()=>penDown=false,250)}
 pap.addEventListener("pointerup",endInk,true);pap.addEventListener("pointercancel",endInk,true);
 pap.addEventListener("click",e=>{if(e.pointerType==="pen"||Date.now()-(pap.lastInk||0)<300)e.stopPropagation()},true);
@@ -1941,7 +1948,7 @@ function metKeepAlive(e){const c=MET.ctx;if(!c||!MET.on)return;if(c.state==="clo
    watchdog: if the audio clock stops moving (iOS interruption, audio route change, zombie context),
    resume it; if that fails, build a fresh audio context and carry on from the same beat */
 window.__JMET=MET;
-try{$("app").appendChild($("metbar"));$("app").appendChild($("mOpen"))}catch(e){}
+try{$("app").appendChild($("metbar"));$("app").appendChild($("mOpen"));$("app").appendChild($("subbar"))}catch(e){}
 function metRebuild(){const C=window.AudioContext||window.webkitAudioContext;try{if(MET.ctx&&MET.ctx.state!=="closed"){const r=MET.ctx.close();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
   try{MET.ctx=new C({latencyHint:"playback"})}catch(e){return}
   MET.noise=null;if(DBUF){const b=Object.values(DBUF)[0];if(!b||b.sampleRate!==MET.ctx.sampleRate)DBUF=null}
