@@ -878,9 +878,10 @@ function drawBg(ctx,p,k){
 async function paint(p,cv,cssW,dprMax){
   const dpr=Math.min(window.devicePixelRatio||1,dprMax);cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssW*p.h/p.w*dpr);
   const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
-  const s=SRC.get(p.src);if(!s){drawBg(ctx,p,cv.width/p.w);return cv}
+  const s=SRC.get(p.src);if(!s){drawBg(ctx,p,cv.width/p.w);whiteTo(ctx,p,cv.width,cv.height);return cv}
   if(s.kind==="pdf"){const pg=await s.doc.getPage(p.i+1);const vp=pg.getViewport({scale:cv.width/p.w});await pg.render({canvasContext:ctx,viewport:vp}).promise}
   else ctx.drawImage(s.th&&cv.width<=s.th.width?s.th:s.img,0,0,cv.width,cv.height);
+  whiteTo(ctx,p,cv.width,cv.height);
   return cv;
 }
 /* sidebar picture = the page exactly as on screen (score + memos + boxes); waits for the score file to load instead of caching a blank page */
@@ -897,9 +898,20 @@ async function thumb(p){
   if(ready&&!blank){THUMB.set(k,u);if(THUMB.size>300)THUMB.delete(THUMB.keys().next().value)}else{const tr=(TNTRY.get(p)||0)+1;TNTRY.set(p,tr);if(tr<6)setTimeout(()=>{const ix=S.pages.indexOf(p);if(ix<0)return;thumb(p).then(u2=>{const im=document.querySelector(`#list .th[data-k="${ix}"] img`);if(im)im.src=u2}).catch(()=>{})},1500*tr)}
   return u}
 const TNTRY=new WeakMap();
+function thumbSig(p){const t=JSON.stringify([(p.ink||[]).length,(p.ink||[]).reduce((a,st)=>a+(st.pts?st.pts.length:0),0),(p.objs||[]).map(o=>[o.t,o.x,o.y,o.w,o.h,o.sp]),(p.texts||[]).map(t=>[t.text,t.x,t.y,t.size,t.color]),(p.boxes||[]).map(b=>[b.text,b.x,b.y])]);return t.length+":"+hashStr(t)}
+/* copy the page exactly as drawn in the work area into its sidebar picture */
+async function snapCur(){const p=page();if(!p)return;const base=$("paper").querySelector("canvas.pg");if(!base||!base.width)return;
+  const W=240,H=Math.max(1,Math.round(W*p.h/p.w)),cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);ctx.drawImage(base,0,0,W,H);const k=W/p.w;
+  try{await objsTo(ctx,p,k)}catch(e){}
+  for(const t of p.texts||[]){if(!t.text.trim())continue;try{const r=txtPng(t,Math.max(2,k));ctx.drawImage(r.c,t.x*W,t.y*H,r.w*k,r.h*k)}catch(e){}}
+  for(const b of p.boxes||[]){if(!b.text.trim())continue;try{const r=boxPng(b);ctx.drawImage(r.c,b.x*W,b.y*H,r.w*k,r.h*k)}catch(e){}}
+  try{const ik=$("ink");if(ik.width)ctx.drawImage(ik,0,0,W,H)}catch(e){}
+  let u;try{u=cv.toDataURL("image/jpeg",.8)}catch(e){return}cv.width=0;cv.height=0;if(page()!==p)return;
+  p.tn=u;p.tnSig=thumbSig(p);const ix=S.pages.indexOf(p),im=document.querySelector(`#list .th[data-k="${ix}"] img`);if(im)im.src=u}
 function hashStr(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h}
 /* keep the current page's sidebar picture in step with edits */
-function thumbRefresh(){clearTimeout(thumbRefresh.t);thumbRefresh.t=setTimeout(()=>{const p=page();if(!p)return;const k=S.cur;thumb(p).then(u=>{const im=document.querySelector(`#list .th[data-k="${k}"] img`);if(im&&S.pages[k]===p)im.src=u}).catch(()=>{})},500)}
+function thumbRefresh(){clearTimeout(thumbRefresh.t);thumbRefresh.t=setTimeout(()=>{snapCur()},450)}
 function drawStroke(ctx,st,W,H,k){
   const P=st.pts;if(!P.length)return;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
   if(st.hl){ctx.globalAlpha=.35;ctx.lineWidth=st.w*k;ctx.beginPath();ctx.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)ctx.lineTo(q[0]*W,q[1]*H);if(P.length===1)ctx.lineTo(P[0][0]*W+.1,P[0][1]*H);ctx.stroke();ctx.globalAlpha=1;return}
@@ -914,7 +926,9 @@ function drawSeg(ctx,st,i,W,H,k){
   else{const z=P[i-2];ctx.moveTo((z[0]+a[0])/2*W,(z[1]+a[1])/2*H);ctx.quadraticCurveTo(a[0]*W,a[1]*H,(a[0]+b[0])/2*W,(a[1]+b[1])/2*H)}
   ctx.stroke();
 }
-function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p.ink||[])drawStroke(ctx,st,W,H,k)}
+function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p.ink||[])if(!st.wh)drawStroke(ctx,st,W,H,k)}
+/* 화이트 strokes are painted into the page picture itself, so everything added later sits on top */
+function whiteTo(ctx,p,W,H){const k=W/p.w;for(const st of p.ink||[])if(st.wh)drawStroke(ctx,st,W,H,k)}
 
 /* every page is its own song unless 'Continue' was pressed on it (p.cont) — then it follows the page before */
 function metOnAt(k){const P=S.pages;for(let i=k;i>=0;i--){const p=P[i];if(!p)return false;if(p.metOn===true||p.metOn===false)return p.metOn;if(!p.cont)return false}return false}
@@ -930,7 +944,7 @@ function renderThumbs(){
   const thHtml=k=>{const p=P[k];return `<div class="th${k===S.cur?" on":""}" data-k="${k}"><img alt="" draggable="false" style="aspect-ratio:${p.w}/${p.h}"><span class="n">${k+1}</span>${metOnAt(k)?`<span class="mon">ON</span>`:""}${p.boxes.length?`<span class="c">${p.boxes.length}</span>`:""}</div>`};
   let gn=0;$("list").innerHTML=groups.map(g=>{if(g.solo)return thHtml(g.pages[0]);const gi=gn++;const e=metEff(g.start).cfg;const cur=g.pages.includes(S.cur);
     return `<div class="song${gi%2?" alt":""}${cur?" cur":""}"><div class="sh"><span>♩${e.bpm} · ${e.num}/${e.den}${e.drum&&DRUMS[e.drum]?" · 🥁"+DRUMS[e.drum].n:""}</span><i>${g.pages.length}장</i></div>${g.pages.map(thHtml).join("")}</div>`}).join("");
-  $("list").querySelectorAll(".th").forEach(el=>{const k=+el.dataset.k;thumb(P[k]).then(u=>{const im=el.querySelector("img");if(im)im.src=u}).catch(()=>{})});
+  $("list").querySelectorAll(".th").forEach(el=>{const k=+el.dataset.k,p=P[k],im=el.querySelector("img");if(p&&p.tn&&im)im.src=p.tn;if(p&&p.tn&&p.tnSig===thumbSig(p))return;thumb(p).then(u=>{if(im&&!(p.tn&&p.tnSig===thumbSig(p)))im.src=u}).catch(()=>{})});
   $("list").querySelector(".on")?.scrollIntoView({block:"nearest"});
   ["pUp","pDown","pDup","pDel"].forEach(id=>$(id).disabled=!S.pages.length);
 }
@@ -942,7 +956,7 @@ async function renderStage(){
   const paper=$("paper");paper.style.width=cssW+"px";paper.style.height=cssH+"px";
   renderBoxes();renderInk();
   const tok=++rTok;
-  try{const cv=await paint(p,document.createElement("canvas"),cssW,2.5);if(tok!==rTok){cv.width=0;cv.height=0;return}cv.className="pg";const old=paper.querySelector("canvas.pg");if(old){old.remove();old.width=0;old.height=0}paper.prepend(cv)}catch(e){}
+  try{const cv=await paint(p,document.createElement("canvas"),cssW,2.5);if(tok!==rTok){cv.width=0;cv.height=0;return}cv.className="pg";const old=paper.querySelector("canvas.pg");if(old){old.remove();old.width=0;old.height=0}paper.prepend(cv);setTimeout(()=>{if(tok===rTok)snapCur()},60)}catch(e){}
 }
 function renderInk(){const p=page(),c=$("ink");if(!p)return;const dpr=Math.min(devicePixelRatio||1,2.5),W=Math.round($("paper").clientWidth*dpr),H=Math.round($("paper").clientHeight*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}inkTo(c.getContext("2d"),p,W,H)}
 function renderBoxes(){
@@ -1088,7 +1102,7 @@ let ink=null,penDown=false;
 const ic=$("ink"),pap=$("paper");
 function inkPt(e,prev){const r=ic.getBoundingClientRect();let pr=e.pointerType==="pen"?Math.max(.12,e.pressure||.5):.5;if(prev)pr=prev[2]*.55+pr*.45;return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,pr]}
 function segD(q,a,b,ar){const ax=a[0],ay=a[1]*ar,bx=b[0],by=b[1]*ar,qx=q[0],qy=q[1]*ar,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?((qx-ax)*dx+(qy-ay)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(qx-ax-t*dx,qy-ay-t*dy)}
-function eraseAt(q){const p=page(),r=12/p.w,ar=p.h/p.w;const before=p.ink.length;p.ink=p.ink.filter(st=>{const lim=r+(st.w/p.w)*.5;if(st.pts.length===1)return Math.hypot(st.pts[0][0]-q[0],(st.pts[0][1]-q[1])*ar)>=lim;for(let i=1;i<st.pts.length;i++)if(segD(q,st.pts[i-1],st.pts[i],ar)<lim)return false;return true});if(p.ink.length!==before){renderInk();ink.changed=true}}
+function eraseAt(q){const p=page(),r=12/p.w,ar=p.h/p.w;const before=p.ink.length,whb=p.ink.filter(x=>x.wh).length;p.ink=p.ink.filter(st=>{const lim=r+(st.w/p.w)*.5;if(st.pts.length===1)return Math.hypot(st.pts[0][0]-q[0],(st.pts[0][1]-q[1])*ar)>=lim;for(let i=1;i<st.pts.length;i++)if(segD(q,st.pts[i-1],st.pts[i],ar)<lim)return false;return true});if(p.ink.length!==before){renderInk();ink.changed=true;if(p.ink.filter(x=>x.wh).length!==whb)ink.whGone=true}}
 function inkMode(e){
   if(S.tool==="txt"||S.tool==="stf")return null;
   if(S.tool!=="sel")return S.tool;
@@ -1140,7 +1154,7 @@ pap.addEventListener("pointermove",e=>{
 },true);
 function endInk(e){if(!ink||e.pointerId!==ink.id)return;e.stopPropagation();const p=page();
   if(ink.st&&ink.ln&&Math.hypot(ink.st.pts[1][0]-ink.st.pts[0][0],ink.st.pts[1][1]-ink.st.pts[0][1])<.004){undo.pop();renderInk()}
-  else if(ink.st){p.ink.push(ink.st);renderInk();save()}else if(ink.er){if(ink.changed)save();else undo.pop()}
+  else if(ink.st){p.ink.push(ink.st);renderInk();if(ink.st.wh)renderStage();save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
   ink=null;pap.lastInk=Date.now();setTimeout(()=>{if(!ink&&!penDown)holdScroll(false)},300);if(e.pointerType==="pen")setTimeout(()=>penDown=false,250)}
 pap.addEventListener("pointerup",endInk,true);pap.addEventListener("pointercancel",endInk,true);
 pap.addEventListener("click",e=>{if(e.pointerType==="pen"||Date.now()-(pap.lastInk||0)<300)e.stopPropagation()},true);
