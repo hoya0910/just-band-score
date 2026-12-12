@@ -143,7 +143,7 @@ html.phone header.top .r1 .tools{gap:4px!important;padding:3px!important}
 #toolRow .tools .tic{display:inline-grid;place-items:center;margin-right:6px;vertical-align:-4px}
 #toolRow .tools .tic svg{width:20px;height:20px}
 #toolRow .tools [data-tool="ln"]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-#toolRow .tools [data-tool="ln"]::after{content:"";display:block;width:34px;height:3px;border-radius:2px;background:currentColor;transform:rotate(-8deg)}
+#toolRow .tools [data-tool="ln"]::after{content:"";display:block;width:34px;height:3px;border-radius:2px;background:currentColor}
 #toolRow .tools .clef{font-size:27px;line-height:0;vertical-align:-5px;margin-right:2px}
 #toolRow .tools [data-tool="txt"]{font-family:Pretendard,system-ui,sans-serif!important;font-weight:900!important;font-size:22px!important;letter-spacing:0}
 #toolRow .tools button.twh:not(.on){color:var(--ink)!important;text-shadow:none!important}
@@ -157,6 +157,21 @@ html.phone header.top .r1 .tools{gap:4px!important;padding:3px!important}
 @media (max-width:1000px){#toolRow{gap:6px;padding-right:8px}#toolRow .tools{gap:4px!important;padding:4px!important}#toolRow .tools button{font-size:12.5px!important;padding:0 6px!important;min-height:42px!important}
  #toolRow .tools .tic{margin-right:3px}#toolRow .tools .tic svg{width:15px;height:15px}#toolRow .tools .clef{font-size:21px}#toolRow .tools [data-tool="txt"]{font-size:18px!important}
  #toolRow .tools [data-tool="ln"]::after{width:24px;height:2.5px}#toolRow .urgrp{padding:4px;gap:4px}#toolRow .urgrp button{min-width:42px;height:42px;min-height:42px!important;padding:0 8px!important}#toolRow .urgrp button svg{width:20px;height:20px}}
+.seg.seg3{grid-template-columns:1fr 1fr 1fr}
+header.top .vcorner .vsetm{position:absolute;top:calc(100% + 8px);right:0;left:auto;width:290px;z-index:80;padding:12px;gap:10px}
+.vsetm h4{margin:0 2px 2px;font-size:14px}
+.vsrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 4px;border-top:1px solid var(--line)}
+.vsrow>span{font-size:13px;font-weight:800;color:var(--ink);display:flex;flex-direction:column;gap:2px}.vsrow>span small{font-size:10.5px;font-weight:600;color:var(--mute)}
+.vseg{display:flex;gap:4px;background:var(--chip);padding:3px;border-radius:10px}
+.vseg button{width:34px;height:32px;border-radius:8px;font-weight:900;font-size:14px;background:transparent;border:0;color:var(--mute)}
+.vseg button.on{background:var(--ac);color:var(--acInk)}
+.vsetm .vtgl{min-width:64px;height:34px;border-radius:999px;font-weight:900;font-size:13px;background:var(--chip);border:1px solid var(--line);color:var(--mute)}
+.vsetm .vtgl.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
+.vreset{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#E5484D 12%,var(--chip));border:1px solid color-mix(in srgb,#E5484D 45%,var(--line));color:var(--ink)}
+.vreset svg{color:#E5484D;flex:none}.vreset span{display:flex;flex-direction:column;gap:2px}.vreset b{font-size:14px}.vreset small{font-size:11px;color:var(--mute);font-weight:600}
+html:not(.phone) header.top .vcorner .vopt #bVSet{flex:1;gap:6px;font-size:13px!important;font-weight:800}
+html:not(.phone) header.top .vcorner .vopt #bVSet svg{flex:none}
+html.phone header.top .vcorner .vopt #bVSet span{display:none}
 </style>
 </head>
 <body>
@@ -516,7 +531,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:50</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-01:05</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -550,8 +565,14 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <button id="bInsImg" class="sq sqA sqI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지삽입</span></button>
   <button id="bPiano" class="sq sqA sqI" title="피아노 건반 열기/닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M8 4v16M14 4v16M6 4v9h4V4M12 4v9h4V4M18 4v9"/></svg><span>피아노</span></button>
   <input type="file" id="insFile" accept="image/*" hidden>
-  <div class="vsq vcorner"><button id="bView" class="vmain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체보기</span></button>
-   <div class="vopt"><button id="bViewPg" title="한 화면에 보일 페이지 수 (누를 때마다 1→2→3→4)"><b id="vPgLbl">1</b><small>페이지</small></button><button id="bViewMet" title="전체보기에 메트로놈 포함">메트로놈</button></div></div>
+  <div class="vsq vcorner vmw"><button id="bView" class="vmain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체보기</span></button>
+   <div class="vopt"><button id="bVSet" title="전체보기 설정"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>설정</span></button></div>
+   <div class="vmenu vsetm" id="vSetMenu" hidden><h4>설정</h4>
+    <div class="vsrow"><span>페이지 보기 <small>전체보기 한 화면</small></span><div class="vseg" id="vPgSeg"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div></div>
+    <div class="vsrow"><span>메트로놈 함께 보기 <small>전체보기 위에 메트로놈</small></span><button id="bViewMet" class="vtgl" title="전체보기에 메트로놈 포함">메트로놈</button></div>
+    <button id="bViewPg" hidden><b id="vPgLbl">1</b></button>
+    <button id="bReset" class="vreset"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span><b>이 페이지 초기화</b><small>필기·표시를 모두 지우고 원래 악보로 돌려요</small></span></button>
+   </div></div>
 </div>
 <div class="metbar" id="metbar">
  <div class="mr1">
@@ -678,7 +699,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .app[data-tool=pen] .paper,.app[data-tool=hl] .paper,.app[data-tool=er] .paper{cursor:crosshair}
 .paper{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .bx{position:absolute;white-space:pre;line-height:1.2;padding:.18em .45em;border:.12em solid var(--c);border-radius:.3em;font-weight:800;letter-spacing:-.01em;touch-action:none;cursor:move;background:var(--c);color:#fff}
-.bx[data-st=line]{background:#fff;color:var(--c)}
+.bx[data-st=line]{background:#fff;color:var(--c)}.bx[data-st=clear]{background:transparent;color:var(--c)}
 .bx[data-r=sq]{border-radius:.06em}
 .bx.sel{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ac)}
 .hint{position:sticky;top:0;z-index:5;margin:-8px auto 14px;width:max-content;max-width:100%;background:var(--ink);color:var(--pane);border-radius:999px;padding:6px 6px 6px 16px;display:none;align-items:center;gap:10px;font-weight:600;font-size:14px}
@@ -752,7 +773,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
     <h3>박스 색상</h3><div class="sw" id="sw"></div>
     <label class="cpick">다른 색 고르기 <input type="color" id="cpk" value="#000000"></label>
     <h3>스타일</h3>
-    <div class="seg"><button data-st="line">테두리</button><button data-st="fill">채움</button></div>
+    <div class="seg seg3"><button data-st="line">기본</button><button data-st="clear">투명</button><button data-st="fill">채움</button></div>
     <h3>모서리</h3>
     <div class="seg"><button data-r="sq">사각</button><button data-r="rd">둥근</button></div>
     <h3>글자 크기</h3>
@@ -1805,11 +1826,16 @@ $("list").addEventListener("dragstart",e=>e.preventDefault());
 $("list").addEventListener("contextmenu",e=>{if(e.target.closest(".th"))e.preventDefault()});
 $("list").addEventListener("click",e=>{if(Date.now()-(td_end||0)<350)return;if(e.target.closest(".hd"))return;const t=e.target.closest(".th");if(!t)return;S.cur=+t.dataset.k;S.sel=null;renderAll()});
 let td_end=0;
+async function pageReset(k){const p=S.pages[k];if(!p){toast("초기화할 악보가 없어요");return}
+  const ok=await ask({title:`${k+1}페이지를 초기화할까요?`,text:"펜·형광펜·글자·오선·삽입 이미지·파트 표시가 모두 지워지고 원래 악보로 돌아가요. 되돌리기로 다시 살릴 수 있어요.",ok:"초기화",danger:true});if(!ok)return;
+  snap();if(p.orig){if(p.orig.src){p.src=p.orig.src;p.i=p.orig.i||0}else{delete p.src;p.i=0}delete p.orig}
+  p.ink=[];p.texts=[];p.boxes=[];p.objs=[];delete p.tn;delete p.tnSig;delete p.r0;S.sel=null;S.osel=null;S.tsel=null;
+  try{await hydratePages([p])}catch(e){}renderAll();save();toast(`${k+1}페이지를 원래 악보로 되돌렸어요`)}
 function pgMenu(k,el){document.querySelectorAll(".pgm").forEach(x=>x.remove());S.cur=k;S.sel=null;renderAll();
-  const m=document.createElement("div");m.className="pgm";m.innerHTML=`<h4>${k+1}페이지</h4><button data-a="dup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>복제</button><button data-a="del" class="del"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>삭제</button>`;
+  const m=document.createElement("div");m.className="pgm";m.innerHTML=`<h4>${k+1}페이지</h4><button data-a="dup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>복제</button><button data-a="reset"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>초기화</button><button data-a="del" class="del"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>삭제</button>`;
   document.body.appendChild(m);const t=$("list").querySelector(`.th[data-k="${k}"]`)||el,r=t.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;
   let x=r.right+8;if(x+mw>innerWidth-8)x=Math.max(8,r.left+12);let y=Math.min(Math.max(8,r.top+12),innerHeight-mh-8);m.style.left=x+"px";m.style.top=y+"px";
-  m.onclick=e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();m.remove();if(b.dataset.a==="dup")$("pDup").click();else $("pDel").click()};
+  m.onclick=e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();m.remove();if(b.dataset.a==="dup")$("pDup").click();else if(b.dataset.a==="reset")pageReset(k);else $("pDel").click()};
   setTimeout(()=>{const off=e=>{if(!m.contains(e.target)){m.remove();document.removeEventListener("pointerdown",off,true)}};document.addEventListener("pointerdown",off,true)},0)}
 /* drag the right edge of the page list to make the thumbnails bigger */
 const RW={w:0};try{RW.w=+localStorage.getItem("just-railw")||0}catch(e){}
@@ -1986,9 +2012,9 @@ function boxPng(b){
   const tw=x.measureText(b.text).width,bw=tw+2*(.45+.12)*fs,bh=1.2*fs+2*(.18+.12)*fs,bd=.12*fs,rad=(b.r==="sq"?.06:.3)*fs;
   c.width=Math.ceil(bw);c.height=Math.ceil(bh);x.font=font;
   const rr=i=>{x.beginPath();x.roundRect?x.roundRect(i,i,c.width-2*i,c.height-2*i,Math.max(0,rad-i)):x.rect(i,i,c.width-2*i,c.height-2*i)};
-  x.fillStyle=b.color;rr(0);x.fill();
+  if(b.st==="clear"){x.strokeStyle=b.color;x.lineWidth=bd;rr(bd/2);x.stroke()}else{x.fillStyle=b.color;rr(0);x.fill()}
   if(b.st==="line"){x.fillStyle="#fff";rr(bd);x.fill()}
-  x.fillStyle=b.st==="line"?b.color:"#fff";x.textBaseline="middle";x.fillText(b.text,(.45+.12)*fs,c.height/2+fs*.03);
+  x.fillStyle=b.st==="fill"?"#fff":b.color;x.textBaseline="middle";x.fillText(b.text,(.45+.12)*fs,c.height/2+fs*.03);
   return{c,get url(){return c.toDataURL("image/png")},w:c.width/k,h:c.height/k};
 }
 async function buildPdf(pages,onp,attach){
@@ -2587,10 +2613,13 @@ function fsEl(){return document.fullscreenElement||document.webkitFullscreenElem
 let wasFs=false;
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(fsEl()){wasFs=true;return}if(wasFs&&V.on&&!V.keepFs){wasFs=false;vClose()}V.keepFs=false;wasFs=false}));
 V.pref=(()=>{try{const v=localStorage.getItem("just-viewpg");return ["1","2","3","4"].includes(v)?v:"1"}catch(e){return "1"}})();
-const pgLbl=()=>{$("vPgLbl").textContent=V.pref};pgLbl();
+const pgLbl=()=>{$("vPgLbl").textContent=V.pref;try{$("vPgSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.n===String(V.pref)))}catch(e){}};pgLbl();
 V.met=(()=>{try{return localStorage.getItem("just-viewmet")==="1"}catch(e){return false}})();
-const vmLbl=()=>{$("bViewMet").classList.toggle("on",V.met);$("bViewMet").textContent="메트로놈"};vmLbl();
+const vmLbl=()=>{$("bViewMet").classList.toggle("on",V.met);$("bViewMet").textContent=V.met?"켜짐":"꺼짐"};vmLbl();
 $("bView").onclick=()=>vOpen(V.pref,V.met);
+$("bVSet").onclick=e=>{e.stopPropagation();const m=$("vSetMenu"),open=m.hidden;closeMenus(e);m.hidden=!open;if(open)pgLbl()};
+$("vPgSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();V.pref=b.dataset.n;try{localStorage.setItem("just-viewpg",V.pref)}catch(x){}pgLbl();toast(`전체보기를 ${V.pref}페이지씩 열어요`)};
+$("bReset").onclick=e=>{e.stopPropagation();$("vSetMenu").hidden=true;pageReset(S.cur)};
 $("bViewMet").onclick=()=>{V.met=!V.met;try{localStorage.setItem("just-viewmet",V.met?"1":"0")}catch(e){}vmLbl();toast(V.met?"전체보기에 메트로놈을 함께 띄워요":"전체보기에서 메트로놈을 숨겨요")};
 $("bViewPg").onclick=()=>{V.pref=String(+V.pref%4+1);try{localStorage.setItem("just-viewpg",V.pref)}catch(x){}pgLbl();toast(`전체보기를 ${V.pref}페이지씩 열어요`)};
 $("vX").onclick=vClose;
