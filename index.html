@@ -239,7 +239,10 @@ header.top .r1 .tools button{flex:1 1 auto!important;min-height:48px!important;f
 header.top .r1 .tools button.on{background:var(--ac)!important;color:var(--acInk)!important;box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 45%,transparent)}
 .tools button.twh:not(.on){color:#fff;text-shadow:0 0 6px rgba(255,255,255,.35)}
 header.top{position:relative;z-index:60}
-.subbar{position:sticky;top:6px;height:0;z-index:20;display:flex;justify-content:center;overflow:visible}
+.subbar{position:fixed;z-index:55;left:0;top:0;display:block}
+.sbin::before{content:"";position:absolute;top:-7px;left:var(--ax,50%);width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.sbin{position:relative}
+.app.sbOn #penPop{margin-top:72px}
 .subbar[hidden]{display:none}
 .sbin{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:18px;background:color-mix(in srgb,var(--pane) 94%,transparent);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.35);height:58px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .sbt{font-weight:900;font-size:13px;color:var(--ac);padding:0 4px;white-space:nowrap}
@@ -808,12 +811,16 @@ function toolPrep(){for(const k of ["pen","hl","wh","er"]){S[k]=S[k]||{};const o
   if(!Array.isArray(o.ws)||o.ws.length!==3)o.ws=TDEF[k].slice();if(!(o.wi>=0&&o.wi<3)){let bi=1,bd=1e9;o.ws.forEach((w,i)=>{const d=Math.abs(w-(o.w||o.ws[1]));if(d<bd){bd=d;bi=i}});o.wi=bi}o.w=o.ws[o.wi]}}
 function toolSave(){try{localStorage.setItem("just-tools",JSON.stringify({pen:S.pen,hl:S.hl,wh:S.wh,er:S.er}))}catch(e){}}
 const tobj=()=>S.tool==="hl"?S.hl:S.tool==="wh"?S.wh:S.tool==="er"?S.er:S.pen;
-function subbarUI(){const t=S.tool,on=["pen","hl","ln","er","wh"].includes(t);$("subbar").hidden=!on;if(!on)return;toolPrep();const o=tobj();
+function subbarUI(){const t=S.tool;let on=["pen","hl","ln","er","wh"].includes(t);try{if(V.on)on=false}catch(e){}$("subbar").hidden=!on;$("app").classList.toggle("sbOn",on);if(!on)return;toolPrep();const o=tobj();
   $("sbT").textContent=t==="pen"?"펜":t==="hl"?"형광펜":t==="ln"?"직선":t==="er"?"지우개":"화이트";
   const col=t==="er"?"#9AA1AC":t==="wh"?"#FFFFFF":o.c,mx=Math.max(...o.ws);
   $("sbW").innerHTML=o.ws.map((w,i)=>`<button data-wi="${i}"${i===o.wi?' class="on"':""} title="굵기 ${w}"><i style="width:${Math.round(6+22*w/mx)}px;height:${Math.round(6+22*w/mx)}px;background:${col};opacity:${t==="hl"?.6:1}"></i><small>${["가늘게","보통","굵게"][i]}</small></button>`).join("");
   const cs=t==="hl"?HLC:PENC;$("sbC").hidden=t==="er"||t==="wh";
-  $("sbC").innerHTML=cs.map(c=>`<button data-c="${c}"${c===o.c?' class="on"':""} style="background:${c}" aria-label="색 ${c}"></button>`).join("")}
+  $("sbC").innerHTML=cs.map(c=>`<button data-c="${c}"${c===o.c?' class="on"':""} style="background:${c}" aria-label="색 ${c}"></button>`).join("");sbPlace()}
+/* the sub-window hangs right under the chosen tool */
+function sbPlace(){const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on");if(!b)return;const r=b.getBoundingClientRect(),w=sb.offsetWidth;
+  const left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2));sb.style.left=left+"px";sb.style.top=(r.bottom+10)+"px";sb.querySelector(".sbin").style.setProperty("--ax",(r.left+r.width/2-left)+"px")}
+addEventListener("resize",()=>{try{sbPlace()}catch(e){}});
 $("sbW").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-wi]");if(!b)return;const o=tobj(),i=+b.dataset.wi;if(o.wi===i){$("penPop").hidden=!$("penPop").hidden;renderTray();return}o.wi=i;o.w=o.ws[i];toolSave();renderTray()};
 $("sbC").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-c]");if(!b)return;const o=tobj();o.c=b.dataset.c;toolSave();renderTray()};
 $("sbMore").onclick=e=>{e.stopPropagation();$("penPop").hidden=!$("penPop").hidden;renderTray()};
@@ -962,6 +969,24 @@ function drawSeg(ctx,st,i,W,H,k){
 }
 function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p.ink||[])if(!st.wh)drawStroke(ctx,st,W,H,k)}
 /* 화이트 strokes are painted into the page picture itself, so everything added later sits on top */
+/* 화이트 = real erase: shortly after the last white stroke, everything on the page so far (score, pen, highlighter,
+   staves, pictures, text) is merged with the white into one new page picture, like an original. Part boxes stay editable. */
+function whiteFlatten(p){clearTimeout(whiteFlatten.t);whiteFlatten.t=setTimeout(()=>whiteBake(p).catch(e=>console.error(e)),700)}
+async function whiteBake(p){if(ink||!S.pages.includes(p)||!(p.ink||[]).some(st=>st.wh))return;
+  const s0=SRC.get(p.src);let W=1600;if(s0&&s0.kind==="img"&&s0.img)W=Math.min(2400,Math.max(1200,s0.img.naturalWidth||1600));else if(s0&&s0.kind==="pdf")W=Math.round(p.w*3);
+  const cv=document.createElement("canvas"),ctx=cv.getContext("2d");
+  /* paint() also lays the white on the picture; draw the score without white first */
+  const keep=p.ink;p.ink=keep.filter(st=>!st.wh);await paint(p,cv,W,1);p.ink=keep;const k=cv.width/p.w;
+  await objsTo(ctx,p,k);
+  for(const t of p.texts||[]){if(!t.text.trim())continue;const r=txtPng(t,Math.max(2,k));ctx.drawImage(r.c,t.x*cv.width,t.y*cv.height,r.w*k,r.h*k)}
+  for(const st of keep)if(!st.wh)drawStroke(ctx,st,cv.width,cv.height,k);
+  for(const st of keep)if(st.wh)drawStroke(ctx,st,cv.width,cv.height,k);
+  const blob=await new Promise(res=>cv.toBlob(res,"image/jpeg",.93));cv.width=0;cv.height=0;if(!blob)return;
+  const buf=await blob.arrayBuffer(),id=uid(),r={id,kind:"img",mime:"image/jpeg",bytes:buf,name:"page"};
+  await hydrate(r);try{await DB.put("src:"+id,r)}catch(e){}
+  if(ink||!S.pages.includes(p))return;
+  snap();p.src=id;p.i=0;p.ink=[];p.objs=[];p.texts=[];if(S.osel)S.osel=null;delete p.r0;
+  save();if(page()===p)renderAll();else renderThumbs()}
 function whiteTo(ctx,p,W,H){const k=W/p.w;for(const st of p.ink||[])if(st.wh)drawStroke(ctx,st,W,H,k)}
 
 /* every page is its own song unless 'Continue' was pressed on it (p.cont) — then it follows the page before */
@@ -1190,7 +1215,7 @@ pap.addEventListener("pointermove",e=>{
 },true);
 function endInk(e){if(!ink||e.pointerId!==ink.id)return;e.stopPropagation();const p=page();
   if(ink.st&&ink.ln&&Math.hypot(ink.st.pts[1][0]-ink.st.pts[0][0],ink.st.pts[1][1]-ink.st.pts[0][1])<.004){undo.pop();renderInk()}
-  else if(ink.st){p.ink.push(ink.st);renderInk();if(ink.st.wh)renderStage();save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
+  else if(ink.st){p.ink.push(ink.st);renderInk();if(ink.st.wh){renderStage();whiteFlatten(p)}save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
   ink=null;pap.lastInk=Date.now();setTimeout(()=>{if(!ink&&!penDown)holdScroll(false)},300);if(e.pointerType==="pen")setTimeout(()=>penDown=false,250)}
 pap.addEventListener("pointerup",endInk,true);pap.addEventListener("pointercancel",endInk,true);
 pap.addEventListener("click",e=>{if(e.pointerType==="pen"||Date.now()-(pap.lastInk||0)<300)e.stopPropagation()},true);
@@ -2027,7 +2052,7 @@ function vStep(d){
   const n=Math.max(0,Math.min(P.length-1,V.i+d*vStepN()));if(n===V.i){toast(d>0?"마지막 페이지예요":"첫 페이지예요");return}
   V.dir=VZ.s>1?0:d;V.i=n;if(VZ.s>1){VZ.y=0;vzApply()}vRender().then(()=>{if(VZ.s>1)vSharp()});
 }
-function vOpen(m,withMet){
+function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}
   const mb=$("metbar");$("view").classList.toggle("withmet",!!withMet);if(withMet){mb.classList.add("inview");$("view").insertBefore(mb,$("vb"));if(MET.off){MET.off=false;metUI()}}
   if(!S.pages.length){toast("볼 페이지가 없어요");return}
   if(S.pid)saveNow();
@@ -2038,7 +2063,7 @@ function vOpen(m,withMet){
   vzReset();$("vb").focus({preventScroll:true});vRender();
   $("vhelp").style.display="";clearTimeout(vOpen.t);vOpen.t=setTimeout(()=>$("vhelp").style.display="none",4000);
 }
-function vClose(){vzReset();document.body.appendChild($("bflash"));const mb=$("metbar");if(mb.classList.contains("inview")){mb.classList.remove("inview");$("app").appendChild(mb)}V.on=false;V.tok++;$("view").classList.remove("on");try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}S.cur=Math.min(V.i,S.pages.length-1);S.sel=null;renderAll()}
+function vClose(){vzReset();setTimeout(()=>{try{subbarUI()}catch(e){}},50);document.body.appendChild($("bflash"));const mb=$("metbar");if(mb.classList.contains("inview")){mb.classList.remove("inview");$("app").appendChild(mb)}V.on=false;V.tok++;$("view").classList.remove("on");try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}S.cur=Math.min(V.i,S.pages.length-1);S.sel=null;renderAll()}
 function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
 let wasFs=false;
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(fsEl()){wasFs=true;return}if(wasFs&&V.on&&!V.keepFs){wasFs=false;vClose()}V.keepFs=false;wasFs=false}));
