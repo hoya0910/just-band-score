@@ -176,6 +176,20 @@ html.phone header.top .vcorner .vopt #bVSet span{display:none}
 .rstop svg{color:#E5484D}.rstop[hidden]{display:none!important}
 .view.on~.rstop,body:has(.view.on) .rstop,body:has(.lib.on) .rstop,body:has(.modal.on) .rstop{display:none!important}
 @media (max-width:1000px){.rstop{font-size:12.5px;height:40px}}
+.view.withmet .vmclose.vmclose{border-radius:50%!important;padding:0!important;box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:12px!important;line-height:1.15;text-align:center}
+.view.withmet .vmclose svg{width:22px!important;height:22px!important}
+.view.withmet .vmclose.vmsmall span{font-size:0!important}.view.withmet .vmclose.vmsmall span::after{content:"닫기";font-size:11px;font-weight:800}.view.withmet .vmclose.vmsmall svg{width:16px!important;height:16px!important}
+/* while 파트편곡 is open, no tool looks active and the pen options stay hidden */
+#app:not(.noTray) .tools button.on{background:var(--pane)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important}
+#app:not(.noTray) .subbar{display:none!important}
+/* pen sub-window: 초기화 · 되돌리기 on the right while the metronome is open */
+#subbar:not([hidden]){display:flex!important;align-items:center}
+#subbar .sbact{margin-left:auto;display:flex;gap:6px;padding-right:10px;flex:none}
+#app.metOff #subbar .sbact{display:none}
+#subbar .sbact button{height:36px;min-height:0;display:flex;align-items:center;gap:5px;padding:0 11px;border-radius:10px;font-weight:800;font-size:12.5px;background:var(--chip);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+#subbar .sbact button svg{width:17px;height:17px}
+#subbar .sbact .sbrs{background:color-mix(in srgb,#E5484D 14%,var(--chip));border-color:color-mix(in srgb,#E5484D 50%,var(--line))}#subbar .sbact .sbrs svg{color:#E5484D}
+#subbar .sbact button:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -535,7 +549,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-01:20</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-01:35</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -724,7 +738,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 </style>
 <div class="piano" id="piano" hidden><div class="pnbar"><button id="pnDn" aria-label="낮은 옥타브">◀</button><span id="pnLbl">C3 – C6</span><button id="pnUp" aria-label="높은 옥타브">▶</button><label class="pnvol" title="피아노 볼륨"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="pnVol" min="0" max="1" step="0.05" value="0.8"></label><div class="pnins" id="pnIns"><button data-i="ap" title="어쿠스틱 피아노">AP</button><button data-i="ep" title="일렉트릭 피아노">EP</button><button data-i="ag" title="클래식 기타">AG</button><button data-i="eg" title="디스토션 일렉 기타">EG</button><button data-i="bg" title="베이스 기타">BG</button></div><span class="pnst" id="pnSt"></span><label class="pnwl" title="건반 폭 (두 번 누르면 기본)"><span>건반 폭</span><input type="range" id="pnW" min="18" max="90" step="1" value="40"></label><small class="pncr" title="FluidR3 GM soundfont by Frank Wen, CC BY 3.0">음원 FluidR3 GM · CC BY 3.0</small><button id="pnX" class="pnx">닫기</button></div><div class="pnkeys" id="pnKeys"></div></div>
 <main class="stage" id="stage">
-  <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><button id="sbMore" class="sbmore">크기 수정</button></div></div>
+  <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><button id="sbMore" class="sbmore">크기 수정</button></div><div class="sbact"><button id="sbReset" class="sbrs" title="이 페이지 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>초기화</button><button id="sbUndo" title="되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>되돌리기</button></div></div>
   <div class="hint" id="hint"><span id="hintT"></span><button id="hintX">취소</button></div>
   <div class="empty" id="empty">
     <div class="stack"><div></div><div></div><div></div><span>Chorus</span><i style="top:52px"></i><i style="top:62px"></i><i style="top:72px"></i></div>
@@ -1505,6 +1519,8 @@ function renderAll(){try{metSync(S.cur)}catch(e){}if(document.activeElement!==$(
 
 /* ---------- tools ---------- */
 $("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tool;
+  /* picking a tool while 파트편곡 is open closes it and the tool works right away */
+  if(!$("app").classList.contains("noTray")){setTray(false);if(S.tool===t)S.tool="sel";if(t===S.tool)S.tool="";}
   const pop=t==="txt"?$("txtPop"):t==="stf"?null:$("penPop");$("txtPop").hidden=true;$("penPop").hidden=true;
   if(S.tool===t){S.tool="sel"}else{S.tool=t;if(pop&&t==="txt")pop.hidden=false;if(t==="stf")toast("오선을 넣을 곳을 악보에서 탭하세요")}
   if(S.tool!=="txt")S.tsel=null;
@@ -1720,6 +1736,8 @@ document.addEventListener("keydown",e=>{
 });
 
 
+$("sbReset").onclick=e=>{e.stopPropagation();pageReset(S.cur)};$("sbUndo").onclick=e=>{e.stopPropagation();$("bUndo").click()};
+(()=>{const sync=()=>{$("sbUndo").disabled=$("bUndo").disabled};sync();new MutationObserver(sync).observe($("bUndo"),{attributes:true,attributeFilter:["disabled"]})})();
 /* ---------- metronome closed: tools get their own row beside 메트로놈 열기 ---------- */
 (()=>{const b=document.createElement("button");b.type="button";b.id="bResetTop";b.className="rstop";b.hidden=true;
   b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>초기화</span>';
@@ -1729,7 +1747,7 @@ document.addEventListener("keydown",e=>{
   const p1=document.createComment("tools"),p2=document.createComment("undo");tw.before(p1);ug.before(p2);
   const fit=()=>{const vc=document.querySelector("header.top .vcorner");if(!vc)return;const r=vc.getBoundingClientRect(),a=TR.getBoundingClientRect();TR.style.paddingRight=Math.max(12,Math.round(a.right-r.left+10))+"px";let pl=12;for(const id of ["metTog","railShow"]){const e=$(id);if(!e||e.offsetParent===null)continue;const b=e.getBoundingClientRect();if(b.width&&b.bottom>a.top&&b.top<a.bottom)pl=Math.max(pl,Math.round(b.right-a.left+10))}TR.style.paddingLeft=pl+"px";
     /* 초기화 sits right above the undo/redo box */
-    const rb=$("bResetTop"),u=ug.getBoundingClientRect(),hd=document.querySelector("header.top").getBoundingClientRect();if(rb&&u.width){rb.hidden=false;rb.style.left=Math.round(u.left)+"px";rb.style.width=Math.round(u.width)+"px";rb.style.top=Math.round(hd.top+Math.max(8,(hd.height-44)/2))+"px"}};
+    const rb=$("bResetTop"),u=ug.getBoundingClientRect(),hd=document.querySelector("header.top").getBoundingClientRect();if(rb&&u.width){rb.hidden=false;rb.style.left=Math.round(u.left)+"px";rb.style.width=Math.round(u.width)+"px";const tb=$("bTray").getBoundingClientRect();if(tb.height){rb.style.top=Math.round(tb.top)+"px";rb.style.height=Math.round(tb.height)+"px"}else rb.style.top=Math.round(hd.top+Math.max(8,(hd.height-44)/2))+"px"}};
   function trApply(){let vOn=false;try{vOn=V.on}catch(e){}const want=app.classList.contains("metOff")&&!document.documentElement.classList.contains("phone")&&!vOn;
     if(want&&tw.parentElement!==TR){TR.append(tw,ug);TR.hidden=false}else if(!want&&tw.parentElement===TR){p1.after(tw);p2.after(ug);TR.hidden=true}if(!want)try{$("bResetTop").hidden=true}catch(e){}
     if(want)requestAnimationFrame(()=>{fit();try{vcFit()}catch(e){}try{sbPlace()}catch(e){}try{railPos()}catch(e){}})}
@@ -2609,7 +2627,7 @@ function vStep(d){
 function vNavFlash(k){const el=document.querySelector(".vnav."+k);if(!el)return;el.classList.add("hit");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("hit"),260)}
 function vmcFit(){requestAnimationFrame(()=>{const v=$("view"),mb=$("metbar");if(!v.classList.contains("withmet")||!mb.classList.contains("inview"))return;
   const vr=v.getBoundingClientRect(),r1=mb.querySelector(".mr1"),r2=mb.querySelector(".mr2")||r1;if(!r1)return;const a=r1.getBoundingClientRect(),b=r2.getBoundingClientRect();
-  const c=$("vMClose");c.style.top=(a.top-vr.top)+"px";c.style.height=Math.max(56,b.bottom-a.top)+"px"})}
+  const c=$("vMClose"),m=mb.getBoundingClientRect(),d=document.documentElement.classList.contains("phone")?60:Math.round(Math.max(56,Math.min(118,m.height-14)));c.style.setProperty("top",Math.round(document.documentElement.classList.contains("phone")?m.top-vr.top+8:m.top-vr.top+(m.height-d)/2)+"px","important");c.style.height=d+"px";c.style.width=d+"px";c.style.setProperty("width",d+"px","important");c.classList.toggle("vmsmall",d<90)})}
 addEventListener("resize",()=>{try{vmcFit()}catch(e){}});
 function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}
   const mb=$("metbar");$("view").classList.toggle("withmet",!!withMet);if(withMet){mb.classList.add("inview");try{window.__fitVol&&__fitVol()}catch(e){}$("view").insertBefore(mb,$("vb"));setTimeout(vmcFit,30);if(MET.off){MET.off=false;metUI()}}
