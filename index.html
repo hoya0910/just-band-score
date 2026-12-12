@@ -385,6 +385,7 @@ button.sopt:hover{border-color:var(--ac)}
 .audwarn{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:200;background:#E5484D;color:#fff;font-weight:900;font-size:16px;padding:14px 22px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.4);white-space:nowrap}
 .audwarn[hidden]{display:none}
 .cdlg{width:min(860px,96vw)}
+.cload{text-align:center;font-weight:800;color:var(--ac);margin:30px 0}
 .cwrap{position:relative;margin:12px auto 4px;width:max-content;max-width:100%;touch-action:none;user-select:none;overflow:hidden;border-radius:6px;background:#111}
 .cwrap img{display:block;max-width:min(800px,88vw);max-height:62vh;pointer-events:none;-webkit-user-drag:none}
 .cbox{position:absolute;border:3px solid #E5484D;box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none}
@@ -574,6 +575,7 @@ button.sopt:hover{border-color:var(--ac)}
 <div class="modal" id="mCrop"><div class="dlg cdlg">
   <h2>넣을 부분을 고르세요</h2>
   <p>네모 모서리를 끌어 영역을 정하고, 가운데를 끌면 위치가 옮겨져요.</p>
+  <p id="cLoad" class="cload" hidden>사진 여는 중…</p>
   <div class="cwrap" id="cWrap"><img id="cImg" alt=""><div class="cbox" id="cBox"><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div>
   <div class="row"><button id="cX">취소</button><button id="cAll">전체 선택</button><button class="pri" id="cGo">이 부분 넣기</button></div>
 </div></div>
@@ -795,25 +797,38 @@ function placeStaff(e){const p=page();if(!p)return;const r=$("layer").getBoundin
   const sp=6.6,w=.6,o={id:uid(),t:"stf",sp,w,x:0,y:0};
   o.x=Math.max(0,Math.min(1-w,(e.clientX-r.left)/r.width-.04));o.y=Math.max(0,Math.min(1-stfH(o)/p.h,(e.clientY-r.top)/r.height-stfH(o)/p.h/2));
   p.objs.push(o);S.osel=o.id;S.tool="sel";renderBoxes();renderTray();save();toast("오선을 넣었어요 · 끌어서 옮기고, 동그라미로 크기를, 네모로 길이를 바꿔요")}
+/* load a picture reliably on iPad: object URL (no giant data URL), onload + decode(), with a timeout */
+function loadImg(url){return new Promise((res,rej)=>{const i=new Image();let done=false;const ok=()=>{if(!done&&i.naturalWidth){done=true;res(i)}};
+  i.onload=ok;i.onerror=()=>{if(!done){done=true;rej(new Error("decode"))}};i.src=url;
+  if(i.decode)i.decode().then(ok).catch(()=>{});setTimeout(()=>{if(!done){if(i.naturalWidth)ok();else{done=true;rej(new Error("timeout"))}}},15000)})}
 async function insertImage(file){const p=page();if(!p){toast("먼저 페이지를 불러오거나 빈 페이지를 추가해 주세요");return}
-  const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});
-  const im=new Image();im.src=url;await imgReady(im);if(!im.naturalWidth){toast("이미지를 열 수 없어요");return}
-  const cr=await cropAsk(url);if(!cr)return;
-  const oc=document.createElement("canvas"),os=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight));oc.width=Math.round(im.naturalWidth*os);oc.height=Math.round(im.naturalHeight*os);oc.getContext("2d").drawImage(im,0,0,oc.width,oc.height);
-  const orig=oc.toDataURL(/png|gif|webp/i.test(file.type)?"image/png":"image/jpeg",.88);
-  const sx=cr.x*im.naturalWidth,sy=cr.y*im.naturalHeight,sw=Math.max(1,cr.w*im.naturalWidth),sh=Math.max(1,cr.h*im.naturalHeight);
-  const M=1600,sc=Math.min(1,M/Math.max(sw,sh)),cv=document.createElement("canvas");cv.width=Math.round(sw*sc);cv.height=Math.round(sh*sc);
-  cv.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);const png=/png|gif|webp/i.test(file.type);const src=cv.toDataURL(png?"image/png":"image/jpeg",.9);
-  const pr=$("paper").getBoundingClientRect(),sr=$("stage").getBoundingClientRect();const w=.4,h=w*p.w*cv.height/cv.width/p.h;
-  const cy=((Math.max(pr.top,sr.top)+Math.min(pr.bottom,sr.bottom))/2-pr.top)/pr.height;
-  snap();p.objs=p.objs||[];const o={id:uid(),t:"img",src,orig,crop:cr,x:.3,y:Math.max(0,Math.min(1-h,cy-h/2)),w,h};p.objs.push(o);S.osel=o.id;S.tool="sel";renderBoxes();renderTray();save();
-  toast("이미지를 넣었어요 · 끌어서 옮기고, 동그라미로 크기를 바꿔요")}
+  let ou=URL.createObjectURL(file),im;
+  cropOpenLoading();
+  try{im=await loadImg(ou)}catch(e1){try{URL.revokeObjectURL(ou)}catch(x){}
+    /* some sandboxes block blob: images — fall back to a data URL */
+    try{ou=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});im=await loadImg(ou)}catch(e){cropClose();try{if(ou.startsWith("blob:"))URL.revokeObjectURL(ou)}catch(x){}toast(/heic|heif/i.test(file.type+file.name)?"HEIC 사진은 열 수 없어요 · 사진 앱에서 JPG로 공유해 주세요":"이 사진을 열 수 없어요 · 다른 사진으로 해 주세요");return}}
+  const cr=await cropAsk(ou);if(!cr){try{if(ou.startsWith("blob:"))URL.revokeObjectURL(ou)}catch(x){}return}
+  try{
+    const png=/png|gif|webp/i.test(file.type),W0=im.naturalWidth,H0=im.naturalHeight;
+    const oc=document.createElement("canvas"),os=Math.min(1,2000/Math.max(W0,H0));oc.width=Math.round(W0*os);oc.height=Math.round(H0*os);oc.getContext("2d").drawImage(im,0,0,oc.width,oc.height);
+    const orig=oc.toDataURL(png?"image/png":"image/jpeg",.88);
+    const sx=cr.x*W0,sy=cr.y*H0,sw=Math.max(1,cr.w*W0),sh=Math.max(1,cr.h*H0);
+    const sc=Math.min(1,1600/Math.max(sw,sh)),cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(sw*sc));cv.height=Math.max(1,Math.round(sh*sc));
+    cv.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);const src=cv.toDataURL(png?"image/png":"image/jpeg",.9);
+    try{if(ou.startsWith("blob:"))URL.revokeObjectURL(ou)}catch(x){}
+    const pr=$("paper").getBoundingClientRect(),sr=$("stage").getBoundingClientRect();const w=.4,h=w*p.w*cv.height/cv.width/p.h;
+    const cy=((Math.max(pr.top,sr.top)+Math.min(pr.bottom,sr.bottom))/2-pr.top)/pr.height;
+    snap();p.objs=p.objs||[];const o={id:uid(),t:"img",src,orig,crop:cr,x:.3,y:Math.max(0,Math.min(1-h,(isFinite(cy)?cy:.4)-h/2)),w,h};p.objs.push(o);S.osel=o.id;S.tool="sel";renderBoxes();renderTray();save();
+    toast("이미지를 넣었어요 · 끌어서 옮기고, 동그라미로 크기를 바꿔요")
+  }catch(e){console.error(e);toast("이미지를 넣지 못했어요 · 조금 작은 사진으로 다시 해 주세요")}}
 /* crop picker: returns the chosen area as fractions of the image, or null */
 let CR=null;
-function cropAsk(url,start){return new Promise(res=>{CR={...(start||{x:.05,y:.05,w:.9,h:.9}),res};$("cImg").src=url;$("mCrop").classList.add("on");
+function cropOpenLoading(){$("cLoad").hidden=false;$("cWrap").style.visibility="hidden";$("cGo").disabled=true;$("mCrop").classList.add("on");$("cX").onclick=()=>cropClose()}
+function cropClose(){$("mCrop").classList.remove("on");$("cLoad").hidden=true}
+function cropAsk(url,start){return new Promise(res=>{CR={...(start||{x:.05,y:.05,w:.9,h:.9}),res};$("cImg").onload=()=>{$("cLoad").hidden=true;$("cWrap").style.visibility="";$("cGo").disabled=false;cropDraw()};$("cImg").src=url;$("mCrop").classList.add("on");if($("cImg").complete&&$("cImg").naturalWidth)$("cImg").onload();
   const done=v=>{$("mCrop").classList.remove("on");const r=CR&&CR.res;CR=null;r&&r(v)};
   $("cX").onclick=()=>done(null);$("cGo").onclick=()=>done({x:CR.x,y:CR.y,w:CR.w,h:CR.h});$("cAll").onclick=()=>{Object.assign(CR,{x:0,y:0,w:1,h:1});cropDraw()};
-  const im=$("cImg");if(im.complete)cropDraw();else im.onload=cropDraw})}
+  })}
 function cropDraw(){if(!CR)return;const b=$("cBox");b.style.left=CR.x*100+"%";b.style.top=CR.y*100+"%";b.style.width=CR.w*100+"%";b.style.height=CR.h*100+"%"}
 (()=>{let d=null;const box=$("cBox");
   box.addEventListener("pointerdown",e=>{if(!CR)return;e.preventDefault();const r=$("cImg").getBoundingClientRect();try{box.setPointerCapture(e.pointerId)}catch(x){}
@@ -824,7 +839,7 @@ function cropDraw(){if(!CR)return;const b=$("cBox");b.style.left=CR.x*100+"%";b.
       if(d.c.includes("n"))t=Math.max(0,Math.min(bt-m,o.y+dy));if(d.c.includes("s"))bt=Math.min(1,Math.max(t+m,o.y+o.h+dy));x=l;y=t;w=r-l;h=bt-t}
     Object.assign(CR,{x,y,w,h});cropDraw()});
   const up=e=>{if(d&&e.pointerId===d.id)d=null};box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up)})();
-async function recrop(o){const p=page(),base=o.orig||o.src;const im=new Image();im.src=base;await imgReady(im);if(!im.naturalWidth)return;
+async function recrop(o){const p=page(),base=o.orig||o.src;let im;cropOpenLoading();try{im=await loadImg(base)}catch(e){cropClose();toast("원본을 열 수 없어요");return}
   const cr=await cropAsk(base,o.orig?o.crop:null);if(!cr)return;
   const sx=cr.x*im.naturalWidth,sy=cr.y*im.naturalHeight,sw=Math.max(1,cr.w*im.naturalWidth),sh=Math.max(1,cr.h*im.naturalHeight),sc=Math.min(1,1600/Math.max(sw,sh)),cv=document.createElement("canvas");
   cv.width=Math.round(sw*sc);cv.height=Math.round(sh*sc);cv.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);
