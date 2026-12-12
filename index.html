@@ -647,7 +647,8 @@ button.sopt:hover{border-color:var(--ac)}
 .view.drag{transition:none!important}
 .view.snap{transition:transform .22s ease,opacity .22s ease,border-radius .22s}
 .vbar{position:absolute;left:0;right:0;top:0;z-index:2;box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#1B1D21;transition:margin .2s}
-.view.clean .vbar{transform:translateY(-110%)}
+.view.clean .vbar{transform:translateY(-130%);box-shadow:none!important;visibility:hidden}
+.vhelp{display:none!important}
 .vbar{transition:transform .2s}
 .view.isall{background:#111214}
 .view:fullscreen,.view:-webkit-full-screen{width:100%;height:100%}
@@ -1830,7 +1831,7 @@ function vOpen(m,withMet){
   if(!S.pages.length){toast("볼 페이지가 없어요");return}
   if(S.pid)saveNow();
   vReset();$("vExit").classList.remove("show");try{const vc=document.querySelector(".vcorner");if(vc&&vc.offsetHeight)$("view").style.setProperty("--vcH",vc.offsetHeight+"px")}catch(e){}V.on=true;V.m=m||"1";V.i=S.cur-(S.cur%vStepN());
-  const vw=$("view");vw.classList.add("on");vw.classList.remove("clean");clearTimeout(vOpen.h);vOpen.h=setTimeout(()=>{if(V.m!=="all")vw.classList.add("clean")},2500);
+  const vw=$("view");clearTimeout(vOpen.h);if(V.m!=="all")vw.classList.add("clean");else vw.classList.remove("clean");vw.classList.add("on");
   vw.appendChild($("bflash"));VCACHE.clear();
   if(!withMet){try{const f=vw.requestFullscreen||vw.webkitRequestFullscreen;if(f){const r=f.call(vw);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
   vzReset();$("vb").focus({preventScroll:true});vRender();
@@ -1896,10 +1897,10 @@ $("vb").addEventListener("pointerup",swEnd);$("vb").addEventListener("pointercan
   vw.addEventListener("touchend",end);vw.addEventListener("touchcancel",end)})();
 $("vb").addEventListener("click",e=>{
   if(Date.now()-swiped<400)return;
-  if(V.m==="all"){const t=e.target.closest(".vt");if(t){V.i=+t.dataset.k;V.m="1";vRender()}return}
-  if(VZ.s>1){const now=Date.now();if(now-(V.lastTap||0)<320){V.lastTap=0;vzReset(true);return}V.lastTap=now;$("view").classList.toggle("clean");vExitToggle();return}
+  if(V.m==="all"){const t=e.target.closest(".vt");if(t){V.i=+t.dataset.k;V.m="1";$("view").classList.add("clean");vRender()}return}
+  if(VZ.s>1){const now=Date.now();if(now-(V.lastTap||0)<320){V.lastTap=0;vzReset(true);return}V.lastTap=now;vExitToggle();return}
   const r=$("view").getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
-  if(x<.35)vStep(-1);else if(x>.65)vStep(1);else{$("view").classList.toggle("clean");vExitToggle()}
+  if(x<.35)vStep(-1);else if(x>.65)vStep(1);else vExitToggle()
   $("vb").focus({preventScroll:true});
 });
 let vrz;new ResizeObserver(()=>{if(!V.on)return;clearTimeout(vrz);vrz=setTimeout(vRender,150)}).observe($("vb"));
