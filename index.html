@@ -804,7 +804,7 @@ const DB={d:null,async open(){if(this.d)return this.d;this.d=await new Promise((
  put(k,v){return this.tx("readwrite",s=>s.put(v,k))},get(k){return this.tx("readonly",s=>s.get(k))},del(k){return this.tx("readwrite",s=>s.delete(k))},
  all(p){return this.tx("readonly",s=>s.getAll(IDBKeyRange.bound(p,p+"￿")))},keys(p){return this.tx("readonly",s=>s.getAllKeys(IDBKeyRange.bound(p,p+"￿")))}};
 function rec(){return{id:S.pid,folder:S.folder,name:S.name||"이름 없는 프로젝트",created:S.created,updated:Date.now(),pages:S.pages,def:S.def,pen:S.pen,hl:S.hl,metDef:S.metDef,text:S.text,songV:2}}
-function save(){if(!S.pid)return;clearTimeout(save.t);$("saved").textContent="저장 중…";save.t=setTimeout(saveNow,600)}
+function save(){if(!S.pid)return;try{thumbRefresh()}catch(e){}clearTimeout(save.t);$("saved").textContent="저장 중…";save.t=setTimeout(saveNow,600)}
 async function saveNow(){clearTimeout(save.t);if(!S.pid)return;try{const r=rec();r.thumb=S.pages[0]?await thumb(S.pages[0]).catch(()=>""):"";await DB.put("proj:"+S.pid,r);await DB.put("last",S.pid);$("saved").textContent="보관함에 저장됨"}catch(e){$("saved").textContent="이 기기에 저장 안 됨"}}
 const redo=[];
 function snap(){undo.push(JSON.stringify({pages:S.pages,cur:S.cur}));if(undo.length>60)undo.shift();redo.length=0;$("bUndo").disabled=false;$("bRedo").disabled=true}
@@ -879,7 +879,17 @@ async function paint(p,cv,cssW,dprMax){
   else ctx.drawImage(s.img,0,0,cv.width,cv.height);
   return cv;
 }
-async function thumb(p){const k=p.src?p.src+":"+p.i:"blank6:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h);if(THUMB.has(k))return THUMB.get(k);const cv=await paint(p,document.createElement("canvas"),120,2);const u=cv.toDataURL("image/jpeg",.8);THUMB.set(k,u);return u}
+/* sidebar picture = the page exactly as on screen (score + memos + boxes); waits for the score file to load instead of caching a blank page */
+async function thumb(p){
+  if(p.src&&!SRC.get(p.src)){for(let i=0;i<60&&!SRC.get(p.src);i++)await new Promise(r=>setTimeout(r,200))}
+  const ready=!p.src||!!SRC.get(p.src);
+  const sig=JSON.stringify([(p.ink||[]).length,(p.ink||[]).reduce((a,st)=>a+(st.pts?st.pts.length:0),0),p.objs||[],(p.texts||[]).map(t=>[t.text,t.x,t.y,t.size,t.c]),(p.boxes||[]).map(b=>[b.text,b.x,b.y])]);
+  const k=(p.src?p.src+":"+p.i:"blank7:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h))+":"+sig.length+":"+hashStr(sig);
+  if(THUMB.has(k))return THUMB.get(k);
+  const cv=await composite(p,120,2);const u=cv.toDataURL("image/jpeg",.82);if(ready){THUMB.set(k,u);if(THUMB.size>300)THUMB.delete(THUMB.keys().next().value)}return u}
+function hashStr(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h}
+/* keep the current page's sidebar picture in step with edits */
+function thumbRefresh(){clearTimeout(thumbRefresh.t);thumbRefresh.t=setTimeout(()=>{const p=page();if(!p)return;const k=S.cur;thumb(p).then(u=>{const im=document.querySelector(`#list .th[data-k="${k}"] img`);if(im&&S.pages[k]===p)im.src=u}).catch(()=>{})},500)}
 function drawStroke(ctx,st,W,H,k){
   const P=st.pts;if(!P.length)return;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
   if(st.hl){ctx.globalAlpha=.35;ctx.lineWidth=st.w*k;ctx.beginPath();ctx.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)ctx.lineTo(q[0]*W,q[1]*H);if(P.length===1)ctx.lineTo(P[0][0]*W+.1,P[0][1]*H);ctx.stroke();ctx.globalAlpha=1;return}
