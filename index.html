@@ -89,9 +89,11 @@ html:not(.phone) header.top .vcorner .vmain{font-size:20px!important;letter-spac
 .pnbar #pnLbl{min-width:84px;text-align:center;color:var(--ink)}
 .pnvol{display:flex;align-items:center;gap:4px;margin-left:8px}.pnvol input{width:90px;accent-color:var(--ac)}
 .pnins{display:flex;gap:3px;margin-left:6px;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:2px}.pnbar .pnins button{min-height:28px;padding:0 9px;border:0;background:transparent;border-radius:8px;font-size:12px;font-weight:900;color:var(--mute)}.pnbar .pnins button.on{background:var(--ac);color:var(--acInk)}.pnst{font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap}
-.pncr{margin-left:auto;font-size:9.5px;font-weight:600;opacity:.6;white-space:nowrap}html.phone .pncr{display:none}html.phone .pnbar .pnx{margin-left:auto}.pnbar .pnx{margin-left:8px;background:var(--ac);color:var(--acInk);border-color:var(--ac)}
-.pnkeys,.pnkeys *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pnkeys{position:relative;flex:1;display:flex;padding:0 6px 6px;min-height:0}
-.pnkeys .w{flex:1;position:relative;background:linear-gradient(#fff,#f1f1f1);border:1px solid #9a9a9a;border-top:0;border-radius:0 0 7px 7px;margin:0 1px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:10px;font-weight:800;color:#8a8a8a}
+.pnwl{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--mute);white-space:nowrap}.pnwl input{width:120px;accent-color:var(--ac)}.pnwl::before{content:"↔";font-size:15px;font-weight:900;color:var(--mute)}html.phone .pnwl span{display:none}html.phone .pnwl input{width:56px}
+@media (max-width:1000px){.pncr{display:none}.pnwl span{display:none}.pnwl input{width:90px}.pnvol input{width:70px}.pnbar{gap:6px}.pnbar #pnLbl{min-width:64px}.pnbar .pnx{margin-left:auto}}.pnbar button{white-space:nowrap}html.phone .pnbar .pnx{padding:0 8px}html.phone .pnwl{margin-left:4px}
+.pncr{margin-left:10px;font-size:9.5px;font-weight:600;opacity:.6;white-space:nowrap}html.phone .pncr{display:none}html.phone .pnbar .pnx{margin-left:auto}.pnbar .pnx{margin-left:8px;background:var(--ac);color:var(--acInk);border-color:var(--ac)}
+.pnkeys,.pnkeys *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pnkeys{position:relative;flex:1;margin:0 6px 6px;min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.pnkeys::-webkit-scrollbar{display:none}.pnin{position:relative;height:100%}
+.pnkeys .w{position:absolute;top:0;bottom:0;background:linear-gradient(#fff,#f1f1f1);border:1px solid #9a9a9a;border-top:0;border-radius:0 0 7px 7px;margin:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:10px;font-weight:800;color:#8a8a8a}
 .pnkeys .w.on{background:linear-gradient(color-mix(in srgb,var(--ac) 55%,#fff),var(--ac));color:var(--acInk)}
 .pnkeys .b{position:absolute;top:0;height:60%;background:linear-gradient(#333,#111);border-radius:0 0 5px 5px;z-index:2;box-shadow:0 3px 4px rgba(0,0,0,.45)}
 .pnkeys .b.on{background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 60%,#000))}
@@ -461,7 +463,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-23:45</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.12-23:58</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -642,7 +644,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .stack i{position:absolute;left:34px;height:3px;width:52px;background:#D5D8DD;border-radius:2px}
 .drag-over{outline:3px dashed var(--ac);outline-offset:-10px}
 </style>
-<div class="piano" id="piano" hidden><div class="pnbar"><button id="pnDn" aria-label="낮은 옥타브">◀</button><span id="pnLbl">C3 – C6</span><button id="pnUp" aria-label="높은 옥타브">▶</button><label class="pnvol" title="피아노 볼륨"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="pnVol" min="0" max="1" step="0.05" value="0.8"></label><div class="pnins" id="pnIns"><button data-i="ap" title="어쿠스틱 피아노">AP</button><button data-i="ep" title="일렉트릭 피아노">EP</button><button data-i="ag" title="클래식 기타">AG</button><button data-i="eg" title="디스토션 일렉 기타">EG</button><button data-i="bg" title="베이스 기타">BG</button></div><span class="pnst" id="pnSt"></span><small class="pncr" title="FluidR3 GM soundfont by Frank Wen, CC BY 3.0">음원 FluidR3 GM · CC BY 3.0</small><button id="pnX" class="pnx">닫기</button></div><div class="pnkeys" id="pnKeys"></div></div>
+<div class="piano" id="piano" hidden><div class="pnbar"><button id="pnDn" aria-label="낮은 옥타브">◀</button><span id="pnLbl">C3 – C6</span><button id="pnUp" aria-label="높은 옥타브">▶</button><label class="pnvol" title="피아노 볼륨"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="pnVol" min="0" max="1" step="0.05" value="0.8"></label><div class="pnins" id="pnIns"><button data-i="ap" title="어쿠스틱 피아노">AP</button><button data-i="ep" title="일렉트릭 피아노">EP</button><button data-i="ag" title="클래식 기타">AG</button><button data-i="eg" title="디스토션 일렉 기타">EG</button><button data-i="bg" title="베이스 기타">BG</button></div><span class="pnst" id="pnSt"></span><label class="pnwl" title="건반 폭 (두 번 누르면 기본)"><span>건반 폭</span><input type="range" id="pnW" min="18" max="90" step="1" value="40"></label><small class="pncr" title="FluidR3 GM soundfont by Frank Wen, CC BY 3.0">음원 FluidR3 GM · CC BY 3.0</small><button id="pnX" class="pnx">닫기</button></div><div class="pnkeys" id="pnKeys"></div></div>
 <main class="stage" id="stage">
   <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><button id="sbMore" class="sbmore">크기 수정</button></div></div>
   <div class="hint" id="hint"><span id="hintT"></span><button id="hintX">취소</button></div>
@@ -1637,8 +1639,8 @@ document.addEventListener("keydown",e=>{
 
 /* ---------- piano keyboard (work area only) ---------- */
 const PN={ctx:null,lo:48,oct:3,act:new Map(),held:new Map(),sus:false,vol:.8,bus:null,ins:"ap",sf:{},buf:new Map(),load:{}};
-try{const o=JSON.parse(localStorage.getItem("just-piano")||"{}");if(o.lo)PN.lo=o.lo;if(o.vol!=null)PN.vol=o.vol;if(o.ins)PN.ins=o.ins;if(o.on)setTimeout(()=>pnShow(true),0)}catch(e){}
-function pnSave(){try{localStorage.setItem("just-piano",JSON.stringify({lo:PN.lo,vol:PN.vol,ins:PN.ins,on:!$("piano").hidden}))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem("just-piano")||"{}");if(o.lo)PN.lo=o.lo;if(o.vol!=null)PN.vol=o.vol;if(o.ins)PN.ins=o.ins;if(o.kw)PN.kw=o.kw;if(o.on)setTimeout(()=>pnShow(true),0)}catch(e){}
+function pnSave(){try{localStorage.setItem("just-piano",JSON.stringify({lo:PN.lo,vol:PN.vol,ins:PN.ins,kw:PN.kw||0,on:!$("piano").hidden}))}catch(e){}}
 function pnCtx(){if(!PN.ctx){const C=window.AudioContext||window.webkitAudioContext;PN.ctx=new C({latencyHint:"interactive"});const c=PN.ctx,comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;PN.bus=c.createGain();PN.bus.gain.value=PN.vol;PN.bus.connect(comp);comp.connect(c.destination)}if(PN.ctx.state!=="running")PN.ctx.resume().catch(()=>{});return PN.ctx}
 const PNAME=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 /* recorded instruments (FluidR3 GM soundfont, CC BY 3.0) kept on this device after the first load */
@@ -1651,7 +1653,7 @@ async function pnLoad(ins){if(PN.sf[ins])return PN.sf[ins];if(PN.load[ins])retur
 function pnStat(t){try{$("pnSt").textContent=t}catch(e){}}
 async function pnBuf(ins,m){const k=ins+":"+m;if(PN.buf.has(k))return PN.buf.get(k);const map=await pnLoad(ins);let b64=map[sfName(m)];if(!b64)return null;
   const p=(async()=>{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const c=pnCtx();return await new Promise((res,rej)=>c.decodeAudioData(u.buffer,res,rej))})();PN.buf.set(k,p);try{return await p}catch(e){PN.buf.delete(k);return null}}
-function pnWarm(){const ins=PN.ins,hi=PN.lo+PN.oct*12;pnLoad(ins).then(()=>{let m=PN.lo;const step=()=>{if(PN.ins!==ins||m>hi)return;pnBuf(ins,m++).finally(()=>setTimeout(step,0))};step()}).catch(()=>{})}
+function pnWarm(){const ins=PN.ins,[lo,hi]=pnVis();pnLoad(ins).then(()=>{let m=Math.max(PNLO,lo-2);const step=()=>{if(PN.ins!==ins||m>hi)return;pnBuf(ins,m++).finally(()=>setTimeout(step,0))};step()}).catch(()=>{})}
 function pnPlay(m){const ins=PN.ins,I=PINS[ins],k=ins+":"+m,c=pnCtx();pnOff(m,true);const rec={ins,t:c.currentTime,g:null,src:null,pend:true,off:false};PN.act.set(m,rec);pnMark(m,true);
   const go=buf=>{if(PN.act.get(m)!==rec)return;if(!buf){PN.act.delete(m);pnSynth(m);return}const t=c.currentTime+.003,g=c.createGain(),src=c.createBufferSource();src.buffer=buf;g.gain.setValueAtTime(.9*I.g,t);src.connect(g);g.connect(PN.bus);src.start(t);rec.g=g;rec.src=src;rec.t=t;rec.pend=false;src.onended=()=>{if(PN.act.get(m)===rec){PN.act.delete(m);pnMark(m,false)}};if(rec.off)pnOff(m)};
   const p=PN.buf.get(k);if(p&&p.then)p.then(go,()=>go(null));else pnBuf(ins,m).then(go,()=>go(null))}
@@ -1669,17 +1671,25 @@ function pnOff(m,now){const v=PN.act.get(m);if(!v)return;const c=PN.ctx;
   const t=c.currentTime;const r=now?.03:.35;try{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(Math.max(.0001,v.g.gain.value),t);v.g.gain.exponentialRampToValueAtTime(.0001,t+r);v.nodes.forEach(o=>{try{o.stop(t+r+.05)}catch(e){}})}catch(e){}PN.act.delete(m);if(!now)pnMark(m,false)}
 function pnRel(m){pnOff(m)}
 function pnMark(m,on){const k=$("pnKeys").querySelector(`[data-m="${m}"]`);if(k)k.classList.toggle("on",on)}
-function pnBuild(){const K=$("pnKeys");const hi=PN.lo+PN.oct*12;let wh=[];for(let m=PN.lo;m<=hi;m++)if(![1,3,6,8,10].includes(m%12))wh.push(m);
-  K.innerHTML=wh.map(m=>`<div class="w" data-m="${m}">${m%12===0?"C"+(Math.floor(m/12)-1):""}</div>`).join("");
-  const W=100/wh.length;for(let m=PN.lo;m<=hi;m++){if(![1,3,6,8,10].includes(m%12))continue;const left=wh.indexOf(m-1);if(left<0)continue;const d=document.createElement("div");d.className="b";d.dataset.m=m;d.style.left=`calc(6px + (100% - 12px) * ${(left+1)*W/100} - (100% - 12px) * ${W*.3/100})`;d.style.width=`calc((100% - 12px) * ${W*.6/100})`;K.appendChild(d)}
-  $("pnLbl").textContent=`C${Math.floor(PN.lo/12)-1} – C${Math.floor(hi/12)-1}`}
-function pnShow(on){$("piano").hidden=!on;document.body.classList.toggle("pnOn",on);$("app").classList.toggle("pnOn",on);$("bPiano").classList.toggle("on",on);if(on){PN.oct=document.documentElement.classList.contains("phone")?2:3;pnBuild();pnInsUI();pnWarm()}else{[...PN.act.keys()].forEach(m=>pnOff(m))}pnSave()}
+const PNLO=21,PNHI=108,isBlk=m=>[1,3,6,8,10].includes(m%12);
+function pnKW(){const K=$("pnKeys");const fit=Math.max(18,(K.clientWidth-12)/((document.documentElement.classList.contains("phone")?2:3)*7+1));return PN.kw?PN.kw:fit}
+function pnBuild(){const K=$("pnKeys");const W=pnKW();PN.W=W;let wh=[];for(let m=PNLO;m<=PNHI;m++)if(!isBlk(m))wh.push(m);
+  let h=`<div class="pnin" style="width:${wh.length*W}px">`+wh.map((m,i)=>`<div class="w" data-m="${m}" style="left:${i*W}px;width:${W-2}px">${m%12===0?"C"+(Math.floor(m/12)-1):""}</div>`).join("");
+  for(let m=PNLO;m<=PNHI;m++){if(!isBlk(m))continue;const i=wh.indexOf(m-1);if(i<0)continue;h+=`<div class="b" data-m="${m}" style="left:${(i+1)*W-W*.31}px;width:${W*.6}px"></div>`}
+  K.innerHTML=h+"</div>";PN.wh=wh;pnGo(PN.lo,false)}
+function pnGo(lo,smooth){const K=$("pnKeys");PN.lo=Math.max(PNLO,Math.min(PNHI-12,lo));const i=PN.wh.indexOf(PN.lo);if(i<0)return;const x=i*PN.W;try{K.scrollTo({left:x,behavior:smooth?"smooth":"auto"})}catch(e){K.scrollLeft=x}setTimeout(pnLbl,smooth?350:0)}
+function pnVis(){const K=$("pnKeys");if(!PN.wh)return[PN.lo,PN.lo+24];const a=Math.max(0,Math.floor(K.scrollLeft/PN.W)),b=Math.min(PN.wh.length-1,Math.floor((K.scrollLeft+K.clientWidth-1)/PN.W));return[PN.wh[a],PN.wh[b]]}
+function pnLbl(){const[a,b]=pnVis();const nm=m=>SFN[m%12].replace("b","♭")+(Math.floor(m/12)-1);$("pnLbl").textContent=`${nm(a)} – ${nm(b)}`}
+function pnShow(on){$("piano").hidden=!on;document.body.classList.toggle("pnOn",on);$("app").classList.toggle("pnOn",on);$("bPiano").classList.toggle("on",on);if(on){pnBuild();$("pnW").value=Math.round(PN.W);pnInsUI();pnWarm()}else{[...PN.act.keys()].forEach(m=>pnOff(m))}pnSave()}
 $("bPiano").onclick=e=>{e.stopPropagation();pnShow($("piano").hidden);if(!$("piano").hidden)pnCtx()};
 $("pnX").onclick=()=>pnShow(false);
-$("pnUp").onclick=()=>{PN.lo=Math.min(84,PN.lo+12);pnBuild();pnSave();pnWarm()};$("pnDn").onclick=()=>{PN.lo=Math.max(24,PN.lo-12);pnBuild();pnSave();pnWarm()};
+$("pnUp").onclick=()=>{pnGo(PN.lo+12,true);pnSave();setTimeout(pnWarm,400)};$("pnDn").onclick=()=>{pnGo(PN.lo-12,true);pnSave();setTimeout(pnWarm,400)};
+$("pnW").oninput=e=>{const v=+e.target.value;const[a]=pnVis();PN.kw=v;PN.lo=Math.round(a/12)*12;pnBuild();pnSave();clearTimeout(pnW.t);pnW.t=setTimeout(pnWarm,300)};
+$("pnW").ondblclick=()=>{PN.kw=0;pnBuild();$("pnW").value=Math.round(PN.W);pnSave()};
+addEventListener("resize",()=>{if(!$("piano").hidden){pnBuild()}});
 $("pnVol").value=PN.vol;$("pnVol").oninput=e=>{PN.vol=+e.target.value;if(PN.bus)PN.bus.gain.value=PN.vol;pnSave()};
 function pnInsUI(){$("pnIns").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.i===PN.ins))}
-$("pnIns").onclick=e=>{const b=e.target.closest("button");if(!b)return;pnCtx();PN.ins=b.dataset.i;if(PN.ins==="bg"&&PN.lo>36){PN.lo=36;pnBuild()}else if(PN.ins!=="bg"&&PN.lo<48&&PN.lo===36){PN.lo=48;pnBuild()}pnInsUI();pnSave();toast(PINS[PN.ins].n);pnWarm()};
+$("pnIns").onclick=e=>{const b=e.target.closest("button");if(!b)return;pnCtx();PN.ins=b.dataset.i;if(PN.ins==="bg"&&PN.lo>36){pnGo(36,true)}else if(PN.ins!=="bg"&&PN.lo===36){pnGo(48,true)}pnInsUI();pnSave();toast(PINS[PN.ins].n);pnWarm()};
 (()=>{const K=$("pnKeys");const keyAt=(x,y)=>{const el=document.elementFromPoint(x,y);const k=el&&el.closest&&el.closest("#pnKeys [data-m]");return k?+k.dataset.m:null};
   const down=(id,x,y)=>{const m=keyAt(x,y);if(m==null)return;PN.held.set(id,m);pnOn(m)};
   const move=(id,x,y)=>{if(!PN.held.has(id))return;const m=keyAt(x,y),o=PN.held.get(id);if(m==null||m===o)return;PN.held.set(id,m);if(![...PN.held.values()].includes(o))pnRel(o);pnOn(m)};
