@@ -814,7 +814,10 @@ function doUndo(){const s=undo.pop();if(!s)return;redo.push(JSON.stringify({page
 async function loadImg(buf,mime){const blob=new Blob([buf],{type:mime||"image/jpeg"});
   try{return await loadPic(URL.createObjectURL(blob))}catch(e){}
   const du=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)});return await loadPic(du)}
-async function hydrate(r){if(SRC.has(r.id))return;if(r.kind==="pdf"){const doc=await pdfjsLib.getDocument({data:new Uint8Array(r.bytes.slice(0))}).promise;SRC.set(r.id,{...r,doc})}else{const img=await loadImg(r.bytes,r.mime);SRC.set(r.id,{...r,img})}}
+async function hydrate(r){if(SRC.has(r.id))return;if(r.kind==="pdf"){const doc=await pdfjsLib.getDocument({data:new Uint8Array(r.bytes.slice(0))}).promise;SRC.set(r.id,{...r,doc})}else{const img=await loadImg(r.bytes,r.mime);
+    /* keep a small drawn copy right away: iPad Safari can drop a big photo's pixels later, which made sidebar pictures come out white */
+    let th=null;try{const W=480,H=Math.max(1,Math.round(W*img.naturalHeight/img.naturalWidth));th=document.createElement("canvas");th.width=W;th.height=H;th.getContext("2d").drawImage(img,0,0,W,H)}catch(e){th=null}
+    SRC.set(r.id,{...r,img,th})}}
 async function hydratePages(pages){for(const id of new Set(pages.map(p=>p.src).filter(Boolean))){if(SRC.has(id))continue;try{const r=await DB.get("src:"+id);if(r)await hydrate(r)}catch(e){}}}
 async function addFiles(files,plain){
   files=[...files];
@@ -876,12 +879,12 @@ async function paint(p,cv,cssW,dprMax){
   const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
   const s=SRC.get(p.src);if(!s){drawBg(ctx,p,cv.width/p.w);return cv}
   if(s.kind==="pdf"){const pg=await s.doc.getPage(p.i+1);const vp=pg.getViewport({scale:cv.width/p.w});await pg.render({canvasContext:ctx,viewport:vp}).promise}
-  else ctx.drawImage(s.img,0,0,cv.width,cv.height);
+  else ctx.drawImage(s.th&&cv.width<=s.th.width?s.th:s.img,0,0,cv.width,cv.height);
   return cv;
 }
 /* sidebar picture = the page exactly as on screen (score + memos + boxes); waits for the score file to load instead of caching a blank page */
 async function thumb(p){
-  if(p.src&&!SRC.get(p.src)){for(let i=0;i<60&&!SRC.get(p.src);i++)await new Promise(r=>setTimeout(r,200))}
+  if(p.src&&!SRC.get(p.src)){try{await hydratePages([p])}catch(e){}for(let i=0;i<60&&!SRC.get(p.src);i++)await new Promise(r=>setTimeout(r,200))}
   const ready=!p.src||!!SRC.get(p.src);
   const sig=JSON.stringify([(p.ink||[]).length,(p.ink||[]).reduce((a,st)=>a+(st.pts?st.pts.length:0),0),p.objs||[],(p.texts||[]).map(t=>[t.text,t.x,t.y,t.size,t.c]),(p.boxes||[]).map(b=>[b.text,b.x,b.y])]);
   const k=(p.src?p.src+":"+p.i:"blank7:"+(p.bg||"blank")+Math.round(p.w)+"x"+Math.round(p.h))+":"+sig.length+":"+hashStr(sig);
