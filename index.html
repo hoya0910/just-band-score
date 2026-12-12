@@ -688,7 +688,7 @@ const DB={d:null,async open(){if(this.d)return this.d;this.d=await new Promise((
  async tx(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction("kv",mode),st=t.objectStore("kv");let out;const r=fn(st);if(r)r.onsuccess=()=>out=r.result;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
  put(k,v){return this.tx("readwrite",s=>s.put(v,k))},get(k){return this.tx("readonly",s=>s.get(k))},del(k){return this.tx("readwrite",s=>s.delete(k))},
  all(p){return this.tx("readonly",s=>s.getAll(IDBKeyRange.bound(p,p+"￿")))},keys(p){return this.tx("readonly",s=>s.getAllKeys(IDBKeyRange.bound(p,p+"￿")))}};
-function rec(){return{id:S.pid,folder:S.folder,name:S.name||"이름 없는 프로젝트",created:S.created,updated:Date.now(),pages:S.pages,def:S.def,pen:S.pen,hl:S.hl,metDef:S.metDef,text:S.text}}
+function rec(){return{id:S.pid,folder:S.folder,name:S.name||"이름 없는 프로젝트",created:S.created,updated:Date.now(),pages:S.pages,def:S.def,pen:S.pen,hl:S.hl,metDef:S.metDef,text:S.text,songV:2}}
 function save(){if(!S.pid)return;clearTimeout(save.t);$("saved").textContent="저장 중…";save.t=setTimeout(saveNow,600)}
 async function saveNow(){clearTimeout(save.t);if(!S.pid)return;try{const r=rec();r.thumb=S.pages[0]?await thumb(S.pages[0]).catch(()=>""):"";await DB.put("proj:"+S.pid,r);await DB.put("last",S.pid);$("saved").textContent="보관함에 저장됨"}catch(e){$("saved").textContent="이 기기에 저장 안 됨"}}
 const redo=[];
@@ -781,14 +781,17 @@ function drawSeg(ctx,st,i,W,H,k){
 }
 function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p.ink||[])drawStroke(ctx,st,W,H,k)}
 
-function metOnAt(k){const P=S.pages;for(let i=k;i>=0;i--){const p=P[i];if(!p)return false;if(p.metOn===true||p.metOn===false)return p.metOn;if(p.met&&i!==0)return false}return false}
+/* every page is its own song unless 'Continue' was pressed on it (p.cont) — then it follows the page before */
+function metOnAt(k){const P=S.pages;for(let i=k;i>=0;i--){const p=P[i];if(!p)return false;if(p.metOn===true||p.metOn===false)return p.metOn;if(!p.cont)return false}return false}
+/* older projects: pages without their own settings used to follow the page before */
+function songMigrate(P,v){if(v===2||!P)return;P.forEach((p,k)=>{if(k>0&&!p.met)p.cont=true})}
 function renderThumbs(){
   /* pages are grouped by song: a group starts at page 1 or at a page with its own tempo (새 곡); following pages continue it */
   const P=S.pages,groups=[];
   /* pages with the metronome on are boxed by song; pages without it are listed on their own */
   P.forEach((p,k)=>{const last=groups[groups.length-1];
     if(!metOnAt(k)){groups.push({solo:true,pages:[k]});return}
-    if(last&&!last.solo&&!p.met&&last.pages[last.pages.length-1]===k-1)last.pages.push(k);else groups.push({start:k,pages:[k]})});
+    if(last&&!last.solo&&p.cont&&last.pages[last.pages.length-1]===k-1)last.pages.push(k);else groups.push({start:k,pages:[k]})});
   const thHtml=k=>{const p=P[k];return `<div class="th${k===S.cur?" on":""}" data-k="${k}"><img alt="" draggable="false" style="aspect-ratio:${p.w}/${p.h}"><span class="n">${k+1}</span>${metOnAt(k)?`<span class="mon">ON</span>`:""}${p.boxes.length?`<span class="c">${p.boxes.length}</span>`:""}</div>`};
   let gn=0;$("list").innerHTML=groups.map(g=>{if(g.solo)return thHtml(g.pages[0]);const gi=gn++;const e=metEff(g.start).cfg;const cur=g.pages.includes(S.cur);
     return `<div class="song${gi%2?" alt":""}${cur?" cur":""}"><div class="sh"><span>♩${e.bpm} · ${e.num}/${e.den}${e.drum&&DRUMS[e.drum]?" · 🥁"+DRUMS[e.drum].n:""}</span><i>${g.pages.length}장</i></div>${g.pages.map(thHtml).join("")}</div>`}).join("");
@@ -1207,7 +1210,7 @@ async function openProject(id){
   toast("여는 중…");await hydratePages(r.pages);
   Object.assign(S,{pid:r.id,folder:r.folder,name:r.name,created:r.created,pages:r.pages,cur:0,sel:null,armed:null});
   S.def=r.def&&r.def.v===2?r.def:DEF();S.metDef=r.metDef||MDEF();if(r.pen)S.pen=r.pen;if(r.hl)S.hl=r.hl;
-  S.pages.forEach(p=>p.ink=p.ink||[]);undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
+  songMigrate(S.pages,r.songV);S.pages.forEach(p=>p.ink=p.ink||[]);undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
   try{await DB.put("last",id)}catch(e){}
   $("lib").classList.remove("on");renderAll();$("saved").textContent="보관함에 저장됨";
 }
@@ -1353,7 +1356,7 @@ function b64(buf){const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+
 function unb64(t){const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
 async function workBlob(r){
   const src={};for(const id of new Set(r.pages.map(p=>p.src).filter(Boolean))){let x=SRC.get(id);if(!x){try{x=await DB.get("src:"+id)}catch(e){}}if(x)src[id]={kind:x.kind,mime:x.mime,name:x.name,data:b64(x.bytes)}}
-  const out={app:"JUST BAND SCORE",type:"work",v:1,saved:Date.now(),project:{name:r.name,created:r.created,pages:r.pages,def:r.def,pen:r.pen,hl:r.hl,metDef:r.metDef},sources:src};
+  const out={app:"JUST BAND SCORE",type:"work",v:1,saved:Date.now(),project:{name:r.name,created:r.created,pages:r.pages,def:r.def,pen:r.pen,hl:r.hl,metDef:r.metDef,songV:2},sources:src};
   return new Blob([JSON.stringify(out)],{type:"application/json"});
 }
 $("bSave").onclick=()=>{if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}closeMenus();saReset();$("mSaveAs").classList.add("on")};
@@ -1406,7 +1409,7 @@ async function importWork(file){
   const P=o.project;const pages=(P.pages||[]).map(p=>({...p,id:uid(),src:p.src?map[p.src]||null:null,boxes:(p.boxes||[]).map(b=>({...b,id:uid()})),texts:(p.texts||[]).map(t=>({...t,id:uid()})),ink:p.ink||[]}));
   if(S.pid)await saveNow();
   Object.assign(S,{pid:uid(),name:P.name||"불러온 작업",created:P.created||Date.now(),pages,cur:0,sel:null,armed:null});
-  S.def=P.def&&P.def.v===2?P.def:DEF();S.metDef=P.metDef||MDEF();if(P.pen)S.pen=P.pen;if(P.hl)S.hl=P.hl;
+  S.def=P.def&&P.def.v===2?P.def:DEF();S.metDef=P.metDef||MDEF();if(P.pen)S.pen=P.pen;if(P.hl)S.hl=P.hl;songMigrate(S.pages,P.songV);
   undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;await saveNow();$("lib").classList.remove("on");renderAll();toast(`'${S.name}' 작업을 불러왔어요`);return true;
 }
 $("lOpen").onclick=()=>$("wfile").click();
@@ -1482,8 +1485,10 @@ const MET={vol:.8,sound:"click",mute:false,on:false,ctx:null,next:0,beat:0,step:
 try{const o=JSON.parse(localStorage.getItem("just-met2")||"{}");["vol","sound","flash","off"].forEach(k=>{if(k in o)MET[k]=o[k]});if(!["click","wood","beep","hat","cow"].includes(MET.sound))MET.sound="click"}catch(e){}
 function metDevSave(){try{localStorage.setItem("just-met2",JSON.stringify({vol:MET.vol,sound:MET.sound,flash:MET.flash,off:MET.off}))}catch(e){}}
 function accFor(num,den){return Array.from({length:num},()=>1)}
-function metEff(k){for(let i=Math.min(k,S.pages.length-1);i>=0;i--){if(S.pages[i]&&S.pages[i].met)return{src:i,cfg:S.pages[i].met}}if(!S.metDef)S.metDef=MDEF();return{src:-1,cfg:S.metDef}}
-function songRange(src){const P=S.pages;let a=src<0?0:src,b=a;while(b+1<P.length&&!P[b+1].met)b++;if(src<0){b=a;while(b+1<P.length&&!P[b+1].met)b++}return[a,b]}
+function metEff(k){if(!S.metDef)S.metDef=MDEF();for(let i=Math.min(k,S.pages.length-1);i>=0;i--){const p=S.pages[i];if(!p)break;if(p.met)return{src:i,cfg:p.met};
+    if(!p.cont||i===0){p.met=JSON.parse(JSON.stringify(S.metDef));return{src:i,cfg:p.met}}}
+  return{src:-1,cfg:S.metDef}}
+function songRange(src){const P=S.pages;let a=src<0?0:src,b=a;while(b+1<P.length&&P[b+1].cont)b++;return[a,b]}
 function metSync(k){
   if(!S.pages.length){MET.cfg=S.metDef||MDEF();MET.src=-1;metUI();return}
   const e=metEff(k);const changed=e.src!==MET.src;MET.cfg=e.cfg;MET.src=e.src;MET.page=k;
@@ -1492,7 +1497,10 @@ function metSync(k){
   metUI();
 }
 /* setting up the metronome on a page switches that page's metronome on */
-function pgMetOn(){let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k];if(p&&!metOnAt(k)){p.metOn=true;return true}return false}
+function pgMetOn(){let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k];if(p&&!metOnAt(k)){
+    /* a page whose song before it is switched off starts its own song instead of changing that one */
+    if(p.cont){delete p.cont;p.met=JSON.parse(JSON.stringify(MET.cfg));MET.cfg=p.met;MET.src=k}
+    p.metOn=true;return true}return false}
 function metEdit(fn){pgMetOn();fn(MET.cfg);if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc=accFor(MET.cfg.num,MET.cfg.den);if(MET.beat>=MET.cfg.num)MET.beat=0;if(MET.step>=stepsOf(MET.cfg))MET.step=0;metReanchor();save();metUI();renderThumbs()}
 const MARKS=[[40,"Grave"],[60,"Largo"],[66,"Larghetto"],[76,"Adagio"],[108,"Andante"],[120,"Moderato"],[156,"Allegro"],[176,"Vivace"],[200,"Presto"],[999,"Prestissimo"]];
 const mark=b=>MARKS.find(m=>b<m[0])[1];
@@ -1505,8 +1513,8 @@ function metUI(){
   $("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mOpen").hidden=!MET.off;$("mPower").textContent=MET.off?"메트로놈 보이기":"메트로놈 가리기";
   $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박">${i+1}</i>`).join("");
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
-    const own=MET.src===MET.page&&MET.src>=0,first=MET.page===0&&MET.src<0,pg=S.pages[MET.page];
-    $("mNewSong").classList.toggle("on",own||first);$("mCont").classList.toggle("on",!own&&!first);
+    const pg=S.pages[MET.page],cont=!!(pg&&pg.cont&&MET.page>0);
+    $("mNewSong").classList.toggle("on",!cont);$("mCont").classList.toggle("on",cont);
 }
   else $("mSrc").textContent="기본 템포";
   $("mGo").textContent=MET.on?"■ 정지":"▶ 시작";$("mGo").classList.toggle("on",MET.on);
@@ -1729,8 +1737,8 @@ $("drumGrid").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;co
 $("mPgOn").onclick=()=>{const k=V.on?V.i:S.cur,p=S.pages[k];if(!p){toast("페이지가 없어요");return}snap();p.metOn=!metOnAt(k);save();renderThumbs();metUI();toast(`${k+1}쪽 메트로놈 ${p.metOn?"ON":"OFF"}`)};
 $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)return;const i=+d.dataset.i;metEdit(c=>{c.acc=c.acc.slice();c.acc[i]=c.acc[i]===1?2:c.acc[i]===2?0:1})});
 $("mTap").onpointerdown=e=>{e.preventDefault();const el=$("mTap");tapDragStart(e);el.classList.add("tap");setTimeout(()=>el.classList.remove("tap"),90);const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
-$("mNewSong").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(!metOnAt(k)){p.metOn=true;save();renderThumbs();metUI()}if(MET.src===k||(k===0&&MET.src<0))return;snap();p.met=JSON.parse(JSON.stringify(MET.cfg));toast(`${k+1}쪽부터 새 곡이에요 · 템포를 바꾸면 이 곡에만 적용돼요`);save();renderThumbs();metSync(k)};
-$("mCont").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(k===0){toast("첫 페이지는 이어받을 앞 곡이 없어요");return}if(MET.src!==k)return;snap();delete p.met;toast(`${k+1}쪽은 앞 곡과 같은 설정으로 이어가요`);save();renderThumbs();metSync(k)};
+$("mNewSong").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(!metOnAt(k)){p.metOn=true;save();renderThumbs();metUI()}if(!p.cont)return;snap();delete p.cont;p.met=JSON.parse(JSON.stringify(MET.cfg));if(p.metOn===undefined)p.metOn=true;toast(`${k+1}쪽부터 새 곡이에요 · 템포를 바꾸면 이 곡에만 적용돼요`);save();renderThumbs();metSync(k)};
+$("mCont").onclick=()=>{const k=MET.page,p=S.pages[k];if(!p)return;if(k===0){toast("첫 페이지는 이어받을 앞 곡이 없어요");return}if(p.cont)return;if(!metOnAt(k-1)){toast(`${k}쪽 메트로놈이 꺼져 있어요 · 앞 페이지를 먼저 켜 주세요`);return}snap();delete p.met;delete p.metOn;p.cont=true;toast(`${k+1}쪽은 앞 곡과 같은 설정으로 이어가요`);save();renderThumbs();metSync(k)};
 
 
 metUI();
