@@ -1481,9 +1481,9 @@ const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4]
  "rock":{"n": "락 1", "g": "락", "v": 1, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "h": "xxxxxxxx"},
  "rock2":{"n": "락 2", "g": "락", "v": 2, "m": [4, 4], "r": 2, "k": "X...xx..", "s": "..X...X.", "h": "xxxxxxxx"},
  "rock3":{"n": "락 3", "g": "락", "v": 3, "m": [4, 4], "r": 2, "k": "X..xX.x.", "s": "..X...X.", "y": "xxxxxxxx", "c": "X......."},
- "rock4":{"n": "4비트 락 1", "g": "4비트 락", "v": 1, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "o": "x.x.x.x."},
- "rock42":{"n": "4비트 락 2", "g": "4비트 락", "v": 2, "m": [4, 4], "r": 2, "k": "X..xX...", "s": "..X...X.", "o": "x.x.x.x."},
- "rock43":{"n": "4비트 락 3", "g": "4비트 락", "v": 3, "m": [4, 4], "r": 2, "k": "X...X.x.", "s": "..X...X.", "o": "X.x.X.x.", "c": "X......."},
+ "rock4":{"d": "기본 · 킥 1박과 3박 반", "n": "4비트 락 1", "g": "4비트 락", "v": 1, "m": [4, 4], "r": 2, "k": "X....x..", "s": "..X...X.", "o": "x.x.x.x."},
+ "rock42":{"d": "힘찬 버전 · 킥이 많고 4마디마다 크래시", "n": "4비트 락 2", "g": "4비트 락", "v": 2, "m": [4, 4], "r": 2, "k": "X...XX.x", "s": "..X...X.", "o": "X.x.X.x.", "c": "X......."},
+ "rock43":{"d": "하프타임 · 스네어가 3박에 한 번", "n": "4비트 락 3", "g": "4비트 락", "v": 3, "m": [4, 4], "r": 2, "k": "X......x", "s": "....X...", "o": "x.x.x.x."},
  "funk":{"n": "펑키 1", "g": "펑키", "v": 1, "m": [4, 4], "r": 4, "k": "X.x....x..x..x..", "s": "....X..g.g..X..g", "h": "xxxxxxxxxxxxxxxx"},
  "funk2":{"n": "펑키 2", "g": "펑키", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x...X..x..", "s": "....X.g..g.gX...", "h": "xxxxxx.xxxxxxx.x", "o": "......x.......x."},
  "funk3":{"n": "펑키 3", "g": "펑키", "v": 3, "m": [4, 4], "r": 4, "k": "X.....xX..x.....", "s": "..g.X..g.g.gX.g.", "h": "x.x.x.x.x.x.x.x."},
@@ -1645,7 +1645,7 @@ $("mSubSel").addEventListener("change",e=>metEdit(c=>c.sub=+e.target.value));
 function drumSet(k){const d=DRUMS[k];metEdit(c=>{c.drum=k||"";if(k)c.dpick=k;if(d&&(c.num!==d.m[0]||c.den!==d.m[1])){c.num=d.m[0];c.den=d.m[1];c.acc=accFor(c.num,c.den)}});MET.bar=0}
 $("mDrum").onclick=e=>{e.stopPropagation();const w=$("drumMenu").hidden;closeMenus();$("drumMenu").hidden=!w};
 $("drumGrid").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;const k=btn.dataset.d,d=DRUMS[k];
-  drumSet(k);metUI();if(!d){closeMenus();toast("드럼 꺼짐 · 클릭 소리");return}
+  drumSet(k);metUI();if(!d){closeMenus();toast("드럼 꺼짐 · 클릭 소리");return}toast(`${d.n}${d.d?" · "+d.d:""}`);
   /* listen right away: if not playing, a 2-bar preview; if already playing, it just switches */
   /* picking a groove plays it right away and keeps playing until ■ 정지 */
   if(!MET.on){metSync(V.on?V.i:S.cur);metStart()}metUI()};
