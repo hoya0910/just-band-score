@@ -379,6 +379,13 @@ button.sopt:hover{border-color:var(--ac)}
 .paper canvas.pg{display:block;width:100%;height:100%}
 .audwarn{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:200;background:#E5484D;color:#fff;font-weight:900;font-size:16px;padding:14px 22px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.4);white-space:nowrap}
 .audwarn[hidden]{display:none}
+.cdlg{width:min(860px,96vw)}
+.cwrap{position:relative;margin:12px auto 4px;width:max-content;max-width:100%;touch-action:none;user-select:none;overflow:hidden;border-radius:6px;background:#111}
+.cwrap img{display:block;max-width:min(800px,88vw);max-height:62vh;pointer-events:none;-webkit-user-drag:none}
+.cbox{position:absolute;border:2px solid var(--ac);box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none}
+.cbox i{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--ac);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);touch-action:none}
+.cbox i[data-c=nw]{left:-16px;top:-16px;cursor:nwse-resize}.cbox i[data-c=ne]{right:-16px;top:-16px;cursor:nesw-resize}
+.cbox i[data-c=sw]{left:-16px;bottom:-16px;cursor:nesw-resize}.cbox i[data-c=se]{right:-16px;bottom:-16px;cursor:nwse-resize}
 .layer{position:absolute;inset:0}
 .ob{position:absolute;touch-action:none;cursor:move}
 .ob canvas,.ob img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
@@ -556,6 +563,12 @@ button.sopt:hover{border-color:var(--ac)}
     <div class="row"><button id="saJpg1">지금 페이지만</button><button id="saJpgAll">모든 페이지 (ZIP)</button></div></div>
   <div id="saReady" hidden><p id="saReadyT" style="margin:14px 0 0;color:var(--ink);font-weight:700"></p><button class="pri" id="saGo" style="width:100%;min-height:54px;font-size:18px;margin-top:10px">파일에 저장하기</button></div>
   <div class="row"><button id="saX">취소</button></div>
+</div></div>
+<div class="modal" id="mCrop"><div class="dlg cdlg">
+  <h2>넣을 부분을 고르세요</h2>
+  <p>네모 모서리를 끌어 영역을 정하고, 가운데를 끌면 위치가 옮겨져요.</p>
+  <div class="cwrap" id="cWrap"><img id="cImg" alt=""><div class="cbox" id="cBox"><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div>
+  <div class="row"><button id="cX">취소</button><button id="cAll">전체 선택</button><button class="pri" id="cGo">이 부분 넣기</button></div>
 </div></div>
 <div class="modal" id="mAsk"><div class="dlg">
   <h2 id="askT"></h2><p id="askP"></p>
@@ -777,12 +790,30 @@ function placeStaff(e){const p=page();if(!p)return;const r=$("layer").getBoundin
 async function insertImage(file){const p=page();if(!p){toast("먼저 페이지를 불러오거나 빈 페이지를 추가해 주세요");return}
   const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});
   const im=new Image();im.src=url;await imgReady(im);if(!im.naturalWidth){toast("이미지를 열 수 없어요");return}
-  const M=1600,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement("canvas");cv.width=Math.round(im.naturalWidth*sc);cv.height=Math.round(im.naturalHeight*sc);
-  cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);const png=/png|gif|webp/i.test(file.type);const src=cv.toDataURL(png?"image/png":"image/jpeg",.9);
+  const cr=await cropAsk(url);if(!cr)return;
+  const sx=cr.x*im.naturalWidth,sy=cr.y*im.naturalHeight,sw=Math.max(1,cr.w*im.naturalWidth),sh=Math.max(1,cr.h*im.naturalHeight);
+  const M=1600,sc=Math.min(1,M/Math.max(sw,sh)),cv=document.createElement("canvas");cv.width=Math.round(sw*sc);cv.height=Math.round(sh*sc);
+  cv.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);const png=/png|gif|webp/i.test(file.type);const src=cv.toDataURL(png?"image/png":"image/jpeg",.9);
   const pr=$("paper").getBoundingClientRect(),sr=$("stage").getBoundingClientRect();const w=.4,h=w*p.w*cv.height/cv.width/p.h;
   const cy=((Math.max(pr.top,sr.top)+Math.min(pr.bottom,sr.bottom))/2-pr.top)/pr.height;
   snap();p.objs=p.objs||[];const o={id:uid(),t:"img",src,x:.3,y:Math.max(0,Math.min(1-h,cy-h/2)),w,h};p.objs.push(o);S.osel=o.id;S.tool="sel";renderBoxes();renderTray();save();
   toast("이미지를 넣었어요 · 끌어서 옮기고, 동그라미로 크기를 바꿔요")}
+/* crop picker: returns the chosen area as fractions of the image, or null */
+let CR=null;
+function cropAsk(url){return new Promise(res=>{CR={x:.05,y:.05,w:.9,h:.9,res};$("cImg").src=url;$("mCrop").classList.add("on");
+  const done=v=>{$("mCrop").classList.remove("on");const r=CR&&CR.res;CR=null;r&&r(v)};
+  $("cX").onclick=()=>done(null);$("cGo").onclick=()=>done({x:CR.x,y:CR.y,w:CR.w,h:CR.h});$("cAll").onclick=()=>{Object.assign(CR,{x:0,y:0,w:1,h:1});cropDraw()};
+  const im=$("cImg");if(im.complete)cropDraw();else im.onload=cropDraw})}
+function cropDraw(){if(!CR)return;const b=$("cBox");b.style.left=CR.x*100+"%";b.style.top=CR.y*100+"%";b.style.width=CR.w*100+"%";b.style.height=CR.h*100+"%"}
+(()=>{let d=null;const box=$("cBox");
+  box.addEventListener("pointerdown",e=>{if(!CR)return;e.preventDefault();const r=$("cImg").getBoundingClientRect();try{box.setPointerCapture(e.pointerId)}catch(x){}
+    d={c:e.target.dataset.c||"m",sx:e.clientX,sy:e.clientY,W:r.width,H:r.height,o:{x:CR.x,y:CR.y,w:CR.w,h:CR.h},id:e.pointerId}});
+  box.addEventListener("pointermove",e=>{if(!d||e.pointerId!==d.id)return;e.preventDefault();const dx=(e.clientX-d.sx)/d.W,dy=(e.clientY-d.sy)/d.H,o=d.o,m=.04;let{x,y,w,h}=o;
+    if(d.c==="m"){x=Math.max(0,Math.min(1-w,o.x+dx));y=Math.max(0,Math.min(1-h,o.y+dy))}
+    else{let l=o.x,t=o.y,r=o.x+o.w,bt=o.y+o.h;if(d.c.includes("w"))l=Math.max(0,Math.min(r-m,o.x+dx));if(d.c.includes("e"))r=Math.min(1,Math.max(l+m,o.x+o.w+dx));
+      if(d.c.includes("n"))t=Math.max(0,Math.min(bt-m,o.y+dy));if(d.c.includes("s"))bt=Math.min(1,Math.max(t+m,o.y+o.h+dy));x=l;y=t;w=r-l;h=bt-t}
+    Object.assign(CR,{x,y,w,h});cropDraw()});
+  const up=e=>{if(d&&e.pointerId===d.id)d=null};box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up)})();
 $("bInsImg").onclick=()=>{if(!page()){toast("먼저 페이지를 불러오거나 빈 페이지를 추가해 주세요");return}$("insFile").value="";$("insFile").click()};
 $("insFile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)insertImage(f).catch(()=>toast("이미지를 넣지 못했어요"))};
 let odrag=null;
