@@ -88,8 +88,8 @@ html:not(.phone) header.top .vcorner .vmain{font-size:20px!important;letter-spac
 .pnbar button{min-height:30px;padding:0 12px;border-radius:9px;font-weight:800;background:var(--chip);border:1px solid var(--line);color:var(--ink)}
 .pnbar #pnLbl{min-width:84px;text-align:center;color:var(--ink)}
 .pnvol{display:flex;align-items:center;gap:4px;margin-left:8px}.pnvol input{width:90px;accent-color:var(--ac)}
-.pnsus{display:flex;align-items:center;gap:4px;margin-left:6px}.pnsus input{accent-color:var(--ac);width:16px;height:16px}
-.pnbar .pnx{margin-left:auto;background:var(--ac);color:var(--acInk);border-color:var(--ac)}
+.pnins{display:flex;gap:3px;margin-left:6px;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:2px}.pnbar .pnins button{min-height:28px;padding:0 9px;border:0;background:transparent;border-radius:8px;font-size:12px;font-weight:900;color:var(--mute)}.pnbar .pnins button.on{background:var(--ac);color:var(--acInk)}.pnst{font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap}
+.pncr{margin-left:auto;font-size:9.5px;font-weight:600;opacity:.6;white-space:nowrap}html.phone .pncr{display:none}html.phone .pnbar .pnx{margin-left:auto}.pnbar .pnx{margin-left:8px;background:var(--ac);color:var(--acInk);border-color:var(--ac)}
 .pnkeys{position:relative;flex:1;display:flex;padding:0 6px 6px;min-height:0}
 .pnkeys .w{flex:1;position:relative;background:linear-gradient(#fff,#f1f1f1);border:1px solid #9a9a9a;border-top:0;border-radius:0 0 7px 7px;margin:0 1px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:10px;font-weight:800;color:#8a8a8a}
 .pnkeys .w.on{background:linear-gradient(color-mix(in srgb,var(--ac) 55%,#fff),var(--ac));color:var(--acInk)}
@@ -97,7 +97,7 @@ html:not(.phone) header.top .vcorner .vmain{font-size:20px!important;letter-spac
 .pnkeys .b.on{background:linear-gradient(var(--ac),color-mix(in srgb,var(--ac) 60%,#000))}
 .app.pnOn .stage{padding-bottom:214px!important}
 .view .piano{display:none!important}
-html.phone .piano{height:150px}html.phone .pnvol,html.phone .pnsus{display:none}html.phone .app.pnOn .stage{padding-bottom:170px!important}
+html.phone .piano{height:150px}html.phone .pnvol,html.phone .pnst{display:none}html.phone .pnbar{gap:5px;padding:5px 6px}html.phone .pnbar button{padding:0 8px}html.phone .pnbar #pnLbl{min-width:58px;font-size:11px}html.phone .pnbar .pnins button{padding:0 6px;font-size:11px}html.phone .app.pnOn .stage{padding-bottom:170px!important}
 .toast{pointer-events:none!important}body.pnOn .toast{bottom:214px!important}html.phone body.pnOn .toast{bottom:170px!important}
 .ladd span{white-space:nowrap}.ladd{font-size:12px;gap:4px}
 html.phone header.top .r1>.sq{width:40px!important;height:40px!important;min-height:40px!important}html.phone header.top .r1>.sq svg{width:18px!important;height:18px!important}html.phone header.top .r1>.toolw.toolw{flex:1 1 calc(100% - 150px)!important;min-width:0!important;width:auto!important;max-width:none!important}html.phone header.top .r1>.toolw .tools{width:100%!important}
@@ -461,7 +461,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-23:20</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-23:35</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -642,7 +642,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .stack i{position:absolute;left:34px;height:3px;width:52px;background:#D5D8DD;border-radius:2px}
 .drag-over{outline:3px dashed var(--ac);outline-offset:-10px}
 </style>
-<div class="piano" id="piano" hidden><div class="pnbar"><button id="pnDn" aria-label="낮은 옥타브">◀</button><span id="pnLbl">C3 – C6</span><button id="pnUp" aria-label="높은 옥타브">▶</button><label class="pnvol" title="피아노 볼륨"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="pnVol" min="0" max="1" step="0.05" value="0.8"></label><label class="pnsus"><input type="checkbox" id="pnSus"> 서스테인</label><button id="pnX" class="pnx">닫기</button></div><div class="pnkeys" id="pnKeys"></div></div>
+<div class="piano" id="piano" hidden><div class="pnbar"><button id="pnDn" aria-label="낮은 옥타브">◀</button><span id="pnLbl">C3 – C6</span><button id="pnUp" aria-label="높은 옥타브">▶</button><label class="pnvol" title="피아노 볼륨"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="pnVol" min="0" max="1" step="0.05" value="0.8"></label><div class="pnins" id="pnIns"><button data-i="ap" title="어쿠스틱 피아노">AP</button><button data-i="ep" title="일렉트릭 피아노">EP</button><button data-i="ag" title="어쿠스틱 기타">AG</button><button data-i="eg" title="일렉 기타">EG</button><button data-i="bg" title="베이스 기타">BG</button></div><span class="pnst" id="pnSt"></span><small class="pncr" title="FluidR3 GM soundfont by Frank Wen, CC BY 3.0">음원 FluidR3 GM · CC BY 3.0</small><button id="pnX" class="pnx">닫기</button></div><div class="pnkeys" id="pnKeys"></div></div>
 <main class="stage" id="stage">
   <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><button id="sbMore" class="sbmore">크기 수정</button></div></div>
   <div class="hint" id="hint"><span id="hintT"></span><button id="hintX">취소</button></div>
@@ -1636,31 +1636,50 @@ document.addEventListener("keydown",e=>{
 
 
 /* ---------- piano keyboard (work area only) ---------- */
-const PN={ctx:null,lo:48,oct:3,act:new Map(),held:new Map(),sus:false,vol:.8,bus:null};
-try{const o=JSON.parse(localStorage.getItem("just-piano")||"{}");if(o.lo)PN.lo=o.lo;if(o.vol!=null)PN.vol=o.vol;if(o.on)setTimeout(()=>pnShow(true),0)}catch(e){}
-function pnSave(){try{localStorage.setItem("just-piano",JSON.stringify({lo:PN.lo,vol:PN.vol,on:!$("piano").hidden}))}catch(e){}}
+const PN={ctx:null,lo:48,oct:3,act:new Map(),held:new Map(),sus:false,vol:.8,bus:null,ins:"ap",sf:{},buf:new Map(),load:{}};
+try{const o=JSON.parse(localStorage.getItem("just-piano")||"{}");if(o.lo)PN.lo=o.lo;if(o.vol!=null)PN.vol=o.vol;if(o.ins)PN.ins=o.ins;if(o.on)setTimeout(()=>pnShow(true),0)}catch(e){}
+function pnSave(){try{localStorage.setItem("just-piano",JSON.stringify({lo:PN.lo,vol:PN.vol,ins:PN.ins,on:!$("piano").hidden}))}catch(e){}}
 function pnCtx(){if(!PN.ctx){const C=window.AudioContext||window.webkitAudioContext;PN.ctx=new C({latencyHint:"interactive"});const c=PN.ctx,comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;PN.bus=c.createGain();PN.bus.gain.value=PN.vol;PN.bus.connect(comp);comp.connect(c.destination)}if(PN.ctx.state!=="running")PN.ctx.resume().catch(()=>{});return PN.ctx}
 const PNAME=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
-function pnOn(m){const c=pnCtx(),t=c.currentTime+.005,f=440*Math.pow(2,(m-69)/12);pnOff(m,true);
+/* recorded instruments (FluidR3 GM soundfont, CC BY 3.0) kept on this device after the first load */
+const PINS={ap:{f:"acoustic_grand_piano",n:"어쿠스틱 피아노",rel:.55,min:.25,g:1},ep:{f:"electric_piano_1",n:"일렉트릭 피아노",rel:.45,min:.2,g:1.1},ag:{f:"acoustic_guitar_steel",n:"어쿠스틱 기타",rel:1.4,min:.6,g:1.15},eg:{f:"electric_guitar_clean",n:"일렉 기타",rel:.9,min:.4,g:1.1},bg:{f:"electric_bass_finger",n:"베이스 기타",rel:.18,min:.12,g:1.3}};
+const SFN=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];const sfName=m=>SFN[m%12]+(Math.floor(m/12)-1);
+async function pnLoad(ins){if(PN.sf[ins])return PN.sf[ins];if(PN.load[ins])return PN.load[ins];
+  PN.load[ins]=(async()=>{let map=null;try{map=await DB.get("sf:"+ins)}catch(e){}
+    if(!map){pnStat("소리 불러오는 중…");const t=await (await fetch("sf/"+PINS[ins].f+"-mp3.js")).text();map={};t.replace(/"([A-G]b?\d)":\s*"data:audio\/mp3;base64,([^"]+)"/g,(_,k,v)=>{map[k]=v});if(Object.keys(map).length<20)throw new Error("bad soundfont");try{await DB.put("sf:"+ins,map)}catch(e){}}
+    PN.sf[ins]=map;pnStat("");return map})().catch(e=>{PN.load[ins]=null;pnStat("인터넷 연결 후 다시 눌러 주세요");throw e});return PN.load[ins]}
+function pnStat(t){try{$("pnSt").textContent=t}catch(e){}}
+async function pnBuf(ins,m){const k=ins+":"+m;if(PN.buf.has(k))return PN.buf.get(k);const map=await pnLoad(ins);let b64=map[sfName(m)];if(!b64)return null;
+  const p=(async()=>{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const c=pnCtx();return await new Promise((res,rej)=>c.decodeAudioData(u.buffer,res,rej))})();PN.buf.set(k,p);try{return await p}catch(e){PN.buf.delete(k);return null}}
+function pnWarm(){const ins=PN.ins,hi=PN.lo+PN.oct*12;pnLoad(ins).then(()=>{let m=PN.lo;const step=()=>{if(PN.ins!==ins||m>hi)return;pnBuf(ins,m++).finally(()=>setTimeout(step,0))};step()}).catch(()=>{})}
+function pnPlay(m){const ins=PN.ins,I=PINS[ins],k=ins+":"+m,c=pnCtx();pnOff(m,true);const rec={ins,t:c.currentTime,g:null,src:null,pend:true,off:false};PN.act.set(m,rec);pnMark(m,true);
+  const go=buf=>{if(PN.act.get(m)!==rec)return;if(!buf){PN.act.delete(m);pnSynth(m);return}const t=c.currentTime+.003,g=c.createGain(),src=c.createBufferSource();src.buffer=buf;g.gain.setValueAtTime(.9*I.g,t);src.connect(g);g.connect(PN.bus);src.start(t);rec.g=g;rec.src=src;rec.t=t;rec.pend=false;src.onended=()=>{if(PN.act.get(m)===rec){PN.act.delete(m);pnMark(m,false)}};if(rec.off)pnOff(m)};
+  const p=PN.buf.get(k);if(p&&p.then)p.then(go,()=>go(null));else pnBuf(ins,m).then(go,()=>go(null))}
+function pnOn(m){if(PINS[PN.ins]&&(PN.sf[PN.ins]||PN.load[PN.ins])){pnPlay(m);return}pnLoad(PN.ins).catch(()=>{});pnSynth(m)}
+function pnSynth(m){const c=pnCtx(),t=c.currentTime+.005,f=440*Math.pow(2,(m-69)/12);pnOff(m,true);
   const g=c.createGain(),lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(Math.min(16000,f*14),t);lp.frequency.exponentialRampToValueAtTime(Math.min(9000,f*4),t+1.2);lp.Q.value=.3;
   const amp=.32*Math.pow(Math.max(.25,1-(m-48)/80),.6),dec=Math.max(1.4,7-(m-36)*.09);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.004);g.gain.exponentialRampToValueAtTime(amp*.45,t+.25);g.gain.exponentialRampToValueAtTime(.0005,t+dec);
   const nodes=[];[[1,1],[2,.42],[3,.2],[4,.11],[5,.05],[6,.03]].forEach(([h,a],i)=>{if(f*h>15000)return;const o=c.createOscillator(),og=c.createGain();o.type=i?"sine":"triangle";o.frequency.value=f*h*(1+h*h*.0004);o.detune.value=(i%2?2.5:-2.5);og.gain.setValueAtTime(a,t);og.gain.exponentialRampToValueAtTime(a*.02+.0001,t+dec/(1+h*.6));o.connect(og);og.connect(lp);o.start(t);o.stop(t+dec+.1);nodes.push(o)});
   /* hammer */const n=c.createBufferSource(),b=c.createBuffer(1,Math.round(c.sampleRate*.03),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);n.buffer=b;const nf=c.createBiquadFilter();nf.type="bandpass";nf.frequency.value=Math.min(5000,f*3);const ng=c.createGain();ng.gain.value=amp*.35;n.connect(nf);nf.connect(ng);ng.connect(lp);n.start(t);
   lp.connect(g);g.connect(PN.bus);PN.act.set(m,{g,nodes,t,dec});pnMark(m,true)}
-function pnOff(m,now){const v=PN.act.get(m);if(!v)return;const c=PN.ctx,t=c.currentTime;const r=now?.03:.35;try{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(Math.max(.0001,v.g.gain.value),t);v.g.gain.exponentialRampToValueAtTime(.0001,t+r);v.nodes.forEach(o=>{try{o.stop(t+r+.05)}catch(e){}})}catch(e){}PN.act.delete(m);if(!now)pnMark(m,false)}
-function pnRel(m){if(PN.sus){pnMark(m,false);return}pnOff(m)}
+function pnOff(m,now){const v=PN.act.get(m);if(!v)return;const c=PN.ctx;
+  if(v.ins){if(v.pend&&!now){v.off=true;return}const I=PINS[v.ins];let t=c.currentTime;if(!now)t=Math.max(t,v.t+I.min);const r=now?.03:I.rel;
+    try{if(v.g){v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(.0001,t,r/4);v.src.stop(t+r+.1)}}catch(e){}PN.act.delete(m);if(!now)pnMark(m,false);return}
+  const t=c.currentTime;const r=now?.03:.35;try{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(Math.max(.0001,v.g.gain.value),t);v.g.gain.exponentialRampToValueAtTime(.0001,t+r);v.nodes.forEach(o=>{try{o.stop(t+r+.05)}catch(e){}})}catch(e){}PN.act.delete(m);if(!now)pnMark(m,false)}
+function pnRel(m){pnOff(m)}
 function pnMark(m,on){const k=$("pnKeys").querySelector(`[data-m="${m}"]`);if(k)k.classList.toggle("on",on)}
 function pnBuild(){const K=$("pnKeys");const hi=PN.lo+PN.oct*12;let wh=[];for(let m=PN.lo;m<=hi;m++)if(![1,3,6,8,10].includes(m%12))wh.push(m);
   K.innerHTML=wh.map(m=>`<div class="w" data-m="${m}">${m%12===0?"C"+(Math.floor(m/12)-1):""}</div>`).join("");
   const W=100/wh.length;for(let m=PN.lo;m<=hi;m++){if(![1,3,6,8,10].includes(m%12))continue;const left=wh.indexOf(m-1);if(left<0)continue;const d=document.createElement("div");d.className="b";d.dataset.m=m;d.style.left=`calc(6px + (100% - 12px) * ${(left+1)*W/100} - (100% - 12px) * ${W*.3/100})`;d.style.width=`calc((100% - 12px) * ${W*.6/100})`;K.appendChild(d)}
   $("pnLbl").textContent=`C${Math.floor(PN.lo/12)-1} – C${Math.floor(hi/12)-1}`}
-function pnShow(on){$("piano").hidden=!on;document.body.classList.toggle("pnOn",on);$("app").classList.toggle("pnOn",on);$("bPiano").classList.toggle("on",on);if(on){PN.oct=document.documentElement.classList.contains("phone")?2:3;pnBuild()}else{[...PN.act.keys()].forEach(m=>pnOff(m))}pnSave()}
+function pnShow(on){$("piano").hidden=!on;document.body.classList.toggle("pnOn",on);$("app").classList.toggle("pnOn",on);$("bPiano").classList.toggle("on",on);if(on){PN.oct=document.documentElement.classList.contains("phone")?2:3;pnBuild();pnInsUI();pnWarm()}else{[...PN.act.keys()].forEach(m=>pnOff(m))}pnSave()}
 $("bPiano").onclick=e=>{e.stopPropagation();pnShow($("piano").hidden);if(!$("piano").hidden)pnCtx()};
 $("pnX").onclick=()=>pnShow(false);
-$("pnUp").onclick=()=>{PN.lo=Math.min(84,PN.lo+12);pnBuild();pnSave()};$("pnDn").onclick=()=>{PN.lo=Math.max(24,PN.lo-12);pnBuild();pnSave()};
+$("pnUp").onclick=()=>{PN.lo=Math.min(84,PN.lo+12);pnBuild();pnSave();pnWarm()};$("pnDn").onclick=()=>{PN.lo=Math.max(24,PN.lo-12);pnBuild();pnSave();pnWarm()};
 $("pnVol").value=PN.vol;$("pnVol").oninput=e=>{PN.vol=+e.target.value;if(PN.bus)PN.bus.gain.value=PN.vol;pnSave()};
-$("pnSus").onchange=e=>{PN.sus=e.target.checked;if(!PN.sus)[...PN.act.keys()].forEach(m=>{if(![...PN.held.values()].includes(m))pnOff(m)})};
+function pnInsUI(){$("pnIns").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.i===PN.ins))}
+$("pnIns").onclick=e=>{const b=e.target.closest("button");if(!b)return;pnCtx();PN.ins=b.dataset.i;if(PN.ins==="bg"&&PN.lo>36){PN.lo=36;pnBuild()}else if(PN.ins!=="bg"&&PN.lo<48&&PN.lo===36){PN.lo=48;pnBuild()}pnInsUI();pnSave();toast(PINS[PN.ins].n);pnWarm()};
 (()=>{const K=$("pnKeys");const keyAt=(x,y)=>{const el=document.elementFromPoint(x,y);const k=el&&el.closest&&el.closest("#pnKeys [data-m]");return k?+k.dataset.m:null};
   K.addEventListener("pointerdown",e=>{e.preventDefault();try{K.setPointerCapture(e.pointerId)}catch(x){}const m=keyAt(e.clientX,e.clientY);if(m==null)return;PN.held.set(e.pointerId,m);pnOn(m)});
   K.addEventListener("pointermove",e=>{if(!PN.held.has(e.pointerId))return;const m=keyAt(e.clientX,e.clientY),o=PN.held.get(e.pointerId);if(m==null||m===o)return;pnRel(o);PN.held.set(e.pointerId,m);pnOn(m)});
