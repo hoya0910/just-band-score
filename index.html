@@ -138,6 +138,14 @@ button:disabled{opacity:.4}
 .sname{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;color:var(--mute);margin:10px 0 4px}
 .sname input{min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-size:18px;font-weight:800;padding:0 14px;-webkit-user-select:text;user-select:text}
 .sname input:focus{outline:none;border-color:var(--ac)}
+.sname small{font-weight:600}
+.sloc{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.sloc button{min-height:44px;border-radius:12px;font-weight:800;display:flex;align-items:center;gap:7px;padding:0 14px}
+.sloc button small{font-weight:600;opacity:.7;font-size:11px}
+.sloc button i{width:16px;height:12px;border-radius:2px 4px 3px 3px;display:inline-block}
+.sloc button.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+.saMain{width:100%;min-height:56px;font-size:18px;font-weight:900;border-radius:14px}
+.snote{margin:8px 0 6px;font-size:12px;color:var(--mute);text-align:center}
 .sopt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--chip);margin-top:10px;min-height:0}
 .sopt b{font-size:18px}.sopt span{font-size:13px;color:var(--mute);font-weight:500;line-height:1.4}
 button.sopt:hover{border-color:var(--ac)}
@@ -698,9 +706,11 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="modal" id="mSaveAs"><div class="dlg sdlg">
   <h2>저장하기</h2>
   <label class="sname">파일 이름<input id="pname" aria-label="파일 이름" enterkeyhint="done" autocomplete="off"></label>
-  <p>어떤 형식으로 저장할까요? 저장한 파일은 아이패드 '파일' 앱에 들어가요.</p>
-  <button class="sopt" id="saPdf"><b>PDF</b><span>파일 앱에서 바로 악보로 보여요. JUST PDF에서 다시 열면 메모·파트·메트로놈까지 그대로 수정할 수 있어요.</span></button>
-  <div class="sopt sjpg"><b>JPG 이미지</b><span>사진처럼 보거나 보내기 좋아요. (수정용으로 다시 열 수는 없어요)</span>
+  <div class="sname">저장할 곳 · 앱 보관함</div>
+  <div class="sloc" id="saLoc"></div>
+  <button class="pri saMain" id="saPdf">PDF로 저장</button>
+  <p class="snote">앱 보관함에 저장돼요. 언제든 다시 열어 고칠 수 있어요.</p>
+  <div class="sopt sjpg"><b>JPG 이미지로 내보내기</b><span>사진처럼 보거나 보내기 좋아요. (수정용으로 다시 열 수는 없어요)</span>
     <div class="row"><button id="saJpg1">지금 페이지만</button><button id="saJpgAll">모든 페이지 (ZIP)</button></div></div>
   <div id="saReady" hidden><p id="saReadyT" style="margin:14px 0 0;color:var(--ink);font-weight:700"></p><button class="pri" id="saGo" style="width:100%;min-height:54px;font-size:18px;margin-top:10px">파일에 저장하기</button></div>
   <div class="row"><button id="saX">취소</button></div>
@@ -1513,7 +1523,7 @@ async function workBlob(r){
   const out={app:"JUST BAND SCORE",type:"work",v:1,saved:Date.now(),project:{name:r.name,created:r.created,pages:r.pages,def:r.def,pen:r.pen,hl:r.hl,metDef:r.metDef,songV:2},sources:src};
   return new Blob([JSON.stringify(out)],{type:"application/json"});
 }
-$("bSave").onclick=()=>{if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}closeMenus();saReset();if(!String(S.name||"").trim()||/^(새 프로젝트|이름 없는 프로젝트)/.test(S.name)){S.name=defName();save()}$("pname").value=S.name;$("mSaveAs").classList.add("on")};
+$("bSave").onclick=()=>{if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}closeMenus();saReset();if(!String(S.name||"").trim()||/^(새 프로젝트|이름 없는 프로젝트)/.test(S.name)){S.name=defName();save()}$("pname").value=S.name;SALOC=S.folder||"";saLocUI();$("mSaveAs").classList.add("on")};
 function saReset(){$("saReady").hidden=true;document.querySelectorAll("#mSaveAs .sopt").forEach(x=>x.hidden=false)}
 let SAF=null;
 function offer(f,what){if(dl){return saveFile(f,false,what).then(saClose)}
@@ -1525,8 +1535,13 @@ $("saX").onclick=saClose;$("mSaveAs").addEventListener("click",e=>{if(e.target.i
 const baseName=()=>(S.name||"JUST_PDF").replace(/[\\/:*?"<>|]/g,"").trim()||"JUST_PDF";
 async function saBusy(fn,msg){if(!String(S.name||"").trim()){S.name=defName();$("pname").value=S.name}KEEP=false;document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=true);toast(msg);try{await saveNow();await fn()}catch(e){console.error(e);toast("저장 파일을 만들지 못했어요")}document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=false);if(!KEEP)saClose()}
 /* PDF that shows the score anywhere and carries the editable project inside */
-$("saPdf").onclick=()=>saBusy(async()=>{const r=rec();await hydratePages(r.pages);const work=new Uint8Array(await (await workBlob(r)).arrayBuffer());
-  const bytes=await buildPdf(r.pages,null,work);await offer({name:baseName()+".pdf",blob:new Blob([bytes],{type:"application/pdf"})},"PDF")},"PDF 만드는 중…");
+$("saPdf").onclick=async()=>{if(!String(S.name||"").trim()){S.name=defName();$("pname").value=S.name}
+  const F=await foldersGet(),loc=SALOC;S.folder=loc||undefined;await saveNow();$("mSaveAs").classList.remove("on");
+  const f=F.find(x=>x.id===loc);toast(f?`'${S.name}'을(를) 보관함 '${f.name}' 폴더에 저장했어요`:`'${S.name}'을(를) 보관함에 저장했어요 (폴더 밖)`)};
+let SALOC="";
+async function saLocUI(){const F=await foldersGet();if(!F.some(f=>f.id===SALOC))SALOC="";
+  $("saLoc").innerHTML=`<button data-l=""${!SALOC?' class="on"':""}>바로 저장 <small>폴더 밖</small></button>`+F.map(f=>`<button data-l="${esc(f.id)}"${SALOC===f.id?' class="on"':""}><i style="background:${f.color||FCOL[0]}"></i>${esc(f.name)}</button>`).join("")}
+$("saLoc").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;SALOC=b.dataset.l;saLocUI()};
 async function pageJpg(p){const cv=await composite(p,Math.round(p.w*1.6),1.5);const out=document.createElement("canvas");out.width=cv.width;out.height=cv.height;const cx=out.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,out.width,out.height);cx.drawImage(cv,0,0);
   return await new Promise(res=>out.toBlob(res,"image/jpeg",.92))}
 $("saJpg1").onclick=()=>saBusy(async()=>{const p=S.pages[S.cur];await hydratePages([p]);const bl=await pageJpg(p);await offer({name:`${baseName()}_${S.cur+1}.jpg`,blob:bl},"JPG")},"JPG 만드는 중…");
