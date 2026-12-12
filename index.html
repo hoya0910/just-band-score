@@ -527,7 +527,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <button type="button" id="railHide" class="railhide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></svg><span>메뉴 가리기</span></button>
   <button type="button" id="bImp" class="impbig" aria-label="이미지·PDF 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지 추가<small>PDF·사진 → 새 페이지</small></span><b>+</b></button>
   <div class="list" id="list"></div>
-  <div class="pact"><div class="vmw padd bw"><button id="bBlank" class="padd">빈 페이지 추가</button></div><button id="pUp">위로</button><button id="pDown">아래로</button><button id="pDup">복제</button><button id="pDel">삭제</button></div>
+  <div class="pact"><div class="vmw padd bw"><button id="bBlank" class="padd"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>빈 페이지 추가</button></div><button id="pUp" hidden>위로</button><button id="pDown" hidden>아래로</button><button id="pDup" class="pico" title="이 페이지 복제" aria-label="복제"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>복제</span></button><button id="pDel" class="pico" title="이 페이지 삭제" aria-label="삭제"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>삭제</span></button></div>
 </aside>
 
 <style>
@@ -787,6 +787,27 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .vbar{position:absolute;left:0;right:0;top:0;z-index:2;box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#1B1D21;transition:margin .2s}
 .view.clean .vbar{transform:translateY(-130%);box-shadow:none!important;visibility:hidden}
 .vhelp{display:none!important}
+/* sidebar bottom: add page + duplicate / delete */
+#app .pact{grid-template-columns:1fr 1fr!important}
+#app .pact [hidden]{display:none!important}
+#app .pact #bBlank{display:flex;align-items:center;justify-content:center;gap:5px}
+#app .pact .pico{display:flex;align-items:center;justify-content:center;gap:4px;min-height:30px!important;font-size:11px!important}
+#app .pact .pico svg{flex:none}
+#pDel{color:#E8645A}
+/* hiding the left menu does not move the metronome bar */
+.app.noRail .metbar:not(.inview),.app.noRail .subbar{padding-left:162px!important}
+.app.noRail>#mOpen{margin-left:162px!important}
+@media (max-width:900px){.app.noRail .metbar:not(.inview),.app.noRail .subbar{padding-left:124px!important}.app.noRail>#mOpen{margin-left:124px!important}}
+/* metronome: wide start + tempo filling the row, compact readable option boxes */
+#metbar#metbar .mgo{flex:1 1 120px!important;width:auto!important;max-width:320px;min-width:96px!important}
+#metbar#metbar .mt3{flex:1.2 1 170px;display:flex;max-width:440px}
+#metbar#metbar .mt3 .mbpm{flex:1 1 auto!important;width:auto!important;min-width:88px!important}
+#metbar#metbar .mbox{width:68px!important;min-width:68px!important;padding:0 3px!important}
+#metbar#metbar .mbox span{font-size:12px!important;color:var(--ink)!important;opacity:.8}
+#metbar#metbar .mbox select{font-size:14px!important;font-weight:800!important;padding:0 1px!important;min-height:32px!important}
+#metbar#metbar .mdrum{width:68px!important;min-width:68px!important;font-size:12px!important;font-weight:800}
+#metbar#metbar .mr1{gap:6px!important}
+@media (max-width:1100px){#metbar#metbar .mbox,#metbar#metbar .mdrum{width:60px!important;min-width:60px!important}#metbar#metbar .mbox select{font-size:12.5px!important}#metbar#metbar .mbox span{font-size:11px!important}#metbar#metbar .mgo{min-width:84px!important}#metbar#metbar .mt3{flex-basis:150px}#metbar#metbar .mr1{gap:4px!important}}
 /* ---- metronome bar, evenly laid out ---- */
 #metbar{--tH:72px}
 #metbar .mr1{justify-content:flex-start!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
