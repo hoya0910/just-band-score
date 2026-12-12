@@ -593,7 +593,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
     <p>PDF·PNG·JPG를 여러 개 한꺼번에 불러올 수 있어요. 파트 박스를 붙이고, 펜슬로 메모하고, 순서를 바꾼 뒤 저장·공유하면 끝이에요.</p>
     <div class="row"><button class="pri" id="eImp">파일 불러오기</button><button id="eBlank" data-bg="staff">오선지로 시작</button><button data-bg="blank" class="eb2">백지로 시작</button><button data-bg="lined" class="eb2">줄노트로 시작</button></div>
   </div>
-  <div class="paper" id="paper" hidden><div class="layer" id="layer"></div><canvas class="ink" id="ink"></canvas></div>
+  <div class="paper" id="paper" hidden><div class="layer" id="layer"></div><canvas class="ink" id="ink"></canvas><div class="ecur" id="ecur" hidden></div></div>
 </main>
 
 <style>
@@ -788,6 +788,9 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .vbar{position:absolute;left:0;right:0;top:0;z-index:2;box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#1B1D21;transition:margin .2s}
 .view.clean .vbar{transform:translateY(-130%);box-shadow:none!important;visibility:hidden}
 .vhelp{display:none!important}
+/* eraser / white size ring */
+.ecur{position:absolute;left:0;top:0;z-index:6;pointer-events:none;border-radius:50%;border:2px solid rgba(232,100,90,.9);box-shadow:0 0 0 1px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.7);transform:translate(-50%,-50%)}
+.ecur.wh{border-color:rgba(47,125,209,.95);background:rgba(255,255,255,.35)}
 /* metronome toggle sits right above 메뉴 가리기 (same size); 메뉴 가리기 moves down one slot */
 .mettog{left:9px;top:0}
 .mettog.off{background:var(--ac)!important;color:var(--acInk)!important}
@@ -947,7 +950,7 @@ function toolPrep(){for(const k of ["pen","hl","wh","er","nh"]){S[k]=S[k]||{};co
 function toolSave(){try{localStorage.setItem("just-tools",JSON.stringify({pen:S.pen,hl:S.hl,wh:S.wh,er:S.er,nh:S.nh}))}catch(e){}}
 const nhOn=()=>S.tool==="nh";
 const tobj=()=>S.tool==="hl"?S.hl:S.tool==="wh"?S.wh:S.tool==="er"?S.er:S.tool==="nh"?S.nh:S.pen;
-function subbarUI(){if(S.tool==="nh")S.tool="pen";const t=S.tool;let on=["pen","hl","ln","er","wh"].includes(t);try{if(V.on)on=false}catch(e){}$("subbar").hidden=!on;$("app").classList.toggle("sbOn",on);$("app").classList.toggle("metOff",!!MET.off);if(!on)return;toolPrep();const o=tobj(),nh=t==="nh";
+function subbarUI(){if(S.tool==="nh")S.tool="pen";try{if(!["er","wh"].includes(S.tool))$("ecur").hidden=true}catch(e){}const t=S.tool;let on=["pen","hl","ln","er","wh"].includes(t);try{if(V.on)on=false}catch(e){}$("subbar").hidden=!on;$("app").classList.toggle("sbOn",on);$("app").classList.toggle("metOff",!!MET.off);if(!on)return;toolPrep();const o=tobj(),nh=t==="nh";
   $("sbT").textContent=t==="pen"?"펜":nh?"음표머리":t==="hl"?"형광펜":t==="ln"?"직선":t==="er"?"지우개":"화이트";
   const col=t==="er"?"#9AA1AC":t==="wh"?"#FFFFFF":o.c,mx=Math.max(...o.ws);
   if(!nh)$("sbW").innerHTML=o.ws.map((w,i)=>{const d=Math.round(5+15*w/mx);const mark=t==="hl"?`<i class="hlb" style="height:${d}px;background:${col}"></i>`:`<i style="width:${d}px;height:${d}px;background:${col}"></i>`;
@@ -1120,7 +1123,7 @@ function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p
    staves, pictures, text) is merged with the white into one new page picture, like an original. Part boxes stay editable. */
 function whiteFlatten(p){clearTimeout(whiteFlatten.t);whiteFlatten.t=setTimeout(()=>{if(ink){whiteFlatten(p);return}whiteBake(p).catch(e=>console.error(e))},450)}
 async function whiteBake(p){if(ink){whiteFlatten(p);return}if(!S.pages.includes(p)||!(p.ink||[]).some(st=>st.wh))return;
-  const s0=SRC.get(p.src);let W=1600;if(s0&&s0.kind==="img"&&s0.img)W=Math.min(2400,Math.max(1200,s0.img.naturalWidth||1600));else if(s0&&s0.kind==="pdf")W=Math.round(p.w*3);
+  const s0=SRC.get(p.src);let W=1600;if(s0&&s0.kind==="img"&&s0.img)W=Math.min(2400,Math.max(1200,s0.img.naturalWidth||s0.img.width||1600));else if(s0&&s0.kind==="pdf")W=Math.round(p.w*3);
   const cv=document.createElement("canvas"),ctx=cv.getContext("2d");
   /* paint() also lays the white on the picture; draw the score without white first */
   const keep=p.ink;p.ink=keep.filter(st=>!st.wh);await paint(p,cv,W,1);p.ink=keep;const k=cv.width/p.w;
@@ -1128,9 +1131,11 @@ async function whiteBake(p){if(ink){whiteFlatten(p);return}if(!S.pages.includes(
   for(const t of p.texts||[]){if(!t.text.trim())continue;const r=txtPng(t,Math.max(2,k));ctx.drawImage(r.c,t.x*cv.width,t.y*cv.height,r.w*k,r.h*k)}
   for(const st of keep)if(!st.wh)drawStroke(ctx,st,cv.width,cv.height,k);
   for(const st of keep)if(st.wh)drawStroke(ctx,st,cv.width,cv.height,k);
-  const blob=await new Promise(res=>cv.toBlob(res,"image/jpeg",.93));cv.width=0;cv.height=0;if(!blob)return;
+  const blob=await new Promise(res=>cv.toBlob(res,"image/jpeg",.93));if(!blob){cv.width=0;return}
   const buf=await blob.arrayBuffer(),id=uid(),r={id,kind:"img",mime:"image/jpeg",bytes:buf,name:"page"};
-  await hydrate(r);try{await DB.put("src:"+id,r)}catch(e){}
+  /* use the merged picture we just drew straight away (no re-decoding, which could show a blank page on iPad) */
+  let th=null;try{th=document.createElement("canvas");th.width=480;th.height=Math.max(1,Math.round(480*cv.height/cv.width));th.getContext("2d").drawImage(cv,0,0,th.width,th.height)}catch(e){th=null}
+  SRC.set(id,{...r,img:cv,th});try{await DB.put("src:"+id,r)}catch(e){}
   if(!S.pages.includes(p))return;if(ink){whiteFlatten(p);return}
   const nowWh=p.ink.filter(st=>st.wh).length;if(nowWh!==keep.filter(st=>st.wh).length||p.ink.length!==keep.length){whiteFlatten(p);return}
   snap();p.src=id;p.i=0;p.ink=[];p.objs=[];p.texts=[];if(S.osel)S.osel=null;delete p.r0;
@@ -1309,8 +1314,14 @@ $("clrInk").onclick=()=>{const p=page();if(!p||!(p.ink||[]).length)return;snap()
 /* ink: Apple Pencil always writes (even in 선택), finger scrolls natively, palm ignored while pencil is down */
 let ink=null,penDown=false;
 const ic=$("ink"),pap=$("paper");
+["pointermove","pointerdown"].forEach(ev=>pap.addEventListener(ev,e=>{try{ecurAt(e)}catch(x){}},true));
+pap.addEventListener("pointerleave",()=>{$("ecur").hidden=true});pap.addEventListener("pointerup",e=>{if(e.pointerType==="touch")setTimeout(()=>{if(!ink)$("ecur").hidden=true},250)},true);
+
 function inkPt(e,prev){const r=ic.getBoundingClientRect();let pr=e.pointerType==="pen"?Math.max(.12,e.pressure||.5):.5;if(prev)pr=prev[2]*.55+pr*.45;return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,pr]}
 function segD(q,a,b,ar){const ax=a[0],ay=a[1]*ar,bx=b[0],by=b[1]*ar,qx=q[0],qy=q[1]*ar,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?((qx-ax)*dx+(qy-ay)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(qx-ax-t*dx,qy-ay-t*dy)}
+function ecurAt(e){const c=$("ecur"),t=S.tool;if(!(t==="er"||t==="wh")){c.hidden=true;return}const p=page();if(!p){c.hidden=true;return}
+  const r=pap.getBoundingClientRect(),k=r.width/p.w;toolPrep();const d=t==="er"?2*S.er.w*k:S.wh.w*k;
+  c.hidden=false;c.classList.toggle("wh",t==="wh");c.style.width=c.style.height=Math.max(6,d)+"px";c.style.left=(e.clientX-r.left)+"px";c.style.top=(e.clientY-r.top)+"px"}
 function eraseAt(q){const p=page(),r=((S.er&&S.er.w)||12)/p.w,ar=p.h/p.w;const before=p.ink.length,whb=p.ink.filter(x=>x.wh).length;p.ink=p.ink.filter(st=>{const lim=r+(st.w/p.w)*.5;if(st.pts.length===1)return Math.hypot(st.pts[0][0]-q[0],(st.pts[0][1]-q[1])*ar)>=lim;for(let i=1;i<st.pts.length;i++)if(segD(q,st.pts[i-1],st.pts[i],ar)<lim)return false;return true});if(p.ink.length!==before){renderInk();ink.changed=true;if(p.ink.filter(x=>x.wh).length!==whb)ink.whGone=true}}
 function inkMode(e){
   if(S.tool==="txt"||S.tool==="stf")return null;
