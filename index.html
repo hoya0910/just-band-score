@@ -78,6 +78,8 @@ html:not(.phone) header.top .vcorner .vopt button+button{border-left:1px solid v
 html:not(.phone) header.top .vcorner .vopt #bViewMet.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important;opacity:1}
 #bView svg{display:none!important}
 html:not(.phone) header.top .vcorner .vmain{font-size:20px!important;letter-spacing:-.03em}
+.saOrig{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;margin:2px 0 10px;border-radius:14px;background:var(--chip);border:1px solid var(--line);color:var(--ink)}
+.saOrig svg{flex:none;color:var(--ac)}.saOrig span{display:flex;flex-direction:column;gap:2px}.saOrig b{font-size:15px;font-weight:900}.saOrig small{font-size:11.5px;color:var(--mute);font-weight:600;line-height:1.35}
 </style>
 </head>
 <body>
@@ -437,7 +439,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-22:35</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-23:00</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -794,6 +796,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <div class="sloc" id="saLoc"></div>
   <button class="pri saMain" id="saPdf">PDF로 저장</button>
   <p class="snote">앱 보관함에 저장돼요. 언제든 다시 열어 고칠 수 있어요.</p>
+  <button class="saOrig" id="saOrig"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span><b>원본으로 저장</b><small>펜·형광펜·글자·오선·삽입 이미지·파트 표시를 모두 빼고 악보만 따로 저장해요</small></span></button>
   <div class="sopt sjpg"><b>JPG 이미지로 내보내기</b><span>사진처럼 보거나 보내기 좋아요. (수정용으로 다시 열 수는 없어요)</span>
     <div class="row"><button id="saJpg1">지금 페이지만</button><button id="saJpgAll">모든 페이지 (ZIP)</button></div></div>
   <div id="saReady" hidden><p id="saReadyT" style="margin:14px 0 0;color:var(--ink);font-weight:700"></p><button class="pri" id="saGo" style="width:100%;min-height:54px;font-size:18px;margin-top:10px">파일에 저장하기</button></div>
@@ -1230,7 +1233,7 @@ async function whiteBake(p){if(ink){whiteFlatten(p);return}if(!S.pages.includes(
   SRC.set(id,{...r,img:cv,th});try{await DB.put("src:"+id,r)}catch(e){}
   if(!S.pages.includes(p))return;if(ink){whiteFlatten(p);return}
   const nowWh=p.ink.filter(st=>st.wh).length;if(nowWh!==keep.filter(st=>st.wh).length||p.ink.length!==keep.length){whiteFlatten(p);return}
-  snap();p.src=id;p.i=0;p.ink=[];p.objs=[];p.texts=[];if(S.osel)S.osel=null;delete p.r0;
+  snap();if(!p.orig)p.orig={src:p.src||null,i:p.i||0};p.src=id;p.i=0;p.ink=[];p.objs=[];p.texts=[];if(S.osel)S.osel=null;delete p.r0;
   save();if(page()===p)renderAll();else renderThumbs()}
 function whiteTo(ctx,p,W,H){const k=W/p.w;for(const st of p.ink||[])if(st.wh)drawStroke(ctx,st,W,H,k)}
 
@@ -1913,6 +1916,14 @@ $("saX").onclick=saClose;$("mSaveAs").addEventListener("click",e=>{if(e.target.i
 const baseName=()=>(S.name||"JUST_PDF").replace(/[\\/:*?"<>|]/g,"").trim()||"JUST_PDF";
 async function saBusy(fn,msg){if(!String(S.name||"").trim()){S.name=defName();$("pname").value=S.name}KEEP=false;document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=true);toast(msg);try{await saveNow();await fn()}catch(e){console.error(e);toast("저장 파일을 만들지 못했어요")}document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=false);if(!KEEP)saClose()}
 /* PDF that shows the score anywhere and carries the editable project inside */
+$("saOrig").onclick=async()=>{if(!S.pages.length){toast("저장할 악보가 없어요");return}if(!String(S.name||"").trim()){S.name=defName();$("pname").value=S.name}
+  const F=await foldersGet(),loc=SALOC;await saveNow();
+  const pages=S.pages.map(p=>{const c=JSON.parse(JSON.stringify(p));if(c.orig){if(c.orig.src){c.src=c.orig.src;c.i=c.orig.i||0}else{delete c.src;c.i=0}}
+    c.ink=[];c.texts=[];c.boxes=[];c.objs=[];delete c.tn;delete c.tnSig;delete c.orig;delete c.r0;c.id=uid();return c});
+  const id=uid(),now=Date.now(),r={...rec(),id,folder:loc||undefined,name:S.name+" (원본)",created:now,updated:now,pages};
+  try{r.thumb=await thumb(pages[0]).catch(()=>"");await DB.put("proj:"+id,r)}catch(e){toast("원본 저장에 실패했어요");return}
+  $("mSaveAs").classList.remove("on");const f=F.find(x=>x.id===loc);
+  toast(`'${r.name}'을(를) ${f?`보관함 '${f.name}' 폴더에`:"보관함에"}따로 저장했어요 · 지금 작업은 그대로예요`)};
 $("saPdf").onclick=async()=>{if(!String(S.name||"").trim()){S.name=defName();$("pname").value=S.name}
   const F=await foldersGet(),loc=SALOC;S.folder=loc||undefined;await saveNow();$("mSaveAs").classList.remove("on");
   const f=F.find(x=>x.id===loc);toast(f?`'${S.name}'을(를) 보관함 '${f.name}' 폴더에 저장했어요`:`'${S.name}'을(를) 보관함에 저장했어요 (폴더 밖)`)};
