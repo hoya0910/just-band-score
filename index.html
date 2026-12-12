@@ -104,6 +104,10 @@ html.phone .piano{height:150px}html.phone .pnvol,html.phone .pnst{display:none}h
 .ladd span{white-space:nowrap}.ladd{font-size:12px;gap:4px}
 html.phone header.top .r1>.sq{width:40px!important;height:40px!important;min-height:40px!important}html.phone header.top .r1>.sq svg{width:18px!important;height:18px!important}html.phone header.top .r1>.toolw.toolw{flex:1 1 calc(100% - 150px)!important;min-width:0!important;width:auto!important;max-width:none!important}html.phone header.top .r1>.toolw .tools{width:100%!important}
 #bPiano.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+.mmute{all:unset;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;cursor:pointer;flex:none;color:inherit;-webkit-tap-highlight-color:transparent}
+#metbar #mMute{width:30px!important;min-width:0!important;max-width:30px!important;height:28px!important;min-height:0!important;padding:0!important;flex:none!important;border:0!important}
+.mmute .woff{display:none}.mmute.on .woff{display:inline}.mmute.on .won{display:none}
+.mmute.on{background:#E5484D;color:#fff}.mvolb.muted input{opacity:.35}
 </style>
 </head>
 <body>
@@ -463,7 +467,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.12-23:58</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:05</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -503,7 +507,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="metbar" id="metbar">
  <div class="mr1">
   <button id="mClose" class="mclose" aria-label="전체보기 닫기">✕<span>닫기</span></button>
-  <div class="mpow mpcol"><button id="mPower" title="메트로놈 가리기/보이기">메트로놈 가리기</button><div class="mpgrow"><label class="mvolb mvol2" title="볼륨"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="mVol" min="0" max="1" step="0.05" value="0.8" aria-label="메트로놈 볼륨"></label><button id="mPgOn" class="mpgon on" title="이 페이지에서 메트로놈 소리 켜기/끄기">이 페이지 <b>ON</b></button></div></div>
+  <div class="mpow mpcol"><button id="mPower" title="메트로놈 가리기/보이기">메트로놈 가리기</button><div class="mpgrow"><label class="mvolb mvol2" title="볼륨"><button type="button" id="mMute" class="mmute" aria-label="소리 끄기/켜기" title="누르면 바로 소리 끔/켬"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="won" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="woff" d="M16 9l5 6M21 9l-5 6"/></svg></button><input type="range" id="mVol" min="0" max="1" step="0.05" value="0.8" aria-label="메트로놈 볼륨"></label><button id="mPgOn" class="mpgon on" title="이 페이지에서 메트로놈 소리 켜기/끄기">이 페이지 <b>ON</b></button></div></div>
   <button id="mGo" class="pri mgo" aria-label="메트로놈 시작">▶ 시작</button>
   <div class="mseg2"><button id="mNewSong" title="이 페이지부터 새 곡 설정">새 곡</button><button id="mCont" title="앞 곡과 같은 설정으로 이어가기">Continue</button></div>
   <div class="mt3"><button id="mMinus" aria-label="느리게">−</button><button class="mbpm" id="mTap" aria-label="탭 템포: 박자에 맞춰 여러 번 누르거나, 누른 채 위·오른쪽으로 밀면 빠르게, 아래·왼쪽으로 밀면 느리게"><b id="mBpm">100</b><span>탭 템포</span></button><button id="mPlus" aria-label="빠르게">+</button></div>
@@ -2153,7 +2157,7 @@ try{setTray(localStorage.getItem("just-tray")==="1")}catch(e){setTray(false)}
 const MDEF=()=>({bpm:100,num:4,den:4,sub:1,acc:[1,1,1,1]});
 const MET={vol:.8,sound:"click",mute:false,on:false,ctx:null,next:0,beat:0,step:0,timer:null,taps:[],cfg:MDEF(),src:-1,page:0,noise:null};
 try{const o=JSON.parse(localStorage.getItem("just-met2")||"{}");["vol","sound","flash","fcol","off"].forEach(k=>{if(k in o)MET[k]=o[k]});if(MET.flash==="black"){MET.flash="all";MET.fcol="bk"}if(!["dot","all","edge"].includes(MET.flash))MET.flash="dot";if(MET.fcol!=="bk")MET.fcol="ac";if(!["click","wood","beep","hat","cow"].includes(MET.sound))MET.sound="click"}catch(e){}
-function metDevSave(){try{localStorage.setItem("just-met2",JSON.stringify({vol:MET.vol,sound:MET.sound,flash:MET.flash,fcol:MET.fcol,off:MET.off}))}catch(e){}}
+function metDevSave(){try{localStorage.setItem("just-met2",JSON.stringify({vol:MET.muted&&MET.vol0?MET.vol0:MET.vol,sound:MET.sound,flash:MET.flash,fcol:MET.fcol,off:MET.off}))}catch(e){}}
 function accFor(num,den){return Array.from({length:num},()=>1)}
 function metEff(k){if(!S.metDef)S.metDef=MDEF();for(let i=Math.min(k,S.pages.length-1);i>=0;i--){const p=S.pages[i];if(!p)break;if(p.met)return{src:i,cfg:p.met};
     if(!p.cont||i===0){p.met=JSON.parse(JSON.stringify(S.metDef));return{src:i,cfg:p.met}}}
@@ -2408,7 +2412,12 @@ $("mGo").onclick=()=>{
 let holdT;function hold(btn,d){const go=()=>setBpm(MET.cfg.bpm+d);btn.onclick=go;btn.onpointerdown=()=>{clearTimeout(holdT);holdT=setTimeout(function rep(){go();holdT=setTimeout(rep,70)},450)};["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(holdT)))}
 hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
-$("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;metDevSave()});
+$("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;MET.muted=MET.vol===0;muteUI();metDevSave()});
+function muteUI(){const b=$("mMute");if(!b)return;b.classList.toggle("on",!!MET.muted);b.closest(".mvolb")?.classList.toggle("muted",!!MET.muted)}
+$("mMute").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();
+  if(!MET.muted){MET.vol0=MET.vol||.8;MET.vol=0;MET.muted=true}else{MET.vol=MET.vol0||.8;MET.muted=false}
+  $("mVol").value=MET.vol;muteUI();metDevSave();try{metReanchor()}catch(x){}toast(MET.muted?"메트로놈 소리 끔":"메트로놈 소리 켬")});
+setTimeout(()=>{MET.muted=MET.vol===0;muteUI()},0);
 $("mFlashBtn").onclick=e=>{e.stopPropagation();const m=$("flashMenu"),open=m.hidden;closeMenus(e);m.hidden=!open};document.querySelectorAll("#flashMenu [data-fl],#flashMenu [data-fc]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.fl)MET.flash=b.dataset.fl;if(b.dataset.fc)MET.fcol=b.dataset.fc;metDevSave();metUI();if(MET.flash!=="dot")bFlash(.9,160)});
 $("vMClose").onclick=e=>{e.stopPropagation();vClose()};
 $("mClose").onclick=e=>{e.stopPropagation();vClose()};
