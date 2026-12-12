@@ -127,6 +127,17 @@ html:not(.phone) header.top .r1 .tools{gap:6px!important;padding:5px!important}
 header.top .r1 .tools button{border:1px solid var(--line)!important}
 header.top .r1 .tools button:not(.on){background:var(--pane)!important}
 html.phone header.top .r1 .tools{gap:4px!important;padding:3px!important}
+#toolRow{grid-area:sub;display:flex;align-items:center;gap:10px;padding:8px 12px 6px;min-width:0;z-index:5}
+#toolRow[hidden]{display:none!important}
+#app.metOff:has(#toolRow:not([hidden])) .subbar{grid-area:met!important}
+#toolRow .toolw{flex:1 1 auto!important;min-width:0;position:relative;width:auto!important;order:0!important;margin:0!important}
+#toolRow .tools{display:flex;gap:6px;padding:5px;background:var(--chip);border-radius:14px;overflow-x:auto;scrollbar-width:none;width:100%}
+#toolRow .tools::-webkit-scrollbar{display:none}
+#toolRow .tools button{flex:1 1 auto!important;min-height:46px!important;font-size:15px!important;font-weight:700;border-radius:11px!important;border:1px solid var(--line)!important;background:var(--pane);white-space:nowrap;padding:0 12px!important;min-width:0}
+#toolRow .tools button.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+#toolRow .urgrp{flex:none!important;display:flex;gap:6px;order:0!important;margin:0!important}
+#toolRow .urgrp button{min-height:46px;min-width:46px}
+@media (max-width:900px){#toolRow .tools button{font-size:13.5px!important;padding:0 8px!important}}
 </style>
 </head>
 <body>
@@ -486,7 +497,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:25</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:35</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1113,7 +1124,7 @@ function subbarUI(){if(S.tool==="nh")S.tool="pen";try{if(!["er","wh"].includes(S
 /* the sub-window hangs right under the chosen tool */
 function vcFit(){const vc=document.querySelector("header.top .vcorner");if(!vc)return;if(document.documentElement.classList.contains("phone")){vc.style.height="";vc.querySelector(".vmain").style.height="";$("stage").style.paddingTop="";return}const off=$("app").classList.contains("metOff");
   vc.querySelector(".vmain").style.removeProperty("font-size");if(!off){vc.style.height="";vc.querySelector(".vmain").style.height="";$("stage").style.paddingTop="";return}
-  $("stage").style.paddingTop="";const st=$("stage").getBoundingClientRect(),t=vc.getBoundingClientRect(),room=Math.round(st.top-t.top-6),h=Math.max(112,room);
+  $("stage").style.paddingTop="";const st=$("stage").getBoundingClientRect(),t=vc.getBoundingClientRect(),room=Math.round(st.top-t.top-6),h=Math.min(168,Math.max(112,room));
   vc.style.height=h+"px";vc.querySelector(".vmain").style.setProperty("height",(h-46)+"px","important");vc.querySelector(".vmain").style.setProperty("font-size",Math.max(10,Math.min(20,Math.floor((h-46)*.17)))+"px","important");if(h>room)$("stage").style.paddingTop=(24+h-room)+"px"}
 addEventListener("resize",()=>{try{vcFit()}catch(e){}});
 function sbPlace(){try{vcFit()}catch(e){}const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on")||$("tools").querySelector('[data-tool="pen"]');if(!b)return;const r=b.getBoundingClientRect(),inn=sb.querySelector(".sbin");inn.style.marginLeft="0px";
@@ -1659,6 +1670,18 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){S.armed=null;S.sel=null;renderBoxes();renderTray()}
 });
 
+
+/* ---------- metronome closed: tools get their own row beside 메트로놈 열기 ---------- */
+(()=>{const app=$("app"),tw=document.querySelector("header.top .toolw"),ug=document.querySelector("header.top .urgrp");if(!tw||!ug)return;
+  const TR=document.createElement("div");TR.id="toolRow";TR.className="toolrow";TR.hidden=true;app.appendChild(TR);
+  const p1=document.createComment("tools"),p2=document.createComment("undo");tw.before(p1);ug.before(p2);
+  const fit=()=>{const vc=document.querySelector("header.top .vcorner");if(!vc)return;const r=vc.getBoundingClientRect(),a=TR.getBoundingClientRect();TR.style.paddingRight=Math.max(12,Math.round(a.right-r.left+10))+"px"};
+  function trApply(){let vOn=false;try{vOn=V.on}catch(e){}const want=app.classList.contains("metOff")&&!document.documentElement.classList.contains("phone")&&!vOn;
+    if(want&&tw.parentElement!==TR){TR.append(tw,ug);TR.hidden=false}else if(!want&&tw.parentElement===TR){p1.after(tw);p2.after(ug);TR.hidden=true}
+    if(want)requestAnimationFrame(()=>{fit();try{vcFit()}catch(e){}try{sbPlace()}catch(e){}try{railPos()}catch(e){}})}
+  window.__trApply=trApply;
+  new MutationObserver(trApply).observe(app,{attributes:true,attributeFilter:["class"]});new MutationObserver(trApply).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+  addEventListener("resize",()=>{if(!TR.hidden)fit()});trApply()})();
 
 /* ---------- piano keyboard (work area only) ---------- */
 const PN={ctx:null,lo:48,oct:3,act:new Map(),held:new Map(),sus:false,vol:.8,bus:null,ins:"ap",sf:{},buf:new Map(),load:{}};
