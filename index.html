@@ -45,6 +45,15 @@ button:disabled{opacity:.4}
 .metbar.inview{padding-top:calc(var(--sat) + 8px)!important}
 .view.withmet .vmclose{top:calc(var(--sat) + 10px)!important}
 .audwarn{top:calc(var(--sat) + 10px)!important}
+#metbar .flw{position:relative;display:flex}
+#mFlashBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1}
+#mFlashBtn small{font-size:10px;font-weight:700;opacity:.8}
+#metbar#metbar .flm{top:calc(100% + 6px);bottom:auto;right:0;left:auto;min-width:210px;padding:10px;z-index:90}
+.flm h4{margin:2px 4px 6px;font-size:13px}.flm h4 small{display:block;font-weight:500;color:var(--mute);font-size:11px;margin-top:2px}
+.flm button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-weight:700;text-align:left;background:var(--chip);border:1px solid var(--line);color:var(--ink)}
+.flm button.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+.fsw{width:22px;height:22px;border-radius:6px;flex:none;border:1px solid var(--line)}
+.fsw.ac{background:var(--ac)}.fsw.bk{background:#000}.fsw.off{background:repeating-linear-gradient(45deg,var(--chip) 0 4px,var(--line) 4px 6px)}
 </style>
 </head>
 <body>
@@ -172,7 +181,7 @@ button.sopt:hover{border-color:var(--ac)}
 .msrc span{font-size:11px;color:var(--mute);font-weight:700}
 #mFlashBtn.on,#vMet.on,.metbar .mgo.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
 .mgo.beat,#vMet.beat{filter:brightness(1.3)}
-#bflash{position:fixed;inset:0;pointer-events:none;z-index:60;background:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:inset 0 0 0 28px var(--ac);opacity:0;transition:opacity .22s ease-out}
+#bflash{position:fixed;inset:0;pointer-events:none;z-index:160;background:var(--ac);opacity:0;transition:opacity .18s ease-out}#bflash.bk{background:#000}
 #bflash.go{transition:none}
 .mdots{display:flex;gap:5px;align-items:center}
 .mdots i{width:18px;height:18px;border-radius:50%;background:var(--chip);border:2px solid var(--line);cursor:pointer;position:relative;transition:transform .06s}
@@ -404,7 +413,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-20:45</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-20:50</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -458,7 +467,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
  </div>
  <div class="mr2">
   <div class="mdots" id="mDots" title="칸을 누르면 강세(빨강) → 무음 → 보통"></div>
-  <button id="mFlashBtn" title="박마다 화면 전체 깜빡임">깜빡임</button>
+  <div class="vmw flw"><button id="mFlashBtn" title="박마다 화면 전체 깜빡임">깜빡임<small id="mFlashLbl">끄기</small></button><div class="vmenu flm" id="flashMenu" hidden><h4>깜빡임 <small>박마다 화면 전체가 깜빡여요</small></h4><button data-fl="dot"><i class="fsw off"></i>끄기</button><button data-fl="all"><i class="fsw ac"></i>레이아웃 색상</button><button data-fl="black"><i class="fsw bk"></i>검정 색상</button></div></div>
  </div>
 </div>
 </header>
@@ -2007,7 +2016,7 @@ function metUI(){
   [...sel.options].filter(o=>o.dataset.cust).forEach(o=>o.remove());
   if(![...sel.options].some(o=>o.value===sig)){const o=new Option(sig,sig);o.dataset.cust=1;sel.insertBefore(o,sel.lastElementChild)}
   sel.value=sig;$("mSubSel").value=String(c.sub);$("mSndSel").value=MET.sound;{let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k],off=!(p&&metOnAt(k));$("mPgOn").classList.toggle("on",!off);$("mPgOn").innerHTML=`이 페이지 <b>${off?"OFF":"ON"}</b>`}{const d=drumOf(c);$("mDrumLbl").textContent=d?d.n:"드럼비트";$("mDrum").classList.toggle("on",!!d);$("drumGrid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",(x.dataset.d||"")===(c.drum||"")&&!!d))}
-  try{setTimeout(()=>{try{$("app").classList.toggle("metOff",!!MET.off);sbPlace();try{window.__setSum&&__setSum()}catch(e){}}catch(e){}},0)}catch(e){}$("mFlashBtn").classList.toggle("on",MET.flash==="all");$("metbar").classList.toggle("off",!!MET.off);$("mOpen").hidden=true;try{$("metTog").querySelector("span").textContent=MET.off?"메트로놈 열기":"메트로놈 가리기";$("metTog").classList.toggle("off",!!MET.off)}catch(e){}$("mPower").innerHTML=MET.off?"메트로놈 보이기":`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 18H5z"/><path d="M12 15l5-9"/></svg><span class="lgx">메트로놈 </span>가리기`;
+  try{setTimeout(()=>{try{$("app").classList.toggle("metOff",!!MET.off);sbPlace();try{window.__setSum&&__setSum()}catch(e){}}catch(e){}},0)}catch(e){}$("mFlashBtn").classList.toggle("on",MET.flash==="all"||MET.flash==="black");try{$("mFlashLbl").textContent=MET.flash==="all"?"레이아웃 색":MET.flash==="black"?"검정":"끄기";document.querySelectorAll("#flashMenu [data-fl]").forEach(b=>b.classList.toggle("on",b.dataset.fl===(MET.flash==="all"||MET.flash==="black"?MET.flash:"dot")))}catch(e){}$("metbar").classList.toggle("off",!!MET.off);$("mOpen").hidden=true;try{$("metTog").querySelector("span").textContent=MET.off?"메트로놈 열기":"메트로놈 가리기";$("metTog").classList.toggle("off",!!MET.off)}catch(e){}$("mPower").innerHTML=MET.off?"메트로놈 보이기":`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 18H5z"/><path d="M12 15l5-9"/></svg><span class="lgx">메트로놈 </span>가리기`;
   $("mDots").innerHTML=c.acc.map((a,i)=>`<i data-i="${i}" data-a="${a}" title="${i+1}박">${i+1}</i>`).join("");
   if(S.pages.length){const[a,b]=songRange(MET.src);$("mSrc").textContent=MET.src<0?`기본 템포 · ${a+1}~${b+1}쪽`:`곡 템포 · ${a+1}~${b+1}쪽`;
     const pg=S.pages[MET.page],cont=!!(pg&&pg.cont&&MET.page>0);
@@ -2041,7 +2050,7 @@ function beatFx(b,lvl,at){MET.vq.push({t:at,b,lvl});if(!MET.raf)MET.raf=requestA
 function visLoop(){MET.raf=0;if(!MET.on||!MET.ctx)return;const now=MET.ctx.currentTime-(MET.ctx.outputLatency||((MET.ctx.baseLatency||0)+.03));
   while(MET.vq.length&&MET.vq[0].t<=now){const e=MET.vq.shift();
     [...$("mDots").children].forEach((x,i)=>x.classList.toggle("hit",i===e.b));
-    if(MET.flash==="all"&&e.lvl>0){const f=$("bflash");f.classList.add("go");f.style.opacity=e.lvl===3?1:.6;setTimeout(()=>{f.classList.remove("go");f.style.opacity=0},Math.min(120,60000/MET.cfg.bpm*.3))}}
+    if((MET.flash==="all"||MET.flash==="black")&&e.lvl>0){const f=$("bflash");f.classList.toggle("bk",MET.flash==="black");f.classList.add("go");f.style.opacity=e.lvl===3?.95:.7;setTimeout(()=>{f.classList.remove("go");f.style.opacity=0},Math.min(140,60000/MET.cfg.bpm*.35))}}
   MET.raf=requestAnimationFrame(visLoop)}
 /* cancel notes that are scheduled but not yet heard (after a tempo/beat change) and resume from the first of them */
 function metReanchor(){if(!MET.on||!MET.ctx)return;const now=MET.ctx.currentTime+.02,fut=MET.q.filter(e=>e.t>now);if(!fut.length)return;
@@ -2231,7 +2240,7 @@ let holdT;function hold(btn,d){const go=()=>setBpm(MET.cfg.bpm+d);btn.onclick=go
 hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
 $("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;metDevSave()});
-$("mFlashBtn").onclick=()=>{MET.flash=MET.flash==="all"?"dot":"all";metDevSave();metUI()};
+$("mFlashBtn").onclick=e=>{e.stopPropagation();const m=$("flashMenu"),open=m.hidden;closeMenus(e);m.hidden=!open};document.querySelectorAll("#flashMenu [data-fl]").forEach(b=>b.onclick=e=>{e.stopPropagation();MET.flash=b.dataset.fl;metDevSave();metUI();$("flashMenu").hidden=true;if(MET.flash!=="dot"){const f=$("bflash");f.classList.toggle("bk",MET.flash==="black");f.classList.add("go");f.style.opacity=.9;setTimeout(()=>{f.classList.remove("go");f.style.opacity=0},140)}});
 $("vMClose").onclick=e=>{e.stopPropagation();vClose()};
 $("mClose").onclick=e=>{e.stopPropagation();vClose()};
 function railPos(){const r=document.querySelector(".rail");if(r){$("metTog").style.top=(r.offsetTop+6)+"px";$("railShow").style.top=(r.offsetTop+44)+"px"}}addEventListener("resize",railPos);
