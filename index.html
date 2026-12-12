@@ -89,6 +89,9 @@ button:disabled{opacity:.4}
 .mpcol{display:flex;flex-direction:column;gap:5px}.mpcol button{font-size:12px;min-height:34px;padding:0 10px}
 .mpgon{font-weight:800}.mpgon.on{background:#E5484D!important;border-color:#E5484D!important;color:#fff!important}
 .mpgon:not(.on){background:#fff!important;color:#222!important;border-color:#ddd!important}
+.th{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.th img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+.th.drag{opacity:.55;transform:scale(.96)}
 .th .mon{position:absolute;top:6px!important;left:6px!important;right:auto!important;bottom:auto!important;width:auto!important;height:auto!important;min-width:0!important;line-height:1.2!important;font-size:9px;font-weight:900;background:#E5484D;color:#fff;border-radius:5px;padding:2px 5px;letter-spacing:.03em;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .metbar::-webkit-scrollbar{display:none}
 .metbar>*{flex:none}
@@ -501,21 +504,33 @@ button.sopt:hover{border-color:var(--ac)}
 .lh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1240px;margin:0 auto 22px}
 .lh h1{font-size:34px;line-height:1.05;margin:0 auto 0 0;letter-spacing:-.03em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;max-width:1240px;margin:0 auto}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:1240px;margin:0 auto 18px}
+.fbar button{min-height:42px;border-radius:21px;padding:0 16px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}
+.fbar button small{font-weight:700;opacity:.6}
+.fbar button.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+.fbar .fadd{border-style:dashed!important}
+.fbar .fed{min-height:36px;padding:0 12px;font-size:12px}
+.card .fl{font-size:11px;font-weight:800;color:var(--ac);display:flex;align-items:center;gap:4px}
+.fdlg{width:min(420px,94vw)}.flist{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.flist button{min-height:48px;border-radius:12px;font-weight:800;text-align:left;padding:0 16px}
+.flist button.on{background:var(--ac)!important;color:var(--acInk)!important}
 .card{background:var(--pane);border-radius:16px;padding:12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .cv{aspect-ratio:3/4;background:var(--chip);border-radius:10px;display:grid;place-items:center;overflow:hidden;cursor:pointer;border:0;padding:0;min-height:0}
 .cv img{width:100%;height:100%;object-fit:contain;background:#fff}
 .cv span{color:var(--mute);font-size:13px}
 .card b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card small{color:var(--mute);font-size:13px}
-.card .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.card .acts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .card .acts button{font-size:13px;padding:0 4px;min-height:40px}
 .card.cur{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
 .lempty{text-align:center;color:var(--mute);padding:60px 0}
 </style>
 <section class="lib" id="lib">
   <div class="lh"><h1>내 보관함</h1><button id="lClose">작업으로 돌아가기</button><button id="lOpen">파일에서 열기</button><button class="pri" id="lNew">새 프로젝트</button></div>
+  <div class="fbar" id="fbar"></div>
   <div class="grid" id="grid"></div>
 </section>
+<div class="modal" id="mFold"><div class="dlg fdlg"><h2 id="fdT">폴더로 옮기기</h2><div class="flist" id="fdList"></div><div class="row"><button id="fdX">닫기</button></div></div></div>
 
 <style>
 .modal{position:fixed;inset:0;background:rgba(10,12,15,.45);display:none;place-items:center;z-index:300;padding:20px}
@@ -651,7 +666,7 @@ const DB={d:null,async open(){if(this.d)return this.d;this.d=await new Promise((
  async tx(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction("kv",mode),st=t.objectStore("kv");let out;const r=fn(st);if(r)r.onsuccess=()=>out=r.result;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})},
  put(k,v){return this.tx("readwrite",s=>s.put(v,k))},get(k){return this.tx("readonly",s=>s.get(k))},del(k){return this.tx("readwrite",s=>s.delete(k))},
  all(p){return this.tx("readonly",s=>s.getAll(IDBKeyRange.bound(p,p+"￿")))},keys(p){return this.tx("readonly",s=>s.getAllKeys(IDBKeyRange.bound(p,p+"￿")))}};
-function rec(){return{id:S.pid,name:S.name||"이름 없는 프로젝트",created:S.created,updated:Date.now(),pages:S.pages,def:S.def,pen:S.pen,hl:S.hl,metDef:S.metDef,text:S.text}}
+function rec(){return{id:S.pid,folder:S.folder,name:S.name||"이름 없는 프로젝트",created:S.created,updated:Date.now(),pages:S.pages,def:S.def,pen:S.pen,hl:S.hl,metDef:S.metDef,text:S.text}}
 function save(){if(!S.pid)return;clearTimeout(save.t);$("saved").textContent="저장 중…";save.t=setTimeout(saveNow,600)}
 async function saveNow(){clearTimeout(save.t);if(!S.pid)return;try{const r=rec();r.thumb=S.pages[0]?await thumb(S.pages[0]).catch(()=>""):"";await DB.put("proj:"+S.pid,r);await DB.put("last",S.pid);$("saved").textContent="보관함에 저장됨"}catch(e){$("saved").textContent="이 기기에 저장 안 됨"}}
 const redo=[];
@@ -752,7 +767,7 @@ function renderThumbs(){
   P.forEach((p,k)=>{const last=groups[groups.length-1];
     if(!metOnAt(k)){groups.push({solo:true,pages:[k]});return}
     if(last&&!last.solo&&!p.met&&last.pages[last.pages.length-1]===k-1)last.pages.push(k);else groups.push({start:k,pages:[k]})});
-  const thHtml=k=>{const p=P[k];return `<div class="th${k===S.cur?" on":""}" data-k="${k}"><img alt="" style="aspect-ratio:${p.w}/${p.h}"><span class="n">${k+1}</span>${metOnAt(k)?`<span class="mon">ON</span>`:""}${p.boxes.length?`<span class="c">${p.boxes.length}</span>`:""}</div>`};
+  const thHtml=k=>{const p=P[k];return `<div class="th${k===S.cur?" on":""}" data-k="${k}"><img alt="" draggable="false" style="aspect-ratio:${p.w}/${p.h}"><span class="n">${k+1}</span>${metOnAt(k)?`<span class="mon">ON</span>`:""}${p.boxes.length?`<span class="c">${p.boxes.length}</span>`:""}</div>`};
   let gn=0;$("list").innerHTML=groups.map(g=>{if(g.solo)return thHtml(g.pages[0]);const gi=gn++;const e=metEff(g.start).cfg;const cur=g.pages.includes(S.cur);
     return `<div class="song${gi%2?" alt":""}${cur?" cur":""}"><div class="sh"><span>♩${e.bpm} · ${e.num}/${e.den}${e.drum&&DRUMS[e.drum]?" · 🥁"+DRUMS[e.drum].n:""}</span><i>${g.pages.length}장</i></div>${g.pages.map(thHtml).join("")}</div>`}).join("");
   $("list").querySelectorAll(".th").forEach(el=>{const k=+el.dataset.k;thumb(P[k]).then(u=>{const im=el.querySelector("img");if(im)im.src=u}).catch(()=>{})});
@@ -1084,7 +1099,17 @@ document.addEventListener("keydown",e=>{
 
 /* ---------- thumbnails ---------- */
 let td=null;
-$("list").addEventListener("click",e=>{if(e.target.closest(".hd"))return;const t=e.target.closest(".th");if(!t)return;S.cur=+t.dataset.k;S.sel=null;renderAll()});
+/* press and hold a thumbnail, then drag up/down to move the page */
+let lp=null;
+$("list").addEventListener("pointerdown",e=>{const t=e.target.closest(".th");if(!t||td)return;
+  lp={x:e.clientX,y:e.clientY,id:e.pointerId,el:t,k:+t.dataset.k,timer:setTimeout(()=>{if(!lp)return;
+    td={from:lp.k,to:null,id:lp.id};lp.el.classList.add("drag");try{lp.el.setPointerCapture(lp.id)}catch(x){}try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}toast("위아래로 끌어서 순서를 바꿔요");lp=null},380)}});
+$("list").addEventListener("pointermove",e=>{if(lp&&e.pointerId===lp.id&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>8){clearTimeout(lp.timer);lp=null}},true);
+["pointerup","pointercancel"].forEach(ev=>$("list").addEventListener(ev,()=>{if(lp){clearTimeout(lp.timer);lp=null}},true));
+$("list").addEventListener("touchmove",e=>{if(td)e.preventDefault()},{passive:false});
+$("list").addEventListener("dragstart",e=>e.preventDefault());
+$("list").addEventListener("contextmenu",e=>{if(e.target.closest(".th"))e.preventDefault()});
+$("list").addEventListener("click",e=>{if(Date.now()-(td_end||0)<350)return;if(e.target.closest(".hd"))return;const t=e.target.closest(".th");if(!t)return;S.cur=+t.dataset.k;S.sel=null;renderAll()});
 $("list").addEventListener("pointerdown",e=>{const h=e.target.closest(".hd");if(!h)return;e.preventDefault();h.setPointerCapture(e.pointerId);td={from:+h.dataset.h,to:null};h.closest(".th").classList.add("drag")});
 $("list").addEventListener("pointermove",e=>{
   if(!td)return;const L=$("list"),lr=L.getBoundingClientRect();
@@ -1093,7 +1118,8 @@ $("list").addEventListener("pointermove",e=>{
   let to=ths.length;for(let k=0;k<ths.length;k++){const r=ths[k].getBoundingClientRect();if(e.clientY<r.top+r.height/2){to=k;break}}
   td.to=to;if(to<ths.length)ths[to].classList.add("drop");else ths[ths.length-1]?.classList.add("dropEnd");
 });
-function endTd(){if(!td)return;const{from,to}=td;td=null;
+let td_end=0;
+function endTd(){if(!td)return;const{from,to}=td;td=null;td_end=Date.now();
   if(to!==null&&to!==from&&to!==from+1){snap();const[p]=S.pages.splice(from,1);const dest=to>from?to-1:to;S.pages.splice(dest,0,p);S.cur=dest;save()}
   renderAll()}
 $("list").addEventListener("pointerup",endTd);$("list").addEventListener("pointercancel",endTd);
@@ -1150,14 +1176,14 @@ function ask({title,text,input,ok,danger}){return new Promise(res=>{
 /* ---------- library ---------- */
 async function newProject(){
   if(S.pid)await saveNow();
-  Object.assign(S,{pid:uid(),name:`새 프로젝트 ${today()}`,created:Date.now(),pages:[],cur:0,sel:null,armed:null,def:DEF(),metDef:MDEF()});undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
+  Object.assign(S,{pid:uid(),folder:(LIBF&&LIBF!=="none"&&$("lib").classList.contains("on"))?LIBF:undefined,name:`새 프로젝트 ${today()}`,created:Date.now(),pages:[],cur:0,sel:null,armed:null,def:DEF(),metDef:MDEF()});undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
   await saveNow();$("lib").classList.remove("on");renderAll();
 }
 async function openProject(id){
   if(S.pid&&S.pid!==id)await saveNow();
   const r=await DB.get("proj:"+id);if(!r){toast("프로젝트를 찾을 수 없어요");return}
   toast("여는 중…");await hydratePages(r.pages);
-  Object.assign(S,{pid:r.id,name:r.name,created:r.created,pages:r.pages,cur:0,sel:null,armed:null});
+  Object.assign(S,{pid:r.id,folder:r.folder,name:r.name,created:r.created,pages:r.pages,cur:0,sel:null,armed:null});
   S.def=r.def&&r.def.v===2?r.def:DEF();S.metDef=r.metDef||MDEF();if(r.pen)S.pen=r.pen;if(r.hl)S.hl=r.hl;
   S.pages.forEach(p=>p.ink=p.ink||[]);undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
   try{await DB.put("last",id)}catch(e){}
@@ -1167,11 +1193,18 @@ async function showLib(){
   if(S.pid)await saveNow();
   let list=[];try{list=await DB.all("proj:")}catch(e){}
   list.sort((a,b)=>b.updated-a.updated);
+  const F=await foldersGet();if(LIBF&&LIBF!=="none"&&!F.some(f=>f.id===LIBF))LIBF="";
+  const cnt=id=>list.filter(r=>id==="none"?!r.folder||!F.some(f=>f.id===r.folder):r.folder===id).length;
+  $("fbar").innerHTML=`<button data-f=""${!LIBF?' class="on"':""}>전체 <small>${list.length}</small></button>`+F.map(f=>`<button data-f="${esc(f.id)}"${LIBF===f.id?' class="on"':""}>📁 ${esc(f.name)} <small>${cnt(f.id)}</small></button>`).join("")+
+    (F.length?`<button data-f="none"${LIBF==="none"?' class="on"':""}>폴더 없음 <small>${cnt("none")}</small></button>`:"")+`<button class="fadd" data-fa="add">＋ 새 폴더</button>`+
+    (LIBF&&LIBF!=="none"?`<button class="fed" data-fa="ren">이름 바꾸기</button><button class="fed" data-fa="del">폴더 삭제</button>`:"");
+  const fname=id=>{const f=F.find(x=>x.id===id);return f?f.name:""};
+  list=list.filter(r=>!LIBF?true:LIBF==="none"?!fname(r.folder):r.folder===LIBF);
   $("grid").innerHTML=list.length?list.map(r=>`<div class="card${r.id===S.pid?" cur":""}" data-id="${esc(r.id)}">
     <button class="cv" data-a="open" aria-label="열기">${r.thumb?`<img alt="" src="${esc(r.thumb)}">`:`<span>빈 프로젝트</span>`}</button>
-    <b>${esc(r.name)}</b><small>${r.pages.length}페이지 · ${fmt(r.updated)}</small>
-    <div class="acts"><button data-a="ren">이름 변경</button><button data-a="share">PDF</button><button data-a="del">삭제</button></div></div>`).join("")
-    :`<div class="lempty">아직 저장된 프로젝트가 없어요. '새 프로젝트'를 눌러 시작해 보세요.</div>`;
+    ${fname(r.folder)?`<span class="fl">📁 ${esc(fname(r.folder))}</span>`:""}<b>${esc(r.name)}</b><small>${r.pages.length}페이지 · ${fmt(r.updated)}</small>
+    <div class="acts"><button data-a="ren">이름 변경</button><button data-a="fold">폴더 이동</button><button data-a="share">PDF</button><button data-a="del">삭제</button></div></div>`).join("")
+    :`<div class="lempty">${LIBF?"이 폴더에는 아직 프로젝트가 없어요. 다른 프로젝트의 '폴더 이동'으로 넣어 보세요.":"아직 저장된 프로젝트가 없어요. '새 프로젝트'를 눌러 시작해 보세요."}</div>`;
   $("lClose").hidden=!S.pid;$("lib").classList.add("on");
 }
 $("bFile").onclick=e=>{e.stopPropagation();const m=$("fMenu");const was=m.hidden;closeMenus();m.hidden=!was};
@@ -1183,7 +1216,23 @@ $("grid").addEventListener("click",async e=>{
   if(a==="ren"){const n=await ask({title:"이름 변경",input:r.name,ok:"바꾸기"});if(n){r.name=n;r.updated=Date.now();await DB.put("proj:"+id,r);if(id===S.pid){S.name=n;$("pname").value=n}showLib();toast("이름을 바꿨어요")}}
   if(a==="del"){const ok=await ask({title:`'${r.name}' 삭제할까요?`,text:"보관함에서 완전히 지워지고 되돌릴 수 없어요.",ok:"삭제",danger:true});if(ok)delProject(id)}
   if(a==="share")openExport(r);
+  if(a==="fold"){const f=await pickFolder(r);if(f===undefined)return;r.folder=f||undefined;await DB.put("proj:"+id,r);if(id===S.pid)S.folder=r.folder;showLib();toast(f?"폴더로 옮겼어요":"폴더에서 뺐어요")}
 });
+/* ---- folders in the library ---- */
+let LIBF="";
+async function foldersGet(){try{return (await DB.get("folders"))||[]}catch(e){return[]}}
+async function foldersPut(F){try{await DB.put("folders",F)}catch(e){}}
+$("fbar").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.f!==undefined){LIBF=b.dataset.f;showLib();return}
+  const F=await foldersGet(),a=b.dataset.fa;
+  if(a==="add"){const n=await ask({title:"새 폴더 이름",input:"",ok:"만들기"});if(!n)return;const f={id:uid(),name:n};F.push(f);await foldersPut(F);LIBF=f.id;showLib();toast(`'${n}' 폴더를 만들었어요`)}
+  if(a==="ren"){const f=F.find(x=>x.id===LIBF);if(!f)return;const n=await ask({title:"폴더 이름 바꾸기",input:f.name,ok:"바꾸기"});if(!n)return;f.name=n;await foldersPut(F);showLib()}
+  if(a==="del"){const f=F.find(x=>x.id===LIBF);if(!f)return;const ok=await ask({title:`'${f.name}' 폴더를 지울까요?`,text:"폴더만 지워지고, 안에 있던 프로젝트는 '폴더 없음'으로 남아요.",ok:"폴더 삭제",danger:true});if(!ok)return;
+    await foldersPut(F.filter(x=>x!==f));try{for(const r of await DB.all("proj:"))if(r.folder===f.id){delete r.folder;await DB.put("proj:"+r.id,r)}}catch(e){}if(S.folder===f.id)S.folder=undefined;LIBF="";showLib();toast("폴더를 지웠어요")}});
+function pickFolder(r){return new Promise(async res=>{const F=await foldersGet();$("fdT").textContent=`'${r.name}' 폴더 이동`;
+  $("fdList").innerHTML=F.map(f=>`<button data-id="${esc(f.id)}"${r.folder===f.id?' class="on"':""}>📁 ${esc(f.name)}</button>`).join("")+`<button data-id=""${!r.folder?' class="on"':""}>폴더 없음</button><button data-new="1" class="fadd">＋ 새 폴더 만들고 넣기</button>`;
+  $("mFold").classList.add("on");const done=v=>{$("mFold").classList.remove("on");$("fdList").onclick=null;res(v)};$("fdX").onclick=()=>done(undefined);
+  $("fdList").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.new){$("mFold").classList.remove("on");const n=await ask({title:"새 폴더 이름",input:"",ok:"만들기"});if(!n){done(undefined);return}const f={id:uid(),name:n};F.push(f);await foldersPut(F);done(f.id);return}done(b.dataset.id)}})}
 async function delProject(id){
   await DB.del("proj:"+id);
   try{const rest=await DB.all("proj:");const used=new Set(rest.flatMap(r=>r.pages.map(p=>p.src)).filter(Boolean));
@@ -1483,7 +1532,7 @@ const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4]
  "rock3":{"n": "락 3", "g": "락", "v": 3, "m": [4, 4], "r": 2, "k": "X..xX.x.", "s": "..X...X.", "y": "xxxxxxxx", "c": "X......."},
  "rock4":{"d": "기본 · 킥 1박과 3박 반", "n": "4비트 락 1", "g": "4비트 락", "v": 1, "m": [4, 4], "r": 2, "k": "X....x..", "s": "..X...X.", "o": "x.x.x.x."},
  "rock42":{"d": "힘찬 버전 · 킥이 많고 4마디마다 크래시", "n": "4비트 락 2", "g": "4비트 락", "v": 2, "m": [4, 4], "r": 2, "k": "X...XX.x", "s": "..X...X.", "o": "X.x.X.x.", "c": "X......."},
- "rock43":{"d": "하프타임 · 스네어가 3박에 한 번", "n": "4비트 락 3", "g": "4비트 락", "v": 3, "m": [4, 4], "r": 2, "k": "X......x", "s": "....X...", "o": "x.x.x.x."},
+ "rock43":{"d": "드라이브 · 킥이 매 박마다", "n": "4비트 락 3", "g": "4비트 락", "v": 3, "m": [4, 4], "r": 2, "k": "X.x.X.x.", "s": "..X...X.", "o": "x.x.x.x."},
  "funk":{"n": "펑키 1", "g": "펑키", "v": 1, "m": [4, 4], "r": 4, "k": "X.x....x..x..x..", "s": "....X..g.g..X..g", "h": "xxxxxxxxxxxxxxxx"},
  "funk2":{"n": "펑키 2", "g": "펑키", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x...X..x..", "s": "....X.g..g.gX...", "h": "xxxxxx.xxxxxxx.x", "o": "......x.......x."},
  "funk3":{"n": "펑키 3", "g": "펑키", "v": 3, "m": [4, 4], "r": 4, "k": "X.....xX..x.....", "s": "..g.X..g.g.gX.g.", "h": "x.x.x.x.x.x.x.x."},
