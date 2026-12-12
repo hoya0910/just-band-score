@@ -89,7 +89,9 @@ button:disabled{opacity:.4}
 .metbar.inview #mPower{display:none}
 .vmclose{display:none}
 .view.withmet .vmclose{position:absolute;z-index:45;top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:136px;height:var(--vcH,125px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:16px;border:none;background:var(--ac);color:var(--acInk);font-weight:900;font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.view.withmet .vmclose svg{width:30px;height:30px}
+.view.withmet .vmclose svg{width:26px;height:26px}
+.view.withmet .vmclose{width:112px!important;border-radius:14px!important;font-size:13px!important;gap:4px!important}
+.metbar.inview{padding-right:calc(136px + env(safe-area-inset-right))!important}
 .metbar.inview{padding-right:calc(160px + env(safe-area-inset-right))!important}
 .metbar.inview{padding-top:max(6px,env(safe-area-inset-top))!important}
 .metbar.inview .mr1{padding-top:6px!important;padding-bottom:4px!important}
@@ -2109,11 +2111,16 @@ function vStep(d){
   const n=Math.max(0,Math.min(P.length-1,V.i+d*vStepN()));if(n===V.i){toast(d>0?"마지막 페이지예요":"첫 페이지예요");return}
   V.dir=VZ.s>1?0:d;V.i=n;if(VZ.s>1){VZ.y=0;vzApply()}vRender().then(()=>{if(VZ.s>1)vSharp()});
 }
+/* full-view close tile: same height as the metronome bar rows, lined up with them */
+function vmcFit(){requestAnimationFrame(()=>{const v=$("view"),mb=$("metbar");if(!v.classList.contains("withmet")||!mb.classList.contains("inview"))return;
+  const vr=v.getBoundingClientRect(),r1=mb.querySelector(".mr1"),r2=mb.querySelector(".mr2")||r1;if(!r1)return;const a=r1.getBoundingClientRect(),b=r2.getBoundingClientRect();
+  const c=$("vMClose");c.style.top=(a.top-vr.top)+"px";c.style.height=Math.max(56,b.bottom-a.top)+"px"})}
+addEventListener("resize",()=>{try{vmcFit()}catch(e){}});
 function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}
-  const mb=$("metbar");$("view").classList.toggle("withmet",!!withMet);if(withMet){mb.classList.add("inview");$("view").insertBefore(mb,$("vb"));if(MET.off){MET.off=false;metUI()}}
+  const mb=$("metbar");$("view").classList.toggle("withmet",!!withMet);if(withMet){mb.classList.add("inview");$("view").insertBefore(mb,$("vb"));setTimeout(vmcFit,30);if(MET.off){MET.off=false;metUI()}}
   if(!S.pages.length){toast("볼 페이지가 없어요");return}
   if(S.pid)saveNow();
-  vReset();$("vExit").classList.remove("show");try{const vc=document.querySelector(".vcorner");if(vc&&vc.offsetHeight)$("view").style.setProperty("--vcH",vc.offsetHeight+"px")}catch(e){}V.on=true;V.m=m||"1";V.i=S.cur-(S.cur%vStepN());
+  vReset();$("vExit").classList.remove("show");try{vmcFit()}catch(e){}V.on=true;V.m=m||"1";V.i=S.cur-(S.cur%vStepN());
   const vw=$("view");clearTimeout(vOpen.h);if(V.m!=="all")vw.classList.add("clean");else vw.classList.remove("clean");vw.classList.add("on");
   vw.appendChild($("bflash"));VCACHE.forEach(c=>{if(!c.isConnected){c.width=0;c.height=0}});VCACHE.clear();
   if(!withMet){try{const f=vw.requestFullscreen||vw.webkitRequestFullscreen;if(f){const r=f.call(vw);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
