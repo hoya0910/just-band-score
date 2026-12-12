@@ -437,7 +437,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-22:30</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver">버전 2026.12.12-22:35</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1052,9 +1052,9 @@ function subbarUI(){if(S.tool==="nh")S.tool="pen";try{if(!["er","wh"].includes(S
   sbPlace()}
 /* the sub-window hangs right under the chosen tool */
 function vcFit(){const vc=document.querySelector("header.top .vcorner");if(!vc)return;if(document.documentElement.classList.contains("phone")){vc.style.height="";vc.querySelector(".vmain").style.height="";$("stage").style.paddingTop="";return}const off=$("app").classList.contains("metOff");
-  if(!off){vc.style.height="";vc.querySelector(".vmain").style.height="";$("stage").style.paddingTop="";return}
+  vc.querySelector(".vmain").style.removeProperty("font-size");if(!off){vc.style.height="";vc.querySelector(".vmain").style.height="";$("stage").style.paddingTop="";return}
   $("stage").style.paddingTop="";const st=$("stage").getBoundingClientRect(),t=vc.getBoundingClientRect(),room=Math.round(st.top-t.top-6),h=Math.max(112,room);
-  vc.style.height=h+"px";vc.querySelector(".vmain").style.setProperty("height",(h-46)+"px","important");if(h>room)$("stage").style.paddingTop=(24+h-room)+"px"}
+  vc.style.height=h+"px";vc.querySelector(".vmain").style.setProperty("height",(h-46)+"px","important");vc.querySelector(".vmain").style.setProperty("font-size",Math.max(10,Math.min(20,Math.floor((h-46)*.17)))+"px","important");if(h>room)$("stage").style.paddingTop=(24+h-room)+"px"}
 addEventListener("resize",()=>{try{vcFit()}catch(e){}});
 function sbPlace(){try{vcFit()}catch(e){}const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on")||$("tools").querySelector('[data-tool="pen"]');if(!b)return;const r=b.getBoundingClientRect(),inn=sb.querySelector(".sbin");inn.style.marginLeft="0px";
   const sr=sb.getBoundingClientRect(),w=inn.offsetWidth,cx=r.left+r.width/2;const mo=$("mOpen");let min=0;if(!mo.hidden&&mo.offsetWidth){const mr=mo.getBoundingClientRect();if(mr.top<sr.bottom&&mr.bottom>sr.top)min=mr.right-sr.left-10+12}
