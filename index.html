@@ -250,7 +250,14 @@ header.top{position:relative;z-index:60}
 .sbw button small{font-size:10px!important;font-weight:800!important;color:var(--ink)!important;opacity:.85;font-variant-numeric:tabular-nums}
 .sbnh,.sbnhf{min-height:32px!important;font-size:11.5px;font-weight:800;padding:0 9px!important;border-radius:10px;white-space:nowrap}
 .sbnh.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
-.sbnh[hidden],.sbnhf[hidden]{display:none}
+.sbnh[hidden],.sbnhf[hidden],.sbsz[hidden],.sbmore[hidden],.sbw[hidden]{display:none!important}
+.sbnh{margin-left:4px;border:1.5px solid var(--ac)!important;color:var(--ac)!important;background:transparent!important}
+.sbnh.on{background:var(--ac)!important;color:var(--acInk)!important}
+.sbsz{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--mute);white-space:nowrap}
+.sbsz input{width:120px;accent-color:var(--ac)}
+.sbsz b{display:flex;align-items:center;gap:6px;min-width:62px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sbsz b i.nhd{display:inline-block;border-radius:50%;transform:rotate(-24deg);background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.sbsz b i.nhd.hol{background:transparent;border:2px solid var(--c)}
 .subbar .sbin{display:inline-flex;height:40px!important;padding:2px 6px!important;gap:6px!important;box-shadow:none!important;background:var(--chip)!important;border-radius:14px!important;max-width:100%}
 .subbar .sbin::before{top:-6px!important;background:var(--chip)!important}
 .subbar .sbw button{width:42px!important;min-height:34px!important;gap:1px!important}
@@ -572,7 +579,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .drag-over{outline:3px dashed var(--ac);outline-offset:-10px}
 </style>
 <main class="stage" id="stage">
-  <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><button id="sbNh" class="sbnh" title="음표머리 찍기">♩ 음표머리</button><button id="sbNhF" class="sbnhf" title="채운 머리 / 빈 머리">●</button><button id="sbMore" class="sbmore">크기 수정</button></div></div>
+  <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><label class="sbsz" id="sbSz">크기<input type="range" id="sbSzR" min="3" max="16" step="0.2"><b id="sbSzV"></b></label><button id="sbNhF" class="sbnhf" title="채운 머리 / 빈 머리">●</button><button id="sbMore" class="sbmore">크기 수정</button><button id="sbNh" class="sbnh" title="음표머리 찍기">♩ 음표머리</button></div></div>
   <div class="hint" id="hint"><span id="hintT"></span><button id="hintX">취소</button></div>
   <div class="empty" id="empty">
     <div class="stack"><div></div><div></div><div></div><span>Chorus</span><i style="top:52px"></i><i style="top:62px"></i><i style="top:72px"></i></div>
@@ -825,27 +832,31 @@ const PENC=["#16181D","#E8645A","#2F7DD1","#0E9F8E","#6E5BD8","#F5B83D"];
 const HLC=["#F5B83D","#7BE07B","#5EC8F2","#F28AB5","#F2E35E","#C59BF5"];
 /* three thickness presets per tool (thin / medium / thick), editable; remembered across projects */
 const TDEF={pen:[1.5,2.5,4.5],hl:[5,9,15],wh:[10,20,36],er:[8,14,26],nh:[5,6.6,8.5]};
-function toolPrep(){for(const k of ["pen","hl","wh","er","nh"]){S[k]=S[k]||{};const o=S[k];if(k==="wh")o.c="#FFFFFF";if(k==="er"||k==="nh")o.c="#000";if(!o.c)o.c=k==="hl"?HLC[0]:PENC[0];
+function toolPrep(){for(const k of ["pen","hl","wh","er","nh"]){S[k]=S[k]||{};const o=S[k];if(k==="wh")o.c="#FFFFFF";if(k==="er")o.c="#000";if(!o.c)o.c=k==="hl"?HLC[0]:PENC[0];
   if(!Array.isArray(o.ws)||o.ws.length!==3)o.ws=TDEF[k].slice();if(!(o.wi>=0&&o.wi<3)){let bi=1,bd=1e9;o.ws.forEach((w,i)=>{const d=Math.abs(w-(o.w||o.ws[1]));if(d<bd){bd=d;bi=i}});o.wi=bi}o.w=o.ws[o.wi]}}
 function toolSave(){try{localStorage.setItem("just-tools",JSON.stringify({pen:S.pen,hl:S.hl,wh:S.wh,er:S.er,nh:S.nh}))}catch(e){}}
-const nhOn=()=>S.tool==="pen"&&S.nh&&S.nh.on;
-const tobj=()=>S.tool==="hl"?S.hl:S.tool==="wh"?S.wh:S.tool==="er"?S.er:nhOn()?S.nh:S.pen;
-function subbarUI(){const t=S.tool;let on=["pen","hl","ln","er","wh"].includes(t);try{if(V.on)on=false}catch(e){}$("subbar").hidden=!on;$("app").classList.toggle("sbOn",on);$("app").classList.toggle("metOff",!$("mOpen").hidden);if(!on)return;toolPrep();const o=tobj(),nh=nhOn();
-  $("sbT").textContent=t==="pen"?(nh?"음표머리":"펜"):t==="hl"?"형광펜":t==="ln"?"직선":t==="er"?"지우개":"화이트";
-  const col=t==="er"?"#9AA1AC":t==="wh"?"#FFFFFF":nh?S.pen.c:o.c,mx=Math.max(...o.ws);
-  $("sbW").innerHTML=o.ws.map((w,i)=>{const d=Math.round(5+15*w/mx);const mark=nh?`<i class="nhd${S.nh.hollow?" hol":""}" style="width:${Math.round(d*1.3)}px;height:${d}px;--c:${col}"></i>`:t==="hl"?`<i class="hlb" style="height:${d}px;background:${col}"></i>`:`<i style="width:${d}px;height:${d}px;background:${col}"></i>`;
+const nhOn=()=>S.tool==="nh";
+const tobj=()=>S.tool==="hl"?S.hl:S.tool==="wh"?S.wh:S.tool==="er"?S.er:S.tool==="nh"?S.nh:S.pen;
+function subbarUI(){const t=S.tool;let on=["pen","hl","ln","er","wh","nh"].includes(t);try{if(V.on)on=false}catch(e){}$("subbar").hidden=!on;$("app").classList.toggle("sbOn",on);$("app").classList.toggle("metOff",!$("mOpen").hidden);if(!on)return;toolPrep();const o=tobj(),nh=t==="nh";
+  $("sbT").textContent=t==="pen"?"펜":nh?"음표머리":t==="hl"?"형광펜":t==="ln"?"직선":t==="er"?"지우개":"화이트";
+  const col=t==="er"?"#9AA1AC":t==="wh"?"#FFFFFF":o.c,mx=Math.max(...o.ws);
+  $("sbW").hidden=nh;$("sbMore").hidden=nh;$("sbSz").hidden=!nh;$("sbNhF").hidden=!nh;
+  if(!nh)$("sbW").innerHTML=o.ws.map((w,i)=>{const d=Math.round(5+15*w/mx);const mark=t==="hl"?`<i class="hlb" style="height:${d}px;background:${col}"></i>`:`<i style="width:${d}px;height:${d}px;background:${col}"></i>`;
     return `<button data-wi="${i}"${i===o.wi?' class="on"':""} title="${["가늘게","보통","굵게"][i]}">${mark}<small>${+w.toFixed(1)}</small></button>`}).join("");
-  const cs=t==="hl"?HLC:PENC;$("sbC").hidden=t==="er"||t==="wh";const cc=nh?S.pen.c:o.c;
-  $("sbC").innerHTML=cs.map(c=>`<button data-c="${c}"${c===cc?' class="on"':""} style="background:${c}" aria-label="색 ${c}"></button>`).join("");
-  $("sbNh").hidden=t!=="pen";$("sbNh").classList.toggle("on",nh);$("sbNhF").hidden=!nh;$("sbNhF").textContent=S.nh.hollow?"○ 빈 머리":"● 채운 머리";sbPlace()}
+  else{$("sbSzR").value=o.w;$("sbSzV").innerHTML=`<i class="nhd${o.hollow?" hol":""}" style="width:${Math.round(o.w*2.6)}px;height:${Math.round(o.w*2)}px;--c:${col}"></i>${(+o.w).toFixed(1)}`;$("sbNhF").textContent=o.hollow?"○ 빈 머리":"● 채운 머리"}
+  const cs=t==="hl"?HLC:PENC;$("sbC").hidden=t==="er"||t==="wh";
+  $("sbC").innerHTML=cs.map(c=>`<button data-c="${c}"${c===o.c?' class="on"':""} style="background:${c}" aria-label="색 ${c}"></button>`).join("");
+  $("sbNh").hidden=!(t==="pen"||nh);$("sbNh").classList.toggle("on",nh);sbPlace()}
 /* the sub-window hangs right under the chosen tool */
-function sbPlace(){const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on");if(!b)return;const r=b.getBoundingClientRect(),inn=sb.querySelector(".sbin");inn.style.marginLeft="0px";
+function sbPlace(){const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on")||$("tools").querySelector('[data-tool="pen"]');if(!b)return;const r=b.getBoundingClientRect(),inn=sb.querySelector(".sbin");inn.style.marginLeft="0px";
   const sr=sb.getBoundingClientRect(),w=inn.offsetWidth,cx=r.left+r.width/2;const mo=$("mOpen");let min=0;if(!mo.hidden&&mo.offsetWidth){const mr=mo.getBoundingClientRect();if(mr.top<sr.bottom&&mr.bottom>sr.top)min=mr.right-sr.left-10+12}
   const ml=Math.max(min,Math.min(sr.width-20-w,cx-sr.left-10-w/2));inn.style.marginLeft=ml+"px";inn.style.setProperty("--ax",(cx-(sr.left+10+ml))+"px")}
 addEventListener("resize",()=>{try{sbPlace()}catch(e){}});
 $("sbW").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-wi]");if(!b)return;const o=tobj(),i=+b.dataset.wi;if(o.wi===i){$("penPop").hidden=!$("penPop").hidden;renderTray();return}o.wi=i;o.w=o.ws[i];toolSave();renderTray()};
-$("sbC").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-c]");if(!b)return;const o=nhOn()?S.pen:tobj();o.c=b.dataset.c;toolSave();renderTray()};
-$("sbNh").onclick=e=>{e.stopPropagation();toolPrep();S.nh.on=!S.nh.on;toolSave();renderTray();toast(S.nh.on?"악보를 탭하면 음표머리가 찍혀요 · 크기는 3칸에서 골라요":"펜으로 돌아왔어요")};
+$("sbC").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-c]");if(!b)return;const o=tobj();o.c=b.dataset.c;toolSave();renderTray()};
+$("sbNh").onclick=e=>{e.stopPropagation();toolPrep();$("penPop").hidden=true;S.tool=S.tool==="nh"?"pen":"nh";renderTray();if(S.tool==="nh")toast("악보를 톡 치면 음표머리가 바로 찍혀요")};
+$("sbSzR").addEventListener("input",e=>{e.stopPropagation();toolPrep();S.nh.w=+e.target.value;S.nh.ws[S.nh.wi]=S.nh.w;toolSave();subbarUI()});
+$("sbSz").addEventListener("click",e=>e.stopPropagation());
 $("sbNhF").onclick=e=>{e.stopPropagation();S.nh.hollow=!S.nh.hollow;toolSave();renderTray()};
 $("sbMore").onclick=e=>{e.stopPropagation();$("penPop").hidden=!$("penPop").hidden;renderTray()};
 const S={pid:null,name:"",created:0,pages:[],cur:0,sel:null,armed:null,zoom:1,tool:"sel",finger:false,
@@ -978,7 +989,7 @@ function hashStr(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|
 /* keep the current page's sidebar picture in step with edits */
 function thumbRefresh(){clearTimeout(thumbRefresh.t);thumbRefresh.t=setTimeout(()=>{snapCur()},450)}
 function drawStroke(ctx,st,W,H,k){
-  if(st.nh){const q=st.pts[0],h=st.w*k,x=q[0]*W,y=q[1]*H;ctx.save();ctx.translate(x,y);ctx.rotate(-.42);ctx.beginPath();ctx.ellipse(0,0,h*.66,h*.47,0,0,7);
+  if(st.nh){const q=st.pts[0],h=st.w*k,x=q[0]*W,y=q[1]*H;ctx.save();ctx.translate(x,y);ctx.rotate(-.42);ctx.beginPath();ctx.ellipse(0,0,h*.62,h*.5,0,0,7);
     if(st.hollow){ctx.lineWidth=Math.max(1,h*.17);ctx.strokeStyle=st.c;ctx.stroke()}else{ctx.fillStyle=st.c;ctx.fill()}ctx.restore();return}
   const P=st.pts;if(!P.length)return;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
   if(st.hl){ctx.globalAlpha=.35;ctx.lineWidth=st.w*k;ctx.beginPath();ctx.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)ctx.lineTo(q[0]*W,q[1]*H);if(P.length===1)ctx.lineTo(P[0][0]*W+.1,P[0][1]*H);ctx.stroke();ctx.globalAlpha=1;return}
@@ -1213,6 +1224,7 @@ pap.addEventListener("pointerdown",e=>{
   if(S.tool==="stf"&&!e.target.closest(".ob,.bx,.tx")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();placeStaff(e);return}
   if(S.tool==="txt"&&e.pointerType==="pen"&&!e.target.closest(".tx,.bx,.ob")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();txtCreate(e);return}
   const mode=inkMode(e);if(!mode)return;
+  if(mode==="nh"){if(e.target.closest(".ob,.bx,.tx"))return;e.preventDefault();e.stopPropagation();toolPrep();const q=inkPt(e);snap();p.ink=p.ink||[];p.ink.push({nh:true,c:S.nh.c,w:S.nh.w,hollow:!!S.nh.hollow,pts:[[q[0],q[1],.5]]});renderInk();save();pap.lastPlace=Date.now();return}
   if(e.pointerType==="touch"&&(!S.finger||penDown))return;
   if(ink)return;
   e.preventDefault();e.stopPropagation();
@@ -1221,7 +1233,7 @@ pap.addEventListener("pointerdown",e=>{
   $("penPop").hidden=true;
   p.ink=p.ink||[];snap();
   if(mode==="er"){ink={er:true,id:e.pointerId,changed:false};eraseAt(inkPt(e));return}
-  if(mode==="pen"&&S.tool==="pen"&&S.nh&&S.nh.on){const q=inkPt(e);p.ink.push({nh:true,c:S.pen.c,w:S.nh.w,hollow:!!S.nh.hollow,pts:[[q[0],q[1],.5]]});renderInk();save();penDown=false;try{pap.releasePointerCapture(e.pointerId)}catch(x){}return}
+  if(false){const q=inkPt(e);p.ink.push({nh:true,c:S.pen.c,w:S.nh.w,hollow:!!S.nh.hollow,pts:[[q[0],q[1],.5]]});renderInk();save();penDown=false;try{pap.releasePointerCapture(e.pointerId)}catch(x){}return}
   if(!S.wh)S.wh={c:"#FFFFFF",w:14};const o=mode==="hl"?S.hl:mode==="wh"?S.wh:S.pen;const st={c:mode==="wh"?"#FFFFFF":o.c,w:o.w,hl:mode==="hl",pts:[inkPt(e)]};if(mode==="wh")st.wh=true;
   if(mode==="ln"){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true};return}
   ink={st,id:e.pointerId};
