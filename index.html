@@ -1032,6 +1032,10 @@ const blockMove=e=>{if(penDown||ink||[...e.touches].some(t=>t.touchType==="stylu
 function holdScroll(on){if(on&&!moveOn){pap.addEventListener("touchmove",blockMove,{passive:false});moveOn=true}else if(!on&&moveOn){pap.removeEventListener("touchmove",blockMove);moveOn=false}}
 pap.addEventListener("pointerdown",e=>{
   const p=page();if(!p)return;
+  /* first touch on the page only closes an open pen/highlighter menu — nothing is drawn */
+  if(!$("penPop").hidden){e.preventDefault();e.stopPropagation();$("penPop").hidden=true;pap.lastPlace=Date.now();return}
+  /* a one-line staff or picture being adjusted: touching anywhere else fixes it in place */
+  if(S.osel&&!e.target.closest(".ob")){e.preventDefault();e.stopPropagation();S.osel=null;renderBoxes();pap.lastPlace=Date.now();return}
   /* Apple Pencil touches don't produce a click on iPad, so place staves / start text right on pointer-down */
   if(S.tool==="stf"&&!e.target.closest(".ob,.bx,.tx")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();placeStaff(e);return}
   if(S.tool==="txt"&&e.pointerType==="pen"&&!e.target.closest(".tx,.bx,.ob")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();txtCreate(e);return}
@@ -1588,7 +1592,9 @@ function pgMetOn(){let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k];if
     /* a page whose song before it is switched off starts its own song instead of changing that one */
     if(p.cont){delete p.cont;p.met=JSON.parse(JSON.stringify(MET.cfg));MET.cfg=p.met;MET.src=k}
     p.metOn=true;return true}return false}
-function metEdit(fn){pgMetOn();fn(MET.cfg);if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc=accFor(MET.cfg.num,MET.cfg.den);if(MET.beat>=MET.cfg.num)MET.beat=0;if(MET.step>=stepsOf(MET.cfg))MET.step=0;metReanchor();save();metUI();renderThumbs()}
+function metEdit(fn){pgMetOn();
+  /* changing settings on a continued page starts a new song from here; earlier pages keep theirs */
+  {let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k];if(p&&p.cont&&k>0){snap();delete p.cont;p.met=JSON.parse(JSON.stringify(MET.cfg));p.metOn=true;MET.cfg=p.met;MET.src=k;MET.page=k;toast(`${k+1}쪽부터 바뀌어요 · 앞 곡 설정은 그대로예요`)}}fn(MET.cfg);if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc=accFor(MET.cfg.num,MET.cfg.den);if(MET.beat>=MET.cfg.num)MET.beat=0;if(MET.step>=stepsOf(MET.cfg))MET.step=0;metReanchor();save();metUI();renderThumbs()}
 const MARKS=[[40,"Grave"],[60,"Largo"],[66,"Larghetto"],[76,"Adagio"],[108,"Andante"],[120,"Moderato"],[156,"Allegro"],[176,"Vivace"],[200,"Presto"],[999,"Prestissimo"]];
 const mark=b=>MARKS.find(m=>b<m[0])[1];
 function metUI(){
