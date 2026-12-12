@@ -797,7 +797,7 @@ header.top .vcorner .vopt button b{font-size:20px!important}
 header.top .vcorner .vopt button small{font-size:10px!important}
 header.top .r1{padding-right:calc(140px + env(safe-area-inset-right))!important}
 .metbar:not(.inview),.subbar{padding-right:calc(140px + env(safe-area-inset-right))!important}
-.app.metOff .stage{padding-top:56px!important}
+header.top .vcorner .vmain{min-height:0}
 @media (max-width:900px){.app{grid-template-columns:112px minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto!important;grid-template-areas:"top top" "rail sub" "rail met" "rail stage" "tray tray"!important}.app.noRail,.app.noRail.noTray{grid-template-columns:0 minmax(0,1fr)!important}header.top .r1{flex-wrap:wrap!important}.metbar:not(.inview) .mr1{flex-wrap:wrap!important}}
 .view:not(.isall) .vbar{display:none!important}
 .vbar{transition:transform .2s}
@@ -814,6 +814,11 @@ header.top .r1{padding-right:calc(140px + env(safe-area-inset-right))!important}
 .vb.zoomed canvas{animation:none!important}
 .vzoom{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:41;min-height:46px;padding:0 20px;border-radius:23px;border:none;background:rgba(20,20,22,.82);color:#fff;font:700 15px Pretendard,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .vzoom b{color:#F6E08C}
+.vnav{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,22,.10);pointer-events:none;opacity:.32;transition:opacity .25s,background .25s}
+.vnav.l{left:max(18px,env(safe-area-inset-left))}.vnav.r{right:max(18px,env(safe-area-inset-right))}
+.vnav svg{width:30px;height:30px;fill:none;stroke:#222;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vnav.hit{opacity:.85;background:rgba(20,20,22,.22)}
+.view.isall .vnav,.vb.zoomed~.vnav{display:none}
 .vb canvas.inR{animation:inR .22s ease-out}.vb canvas.inL{animation:inL .22s ease-out}
 @keyframes inR{from{transform:translateX(60px);opacity:.3}}@keyframes inL{from{transform:translateX(-60px);opacity:.3}}
 .vb.four canvas{box-shadow:0 0 0 1px #d6d6d6}
@@ -826,6 +831,7 @@ header.top .r1{padding-right:calc(140px + env(safe-area-inset-right))!important}
 </style>
 <div class="view" id="view">
   <button id="vExit" class="vexit" aria-label="전체보기 종료">종료 ✕</button>
+  <div class="vnav l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div><div class="vnav r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
   <button id="vZoom" class="vzoom" hidden>🔍 <b>100%</b> · 원래 크기로</button>
   <button id="vMClose" class="vmclose" aria-label="전체보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>전체보기 닫기</span></button>
   <div class="vbar"><button id="vX">닫기</button>
@@ -862,7 +868,11 @@ function subbarUI(){if(S.tool==="nh")S.tool="pen";const t=S.tool;let on=["pen","
   $("sbC").innerHTML=cs.map(c=>`<button data-c="${c}"${c===o.c?' class="on"':""} style="background:${c}" aria-label="색 ${c}"></button>`).join("");
   sbPlace()}
 /* the sub-window hangs right under the chosen tool */
-function sbPlace(){const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on")||$("tools").querySelector('[data-tool="pen"]');if(!b)return;const r=b.getBoundingClientRect(),inn=sb.querySelector(".sbin");inn.style.marginLeft="0px";
+function vcFit(){const vc=document.querySelector("header.top .vcorner");if(!vc)return;const off=$("app").classList.contains("metOff");
+  if(!off){vc.style.height="";vc.querySelector(".vmain").style.height="";return}
+  const st=$("stage").getBoundingClientRect(),t=vc.getBoundingClientRect(),h=Math.max(70,Math.round(st.top-t.top-6));vc.style.height=h+"px";vc.querySelector(".vmain").style.setProperty("height",(h-40)+"px","important")}
+addEventListener("resize",()=>{try{vcFit()}catch(e){}});
+function sbPlace(){try{vcFit()}catch(e){}const sb=$("subbar");if(sb.hidden)return;const b=$("tools").querySelector("button.on")||$("tools").querySelector('[data-tool="pen"]');if(!b)return;const r=b.getBoundingClientRect(),inn=sb.querySelector(".sbin");inn.style.marginLeft="0px";
   const sr=sb.getBoundingClientRect(),w=inn.offsetWidth,cx=r.left+r.width/2;const mo=$("mOpen");let min=0;if(!mo.hidden&&mo.offsetWidth){const mr=mo.getBoundingClientRect();if(mr.top<sr.bottom&&mr.bottom>sr.top)min=mr.right-sr.left-10+12}
   const ml=Math.max(min,Math.min(sr.width-20-w,cx-sr.left-10-w/2));inn.style.marginLeft=ml+"px";inn.style.setProperty("--ax",(cx-(sr.left+10+ml))+"px")}
 addEventListener("resize",()=>{try{sbPlace()}catch(e){}});
@@ -2112,6 +2122,7 @@ function vStep(d){
   V.dir=VZ.s>1?0:d;V.i=n;if(VZ.s>1){VZ.y=0;vzApply()}vRender().then(()=>{if(VZ.s>1)vSharp()});
 }
 /* full-view close tile: same height as the metronome bar rows, lined up with them */
+function vNavFlash(k){const el=document.querySelector(".vnav."+k);if(!el)return;el.classList.add("hit");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("hit"),260)}
 function vmcFit(){requestAnimationFrame(()=>{const v=$("view"),mb=$("metbar");if(!v.classList.contains("withmet")||!mb.classList.contains("inview"))return;
   const vr=v.getBoundingClientRect(),r1=mb.querySelector(".mr1"),r2=mb.querySelector(".mr2")||r1;if(!r1)return;const a=r1.getBoundingClientRect(),b=r2.getBoundingClientRect();
   const c=$("vMClose");c.style.top=(a.top-vr.top)+"px";c.style.height=Math.max(56,b.bottom-a.top)+"px"})}
@@ -2189,8 +2200,10 @@ $("vb").addEventListener("click",e=>{
   if(Date.now()-swiped<400)return;
   if(V.m==="all"){const t=e.target.closest(".vt");if(t){V.i=+t.dataset.k;V.m="1";$("view").classList.add("clean");vRender()}return}
   if(VZ.s>1){const now=Date.now();if(now-(V.lastTap||0)<320){V.lastTap=0;vzReset(true);return}V.lastTap=now;vExitToggle();return}
-  const r=$("view").getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
-  if(x<.35)vStep(-1);else if(x>.65)vStep(1);else vExitToggle()
+  const r=$("view").getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  /* lower part of the screen: left half = previous page, right half = next page */
+  if(y>.7){if(x<.5)vStep(-1);else vStep(1);vNavFlash(x<.5?"l":"r");return}
+  if(x<.25)vStep(-1);else if(x>.75)vStep(1);else vExitToggle()
   $("vb").focus({preventScroll:true});
 });
 let vrz;new ResizeObserver(()=>{if(!V.on)return;clearTimeout(vrz);vrz=setTimeout(vRender,150)}).observe($("vb"));
