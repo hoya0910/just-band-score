@@ -467,7 +467,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:05</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-00:10</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="wh" class="twh">화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -2200,19 +2200,20 @@ function metUI(){
 }
 /* sounds: synthesized. Pitch order: strong beat highest, normal beat middle, subdivision lowest */
 function noiseBuf(c){if(MET.noise)return MET.noise;const b=c.createBuffer(1,c.sampleRate*1.2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return MET.noise=b}
-function env(c,t,peak,dec){const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(c.destination);return g}
+function env(c,t,peak,dec){const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(metOut(c));return g}
 let NODES=null;
 function osc(c,t,type,f,g,dur,f2){const o=c.createOscillator();if(NODES)NODES.push(o);o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);o.connect(g);o.start(t);o.stop(t+dur+.02)}
 function noise(c,t,g,ft,fq,dur,q){const n=c.createBufferSource();if(NODES)NODES.push(n);n.buffer=noiseBuf(c);const f=c.createBiquadFilter();f.type=ft;f.frequency.value=fq;if(q)f.Q.value=q;n.connect(f).connect(g);n.start(t);n.stop(t+dur)}
 const P3=(lvl,a,b,c)=>lvl===3?a:lvl===2?b:c;
-function play(t,lvl,snd){ /* lvl: 3 strong, 2 normal, 1 subdivision */
+function metOut(c){if(!MET.mg||MET.mg.context!==c){MET.mg=c.createGain();MET.mg.connect(c.destination)}MET.mg.gain.value=MET.muted?0:1;return MET.mg}
+function play(t,lvl,snd){if(MET.muted)return; /* lvl: 3 strong, 2 normal, 1 subdivision */
   const c=MET.ctx,v=MET.vol*P3(lvl,1,.55,.3);
   switch(snd||MET.sound){
     case"wood":{const g=env(c,t,v,.09);osc(c,t,"sine",P3(lvl,1300,950,700),g,.09,P3(lvl,950,700,520));break}
     case"beep":{const g=env(c,t,v*.7,.08);osc(c,t,"sine",P3(lvl,1480,990,660),g,.08);break}
     case"hat":{const g=env(c,t,v*1.2,P3(lvl,.1,.06,.035));noise(c,t,g,"highpass",P3(lvl,5000,7000,9000),.1);break}
     case"cow":{ /* classic drum-machine cowbell: two square tones, band-limited, fast drop then ring-out */
-      const d=P3(lvl,.38,.28,.14),f=P3(lvl,1.08,1,.85),g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.7),t+.002);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.22),t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(c.destination);
+      const d=P3(lvl,.38,.28,.14),f=P3(lvl,1.08,1,.85),g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.7),t+.002);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*.22),t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(metOut(c));
       const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2640*f;bp.Q.value=.9;const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=380;bp.connect(hp).connect(g);
       osc(c,t,"square",540*f,bp,d);osc(c,t,"square",800*f,bp,d);break}
     default:{const g=env(c,t,v*.55,.05);osc(c,t,"square",P3(lvl,1760,1100,700),g,.05)}
@@ -2275,7 +2276,7 @@ const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4]
 const DLV={X:1,x:.75,g:.28};
 const METAL=[205.3,304.4,369.6,522.7,540,800];
 function metal(c,t,out,dur,mul,bpF,hpF){const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=bpF;bp.Q.value=.6;const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=hpF;bp.connect(hp).connect(out);METAL.forEach(f=>osc(c,t,"square",f*mul,bp,dur))}
-function cymEnv(c,t,peak,dec,att){const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+(att||.003));g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(c.destination);return g}
+function cymEnv(c,t,peak,dec,att){const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+(att||.003));g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(metOut(c));return g}
 /* drums are rendered once into short samples, so each hit is a single sound file instead of 6-10 live oscillators
    (keeps the iPad audio thread light, which is what made long drum grooves stall) */
 const DLEN={k:.36,s:.22,rm:.07,h:.09,p:.1,o:.46,y:1.6,y2:1.6,c:1.7};let DBUF=null,DBUSY=null;
@@ -2284,8 +2285,8 @@ function drumPrep(){if(DBUF||DBUSY||!MET.ctx)return;const sr=MET.ctx.sampleRate,
   DBUSY=Promise.all(Object.keys(DLEN).map(ins=>{try{const oc=new OC(1,Math.ceil(sr*DLEN[ins]),sr);drumSynth(oc,0.001,ins,1);
       const p=oc.startRendering();return(p&&p.then?p:new Promise(res=>{oc.oncomplete=e=>res(e.renderedBuffer)})).then(b=>{out[ins]=b}).catch(()=>{})}catch(e){return Promise.resolve()}}))
     .then(()=>{if(Object.keys(out).length===Object.keys(DLEN).length)DBUF=out;DBUSY=null});NODES=keep}
-function drumHit(t,ins,l){const c=MET.ctx;
-  if(DBUF&&DBUF[ins]){const src=c.createBufferSource(),g=c.createGain();const key=ins==="y"&&DBUF.y2&&Math.random()<.5?"y2":ins;src.buffer=DBUF[key];g.gain.value=MET.vol*l*("hopy".includes(ins)?.9+Math.random()*.2:1);src.connect(g).connect(c.destination);src.start(Math.max(t,c.currentTime));if(NODES)NODES.push(src);return}
+function drumHit(t,ins,l){if(MET.muted)return;const c=MET.ctx;
+  if(DBUF&&DBUF[ins]){const src=c.createBufferSource(),g=c.createGain();const key=ins==="y"&&DBUF.y2&&Math.random()<.5?"y2":ins;src.buffer=DBUF[key];g.gain.value=MET.vol*l*("hopy".includes(ins)?.9+Math.random()*.2:1);src.connect(g).connect(metOut(c));src.start(Math.max(t,c.currentTime));if(NODES)NODES.push(src);return}
   drumPrep();drumSynth(c,t,ins,MET.vol*l)}
 function drumSynth(c,t,ins,v){
   switch(ins){
@@ -2297,7 +2298,7 @@ function drumSynth(c,t,ins,v){
       const g=cymEnv(c,t,v*.46,.42);metal(c,t,g,.45,1.5,10000,7000);const g2=cymEnv(c,t,v*.14,.35);noise(c,t,g2,"highpass",8500,.36);break}
     case"y":case"y2":{ /* ride: stick "ping", a cloud of inharmonic partials that decay at different rates, and a soft wash.
        Rendered twice with different random partial mixes so consecutive hits don't sound identical */
-      const bus=c.createGain();bus.gain.value=v*.2;const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=11000;bus.connect(lp).connect(c.destination);
+      const bus=c.createGain();bus.gain.value=v*.2;const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=11000;bus.connect(lp).connect(metOut(c));
       const P=[2953,3346,3902,4410,4982,5605,6120,6870,7564,8212,9050,10130];
       P.forEach((f0,i)=>{const o=c.createOscillator(),g=c.createGain(),f=f0*(1+(Math.random()-.5)*.04),a=(.35+Math.random()*.65)/(1+i*.08),dec=1.5-i*.07+Math.random()*.2;
         o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dec);o.connect(g).connect(bus);o.start(t);o.stop(t+dec+.05)});
@@ -2412,11 +2413,11 @@ $("mGo").onclick=()=>{
 let holdT;function hold(btn,d){const go=()=>setBpm(MET.cfg.bpm+d);btn.onclick=go;btn.onpointerdown=()=>{clearTimeout(holdT);holdT=setTimeout(function rep(){go();holdT=setTimeout(rep,70)},450)};["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>clearTimeout(holdT)))}
 hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
-$("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;MET.muted=MET.vol===0;muteUI();metDevSave()});
+$("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;MET.muted=MET.vol===0;muteUI();try{if(MET.mg)MET.mg.gain.value=MET.muted?0:1}catch(x){}metDevSave()});
 function muteUI(){const b=$("mMute");if(!b)return;b.classList.toggle("on",!!MET.muted);b.closest(".mvolb")?.classList.toggle("muted",!!MET.muted)}
 $("mMute").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();
   if(!MET.muted){MET.vol0=MET.vol||.8;MET.vol=0;MET.muted=true}else{MET.vol=MET.vol0||.8;MET.muted=false}
-  $("mVol").value=MET.vol;muteUI();metDevSave();try{metReanchor()}catch(x){}toast(MET.muted?"메트로놈 소리 끔":"메트로놈 소리 켬")});
+  $("mVol").value=MET.vol;muteUI();metDevSave();try{if(MET.mg){const t=MET.mg.context.currentTime;MET.mg.gain.cancelScheduledValues(t);MET.mg.gain.setValueAtTime(MET.muted?0:1,t)}}catch(x){}try{metReanchor()}catch(x){}toast(MET.muted?"메트로놈 소리 끔":"메트로놈 소리 켬")});
 setTimeout(()=>{MET.muted=MET.vol===0;muteUI()},0);
 $("mFlashBtn").onclick=e=>{e.stopPropagation();const m=$("flashMenu"),open=m.hidden;closeMenus(e);m.hidden=!open};document.querySelectorAll("#flashMenu [data-fl],#flashMenu [data-fc]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.fl)MET.flash=b.dataset.fl;if(b.dataset.fc)MET.fcol=b.dataset.fc;metDevSave();metUI();if(MET.flash!=="dot")bFlash(.9,160)});
 $("vMClose").onclick=e=>{e.stopPropagation();vClose()};
