@@ -72,9 +72,13 @@ button:disabled{opacity:.4}
 .view .vbar{z-index:4}
 .view.withmet .vbar{display:none!important}
 .mclose{display:none}
-.metbar.inview .mclose{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:96px;min-height:76px!important;border-radius:16px;font-size:26px;font-weight:900;line-height:1;background:#2C2F36;border:1px solid #3A3E46;color:#fff;flex:none}
+.metbar.inview .mclose{display:none!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:96px;min-height:76px!important;border-radius:16px;font-size:26px;font-weight:900;line-height:1;background:#2C2F36;border:1px solid #3A3E46;color:#fff;flex:none}
 .metbar.inview .mclose span{font-size:15px}
 .metbar.inview #mPower{display:none}
+.vmclose{display:none}
+.view.withmet .vmclose{position:absolute;z-index:45;top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:136px;height:var(--vcH,125px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:16px;border:none;background:var(--ac);color:var(--acInk);font-weight:900;font-size:16px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.view.withmet .vmclose svg{width:30px;height:30px}
+.metbar.inview{padding-right:calc(160px + env(safe-area-inset-right))!important}
 .metbar.inview{padding-top:max(6px,env(safe-area-inset-top))!important}
 .metbar.inview .mr1{padding-top:6px!important;padding-bottom:4px!important}
 .metbar.inview .mr2{padding-bottom:6px!important}
@@ -607,6 +611,7 @@ button.sopt:hover{border-color:var(--ac)}
 </style>
 <div class="view" id="view">
   <button id="vExit" class="vexit" aria-label="전체보기 종료">종료 ✕</button>
+  <button id="vMClose" class="vmclose" aria-label="전체보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>전체보기 닫기</span></button>
   <div class="vbar"><button id="vX">닫기</button>
     <button id="vMet">♩ 메트로놈</button><span class="vn" id="vn"></span></div>
   <div class="vb" id="vb" tabindex="-1"></div>
@@ -1591,6 +1596,7 @@ hold($("mMinus"),-1);hold($("mPlus"),1);
 $("mRange").addEventListener("input",e=>setBpm(+e.target.value));
 $("mVol").addEventListener("input",e=>{MET.vol=+e.target.value;metDevSave()});
 $("mFlashBtn").onclick=()=>{MET.flash=MET.flash==="all"?"dot":"all";metDevSave();metUI()};
+$("vMClose").onclick=e=>{e.stopPropagation();vClose()};
 $("mClose").onclick=e=>{e.stopPropagation();vClose()};
 function railPos(){const r=document.querySelector(".rail");if(r)$("railShow").style.top=(r.offsetTop+8)+"px"}addEventListener("resize",railPos);
 function setRail(off){$("app").classList.toggle("noRail",off);$("railShow").hidden=!off;railPos();try{localStorage.setItem("just-rail",off?"0":"1")}catch(e){}setTimeout(()=>renderStage(),60)}
@@ -1667,7 +1673,7 @@ function vOpen(m,withMet){
   const mb=$("metbar");$("view").classList.toggle("withmet",!!withMet);if(withMet){mb.classList.add("inview");$("view").insertBefore(mb,$("vb"));if(MET.off){MET.off=false;metUI()}}
   if(!S.pages.length){toast("볼 페이지가 없어요");return}
   if(S.pid)saveNow();
-  vReset();$("vExit").classList.remove("show");V.on=true;V.m=m||"1";V.i=S.cur-(S.cur%vStepN());
+  vReset();$("vExit").classList.remove("show");try{const vc=document.querySelector(".vcorner");if(vc&&vc.offsetHeight)$("view").style.setProperty("--vcH",vc.offsetHeight+"px")}catch(e){}V.on=true;V.m=m||"1";V.i=S.cur-(S.cur%vStepN());
   const vw=$("view");vw.classList.add("on");vw.classList.remove("clean");clearTimeout(vOpen.h);vOpen.h=setTimeout(()=>{if(V.m!=="all")vw.classList.add("clean")},2500);
   vw.appendChild($("bflash"));VCACHE.clear();
   if(!withMet){try{const f=vw.requestFullscreen||vw.webkitRequestFullscreen;if(f){const r=f.call(vw);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
