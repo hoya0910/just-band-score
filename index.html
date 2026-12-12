@@ -33,6 +33,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-off
 button.pri{background:var(--ac);border-color:var(--ac);color:var(--acInk)}
 button:disabled{opacity:.4}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* keep the header clear of the iPad clock/battery bar */
+:root{--sat:env(safe-area-inset-top,0px)}
+@media (display-mode:standalone){:root{--sat:max(env(safe-area-inset-top,0px),24px)}}
+.r1{padding-top:calc(var(--sat) + 12px)!important}
+.vcorner{top:calc(var(--sat) + 12px)!important}
+.lib{padding-top:calc(var(--sat) + 20px)!important}
+.vexit{top:calc(var(--sat) + 14px)!important}
+.vbar{padding-top:calc(var(--sat) + 8px)!important}
+.metbar.inview{padding-top:calc(var(--sat) + 8px)!important}
+.view.withmet .vmclose{top:calc(var(--sat) + 10px)!important}
+.audwarn{top:calc(var(--sat) + 10px)!important}
 </style>
 </head>
 <body>
