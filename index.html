@@ -135,6 +135,9 @@ button:disabled{opacity:.4}
 .bpick canvas{width:100%;aspect-ratio:595/842;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .bpick b{font-size:17px}
 .sdlg{width:min(480px,100%)}
+.sname{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:800;color:var(--mute);margin:10px 0 4px}
+.sname input{min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-size:18px;font-weight:800;padding:0 14px;-webkit-user-select:text;user-select:text}
+.sname input:focus{outline:none;border-color:var(--ac)}
 .sopt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--chip);margin-top:10px;min-height:0}
 .sopt b{font-size:18px}.sopt span{font-size:13px;color:var(--mute);font-weight:500;line-height:1.4}
 button.sopt:hover{border-color:var(--ac)}
@@ -219,6 +222,14 @@ button.sopt:hover{border-color:var(--ac)}
  .metbar:not(.inview) .mdrum{min-width:62px!important;width:62px!important;font-size:11px!important}
  .metbar:not(.inview) .msel{font-size:10px}.metbar:not(.inview) .msel select{max-width:80px}
 }
+header.top .r1>.pn{flex:none!important;min-width:0!important;max-width:none!important}
+header.top .r1 .nameBox{padding:3px!important;background:transparent!important;border:0!important;gap:6px}
+.r1 #bSave{min-height:44px!important;padding:0 16px!important;font-size:15px}
+header.top .r1>.toolw{flex:1 1 auto!important;min-width:0}
+header.top .r1 .tools{width:100%;justify-content:space-between}
+header.top .r1 .tools button{flex:1 1 auto!important;min-height:48px!important;font-size:15px!important;border-radius:11px!important}
+header.top .r1 .tools button.on{background:var(--ac)!important;color:var(--acInk)!important;box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 45%,transparent)}
+.tools button .tdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px;vertical-align:1px;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .toolw,.urgrp,.r1>.vmw,.r1>.sq,.tools button{flex:none!important}
 .r1>.pn{flex:1 1 200px!important;min-width:170px!important;max-width:420px!important}
@@ -336,9 +347,9 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
     <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button></div></div>
-  <div class="pn"><div class="nameBox"><span>파일명</span><input id="pname" aria-label="파일명" enterkeyhint="done"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
+  <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
-  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜</button><button data-tool="hl">형광펜</button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
+  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선">𝄞 한줄오선</button><button data-tool="er">지우개</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
  <div class="pop" id="txtPop" hidden>
   <h3>텍스트</h3>
   <p class="note">페이지를 누르면 그 자리에 글상자가 생기고 키보드가 열려요. 쓴 글은 끌어서 옮기고, 한 번 더 누르면 고칠 수 있어요.</p>
@@ -660,8 +671,9 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <div class="row"><button id="bPickX">취소</button></div>
 </div></div>
 <div class="modal" id="mSaveAs"><div class="dlg sdlg">
-  <h2>어떻게 저장할까요?</h2>
-  <p>저장한 파일은 아이패드 '파일' 앱에 들어가요.</p>
+  <h2>저장하기</h2>
+  <label class="sname">파일 이름<input id="pname" aria-label="파일 이름" enterkeyhint="done" autocomplete="off"></label>
+  <p>어떤 형식으로 저장할까요? 저장한 파일은 아이패드 '파일' 앱에 들어가요.</p>
   <button class="sopt" id="saPdf"><b>PDF</b><span>파일 앱에서 바로 악보로 보여요. JUST PDF에서 다시 열면 메모·파트·메트로놈까지 그대로 수정할 수 있어요.</span></button>
   <div class="sopt sjpg"><b>JPG 이미지</b><span>사진처럼 보거나 보내기 좋아요. (수정용으로 다시 열 수는 없어요)</span>
     <div class="row"><button id="saJpg1">지금 페이지만</button><button id="saJpgAll">모든 페이지 (ZIP)</button></div></div>
@@ -745,6 +757,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const page=()=>S.pages[S.cur];
 const box=()=>page()?.boxes.find(b=>b.id===S.sel);
 const today=()=>{const d=new Date();return `${d.getMonth()+1}월 ${d.getDate()}일`};
+/* default file name: 20261212제목없음 */
+const defName=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}제목없음`};
 const fmt=t=>{const d=new Date(t);return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -975,6 +989,7 @@ function renderTray(){
   const penMode=S.tool!=="sel";
   document.getElementById("app").dataset.tool=S.tool;
   $("tools").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.tool===S.tool));
+  try{$("dotPen").style.background=S.pen.c;$("dotHl").style.background=S.hl.c}catch(e){}
   $("finger").classList.toggle("on",S.finger);
   if(penMode){
     const er=S.tool==="er",o=S.tool==="hl"?S.hl:S.pen;
@@ -1270,7 +1285,8 @@ $("zIn").onclick=()=>{S.zoom=Math.min(3,+(S.zoom+.25).toFixed(2));renderAll()};
 })();
 $("zOut").onclick=()=>{S.zoom=Math.max(.5,+(S.zoom-.25).toFixed(2));renderAll()};
 $("pname").addEventListener("input",e=>{S.name=e.target.value;save()});
-$("pname").addEventListener("keydown",e=>{if(e.key==="Enter"){e.target.blur();$("bSave").click()}});
+$("pname").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("pname").addEventListener("blur",e=>{if(!S.name.trim()){S.name=defName();e.target.value=S.name;save()}});
 const st=$("stage");
 st.addEventListener("dragover",e=>{e.preventDefault();st.classList.add("drag-over")});
 st.addEventListener("dragleave",()=>st.classList.remove("drag-over"));
@@ -1290,7 +1306,7 @@ function ask({title,text,input,ok,danger}){return new Promise(res=>{
 /* ---------- library ---------- */
 async function newProject(){
   if(S.pid)await saveNow();
-  Object.assign(S,{pid:uid(),folder:(LIBF&&LIBF!=="none"&&$("lib").classList.contains("on"))?LIBF:undefined,name:`새 프로젝트 ${today()}`,created:Date.now(),pages:[],cur:0,sel:null,armed:null,def:DEF(),metDef:MDEF()});undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
+  Object.assign(S,{pid:uid(),folder:(LIBF&&LIBF!=="none"&&$("lib").classList.contains("on"))?LIBF:undefined,name:defName(),created:Date.now(),pages:[],cur:0,sel:null,armed:null,def:DEF(),metDef:MDEF()});undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
   await saveNow();$("lib").classList.remove("on");renderAll();
 }
 async function openProject(id){
@@ -1448,7 +1464,7 @@ async function workBlob(r){
   const out={app:"JUST BAND SCORE",type:"work",v:1,saved:Date.now(),project:{name:r.name,created:r.created,pages:r.pages,def:r.def,pen:r.pen,hl:r.hl,metDef:r.metDef,songV:2},sources:src};
   return new Blob([JSON.stringify(out)],{type:"application/json"});
 }
-$("bSave").onclick=()=>{if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}closeMenus();saReset();$("mSaveAs").classList.add("on")};
+$("bSave").onclick=()=>{if(!S.pid||!S.pages.length){toast("저장할 페이지가 없어요");return}closeMenus();saReset();$("pname").value=S.name;$("mSaveAs").classList.add("on")};
 function saReset(){$("saReady").hidden=true;document.querySelectorAll("#mSaveAs .sopt").forEach(x=>x.hidden=false)}
 let SAF=null;
 function offer(f,what){if(dl){return saveFile(f,false,what).then(saClose)}
@@ -1458,7 +1474,7 @@ $("saGo").onclick=()=>{if(!SAF)return;const{f,what}=SAF;saveFile(f,false,what).f
 const saClose=()=>$("mSaveAs").classList.remove("on");
 $("saX").onclick=saClose;$("mSaveAs").addEventListener("click",e=>{if(e.target.id==="mSaveAs")saClose()});
 const baseName=()=>(S.name||"JUST_PDF").replace(/[\\/:*?"<>|]/g,"").trim()||"JUST_PDF";
-async function saBusy(fn,msg){KEEP=false;document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=true);toast(msg);try{await saveNow();await fn()}catch(e){console.error(e);toast("저장 파일을 만들지 못했어요")}document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=false);if(!KEEP)saClose()}
+async function saBusy(fn,msg){if(!String(S.name||"").trim()){S.name=defName();$("pname").value=S.name}KEEP=false;document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=true);toast(msg);try{await saveNow();await fn()}catch(e){console.error(e);toast("저장 파일을 만들지 못했어요")}document.querySelectorAll("#mSaveAs button").forEach(b=>b.disabled=false);if(!KEEP)saClose()}
 /* PDF that shows the score anywhere and carries the editable project inside */
 $("saPdf").onclick=()=>saBusy(async()=>{const r=rec();await hydratePages(r.pages);const work=new Uint8Array(await (await workBlob(r)).arrayBuffer());
   const bytes=await buildPdf(r.pages,null,work);await offer({name:baseName()+".pdf",blob:new Blob([bytes],{type:"application/pdf"})},"PDF")},"PDF 만드는 중…");
