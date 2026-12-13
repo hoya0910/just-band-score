@@ -578,7 +578,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-12:45</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.13-12:55</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1426,7 +1426,7 @@ function renderBoxes(){requestAnimationFrame(()=>{try{txhPlace()}catch(e){}});
   /* never rebuild while a text is being typed: that would throw the keyboard away */
   {const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains("tx")&&ae.isContentEditable&&$("layer").contains(ae))return}
   const p=page();if(!p)return;const s=$("paper").clientWidth/p.w||1;
-  const fitOn=t=>lnPage(p)&&t.fit;(p.texts||[]).forEach(t=>{if(fitOn(t)){if(t.line==null)lnSnap(t,p);t.y=lnTop(t)/p.h}});
+  const fitOn=t=>lnPage(p)&&t.fit;(p.texts||[]).forEach(t=>{if(fitOn(t)){if(t.line==null)lnSnap(t,p);t.y=lnTop(t)/p.h;t.x=LNX/p.w}});
   const ts=(p.texts||[]).map(t=>`<div class="tx${t.id===S.tsel?" tsel":""}${fitOn(t)?" txfit":""}" data-tid="${t.id}" style="left:${t.x*100}%;top:${t.y*100}%;font-size:${t.size*s}px;${fitOn(t)?`line-height:${lnLH(t)*s}px;`:""}font-family:${fontCss(t.font)};font-weight:${t.bold?800:400};color:${t.color}">${esc(t.text)}</div>`).join("");
   requestAnimationFrame(paintObjs);
   $("layer").innerHTML=objsHtml(p,s)+ts+p.boxes.map(b=>`<div class="bx${b.id===S.sel?" sel":""}" data-id="${b.id}" data-st="${b.st}" data-r="${b.r||"rd"}" style="left:${b.x*100}%;top:${b.y*100}%;font-size:${b.size*s}px;--c:${b.color}">${esc(b.text)}</div>`).join("");
@@ -1686,7 +1686,7 @@ const TCOLS=["#000000","#E8645A","#2F7DD1","#0E9F8E","#6E5BD8","#F5B83D","#8A919
 const fontCss=f=>`'${f}',Pretendard,-apple-system,sans-serif`;
 S.text=S.text||{font:"Pretendard",size:18,color:"#000000",bold:false};if(S.text.fit===undefined)S.text.fit=true;
 /* ---- 줄노트 "줄에 맞추기": text sits on the printed lines (first line at y=72, every 24) ---- */
-const LN0=72,LNG=24;
+const LN0=72,LNG=24,LNLIFT=4.5,LNX=78;  /* text floats a little above the line and always starts just right of the red margin */
 const lnPage=p=>p&&p.bg==="lined";
 const lnLH=t=>LNG*Math.max(1,Math.ceil(t.size*1.2/LNG));   /* small text keeps the line gap; bigger text skips lines */
 const BOFF=new Map();
@@ -1695,9 +1695,9 @@ function lnBase(t){/* where the baseline sits inside one line box, in page units
   const d=document.createElement("div");d.style.cssText=`position:absolute;left:-9999px;top:0;font:${t.bold?800:400} ${t.size}px ${fontCss(t.font)};line-height:${LH}px;white-space:pre`;
   d.innerHTML='Ag<span style="display:inline-block;width:1px;height:0;vertical-align:baseline"></span>';document.body.appendChild(d);
   const v=d.lastChild.offsetTop;d.remove();BOFF.set(key,v);return v}
-function lnTop(t){return LN0+LNG*(t.line||0)-lnBase(t)}
+function lnTop(t){return LN0+LNG*(t.line||0)-LNLIFT-lnBase(t)}
 function lnSnap(t,p){/* pick the printed line under the text's current first baseline */
-  const base=t.y*p.h+lnBase(t);let n=Math.round((base-LN0)/LNG);n=Math.max(0,Math.min(Math.floor((p.h-36-LN0)/LNG)-1,n));t.line=n;t.y=lnTop(t)/p.h}S.tsel=null;
+  const base=t.y*p.h+lnBase(t)+LNLIFT;let n=Math.round((base-LN0)/LNG);n=Math.max(0,Math.min(Math.floor((p.h-36-LN0)/LNG)-1,n));t.line=n;t.y=lnTop(t)/p.h;t.x=LNX/p.w}S.tsel=null;
 const tCur=()=>{const p=page();return p&&(p.texts||[]).find(t=>t.id===S.tsel)};
 function txtUI(){const v=tCur()||S.text;try{const pg=page(),fb=$("tFit");fb.hidden=!lnPage(pg);fb.classList.toggle("on",tCur()?!!tCur().fit:S.text.fit!==false)}catch(e){}try{$("tFontSel").value=v.font;$("tFontSel").style.fontFamily=fontCss(v.font)}catch(e){}
   $("tFonts").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.f===v.font));
@@ -1732,7 +1732,7 @@ function txtEdit(id){const el=$("layer").querySelector(`.tx[data-tid="${id}"]`);
   el.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();el.blur()}}}
 function txtCreate(e){const p=page();if(!p)return;if(Date.now()-(S.tBlur||0)<400){S.tsel=null;renderBoxes();txtUI();return}const r=$("layer").getBoundingClientRect();p.texts=p.texts||[];
   const t={id:uid(),x:Math.max(0,Math.min(.95,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(.97,(e.clientY-r.top)/r.height-.01)),text:"",...S.text};
-  if(lnPage(p)&&t.fit){const yPg=(e.clientY-r.top)/r.height*p.h;t.line=Math.max(0,Math.ceil((yPg-LN0-6)/LNG));t.y=lnTop(t)/p.h}else delete t.fit;
+  if(lnPage(p)&&t.fit){const yPg=(e.clientY-r.top)/r.height*p.h;t.line=Math.max(0,Math.ceil((yPg-LN0-6)/LNG));t.y=lnTop(t)/p.h;t.x=LNX/p.w}else delete t.fit;
   p.texts.push(t);S.tsel=t.id;renderBoxes();txtUI();txtEdit(t.id)}
 let tdrag=null,txr=null;
 /* small square at the bottom-right of the selected text: drag it to make the text bigger or smaller */
