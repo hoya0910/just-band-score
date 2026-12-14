@@ -132,7 +132,7 @@ KC.analyze=async function(g,W,H,opt={}){
     M.bars.push(bars)}
   M.key=median(keyAcc.length?keyAcc:[0]);
   /* every staff carries the same key signature: keep only that many marks of that kind (a rest right after the clef is not part of it) */
-  {const n=Math.abs(M.key),kind=M.key<0?"flat":"sharp";M.keyComps=M.keyComps.map(ks=>ks.filter(k=>(k.kind==="flat")===(kind==="flat")).slice(0,n))}
+  M.keyRaw=M.keyComps;KC.setKey(M,M.key);
   const clefOf=si=>M.clef[si]||{bass:false};
   M.Dof=h=>posOf(h)+(clefOf(h.s).bass?18:30);
   M.posOf=posOf;
@@ -256,6 +256,9 @@ KC.KEYS=[{n:"C",m:"Am",k:0},{n:"G",m:"Em",k:1},{n:"D",m:"Bm",k:2},{n:"A",m:"F♯
   {n:"F",m:"Dm",k:-1},{n:"B♭",m:"Gm",k:-2},{n:"E♭",m:"Cm",k:-3},{n:"A♭",m:"Fm",k:-4},{n:"D♭",m:"B♭m",k:-5},{n:"G♭",m:"E♭m",k:-6}];
 const TONIC={0:0,1:7,2:2,3:9,4:4,5:11,6:6,7:1,"-1":5,"-2":10,"-3":3,"-4":8,"-5":1,"-6":6,"-7":11};
 const TLET={0:0,1:4,2:1,3:5,4:2,5:6,6:3,7:0,"-1":3,"-2":6,"-3":2,"-4":5,"-5":1,"-6":4,"-7":0};
+KC.TONIC=TONIC;
+/* set (or correct) the key the picture is written in */
+KC.setKey=function(M,k){M.key=k;if(!M.keyRaw)return;const n=Math.abs(k),fl=k<0;M.keyComps=M.keyRaw.map(ks=>ks.filter(q=>(q.kind==="flat")===fl).slice(0,n))};
 KC.keyName=k=>(KC.KEYS.find(o=>o.k===k)||{n:"?"}).n;
 const keyAlter=(k,L)=>k>0?(SH_ORDER.slice(0,k).includes(L)?1:0):k<0?(FL_ORDER.slice(0,-k).includes(L)?-1:0):0;
 KC.interval=(from,to,dir)=>{let semi=mod(TONIC[to]-TONIC[from],12),steps=mod(TLET[to]-TLET[from],7);
@@ -300,9 +303,6 @@ KC.render=function(M,toKey,dir,iv){
   /* staff lines back */
   for(let i=0;i<W*H;i++)if(hk[i]&&out[i]>128)out[i]=0;
   /* 5. new ledger lines, heads, dots */
-  for(const h of heads){const np=M.posOf(h)+steps,lx0=Math.floor(h.x-h.w/2-.45*sp),lx1=Math.floor(h.x+h.w/2+.45*sp);const ps=[];for(let p=10;p<=np;p+=2)ps.push(p);for(let p=-2;p>=np;p-=2)ps.push(p);
-    for(const p of ps){const y=Math.round(lineY(h.s,p)-lt/2);for(let yy=y;yy<y+lt;yy++)for(let x=lx0;x<lx1;x++)if(yy>=0&&yy<H&&x>=0&&x<W)out[yy*W+x]=0}}
-  for(const h of heads){const P=h.patch,oy=Math.round(dy);for(let y=0;y<P.h;y++)for(let x=0;x<P.w;x++)if(P.m[y*P.w+x]){const Y=P.y+y+oy,X=P.x+x;if(Y>=0&&Y<H&&X>=0&&X<W)out[Y*W+X]=0}}
   for(const d of M.dots){const h=d.h,np=M.posOf(h)+steps;const onLine=mod(np,2)===0;const ny=h.y+dy-(onLine?sp/2:0);const shift=Math.round(ny-d.s.cy);
     for(let y=0;y<d.s.h;y++)for(let x=0;x<d.s.w;x++)if(d.m[y*d.s.w+x]){const Y=d.s.y+y+shift,X=d.s.x+x;if(Y>=0&&Y<H&&X>=0&&X<W)out[Y*W+X]=0}}
   /* stem direction: B line and higher -> down */
@@ -332,6 +332,13 @@ KC.render=function(M,toKey,dir,iv){
     if(geo.length>1)geo.forEach((G,i)=>{const kl=i>0?Math.min(G.u.nb,geo[i-1].u.nb):0,kr=i<geo.length-1?Math.min(G.u.nb,geo[i+1].u.nb):0;
       for(let l=Math.max(kl,kr);l<G.u.nb;l++){const nb=i===0?geo[1]:geo[i-1],L=sp*1.1*(i===0?1:-1);const slope=(nb.tip-G.tip)/(nb.x-G.x);const xe=G.x+L,xa=Math.min(G.x,xe),xb=Math.max(G.x,xe);
         beam(xa-th/2,G.tip+slope*(xa-G.x),xb+th/2,G.tip+slope*(xb-G.x),l)}})}
+  /* note heads, drawn clean */
+  const hwd=median(heads.map(h=>h.w))||sp*1.25;
+  for(const h of heads){const cx=h.x,cy=h.y+dy,rx=Math.max(h.w,hwd*.9)*.52,ry=sp*.47;ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,-22*Math.PI/180,0,7);ctx.fill()}
+  for(const h of heads)if(h.hollow){const cx=h.x,cy=h.y+dy;ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(cx,cy,Math.max(h.w,hwd*.9)*.34,sp*.2,-30*Math.PI/180,0,7);ctx.fill()}
+  ctx.fillStyle="#000";
+  for(const h of heads){const np=M.posOf(h)+steps,lx0=Math.floor(h.x-h.w/2-.45*sp),lx1=Math.floor(h.x+h.w/2+.45*sp);const ps=[];for(let p=10;p<=np;p+=2)ps.push(p);for(let p=-2;p>=np;p-=2)ps.push(p);
+    for(const p of ps)ctx.fillRect(lx0,Math.round(lineY(h.s,p)-lt/2),lx1-lx0,lt)}
   /* ties */
   for(const t of M.ties){const h=t.h,nx=t.nx,off=t.side*sp*.55;const x1=h.x+h.w*.15,y1=h.y+dy+off;let x2,y2;if(nx){x2=nx.x-nx.w*.15;y2=nx.y+dy+off}else{x2=t.xb-4;y2=y1}
     const L=x2-x1,sag=Math.min(sp*.75,Math.max(sp*.35,L*.12))*t.side,th=sp*.13;ctx.beginPath();const n=40;
@@ -361,12 +368,25 @@ KC.render=function(M,toKey,dir,iv){
       for(let x=0;x<w&&gap===99;x++)for(let y=0;y<y1-y0;y++){const yy=y0+y;if(staves[si].some(L=>Math.abs(yy-L)<=lt))continue;if(d[(y*w+x)*4]<128){gap=x;break}}}
     const need=n?n*.95*sp+.9*sp:0;const SH=Math.max(0,Math.round(need-gap+.4*sp));
     if(SH>0){const top=Math.floor(Math.max(0,s[0]-4.7*sp)),bot=Math.floor(Math.min(H,s[4]+7.3*sp)),mid=Math.floor(s[0]-1.4*sp);
-      for(const [ya,yb] of [[top,mid],[mid,bot]]){let cut=clefR;if(ya===top)for(const c of M.chords)if(c.x0<clefR&&clefR<c.x1+4&&c.y0>=top&&c.y0<mid)cut=Math.min(cut,c.x0-3);
+      let cutTop=clefR;for(const c of M.chords)if(c.x0<clefR&&clefR<c.x1+4&&c.y0>=top&&c.y0<mid)cutTop=Math.min(cutTop,c.x0-3);
+      /* columns right of the clef with nothing but staff lines in them */
+      const rw=x1-clefR,rh=bot-top,D=ctx.getImageData(clefR,top,rw,rh).data;const isStaff=y=>s.some(L=>Math.abs(top+y-L)<=lt);const empty=new Uint8Array(rw);
+      for(let x=0;x<rw;x++){let e=1;for(let y=0;y<rh;y++){if(isStaff(y))continue;if(D[(y*rw+x)*4]<200){e=0;break}}empty[x]=e}
+      const pick=[];for(let x=Math.round(sp*.5);x<rw-1;x++)if(empty[x-1]&&empty[x]&&empty[x+1])pick.push(x);
+      if(pick.length>=SH){const rm=new Set();for(let k=0;k<SH;k++)rm.add(pick[Math.floor((k+.5)*pick.length/SH)]);
+        for(const [ya,yb,cut] of [[top,mid,cutTop],[mid,bot,clefR]]){const w=x1-cut,h=yb-ya,src=ctx.getImageData(cut,ya,w,h),dst=ctx.createImageData(w,h);dst.data.fill(255);
+          const keep=[];for(let x=0;x<w;x++)if(!rm.has(cut+x-clefR))keep.push(x);const off=w-keep.length;
+          for(let y=0;y<h;y++)for(let k=0;k<keep.length;k++){const so=(y*w+keep[k])*4,d=(y*w+k+off)*4;dst.data[d]=src.data[so];dst.data[d+1]=src.data[so+1];dst.data[d+2]=src.data[so+2];dst.data[d+3]=255}
+          ctx.putImageData(dst,cut,ya)}}
+      else for(const [ya,yb] of [[top,mid],[mid,bot]]){const cut=ya===top?cutTop:clefR;
         const tmp=document.createElement("canvas");tmp.width=x1-cut;tmp.height=yb-ya;tmp.getContext("2d").drawImage(cv,cut,ya,x1-cut,yb-ya,0,0,x1-cut,yb-ya);
         ctx.fillStyle="#fff";ctx.fillRect(cut,ya,x1-cut,yb-ya);ctx.imageSmoothingQuality="high";ctx.drawImage(tmp,0,0,tmp.width,tmp.height,cut+SH,ya,tmp.width-SH,yb-ya)}
-      ctx.fillStyle="#000";for(const yl of s)ctx.fillRect(clefR-2,Math.round(yl-lt/2),SH+4,lt)}
+            ctx.fillStyle="#000";for(const yl of s)ctx.fillRect(clefR-2,Math.round(yl-lt/2),SH+4,lt)}
     ctx.fillStyle="#000";
     for(let k=0;k<n;k++){const p=(kind>0?SHP:FLP)[k]+bass;drawAcc(ctx,kind,clefR+.35*sp+k*.95*sp+.45*sp,lineY(si,p),sp)}}
+  /* staff lines drawn whole again, so nothing is broken */
+  ctx.fillStyle="#000";
+  for(let si=0;si<staves.length;si++){const [a,b]=xs[si];for(const yl of staves[si])ctx.fillRect(a,Math.round(yl-lt/2),b-a+1,lt)}
   /* clean faint leftovers */
   const fin=ctx.getImageData(0,0,W,H);for(let i=0;i<fin.data.length;i+=4){if(fin.data[i]>200){fin.data[i]=fin.data[i+1]=fin.data[i+2]=255}}ctx.putImageData(fin,0,0);
   report.chordList=M.chords.map(c=>[c.text,c.newText]);
