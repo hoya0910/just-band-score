@@ -114,7 +114,9 @@ KC.analyze=async function(g,W,H,opt={}){
     const by0=Math.floor(s[0]-2*sp),bh=Math.floor(s[4]+2*sp)-by0,bwid=Math.floor(12*sp);
     const C=ccWin(ns2,W,x0,by0,bwid,bh);const comps=[];for(let i=1;i<=C.n;i++)comps.push(Object.assign({i},C.st[i]));comps.sort((a,b)=>a.x-b.x);
     let clef=comps.find(c=>c.x<2*sp&&c.h>2.5*sp);const clefR=clef?x0+clef.x1+4:x0+Math.floor(3.3*sp);const bass=clef?clef.h<5*sp:false;
-    M.clef.push({r:clefR,bass});
+    const cps=clef?comps.filter(c=>c===clef||(c.a>4&&c.x>=clef.x-1&&c.x1<=clef.x1+1&&c.y>=clef.y-1&&c.y1<=clef.y1+1)):[];
+    const cbox=cps.length?{x:x0+Math.min(...cps.map(c=>c.x)),y:by0+Math.min(...cps.map(c=>c.y)),x1:x0+Math.max(...cps.map(c=>c.x1)),y1:by0+Math.max(...cps.map(c=>c.y1))}:null;
+    M.clef.push({r:clefR,bass,box:cbox,parts:cps.map(c=>({x:x0+c.x,y:by0+c.y,w:c.w,h:c.h,m:maskOf(C.lab,C.w,c)}))});
     const ks=[];let last=clefR-x0;
     for(const c of comps){if(c.x+x0<clefR-1||c.a<6)continue;if(c.x>last+1.2*sp)break;
       const acc=c.h>1.4*sp&&c.h<3.6*sp&&c.w>.3*sp&&c.w<1.5*sp;
@@ -300,11 +302,16 @@ KC.render=function(M,toKey,dir,iv){
   for(const t of M.ties){const xa=t.xa-Math.floor(sp*.6),xb=t.xb+Math.floor(sp*.6),ya=t.r0-2,yb=t.r1+2;const w=xb-xa,h=yb-ya;if(w<=0||h<=0)continue;
     const src=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const Y=ya+y,X=xa+x;if(Y>=0&&Y<H&&X>=0&&X<W){const i=Y*W+X;src[y*w+x]=bw[i]&&!hk[i]&&!stems[i]?1:0}}
     const d=dilateRect(src,w,h,5,5);for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!d[y*w+x])continue;const Y=ya+y,X=xa+x;if(Y>=0&&Y<H&&X>=0&&X<W&&out[Y*W+X]<254)out[Y*W+X]=255}}
+  if(KC.fontOK)for(const cl of M.clef)for(const p of cl.parts)eraseMask(p.m,p.w,p.h,p.x,p.y);
+  /* small leftovers near the staves (bits of old stems, ties, heads) go */
+  {const bin=new Uint8Array(W*H);for(const s of staves){const y0=Math.max(0,Math.floor(s[0]-4*sp)),y1=Math.min(H,Math.ceil(s[4]+2.6*sp));for(let y=y0;y<y1;y++)for(let x=0;x<W;x++){const i=y*W+x;if(out[i]<160&&!hk[i])bin[i]=1}}
+    staves.forEach((s,si)=>{for(const bx of M.bars[si]||[])for(let y=Math.floor(s[0]-1);y<=Math.ceil(s[4]+1);y++)for(let x=bx-1;x<=bx+4;x++)bin[y*W+x]=0});
+    const C=cc(bin,W,H);const kill=new Uint8Array(C.n+1);for(let i=1;i<=C.n;i++){const t=C.st[i];if(t.a<14||(Math.min(t.w,t.h)<=3&&t.a<sp*6))kill[i]=1}
+    for(let i=0;i<W*H;i++){const l=C.lab[i];if(l&&kill[l])out[i]=255}
+    for(let i=0;i<W*H;i++)if(!bin[i]&&out[i]<255&&out[i]>=160&&!hk[i]){const y=(i/W)|0;if(staves.some(s=>y>s[0]-4*sp&&y<s[4]+2.6*sp))out[i]=255}}
   /* staff lines back */
   for(let i=0;i<W*H;i++)if(hk[i]&&out[i]>128)out[i]=0;
   /* 5. new ledger lines, heads, dots */
-  for(const d of M.dots){const h=d.h,np=M.posOf(h)+steps;const onLine=mod(np,2)===0;const ny=h.y+dy-(onLine?sp/2:0);const shift=Math.round(ny-d.s.cy);
-    for(let y=0;y<d.s.h;y++)for(let x=0;x<d.s.w;x++)if(d.m[y*d.s.w+x]){const Y=d.s.y+y+shift,X=d.s.x+x;if(Y>=0&&Y<H&&X>=0&&X<W)out[Y*W+X]=0}}
   /* stem direction: B line and higher -> down */
   const newDir=new Map();const plan=[];
   for(const grp of M.groups){const ps=[];for(const u of grp)for(const h of u.heads)ps.push(M.posOf(h)+steps-4);const dn=Math.max(...ps)>=-Math.min(...ps);const nd=dn?"down":"up";
@@ -332,6 +339,10 @@ KC.render=function(M,toKey,dir,iv){
     if(geo.length>1)geo.forEach((G,i)=>{const kl=i>0?Math.min(G.u.nb,geo[i-1].u.nb):0,kr=i<geo.length-1?Math.min(G.u.nb,geo[i+1].u.nb):0;
       for(let l=Math.max(kl,kr);l<G.u.nb;l++){const nb=i===0?geo[1]:geo[i-1],L=sp*1.1*(i===0?1:-1);const slope=(nb.tip-G.tip)/(nb.x-G.x);const xe=G.x+L,xa=Math.min(G.x,xe),xb=Math.max(G.x,xe);
         beam(xa-th/2,G.tip+slope*(xa-G.x),xb+th/2,G.tip+slope*(xb-G.x),l)}})}
+  /* clefs: one clean shape for every staff */
+  if(KC.fontOK)for(let si=0;si<staves.length;si++){const cl=M.clef[si];if(!cl.box)continue;const b=cl.box;drawGlyph(ctx,cl.bass?"𝄢":"𝄞",b.x,b.y,b.x1-b.x+1,b.y1-b.y+1,"box")}
+  /* dots */
+  for(const d of M.dots){const h=d.h,np=M.posOf(h)+steps;const onLine=mod(np,2)===0;const ny=h.y+dy-(onLine?sp/2:0);ctx.beginPath();ctx.arc(d.s.cx,ny,sp*.2,0,7);ctx.fill()}
   /* note heads, drawn clean */
   const hwd=median(heads.map(h=>h.w))||sp*1.25;
   for(const h of heads){const cx=h.x,cy=h.y+dy,rx=Math.max(h.w,hwd*.9)*.52,ry=sp*.47;ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,-22*Math.PI/180,0,7);ctx.fill()}
@@ -436,7 +447,15 @@ KC.renderChords=function(M,toKey,dir,iv){const {semi}=iv||KC.interval(M.key,toKe
   drawChords(ctx,M.chords,semi,toKey,M.sp);
   return{canvas:cv,report:{heads:0,chords:M.chords.length,flipped:0,accidentals:0,semi,steps:0,from:M.key,to:toKey,chordOnly:true,chordList:M.chords.map(c=>[c.text,c.newText])}}};
 /* vector accidentals, centred vertically on y, right edge near x+.4sp */
-function drawAcc(ctx,alt,x,y,sp){ctx.save();ctx.fillStyle="#000";ctx.strokeStyle="#000";ctx.lineCap="butt";
+function drawGlyph(ctx,ch,x,y,w,h,mode){ctx.save();ctx.fillStyle="#000";ctx.textBaseline="alphabetic";ctx.font="100px KCMusic";const m=ctx.measureText(ch);
+  const gh=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent,gw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;if(!gh){ctx.restore();return false}
+  const k=h/gh;ctx.font=`${100*k}px KCMusic`;const L=m.actualBoundingBoxLeft*k,A=m.actualBoundingBoxAscent*k,ww=gw*k;
+  if(mode==="box")ctx.fillText(ch,x+L,y+A);else ctx.fillText(ch,x-ww/2+L,y+A);ctx.restore();return true}
+function drawAcc(ctx,alt,x,y,sp){
+  if(KC.fontOK){const ch={"-2":"𝄫","-1":"♭","0":"♮","1":"♯","2":"𝄪"}[alt];const cx=x+.1*sp;
+    if(alt<0){if(drawGlyph(ctx,ch,cx,y+.55*sp-2.3*sp,0,2.3*sp,"c"))return}else if(alt===2){if(drawGlyph(ctx,ch,cx,y-.45*sp,0,.9*sp,"c"))return}
+    else if(drawGlyph(ctx,ch,cx,y-1.35*sp,0,2.7*sp,"c"))return}
+  ctx.save();ctx.fillStyle="#000";ctx.strokeStyle="#000";ctx.lineCap="butt";
   const flat=(x)=>{ctx.fillRect(x-.3*sp,y-1.75*sp,.13*sp,2.25*sp);ctx.beginPath();ctx.moveTo(x-.3*sp,y+.5*sp);
     ctx.bezierCurveTo(x+.25*sp,y+.1*sp,x+.75*sp,y-.35*sp,x+.45*sp,y-.62*sp);ctx.bezierCurveTo(x+.2*sp,y-.85*sp,x-.12*sp,y-.55*sp,x-.24*sp,y-.32*sp);
     ctx.lineTo(x-.24*sp,y-.1*sp);ctx.bezierCurveTo(x-.05*sp,y-.42*sp,x+.22*sp,y-.55*sp,x+.3*sp,y-.38*sp);ctx.bezierCurveTo(x+.42*sp,y-.12*sp,x+.05*sp,y+.2*sp,x-.24*sp,y+.36*sp);ctx.closePath();ctx.fill()};
@@ -451,6 +470,8 @@ function drawAcc(ctx,alt,x,y,sp){ctx.save();ctx.fillStyle="#000";ctx.strokeStyle
 
 /* ---------- Tesseract (self-hosted, loaded only when needed) ---------- */
 let worker=null;
+KC.fontOK=false;
+KC.loadFont=async function(base){if(KC.fontOK)return true;try{const f=new FontFace("KCMusic",`url(${new URL(base+"NotoMusic.woff2",location.href).href})`);await f.load();document.fonts.add(f);KC.fontOK=true}catch(e){console.warn("music font",e)}return KC.fontOK};
 KC.ocr=async function(base){if(!worker){if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src=base+"tesseract.min.js";s.onload=ok;s.onerror=()=>no(new Error("코드 인식기를 불러오지 못했어요"));document.head.appendChild(s)});
     let lp=new URL(base+"lang",location.href).href;try{const r=await fetch(lp+"/eng.traineddata.gz",{method:"HEAD"});if(!r.ok)throw 0}catch(e){lp="https://hoya0910.github.io/just-band-score/kc/lang"}
     worker=await Tesseract.createWorker("eng",1,{workerPath:new URL(base+"worker.min.js",location.href).href,corePath:new URL(base+"core/",location.href).href,langPath:lp,gzip:true,logger:()=>{}});
