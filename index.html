@@ -578,7 +578,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.14-15:40</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0)</small><small class="appver">버전 2026.12.14-15:50</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -899,6 +899,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .dlg h2{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
 .dlg p{margin:0 0 16px;color:var(--mute)}
 .dlg .row{justify-content:flex-end;margin-top:18px}
+.knote{margin:-8px 0 12px!important;font-size:12.5px;font-weight:600;color:#E0A23B!important}
 .kdlg{width:min(640px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column}.kdlg .ksub{font-size:13px;margin-bottom:12px}
 .kload{display:grid;gap:10px;padding:18px 0;color:var(--mute);font-size:14px}.kprog{height:8px;border-radius:8px;background:var(--line,rgba(127,127,127,.2));overflow:hidden}.kprog i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
 #kBody{display:flex;flex-direction:column;min-height:0;flex:1}
@@ -981,7 +982,7 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
 </div></div>
 <div class="modal" id="mKey"><div class="dlg kdlg">
  <h2 id="kTitle">Key 변경</h2>
- <p class="ksub">음표·조표·코드를 새 키로 바꿔요. 인터넷이나 AI 없이 이 기기 안에서 처리해요.</p>
+ <p class="ksub">음표·조표·코드를 새 키로 바꿔요. 인터넷이나 AI 없이 이 기기 안에서 처리해요.</p><p class="knote">※ 악보 상태에 따라 변경이 안 될 수도 있습니다.</p>
  <div id="kLoad" class="kload"><div class="kprog"><i id="kBar"></i></div><span id="kStat">악보를 읽고 있어요…</span></div>
  <div id="kBody" hidden>
   <div class="krow"><span>지금 키</span><b id="kFrom">C</b><small id="kFromM"></small></div>
@@ -2034,25 +2035,36 @@ $("bKey").onclick=async()=>{const p=page();if(!p){toast("먼저 악보를 열어
       await kcLoad();kcProg("코드 인식기 준비 중…",.03);let ocr=null;try{ocr=await KC.ocr(KCB)}catch(e){console.warn(e)}
       const bp={...p,src:base.src,i:base.i,ink:base.ink};await hydratePages([bp]);const s0=SRC.get(bp.src);let W=2067;if(s0&&s0.kind==="img"&&s0.img)W=Math.min(2600,Math.max(1400,s0.img.naturalWidth||1600));else W=Math.round(p.w*3.47);
       const cv=document.createElement("canvas");await paint(bp,cv,W,1);
-      const M=await KC.prepare(cv,{ocr,progress:(t,v)=>{if(run===KCRUN)kcProg(t,v)}});M.sig=sig;
+      let M=null;try{M=await KC.prepare(cv,{ocr,progress:(t,v)=>{if(run===KCRUN)kcProg(t,v)}});if(M.heads.length<4)throw new Error("음표를 거의 찾지 못했어요")}
+      catch(err){if(run!==KCRUN)return;console.warn(err);M=await kcChordOnly(cv,ocr,run);if(!M)return}
+      M.sig=sig;M.cv=cv;M.ocr=ocr;
       KCCACHE.clear();KCCACHE.set(sig,M);if(run!==KCRUN)return;KCM=M}
     if(run!==KCRUN||!$("mKey").classList.contains("on")||page()!==p)return;
     kcShow()}catch(e){if(run!==KCRUN)return;console.error(e);kcProg((e&&e.message)||"악보를 읽지 못했어요",0);toast("이 페이지는 키 변경을 할 수 없어요 · 오선이 뚜렷한 악보인지 확인해 주세요")}};
 function kcShow(){const M=KCM;$("kLoad").hidden=true;$("kBody").hidden=false;
-  const cur=KCP&&KCP.kc?KCP.kc.to:M.key;M.cur=cur;const k=KC.KEYS.find(o=>o.k===cur)||KC.KEYS[0];$("kFrom").textContent=k.n;$("kFromM").textContent=`(${k.m}) · 조표 ${cur===0?"없음":Math.abs(cur)+"개 "+(cur<0?"♭":"♯")}`+(KCP&&KCP.kc?` · 원본 ${KC.keyName(M.key)}키에서 다시 만들어요`:"");
+  const cur=KCP&&KCP.kc?KCP.kc.to:M.key;M.cur=cur;const k=KC.KEYS.find(o=>o.k===cur)||KC.KEYS[0];$("kFrom").textContent=k.n;$("kFromM").textContent=(M.chordOnly?`(${k.m}) · 코드로 짐작`:`(${k.m}) · 조표 ${cur===0?"없음":Math.abs(cur)+"개 "+(cur<0?"♭":"♯")}`)+(KCP&&KCP.kc?` · 원본 ${KC.keyName(M.key)}키에서 다시 만들어요`:"");
   const order=[0,7,2,9,4,11,6,1,8,3,10,5];const ks=[...KC.KEYS].sort((a,b)=>"C D♭ D E♭ E F F♯ G♭ G A♭ A B♭ B".split(" ").indexOf(a.n)-"C D♭ D E♭ E F F♯ G♭ G A♭ A B♭ B".split(" ").indexOf(b.n));void order;
   $("kGrid").innerHTML=ks.map(o=>`<button data-k="${o.k}" class="${o.k===cur?"cur":""}"><b>${o.n}</b><small>${o.m}</small></button>`).join("");
   $("kGrid").onclick=e=>{const b=e.target.closest("button");if(!b)return;KCTO=+b.dataset.k;kcRender()};
   $("kDir").onclick=e=>{const b=e.target.closest("button");if(!b)return;KCDIR=b.dataset.d;$("kDir").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(KCTO!=null)kcRender()};
   $("kDir").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.d===KCDIR));
-  KCTO=null;KCRES=null;$("kImg").removeAttribute("src");$("kInfo").textContent=`음표 ${M.heads.length}개 · 코드 ${M.chords.length}개를 읽었어요. 바꿀 키를 고르면 미리 보여 드려요.`;$("kGo").disabled=$("kNew").disabled=true}
+  KCTO=null;KCRES=null;$("kImg").removeAttribute("src");$("kInfo").textContent=M.chordOnly?`코드 ${M.chords.length}개를 찾았어요 · 악보는 그대로 두고 코드만 바꿔요. 지금 키는 마지막 코드로 짐작했으니 틀리면 바꿀 키 기준으로 확인해 주세요.`:`음표 ${M.heads.length}개 · 코드 ${M.chords.length}개를 읽었어요. 바꿀 키를 고르면 미리 보여 드려요.`;$("kGo").disabled=$("kNew").disabled=true}
+/* the score could not be read: ask, then change only the chord names and leave the notes as they are */
+async function kcChordOnly(cv,ocr,run){$("mKey").classList.remove("on");
+  const yes=await ask({title:"죄송해요. 변경이 어려운데 코드만이라도 변경할까요?",text:"이 악보는 음표를 정확하게 읽기 어려워요. 코드만 바꾸면 악보(음표·조표)는 그대로 두고 코드 이름만 새 키로 바꿔요.",ok:"코드만 변경"});
+  if(!yes||run!==KCRUN){KCRUN++;return null}
+  if(!ocr){toast("코드 인식기를 불러오지 못했어요 · 인터넷 연결 후 다시 해 주세요");return null}
+  $("mKey").classList.add("on");$("kLoad").hidden=false;$("kBody").hidden=true;kcProg("코드 이름을 찾는 중…",.1);
+  try{const M=await KC.prepareChords(cv,{ocr,page:ocr.page,progress:(t,v)=>{if(run===KCRUN)kcProg(t,v)}});if(run!==KCRUN)return null;
+    if(!M.chords.length){kcClose();toast("코드 이름도 찾지 못했어요");return null}return M}
+  catch(e){console.error(e);kcClose();toast("코드 이름을 찾지 못했어요");return null}}
 async function kcRender(){$("kGrid").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.k===KCTO));$("kBusy").hidden=false;await new Promise(r=>setTimeout(r,30));
   try{const prev=KCP&&KCP.kc?{semi:KCP.kc.semi||0,steps:KCP.kc.steps||0}:{semi:0,steps:0};const rel=KC.interval(KCM.cur,KCTO,KCDIR);
     let iv={semi:prev.semi+rel.semi,steps:prev.steps+rel.steps};if(iv.semi>11){iv.semi-=12;iv.steps-=7}if(iv.semi<-11){iv.semi+=12;iv.steps+=7}
-    const r=KC.render(KCM,KCTO,KCDIR,iv);r.report.from=KCM.cur;r.report.rel=rel.semi;r.report.total=iv;KCRES=r;$("kImg").src=r.canvas.toDataURL("image/jpeg",.85);const R=r.report;
+    const r=KCM.chordOnly?KC.renderChords(KCM,KCTO,KCDIR,iv):KC.render(KCM,KCTO,KCDIR,iv);r.report.from=KCM.cur;r.report.rel=rel.semi;r.report.total=iv;KCRES=r;$("kImg").src=r.canvas.toDataURL("image/jpeg",.85);const R=r.report;
     const ivt=R.rel===0?"같은 키":`${Math.abs(R.rel)}반음 ${R.rel>0?"위로":"아래로"}`;
-    $("kInfo").textContent=`${KC.keyName(R.from)} → ${KC.keyName(R.to)} (${ivt}) · 음표 ${R.heads} · 코드 ${R.chords} · 기둥 방향 바뀜 ${R.flipped} · 새 임시표 ${R.accidentals}. 기계가 읽은 결과라 꼭 한 번 확인해 주세요.`;
-    $("kGo").disabled=$("kNew").disabled=R.rel===0}catch(e){console.error(e);toast("바꾸는 중 문제가 생겼어요")}
+    $("kInfo").textContent=R.chordOnly?`${KC.keyName(R.from)} → ${KC.keyName(R.to)} (${ivt}) · 코드 ${R.chords}개만 바꿨어요 · 악보는 그대로예요. 기계가 읽은 결과라 꼭 한 번 확인해 주세요.`:`${KC.keyName(R.from)} → ${KC.keyName(R.to)} (${ivt}) · 음표 ${R.heads} · 코드 ${R.chords} · 기둥 방향 바뀜 ${R.flipped} · 새 임시표 ${R.accidentals}. 기계가 읽은 결과라 꼭 한 번 확인해 주세요.`;
+    $("kGo").disabled=$("kNew").disabled=R.rel===0}catch(e){console.error(e);if(!KCM.chordOnly&&KCM.cv){const to=KCTO,run=KCRUN;const M=await kcChordOnly(KCM.cv,KCM.ocr,run);if(M){M.sig=KCM.sig;KCM=M;kcShow();KCTO=to;await kcRender()}return}toast("바꾸는 중 문제가 생겼어요")}
   $("kBusy").hidden=true}
 async function kcApply(asNew){const p=KCP;if(!KCRES||!p||!S.pages.includes(p)){kcClose();return}const cv=KCRES.canvas,R=KCRES.report;
   const blob=await new Promise(res=>cv.toBlob(res,"image/png"));if(!blob){toast("저장하지 못했어요");return}

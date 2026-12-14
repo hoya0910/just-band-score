@@ -352,20 +352,7 @@ KC.render=function(M,toKey,dir,iv){
       altOf.set(h,{src:alt,nAlt});
       if(nAlt!==cur&&!tieTo.has(h)){drawAcc(ctx,nAlt,h.x-h.w/2-.85*sp,h.y+dy,sp);report.accidentals++}
       tgt.set(tkey,nAlt)}});
-  /* chord symbols */
-  const flatsKey=toKey<0||(toKey===0&&false);
-  const NMf=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"],NMs=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],NMc=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
-  const NM=toKey<0?NMf:toKey>0?NMs:NMc;void flatsKey;
-  const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-  const tr=(n,a)=>NM[mod(PC[n]+(a==="#"?1:a==="b"?-1:0)+semi,12)];
-  const trs=t=>{const r=[];t.replace(CH,(m,R,a,q,b,ba)=>{r.push(tr(R,a)+(q||"")+(b?"/"+tr(b,ba):""));return m});return r.join(" ")};
-  const caps=M.chords.filter(c=>/^[A-G]$/.test(c.text)).map(c=>c.y1-c.y0);const CAP=caps.length?median(caps):sp*.8;
-  ctx.textBaseline="alphabetic";
-  for(const c of M.chords){ctx.fillStyle="#fff";ctx.fillRect(c.x0-3,c.y0-3,c.x1-c.x0+7,c.y1-c.y0+7);ctx.fillStyle="#000";
-    const px=Math.round(CAP/.66);let x=c.x0;const base=c.y0+CAP;c.newText=trs(c.text);
-    const fw=ch=>{if(ch===" ")return px*.55;ctx.font=`${"♭♯".includes(ch)?Math.round(px*.85):px}px "Times New Roman",Times,"Liberation Serif",serif`;return ctx.measureText(ch).width+px*.12};
-    let tw=0;for(const ch of c.newText)tw+=fw(ch);const ow=c.x1-c.x0,sx=tw>ow*1.3+sp?(ow*1.3+sp)/tw:1;ctx.save();ctx.translate(c.x0,0);ctx.scale(sx,1);ctx.translate(-c.x0,0);
-    for(const ch of c.newText){if(ch===" "){x+=px*.55;continue}const isA="♭♯".includes(ch);ctx.font=`${isA?Math.round(px*.85):px}px "Times New Roman",Times,"Liberation Serif",serif`;ctx.fillText(ch,x,base);x+=ctx.measureText(ch).width+px*.12}ctx.restore()}
+  drawChords(ctx,M.chords,semi,toKey,sp);
   /* key signature: replace the old one; make room after the clef if needed */
   const n=Math.abs(toKey),kind=toKey>0?1:-1;
   const SHP=[8,5,9,6,3,7,4],FLP=[4,7,3,6,2,5,1];
@@ -385,6 +372,49 @@ KC.render=function(M,toKey,dir,iv){
   report.chordList=M.chords.map(c=>[c.text,c.newText]);
   return{canvas:cv,report}};
 
+/* chord names in the new key, drawn over the old ones */
+function drawChords(ctx,chords,semi,toKey,sp){
+  const NMf=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"],NMs=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],NMc=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+  const NM=toKey<0?NMf:toKey>0?NMs:NMc;const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const tr=(n,a)=>NM[mod(PC[n]+(a==="#"?1:a==="b"?-1:0)+semi,12)];
+  const trs=t=>{const r=[];t.replace(CH,(m,R,a,q,b,ba)=>{r.push(tr(R,a)+(q||"")+(b?"/"+tr(b,ba):""));return m});return r.join(" ")};
+  const caps=chords.filter(c=>/^[A-G]$/.test(c.text)).map(c=>c.y1-c.y0);const CAP=caps.length?median(caps):median(chords.map(c=>c.y1-c.y0))||sp*.8;
+  ctx.textBaseline="alphabetic";
+  for(const c of chords){ctx.fillStyle="#fff";ctx.fillRect(c.x0-3,c.y0-3,c.x1-c.x0+7,c.y1-c.y0+7);ctx.fillStyle="#000";
+    const px=Math.round(CAP/.66);let x=c.x0;const base=c.y0+CAP;c.newText=trs(c.text);
+    const fw=ch=>{if(ch===" ")return px*.55;ctx.font=`${"♭♯".includes(ch)?Math.round(px*.85):px}px "Times New Roman",Times,"Liberation Serif",serif`;return ctx.measureText(ch).width+px*.12};
+    let tw=0;for(const ch of c.newText)tw+=fw(ch);const ow=c.x1-c.x0,sx=tw>ow*1.3+sp?(ow*1.3+sp)/tw:1;ctx.save();ctx.translate(c.x0,0);ctx.scale(sx,1);ctx.translate(-c.x0,0);
+    for(const ch of c.newText){if(ch===" "){x+=px*.55;continue}const isA="♭♯".includes(ch);ctx.font=`${isA?Math.round(px*.85):px}px "Times New Roman",Times,"Liberation Serif",serif`;ctx.fillText(ch,x,base);x+=ctx.measureText(ch).width+px*.12}ctx.restore()}}
+/* chord-only: when the notes can't be read, find the chord names anywhere on the page and change only those */
+KC.prepareChords=async function(canvas,opt={}){const prog=opt.progress||(()=>{});const W=canvas.width,H=canvas.height;
+  const d=canvas.getContext("2d",{willReadFrequently:true}).getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0;i<W*H;i++)g[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;
+  prog("코드 이름을 찾는 중",.2);await tick();
+  const words=await opt.page(canvas);const cand=[];
+  for(const w of words){const t=(w.text||"").replace(/♯/g,"#").replace(/♭/g,"b").replace(/[\s,.;:]/g,"");if(!t||w.confidence<30||!CHS.test(t))continue;cand.push({x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1,text:t})}
+  const hs=cand.map(c=>c.y1-c.y0);const mh=median(hs)||20;
+  /* lone chord letters the page reader skipped: look for word-sized marks on the same rows as the chords already found */
+  if(cand.length){const bw=new Uint8Array(W*H);for(let i=0;i<W*H;i++)bw[i]=g[i]<160?1:0;const C=cc(bw,W,H);const rows=[...new Set(cand.map(c=>Math.round(c.y0)))];
+    const parts=[];for(let i=1;i<=C.n;i++){const t=C.st[i];if(t.h<mh*.55||t.h>mh*1.5||t.w>mh*3)continue;if(!rows.some(r=>Math.abs(t.y-r)<mh*.35))continue;parts.push(t)}
+    parts.sort((a,b)=>a.y-b.y||a.x-b.x);const boxes=[];
+    for(const t of parts){const B=boxes.find(b=>Math.abs(b.y0-t.y)<mh*.4&&t.x-b.x1<mh*.55&&t.x>=b.x0-2);if(B){B.x1=Math.max(B.x1,t.x1);B.y0=Math.min(B.y0,t.y);B.y1=Math.max(B.y1,t.y1)}else boxes.push({x0:t.x,y0:t.y,x1:t.x1,y1:t.y1})}
+    for(const b of boxes){if(cand.some(c=>c.x0<b.x1&&b.x0<c.x1&&c.y0<b.y1&&b.y0<c.y1))continue;cand.push({...b,text:""})}}
+  const chords=[];let k=0;
+  for(const c of cand){k++;prog(`코드 확인 중 ${k}/${cand.length}`,.4+.55*k/Math.max(1,cand.length));if(c.y1-c.y0>mh*1.8||c.y1-c.y0<mh*.5)continue;
+    const votes=new Map();for(const sc of[2,3]){const t=(await opt.ocr(cropCanvas(g,W,H,c.x0-4,c.y0-4,c.x1+4,c.y1+4,sc))||"").replace(/\s/g,"");if(CHS.test(t))votes.set(t,(votes.get(t)||0)+1)}
+    if(!votes.size)continue;let best=null,bv=0;for(const[t,v]of votes)if(v>bv){best=t;bv=v}
+    if(/^[A-G]$/.test(best)&&bv<2)continue;   /* a lone capital letter must be read the same way twice */
+    chords.push({...c,text:best})}
+  /* key guess: the last chord is usually the home chord */
+  let key=0;const last=chords.length?[...chords].sort((a,b)=>a.y0===b.y0?a.x0-b.x0:a.y0-b.y0).pop():null;
+  if(last){const m=/^([A-G])(#|b)?(m(?!aj))?/.exec(last.text);if(m){const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};let pc=mod(PC[m[1]]+(m[2]==="#"?1:m[2]==="b"?-1:0)+(m[3]?3:0),12);
+    const f=KC.KEYS.find(o=>TONIC[o.k]===pc&&(m[2]==="#"?o.k>=0:m[2]==="b"?o.k<=0:true))||KC.KEYS.find(o=>TONIC[o.k]===pc);if(f)key=f.k}}
+  prog("읽기 완료",1);
+  return{chordOnly:true,gray:g,W,H,sp:mh/.8,chords,key,heads:[]}};
+KC.renderChords=function(M,toKey,dir,iv){const {semi}=iv||KC.interval(M.key,toKey,dir);
+  const cv=document.createElement("canvas");cv.width=M.W;cv.height=M.H;const ctx=cv.getContext("2d");const id=ctx.createImageData(M.W,M.H);
+  for(let i=0;i<M.W*M.H;i++){const o=i*4;id.data[o]=id.data[o+1]=id.data[o+2]=M.gray[i];id.data[o+3]=255}ctx.putImageData(id,0,0);
+  drawChords(ctx,M.chords,semi,toKey,M.sp);
+  return{canvas:cv,report:{heads:0,chords:M.chords.length,flipped:0,accidentals:0,semi,steps:0,from:M.key,to:toKey,chordOnly:true,chordList:M.chords.map(c=>[c.text,c.newText])}}};
 /* vector accidentals, centred vertically on y, right edge near x+.4sp */
 function drawAcc(ctx,alt,x,y,sp){ctx.save();ctx.fillStyle="#000";ctx.strokeStyle="#000";ctx.lineCap="butt";
   const flat=(x)=>{ctx.fillRect(x-.3*sp,y-1.75*sp,.13*sp,2.25*sp);ctx.beginPath();ctx.moveTo(x-.3*sp,y+.5*sp);
@@ -405,7 +435,11 @@ KC.ocr=async function(base){if(!worker){if(!window.Tesseract)await new Promise((
     let lp=new URL(base+"lang",location.href).href;try{const r=await fetch(lp+"/eng.traineddata.gz",{method:"HEAD"});if(!r.ok)throw 0}catch(e){lp="https://hoya0910.github.io/just-band-score/kc/lang"}
     worker=await Tesseract.createWorker("eng",1,{workerPath:new URL(base+"worker.min.js",location.href).href,corePath:new URL(base+"core/",location.href).href,langPath:lp,gzip:true,logger:()=>{}});
     await worker.setParameters({tessedit_char_whitelist:"ABCDEFGmMajsudi0123456789/#b()+-",tessedit_pageseg_mode:"7"})}
-  return async c=>{const r=await worker.recognize(c);return r.data.text.trim()}};
+  const f=async c=>{const r=await worker.recognize(c);return r.data.text.trim()};
+  f.page=async c=>{await worker.setParameters({tessedit_char_whitelist:"",tessedit_pageseg_mode:"11"});
+    try{const r=await worker.recognize(c,{},{blocks:true});const out=[];for(const b of r.data.blocks||[])for(const p of b.paragraphs||[])for(const l of p.lines||[])for(const w of l.words||[])out.push(w);return out}
+    finally{await worker.setParameters({tessedit_char_whitelist:"ABCDEFGmMajsudi0123456789/#b()+-",tessedit_pageseg_mode:"7"})}};
+  return f};
 
 /* one call for the app: picture in, picture out */
 KC.prepare=async function(canvas,opt={}){let c=canvas;const read=cv=>{const W=cv.width,H=cv.height,d=cv.getContext("2d").getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0;i<W*H;i++)g[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;return{g,W,H}};
