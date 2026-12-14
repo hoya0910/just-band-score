@@ -154,6 +154,9 @@ KC.analyze=async function(g,W,H,opt={}){
       if(Math.max(...cols)<.78*c.h)continue;
       let strokes=0;for(let k=0;k<cols.length;k++)if(cols[k]>.55*c.h&&(k===0||cols[k-1]<=.55*c.h))strokes++;
       const kind=strokes>=2?(c.w>.72*sp?"sharp":"natural"):"flat";
+      if(kind==="flat"){/* a flat has a thin stem on top and a round belly below; a stem with a beam piece does not */
+        const wid=(r0,r1)=>{let n=0;for(let x=c.x;x<=c.x1;x++){for(let y=r0;y<=r1;y++)if(S.lab[y*w+x]===j){n++;break}}return n};
+        const t=wid(c.y,c.y+Math.floor(c.h*.35)),b=wid(c.y1-Math.floor(c.h*.4),c.y1);if(!(b>=.4*sp&&t<=.3*sp))continue}
       acc.push({hd,x:x0+c.x,y:y0+c.y,w:c.w,h:c.h,kind,mask:maskOf(S.lab,w,Object.assign({i:j},c))})}}
   M.acc=acc;
   /* stems of each head */
@@ -261,9 +264,9 @@ KC.interval=(from,to,dir)=>{let semi=mod(TONIC[to]-TONIC[from],12),steps=mod(TLE
   return{semi,steps}};
 
 /* ---------- drawing the new key ---------- */
-KC.render=function(M,toKey,dir){
+KC.render=function(M,toKey,dir,iv){
   const {W,H,sp,lt,staves,xs,heads,ns,ns2,ledg,hk,bw,stems}=M;
-  const from=M.key;const {semi,steps}=KC.interval(from,toKey,dir);const dy=-steps*sp/2;
+  const from=M.key;const {semi,steps}=iv||KC.interval(from,toKey,dir);const dy=-steps*sp/2;
   const g=M.gray;const out=g.slice();
   const lineY=(si,p)=>staves[si][4]-p*sp/2;
   const clr=(x0,y0,x1,y1,cond)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++){const i=y*W+x;if(!cond||cond(i,x,y))out[i]=255}};
