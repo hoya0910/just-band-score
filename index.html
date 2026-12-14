@@ -585,7 +585,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.14-19:50</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.14-20:10</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -2670,8 +2670,9 @@ const drumOf=cf=>cf.drum&&DRUMS[cf.drum];
 const stepsOf=cf=>{const d=drumOf(cf);return d?d.r:cf.sub};
 const viewPg=()=>{try{if(V.on)return V.i}catch(e){}return S.cur};
 const pageOn=()=>!S.pages.length||metOnAt(MET.page)||metOnAt(viewPg());
-function sched(){
-  const c=MET.ctx;if(c.state!=="running"){metKeepAlive();if(c.state!=="running")return}
+function sched(){try{schedCore()}catch(err){console.warn('sched',err);try{if(MET.ctx){MET.next=MET.ctx.currentTime+.05;MET.q=MET.q||[]}}catch(e){}}}
+function schedCore(){
+  const c=MET.ctx;if(!c)return;if(c.state!=="running"){metKeepAlive();if(c.state!=="running")return}
   if(MET.next<c.currentTime+.005){const n=stepsOf(MET.cfg),step=60/MET.cfg.bpm/n;const miss=Math.ceil((c.currentTime-MET.next)/step);for(let i=0;i<miss;i++){MET.step++;if(MET.step>=n){MET.step=0;MET.beat=(MET.beat+1)%MET.cfg.num}}MET.next+=miss*step}
   MET.q=MET.q.filter(e=>e.t>c.currentTime-.5);
   /* never count on silently: if the page in view has its metronome off, really stop */
@@ -2695,7 +2696,7 @@ function sched(){
 /* iPhone/iPad: Web Audio is muted by the silent switch unless the page plays as media.
    Ask for "playback" audio and keep a silent <audio> running while the metronome plays. */
 let SIL=null;
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&MET.ctx&&MET.ctx.state!=="running"){try{MET.ctx.resume()}catch(e){}}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&MET.on)MET.stale=true;if(!document.hidden&&MET.ctx&&MET.ctx.state!=="running"){try{MET.ctx.resume()}catch(e){}}});
 const IS_TOUCH=(navigator.maxTouchPoints||0)>1;
 function audioUnlock(){if(!IS_TOUCH)return;let hasSess=false;try{if(navigator.audioSession){navigator.audioSession.type="playback";hasSess=true}}catch(e){}
   if(hasSess)return;
@@ -2706,6 +2707,8 @@ function metStart(){audioUnlock();try{if(MET.ctx&&MET.ctx.state==="closed")MET.c
 function metStop(){try{SIL&&SIL.pause()}catch(e){}metWake(false);metWarn(false);MET.on=false;MET.preview=false;clearTimeout(MET.pvT);metClock(false);(MET.q||[]).forEach(e=>{clearTimeout(e.tm);e.nodes.forEach(n=>{try{n.stop(0)}catch(x){}})});MET.q=[];MET.vq=[];[...$("mDots").children].forEach(x=>x.classList.remove("hit"));$("bflash").style.opacity=0;metUI()}
 let clockW=null;
 function metKeepAlive(e){const c=MET.ctx;if(!c||!MET.on)return;if(c.state==="closed"){metRebuild();return}
+  try{if(IS_TOUCH&&SIL&&SIL.paused)SIL.play().catch(()=>{})}catch(x){}
+  if(e&&e.isTrusted&&MET.stale){MET.oldNow=c.currentTime;metRefresh();return}
   /* a click/tap after the sound stopped on a Mac: restart cleanly from inside the click */
   if(e&&!IS_TOUCH&&!$("audWarn").hidden){metRebuild();metWarn(false);return}if(c.state!=="running"){try{const r=c.resume();if(r&&r.then)r.then(()=>{if(MET.ctx.state==="running")metWarn(false)}).catch(()=>{})}catch(e){}try{SIL&&SIL.paused&&SIL.play().catch(()=>{})}catch(e){}}}
 ["pointerdown","touchend","keydown","click"].forEach(ev=>document.addEventListener(ev,metKeepAlive,{passive:true,capture:true}));
@@ -2731,12 +2734,18 @@ try{const mr1=$("metbar").querySelector(".mr1"),mo=$("metbar").querySelector(".m
   /* volume lives next to the beat boxes */
   const r2=$("metbar").querySelector(".mr2"),v=document.querySelector(".mvol2");if(v&&r2)r2.insertBefore(v,r2.firstChild);window.__fitVol=()=>{}}catch(e){console.error(e)}
 try{$("app").appendChild($("metbar"));$("app").appendChild($("mOpen"));$("app").appendChild($("subbar"))}catch(e){}
-function metRebuild(){const C=window.AudioContext||window.webkitAudioContext;try{if(MET.ctx&&MET.ctx.state!=="closed"){const r=MET.ctx.close();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
+function metRebuild(){const C=window.AudioContext||window.webkitAudioContext;try{if(MET.ctx&&MET.oldNow==null)MET.oldNow=MET.ctx.currentTime}catch(e){}try{if(MET.ctx&&MET.ctx.state!=="closed"){const r=MET.ctx.close();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
   try{MET.ctx=new C({latencyHint:"playback"})}catch(e){return}
   MET.noise=null;if(DBUF){const b=Object.values(DBUF)[0];if(!b||b.sampleRate!==MET.ctx.sampleRate)DBUF=null}
   MET.ctx.onstatechange=()=>{if(MET.on&&MET.ctx.state!=="running")setTimeout(metKeepAlive,150)};try{MET.ctx.resume()}catch(e){}
-  drumPrep();MET.q=[];MET.vq=[];MET.step=0;MET.next=MET.ctx.currentTime+.12;MET.wLast=-1;MET.wAt=performance.now()}
-function metWatch(){if(!MET.on||!MET.ctx)return;const c=MET.ctx,now=performance.now();
+  drumPrep();const pend=(MET.q||[]).filter(e=>e.t>(MET.oldNow||0))[0];if(pend){MET.beat=pend.beat;MET.step=pend.step}else MET.step=0;
+  MET.q=[];MET.vq=[];MET.next=MET.ctx.currentTime+.08;MET.wLast=-1;MET.wAt=performance.now();MET.stale=false;MET.oldNow=null;try{SIL&&SIL.paused&&SIL.play().catch(()=>{})}catch(e){}try{sched()}catch(e){}}
+/* a fresh, surely-running sound engine, made inside a tap (iPad only allows it there). Used after full-screen changes,
+   groove changes and coming back to the app, where iPad can leave the old one silent while the count goes on */
+function metRefresh(){if(!MET.on||!MET.ctx)return;try{MET.oldNow=MET.ctx.currentTime}catch(e){}audioUnlock();metRebuild()}
+function metWatch(){if(!MET.on||!MET.ctx)return;const c=MET.ctx,now=performance.now();try{if(IS_TOUCH&&SIL&&SIL.paused)SIL.play().catch(()=>{})}catch(e){}
+  /* scheduler fell behind (timers paused): catch up now */
+  try{if(c.state==="running"&&MET.next<c.currentTime-.25)sched()}catch(e){}
   if(c.state==="running"){if(c.currentTime>MET.wLast+.02){MET.wLast=c.currentTime;MET.wAt=now;metWarn(false);return}
     /* Mac/PC browsers (Safari) refuse a new audio context outside a click, so never rebuild there — just nudge the clock */
     if(!IS_TOUCH){if(now-MET.wAt>1500){metKeepAlive();if(now-MET.wAt>4000)metWarn(true)}return}
@@ -2748,7 +2757,7 @@ function metWake(on){try{if(on){if(navigator.wakeLock&&!MET.wl)navigator.wakeLoc
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&MET.on){metWake(true);metKeepAlive()}});
 function metClock(on){
   clearInterval(MET.watchT);clearInterval(MET.timer2);
-  if(on){MET.watchT=setInterval(metWatch,500);MET.timer2=setInterval(()=>{if(MET.on)sched()},120)}
+  if(on){MET.watchT=setInterval(metWatch,250);MET.timer2=setInterval(()=>{if(MET.on)sched()},120)}
   if(!on){if(clockW)clockW.postMessage("stop");clearInterval(MET.timer);return}
   try{if(!clockW){clockW=new Worker(URL.createObjectURL(new Blob(["let t;onmessage=e=>{clearInterval(t);if(e.data==='go')t=setInterval(()=>postMessage(1),25)}"],{type:"text/javascript"})));clockW.onmessage=()=>{if(MET.on)sched()}}clockW.postMessage("go")}
   catch(e){clearInterval(MET.timer);MET.timer=setInterval(sched,25)}
@@ -2815,7 +2824,7 @@ $("drumGrid").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;co
   drumSet(k);metUI();if(!d){closeMenus();toast("드럼 꺼짐 · 클릭 소리");return}toast(`${d.n}${d.d?" · "+d.d:""}`);
   /* listen right away: if not playing, a 2-bar preview; if already playing, it just switches */
   /* picking a groove plays it right away and keeps playing until ■ 정지 */
-  if(!MET.on){metSync(V.on?V.i:S.cur);metStart()}metUI()};
+  if(!MET.on){metSync(V.on?V.i:S.cur);metStart()}else metRefresh();metUI()};
 $("mPgOn").onclick=()=>{const k=V.on?V.i:S.cur,p=S.pages[k];if(!p){toast("페이지가 없어요");return}snap();p.metOn=!metOnAt(k);save();renderThumbs();if(MET.on&&!p.metOn)metStop();metUI();toast(`${k+1}쪽 메트로놈 ${p.metOn?"ON":"OFF"}`)};
 $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)return;const i=+d.dataset.i;metEdit(c=>{c.acc=c.acc.slice();c.acc[i]=c.acc[i]===1?2:c.acc[i]===2?0:1})});
 $("mTap").onpointerdown=e=>{e.preventDefault();const el=$("mTap");tapDragStart(e);el.classList.add("tap");setTimeout(()=>el.classList.remove("tap"),90);const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
@@ -2870,7 +2879,7 @@ function vmcFit(){requestAnimationFrame(()=>{const v=$("view"),mb=$("metbar");if
   const vr=v.getBoundingClientRect(),r1=mb.querySelector(".mr1"),r2=mb.querySelector(".mr2")||r1;if(!r1)return;const a=r1.getBoundingClientRect(),b=r2.getBoundingClientRect();
   const c=$("vMClose"),m=mb.getBoundingClientRect(),d=document.documentElement.classList.contains("phone")?60:Math.round(Math.max(56,Math.min(118,m.height-14)));c.style.setProperty("top",Math.round(document.documentElement.classList.contains("phone")?m.top-vr.top+8:m.top-vr.top+(m.height-d)/2)+"px","important");c.style.height=d+"px";c.style.width=d+"px";c.style.setProperty("width",d+"px","important");c.classList.toggle("vmsmall",d<90)})}
 addEventListener("resize",()=>{try{vmcFit()}catch(e){}});
-function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}
+function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}try{metRefresh()}catch(e){}
   const mb=$("metbar");$("view").classList.toggle("withmet",!!withMet);if(withMet){mb.classList.add("inview");try{window.__fitVol&&__fitVol()}catch(e){}$("view").insertBefore(mb,$("vb"));setTimeout(vmcFit,30);if(MET.off){MET.off=false;metUI()}}
   if(!S.pages.length){toast("볼 페이지가 없어요");return}
   if(S.pid)saveNow();
@@ -2881,10 +2890,10 @@ function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}
   vzReset();$("vb").focus({preventScroll:true});vRender();
   $("vhelp").style.display="";clearTimeout(vOpen.t);vOpen.t=setTimeout(()=>$("vhelp").style.display="none",4000);
 }
-function vClose(){vzReset();setTimeout(()=>{try{subbarUI()}catch(e){}},50);document.body.appendChild($("bflash"));const mb=$("metbar");if(mb.classList.contains("inview")){mb.classList.remove("inview");try{window.__fitVol&&__fitVol()}catch(e){}$("app").appendChild(mb)}V.on=false;V.tok++;$("view").classList.remove("on");try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}S.cur=Math.min(V.i,S.pages.length-1);S.sel=null;renderAll()}
+function vClose(){try{if(MET.on&&navigator.userActivation&&navigator.userActivation.isActive)metRefresh();else if(MET.on)MET.stale=true}catch(e){}vzReset();setTimeout(()=>{try{subbarUI()}catch(e){}},50);document.body.appendChild($("bflash"));const mb=$("metbar");if(mb.classList.contains("inview")){mb.classList.remove("inview");try{window.__fitVol&&__fitVol()}catch(e){}$("app").appendChild(mb)}V.on=false;V.tok++;$("view").classList.remove("on");try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}S.cur=Math.min(V.i,S.pages.length-1);S.sel=null;renderAll()}
 function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
 let wasFs=false;
-["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(fsEl()){wasFs=true;return}if(wasFs&&V.on&&!V.keepFs){wasFs=false;vClose()}V.keepFs=false;wasFs=false}));
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(MET.on)MET.stale=true;if(fsEl()){wasFs=true;return}if(wasFs&&V.on&&!V.keepFs){wasFs=false;vClose()}V.keepFs=false;wasFs=false}));
 V.pref=(()=>{try{const v=localStorage.getItem("just-viewpg");return ["1","2","3","4"].includes(v)?v:"1"}catch(e){return "1"}})();
 const pgLbl=()=>{$("vPgLbl").textContent=V.pref;try{$("vPgSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.n===String(V.pref)))}catch(e){}};pgLbl();
 V.met=(()=>{try{return localStorage.getItem("just-viewmet")==="1"}catch(e){return false}})();
