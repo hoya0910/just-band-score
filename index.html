@@ -92,7 +92,7 @@ html:not(.phone) header.top .vcorner .vmain{font-size:20px!important;letter-spac
 .pnwl{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--mute);white-space:nowrap}.pnwl input{width:120px;accent-color:var(--ac)}.pnwl::before{content:"↔";font-size:15px;font-weight:900;color:var(--mute)}html.phone .pnwl span{display:none}html.phone .pnwl input{width:56px}
 @media (max-width:1000px){.pncr{display:none}.pnwl span{display:none}.pnwl input{width:90px}.pnvol input{width:70px}.pnbar{gap:6px}.pnbar #pnLbl{min-width:64px}.pnbar .pnx{margin-left:auto}}.pnbar button{white-space:nowrap}html.phone .pnbar .pnx{padding:0 8px}html.phone .pnwl{margin-left:4px}
 .pncr{margin-left:10px;font-size:9.5px;font-weight:600;opacity:.6;white-space:nowrap}html.phone .pncr{display:none}html.phone .pnbar .pnx{margin-left:auto}.pnbar .pnx{margin-left:8px;background:var(--ac);color:var(--acInk);border-color:var(--ac)}
-.pnkeys,.pnkeys *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pnkeys{position:relative;flex:1;margin:0 6px 6px;min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.pnkeys::-webkit-scrollbar{display:none}.pnin{position:relative;height:100%}
+.pnkeys,.pnkeys *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pnkeys{position:relative;flex:1;margin:0 6px calc(6px + env(safe-area-inset-bottom,0px));min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.pnkeys::-webkit-scrollbar{display:none}.pnin{position:relative;height:100%}
 .pnkeys .w{position:absolute;top:0;bottom:0;background:linear-gradient(#fff,#f1f1f1);border:1px solid #9a9a9a;border-top:0;border-radius:0 0 7px 7px;margin:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:10px;font-weight:800;color:#8a8a8a}
 .pnkeys .w.on{background:linear-gradient(color-mix(in srgb,var(--ac) 55%,#fff),var(--ac));color:var(--acInk)}
 .pnkeys .b{position:absolute;top:0;height:60%;background:linear-gradient(#333,#111);border-radius:0 0 5px 5px;z-index:2;box-shadow:0 3px 4px rgba(0,0,0,.45)}
@@ -585,7 +585,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.14-19:40</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.14-19:50</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1964,19 +1964,30 @@ addEventListener("resize",()=>{if(!$("piano").hidden){pnBuild()}});
 $("pnVol").value=PN.vol;$("pnVol").oninput=e=>{PN.vol=+e.target.value;if(PN.bus)PN.bus.gain.value=PN.vol;pnSave()};
 function pnInsUI(){$("pnIns").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.i===PN.ins))}
 $("pnIns").onclick=e=>{const b=e.target.closest("button");if(!b)return;pnCtx();const wasDr=PN.ins==="dr";PN.ins=b.dataset.i;if(wasDr!==(PN.ins==="dr"))setTimeout(()=>{pnBuild();if(PN.ins==="dr")pnGo(47,true)},0);if(PN.ins==="bg"&&PN.lo>36){pnGo(36,true)}else if(PN.ins!=="bg"&&PN.lo===36){pnGo(48,true)}pnInsUI();pnSave();toast(PN.ins==="dr"?"Drum & Percussion · C3 킥 기준 GM 배치 (B2–C7)":PINS[PN.ins].n);pnWarm()};
-(()=>{const K=$("pnKeys");const keyAt=(x,y)=>{const el=document.elementFromPoint(x,y);const k=el&&el.closest&&el.closest("#pnKeys [data-m]");return k?+k.dataset.m:null};
+(()=>{const K=$("pnKeys");
+  /* which key is under a point: worked out from the key layout itself (no element lookup), so fingers and the Pencil hit exactly the same keys */
+  const keyAt=(x,y)=>{const inn=K.querySelector(".pnin");if(!inn||!PN.wh)return null;const r=inn.getBoundingClientRect();const lx=x-r.left,ly=y-r.top,W=PN.W;
+    if(lx<0||ly<0||lx>=r.width||ly>r.height)return null;
+    if(ly<r.height*.6){/* black keys sit on top */const i=Math.floor((lx+W*.31)/W)-1;if(i>=0&&i<PN.wh.length){const wm=PN.wh[i],bm=wm+1;if(isBlk(bm)&&bm<=PNHI){const bx=(i+1)*W-W*.31;if(lx>=bx-1&&lx<=bx+W*.6+1)return bm}}}
+    const i=Math.max(0,Math.min(PN.wh.length-1,Math.floor(lx/W)));return PN.wh[i]};
   const down=(id,x,y)=>{const m=keyAt(x,y);if(m==null)return;PN.held.set(id,m);pnOn(m)};
   const move=(id,x,y)=>{if(!PN.held.has(id))return;const m=keyAt(x,y),o=PN.held.get(id);if(m==null||m===o)return;PN.held.set(id,m);if(![...PN.held.values()].includes(o))pnRel(o);pnOn(m)};
   const lift=id=>{const m=PN.held.get(id);if(m==null)return;PN.held.delete(id);if(![...PN.held.values()].includes(m))pnRel(m)};
-  /* fingers and Apple Pencil: touch events straight away (no gesture delay on iPad) */
-  K.addEventListener("touchstart",e=>{e.preventDefault();for(const t of e.changedTouches)down("t"+t.identifier,t.clientX,t.clientY)},{passive:false});
+  const liftAll=()=>{for(const id of [...PN.held.keys()])lift(id)};
+  /* a resting palm (very large contact) is not a key press; the Pencil and fingertips always are */
+  const palm=t=>t.touchType!=="stylus"&&(t.radiusX||0)>32&&(t.radiusY||0)>32;
+  K.addEventListener("touchstart",e=>{e.preventDefault();for(const t of e.changedTouches){if(palm(t))continue;down("t"+t.identifier,t.clientX,t.clientY)}},{passive:false});
   K.addEventListener("touchmove",e=>{e.preventDefault();for(const t of e.changedTouches)move("t"+t.identifier,t.clientX,t.clientY)},{passive:false});
-  ["touchend","touchcancel"].forEach(ev=>K.addEventListener(ev,e=>{e.preventDefault();for(const t of e.changedTouches)lift("t"+t.identifier)},{passive:false}));
-  /* mouse / trackpad */
-  K.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;e.preventDefault();try{K.setPointerCapture(e.pointerId)}catch(x){}down("p"+e.pointerId,e.clientX,e.clientY)});
-  K.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;move("p"+e.pointerId,e.clientX,e.clientY)});
-  K.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")return;lift("p"+e.pointerId)});K.addEventListener("pointercancel",e=>{if(e.pointerType!=="mouse")return;lift("p"+e.pointerId)});
-  K.addEventListener("contextmenu",e=>e.preventDefault())})();
+  ["touchend","touchcancel"].forEach(ev=>K.addEventListener(ev,e=>{e.preventDefault();for(const t of e.changedTouches)lift("t"+t.identifier);
+    /* nothing on the glass any more: let go of anything a lost touch left hanging */
+    if(!e.touches.length)for(const id of [...PN.held.keys()])if(id[0]==="t")lift(id)},{passive:false}));
+  /* mouse / trackpad (and pens on systems that only send pointer events) */
+  const ptr=e=>e.pointerType==="mouse"||(e.pointerType==="pen"&&!("ontouchstart" in window));
+  K.addEventListener("pointerdown",e=>{if(!ptr(e))return;e.preventDefault();try{K.setPointerCapture(e.pointerId)}catch(x){}down("p"+e.pointerId,e.clientX,e.clientY)});
+  K.addEventListener("pointermove",e=>{if(!ptr(e))return;move("p"+e.pointerId,e.clientX,e.clientY)});
+  K.addEventListener("pointerup",e=>{if(!ptr(e))return;lift("p"+e.pointerId)});K.addEventListener("pointercancel",e=>{if(!ptr(e))return;lift("p"+e.pointerId)});
+  K.addEventListener("contextmenu",e=>e.preventDefault());
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)liftAll()});addEventListener("blur",liftAll)})();
 
 /* ---------- thumbnails ---------- */
 let td=null;
