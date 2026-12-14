@@ -585,7 +585,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.14-19:05</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.14-19:20</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1892,16 +1892,15 @@ function pnPlay(m){const ins=PN.ins,I=PINS[ins],k=ins+":"+m,c=pnCtx();pnOff(m,tr
   const p=PN.buf.get(k);if(p&&p.then)p.then(go,()=>go(null));else pnBuf(ins,m).then(go,()=>go(null))}
 /* DRUMS = acoustic kit (FluidR3 GM standard kit, recorded) in General MIDI order, bass drum on C3; percussion above it.
    Only these keys have a name and a sound; every other key stays silent. */
-const GMD={35:"어쿠스틱킥",36:"킥",37:"사이드스틱",38:"스네어",39:"손뼉",40:"스네어2",41:"플로어탐L",42:"클로즈햇",43:"플로어탐H",44:"페달햇",45:"로우탐",46:"오픈햇",47:"로우미드탐",48:"하이미드탐",49:"크래시1",50:"하이탐",51:"라이드1",52:"차이나",53:"라이드벨",54:"탬버린",55:"스플래시",56:"카우벨",57:"크래시2",58:"비브라슬랩",59:"라이드2",60:"봉고H",61:"봉고L",62:"콩가뮤트",63:"콩가H",64:"콩가L",65:"팀발레H",66:"팀발레L",67:"아고고H",68:"아고고L",69:"카바사",70:"마라카스",71:"휘슬짧게",72:"휘슬길게",73:"귀로짧게",74:"귀로길게",75:"클라베스",76:"우드블럭H",77:"우드블럭L",78:"쿠이카뮤트",79:"쿠이카",80:"트라이앵글뮤트",81:"트라이앵글",82:"쉐이커",83:"징글벨",84:"윈드차임"};
-const DOFF=12;/* key C3 (MIDI 48) = GM 36 bass drum */
-try{window.__JPN=PN}catch(e){}
-/* key names on two even lines (no line with a single letter) */
+/* DRUM & PERCUSSION: two octaves from C3 (kick) to C5, no repeated sounds; every other key is silent */
+const DKM={48:[36,"킥"],49:[37,"사이드스틱"],50:[38,"스네어"],51:[39,"손뼉"],52:[41,"플로어탐"],53:[45,"로우탐"],54:[42,"클로즈햇"],55:[47,"미드탐"],56:[44,"페달햇"],57:[50,"하이탐"],58:[46,"오픈햇"],59:[49,"크래시"],60:[51,"라이드"],61:[53,"라이드벨"],62:[55,"스플래시"],63:[81,"트라이앵글"],64:[54,"탬버린"],65:[56,"카우벨"],66:[76,"우드블럭"],67:[60,"봉고H"],68:[61,"봉고L"],69:[63,"콩가H"],70:[64,"콩가L"],71:[70,"마라카스"],72:[84,"윈드차임"]};
 function dlab(t,blk){const n=[...t].length,lim=document.documentElement.classList.contains("phone")?4:(blk?4:5);if(n<lim)return t;const a=[...t],k=Math.ceil(n/2);return a.slice(0,k).join("")+"<br>"+a.slice(k).join("")}
-function drumOfKey(m){const n=m-DOFF;return GMD[n]?[n,GMD[n]]:null}
+try{window.__JPN=PN}catch(e){}
+function drumOfKey(m){return DKM[m]||null}
 function pnDec(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const c=pnCtx();return new Promise((res,rej)=>c.decodeAudioData(u.buffer,res,rej))}
 async function pnDrumPrep(){if(PN.dbuf)return;if(PN.dbusy)return PN.dbusy;
-  PN.dbusy=(async()=>{let map=null;try{map=await DB.get("sf:drums-v2")}catch(e){}
-    if(!map){pnStat("드럼 소리 불러오는 중…");map=await (await fetch("sf/drums_fluidr3.json")).json();if(Object.keys(map).length<40)throw new Error("bad kit");try{await DB.put("sf:drums-v2",map)}catch(e){}}
+  PN.dbusy=(async()=>{let map=null;try{map=await DB.get("sf:drums-v3")}catch(e){}
+    if(!map){pnStat("드럼 소리 불러오는 중…");map=await (await fetch("sf/drums_fluidr3.json")).json();if(Object.keys(map).length<20)throw new Error("bad kit");try{await DB.put("sf:drums-v3",map)}catch(e){}}
     const out={};await Promise.all(Object.entries(map).map(([n,b])=>pnDec(b).then(x=>{out[n]=x}).catch(()=>{})));
     /* shaker, jingle bell and wind chime are not in the recorded kit: made here */
     const c=pnCtx(),sr=c.sampleRate,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
@@ -1909,8 +1908,6 @@ async function pnDrumPrep(){if(PN.dbuf)return;if(PN.dbusy)return PN.dbusy;
     const noise=(oc,len)=>{const b=oc.createBuffer(1,Math.round(sr*len),sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=oc.createBufferSource();n.buffer=b;return n};
     const bell=(oc,f,t0,a,dec)=>{const o=oc.createOscillator(),g=oc.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(a,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+dec);o.connect(g).connect(oc.destination);o.start(t0);o.stop(t0+dec+.02)};
     if(OC){try{
-      out[82]=await render(.25,oc=>{const n=noise(oc,.25),f=oc.createBiquadFilter(),g=oc.createGain();f.type="bandpass";f.frequency.value=7000;f.Q.value=1.2;g.gain.setValueAtTime(.0001,0);g.gain.exponentialRampToValueAtTime(.7,.03);g.gain.exponentialRampToValueAtTime(.001,.2);n.connect(f).connect(g).connect(oc.destination);n.start(0)});
-      out[83]=await render(.9,oc=>{for(const [d,f] of [[0,2630],[0,3410],[.015,4170],[.03,2890],[.03,5230],[.045,3770]]){bell(oc,f,d,.16,.55);bell(oc,f*1.51,d,.05,.3)}const n=noise(oc,.15),hp=oc.createBiquadFilter(),g=oc.createGain();hp.type="highpass";hp.frequency.value=6000;g.gain.setValueAtTime(.25,0);g.gain.exponentialRampToValueAtTime(.001,.12);n.connect(hp).connect(g).connect(oc.destination);n.start(0)});
       out[84]=await render(3,oc=>{const fs=[5200,4900,4610,4350,4080,3830,3600,3390,3180,2990,2810,2640,2490,2340];fs.forEach((f,i)=>{const t=i*.055+Math.random()*.012;bell(oc,f,t,.13,1.6);bell(oc,f*2.76,t,.03,.6)})});
     }catch(e){}}
     PN.dbuf=out;PN.dbusy=null;pnStat("")})().catch(e=>{PN.dbusy=null;pnStat("인터넷 연결 후 다시 눌러 주세요");console.warn(e)});
@@ -1964,7 +1961,7 @@ $("pnW").ondblclick=()=>{PN.kw=0;pnBuild();$("pnW").value=Math.round(PN.W);pnSav
 addEventListener("resize",()=>{if(!$("piano").hidden){pnBuild()}});
 $("pnVol").value=PN.vol;$("pnVol").oninput=e=>{PN.vol=+e.target.value;if(PN.bus)PN.bus.gain.value=PN.vol;pnSave()};
 function pnInsUI(){$("pnIns").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.i===PN.ins))}
-$("pnIns").onclick=e=>{const b=e.target.closest("button");if(!b)return;pnCtx();const wasDr=PN.ins==="dr";PN.ins=b.dataset.i;if(wasDr!==(PN.ins==="dr"))setTimeout(()=>{pnBuild();if(PN.ins==="dr")pnGo(47,true)},0);if(PN.ins==="bg"&&PN.lo>36){pnGo(36,true)}else if(PN.ins!=="bg"&&PN.lo===36){pnGo(48,true)}pnInsUI();pnSave();toast(PN.ins==="dr"?"Drum & Percussion · C3 킥부터 GM 배치":PINS[PN.ins].n);pnWarm()};
+$("pnIns").onclick=e=>{const b=e.target.closest("button");if(!b)return;pnCtx();const wasDr=PN.ins==="dr";PN.ins=b.dataset.i;if(wasDr!==(PN.ins==="dr"))setTimeout(()=>{pnBuild();if(PN.ins==="dr")pnGo(48,true)},0);if(PN.ins==="bg"&&PN.lo>36){pnGo(36,true)}else if(PN.ins!=="bg"&&PN.lo===36){pnGo(48,true)}pnInsUI();pnSave();toast(PN.ins==="dr"?"Drum & Percussion · C3 킥부터 C5 윈드차임까지 2옥타브":PINS[PN.ins].n);pnWarm()};
 (()=>{const K=$("pnKeys");const keyAt=(x,y)=>{const el=document.elementFromPoint(x,y);const k=el&&el.closest&&el.closest("#pnKeys [data-m]");return k?+k.dataset.m:null};
   const down=(id,x,y)=>{const m=keyAt(x,y);if(m==null)return;PN.held.set(id,m);pnOn(m)};
   const move=(id,x,y)=>{if(!PN.held.has(id))return;const m=keyAt(x,y),o=PN.held.get(id);if(m==null||m===o)return;PN.held.set(id,m);if(![...PN.held.values()].includes(o))pnRel(o);pnOn(m)};
