@@ -399,7 +399,8 @@ function drawAcc(ctx,alt,x,y,sp){ctx.save();ctx.fillStyle="#000";ctx.strokeStyle
 /* ---------- Tesseract (self-hosted, loaded only when needed) ---------- */
 let worker=null;
 KC.ocr=async function(base){if(!worker){if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src=base+"tesseract.min.js";s.onload=ok;s.onerror=()=>no(new Error("코드 인식기를 불러오지 못했어요"));document.head.appendChild(s)});
-    worker=await Tesseract.createWorker("eng",1,{workerPath:new URL(base+"worker.min.js",location.href).href,corePath:new URL(base+"core/",location.href).href,langPath:new URL(base+"lang",location.href).href,gzip:true,logger:()=>{}});
+    let lp=new URL(base+"lang",location.href).href;try{const r=await fetch(lp+"/eng.traineddata.gz",{method:"HEAD"});if(!r.ok)throw 0}catch(e){lp="https://hoya0910.github.io/just-band-score/kc/lang"}
+    worker=await Tesseract.createWorker("eng",1,{workerPath:new URL(base+"worker.min.js",location.href).href,corePath:new URL(base+"core/",location.href).href,langPath:lp,gzip:true,logger:()=>{}});
     await worker.setParameters({tessedit_char_whitelist:"ABCDEFGmMajsudi0123456789/#b()+-",tessedit_pageseg_mode:"7"})}
   return async c=>{const r=await worker.recognize(c);return r.data.text.trim()}};
 
