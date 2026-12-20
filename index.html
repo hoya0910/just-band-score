@@ -585,7 +585,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.16-14:40</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.20-11:40</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1415,21 +1415,32 @@ function inkTo(ctx,p,W,H){ctx.clearRect(0,0,W,H);const k=W/p.w;for(const st of p
 function whiteFlatten(p){clearTimeout(whiteFlatten.t);whiteFlatten.t=setTimeout(()=>{if(ink){whiteFlatten(p);return}whiteBake(p).catch(e=>console.error(e))},450)}
 async function whiteBake(p){if(ink){whiteFlatten(p);return}if(!S.pages.includes(p)||!(p.ink||[]).some(st=>st.wh))return;
   const s0=SRC.get(p.src);let W=1600;if(s0&&s0.kind==="img"&&s0.img)W=Math.min(2400,Math.max(1200,s0.img.naturalWidth||s0.img.width||1600));else if(s0&&s0.kind==="pdf")W=Math.round(p.w*3);
+  const keep=p.ink,whites=keep.filter(st=>st.wh);
+  /* where the white went, in page units */
+  const segs=[];for(const st of whites){const P=st.pts,r=(st.w||14)/2;if(P.length===1)segs.push([P[0][0]*p.w,P[0][1]*p.h,P[0][0]*p.w,P[0][1]*p.h,r]);for(let i=1;i<P.length;i++)segs.push([P[i-1][0]*p.w,P[i-1][1]*p.h,P[i][0]*p.w,P[i][1]*p.h,r])}
+  const dSeg=(x,y,s)=>{const dx=s[2]-s[0],dy=s[3]-s[1],L=dx*dx+dy*dy;let t=L?((x-s[0])*dx+(y-s[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(x-s[0]-t*dx,y-s[1]-t*dy)};
+  const covered=(x,y,m)=>segs.some(s=>dSeg(x,y,s)<s[4]+(m||0));
+  const hitsRect=(x0,y0,x1,y1)=>segs.some(s=>{const cx=Math.max(x0,Math.min(x1,(s[0]+s[2])/2)),cy=Math.max(y0,Math.min(y1,(s[1]+s[3])/2));
+    for(const [px,py] of [[s[0],s[1]],[s[2],s[3]],[(s[0]+s[2])/2,(s[1]+s[3])/2]])if(px>=x0-s[4]&&px<=x1+s[4]&&py>=y0-s[4]&&py<=y1+s[4])return true;return dSeg(cx,cy,s)<s[4]});
+  /* texts / staves / pictures under the white go into the picture; the rest stay movable */
+  const tIn=[],tOut=[];for(const t of p.texts||[]){if(!t.text.trim()){tOut.push(t);continue}const r=txtPng(t,1);(hitsRect(t.x*p.w,t.y*p.h,t.x*p.w+r.w,t.y*p.h+r.h)?tIn:tOut).push(t)}
+  const oIn=[],oOut=[];for(const o of p.objs||[]){const oh=o.t==="stf"?stfH(o):o.h*p.h;(hitsRect(o.x*p.w,o.y*p.h,o.x*p.w+o.w*p.w,o.y*p.h+oh)?oIn:oOut).push(o)}
   const cv=document.createElement("canvas"),ctx=cv.getContext("2d");
-  /* paint() also lays the white on the picture; draw the score without white first */
-  const keep=p.ink;p.ink=keep.filter(st=>!st.wh);await paint(p,cv,W,1);p.ink=keep;const k=cv.width/p.w;
-  await objsTo(ctx,p,k);
-  for(const t of p.texts||[]){if(!t.text.trim())continue;const r=txtPng(t,Math.max(2,k));ctx.drawImage(r.c,t.x*cv.width,t.y*cv.height,r.w*k,r.h*k)}
-  for(const st of keep)if(!st.wh)drawStroke(ctx,st,cv.width,cv.height,k);
-  for(const st of keep)if(st.wh)drawStroke(ctx,st,cv.width,cv.height,k);
-  const blob=await new Promise(res=>cv.toBlob(res,"image/jpeg",.93));if(!blob){cv.width=0;return}
-  const buf=await blob.arrayBuffer(),id=uid(),r={id,kind:"img",mime:"image/jpeg",bytes:buf,name:"page"};
+  p.ink=[];await paint(p,cv,W,1);p.ink=keep;const k=cv.width/p.w;
+  await objsTo(ctx,{...p,objs:oIn},k);
+  for(const t of tIn){const r=txtPng(t,Math.max(2,k));ctx.drawImage(r.c,t.x*cv.width,t.y*cv.height,r.w*k,r.h*k)}
+  for(const st of whites)drawStroke(ctx,st,cv.width,cv.height,k);
+  /* pen / highlighter lines: the whited parts go, the rest stay as lines you can still erase */
+  const newInk=[];for(const st of keep){if(st.wh)continue;newInk.push(...stCut(st,p,q=>covered(q[0]*p.w,q[1]*p.h,(st.w||1)*.3),1))}
+  /* PNG keeps the page sharp however many times white is used */
+  const blob=await new Promise(res=>cv.toBlob(res,"image/png"));if(!blob){cv.width=0;return}
+  const buf=await blob.arrayBuffer(),id=uid(),r={id,kind:"img",mime:"image/png",bytes:buf,name:"page"};
   /* use the merged picture we just drew straight away (no re-decoding, which could show a blank page on iPad) */
   let th=null;try{th=document.createElement("canvas");th.width=480;th.height=Math.max(1,Math.round(480*cv.height/cv.width));th.getContext("2d").drawImage(cv,0,0,th.width,th.height)}catch(e){th=null}
   SRC.set(id,{...r,img:cv,th});try{await DB.put("src:"+id,r)}catch(e){}
   if(!S.pages.includes(p))return;if(ink){whiteFlatten(p);return}
-  const nowWh=p.ink.filter(st=>st.wh).length;if(nowWh!==keep.filter(st=>st.wh).length||p.ink.length!==keep.length){whiteFlatten(p);return}
-  snap();if(!p.orig)p.orig={src:p.src||null,i:p.i||0};p.src=id;p.i=0;p.ink=[];p.objs=[];p.texts=[];if(S.osel)S.osel=null;delete p.r0;delete p.kc;
+  if(p.ink!==keep||p.ink.length!==keep.length||(p.texts||[]).length!==tIn.length+tOut.length||(p.objs||[]).length!==oIn.length+oOut.length){whiteFlatten(p);return}
+  snap();if(!p.orig)p.orig={src:p.src||null,i:p.i||0};p.src=id;p.i=0;p.ink=newInk;p.objs=oOut;p.texts=tOut;if(S.osel&&oIn.some(o=>o.id===S.osel))S.osel=null;delete p.r0;delete p.kc;
   save();if(page()===p)renderAll();else renderThumbs()}
 function whiteTo(ctx,p,W,H){const k=W/p.w;for(const st of p.ink||[])if(st.wh)drawStroke(ctx,st,W,H,k)}
 
@@ -1611,14 +1622,27 @@ $("clrInk").onclick=()=>{const p=page();if(!p||!(p.ink||[]).length)return;snap()
 let ink=null,penDown=false;
 const ic=$("ink"),pap=$("paper");
 ["pointermove","pointerdown"].forEach(ev=>pap.addEventListener(ev,e=>{try{ecurAt(e)}catch(x){}},true));
-pap.addEventListener("pointerleave",()=>{$("ecur").hidden=true});pap.addEventListener("pointerup",e=>{if(e.pointerType==="touch")setTimeout(()=>{if(!ink)$("ecur").hidden=true},250)},true);
+pap.addEventListener("pointerleave",()=>{$("ecur").hidden=true});pap.addEventListener("pointerup",e=>{if(e.pointerType==="touch"||e.pointerType==="pen")setTimeout(()=>{if(!ink)$("ecur").hidden=true},250)},true);pap.addEventListener("pointercancel",()=>{setTimeout(()=>{if(!ink)$("ecur").hidden=true},250)},true);
 
 function inkPt(e,prev){const r=ic.getBoundingClientRect();let pr=e.pointerType==="pen"?Math.max(.12,e.pressure||.5):.5;if(prev)pr=prev[2]*.55+pr*.45;return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,pr]}
+/* page-unit helpers for cutting strokes */
+function stDense(st,p,step){const P=st.pts,out=[P[0]];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=Math.hypot((b[0]-a[0])*p.w,(b[1]-a[1])*p.h),n=Math.max(1,Math.ceil(d/step));
+    for(let j=1;j<=n;j++){const t=j/n;out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}return out}
+function stBox(st,p){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of st.pts){const x=q[0]*p.w,y=q[1]*p.h;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}const m=(st.w||1)/2;return[x0-m,y0-m,x1+m,y1+m]}
+/* keep only the parts of a stroke where hit() is false; a stroke touched nowhere comes back unchanged */
+function stCut(st,p,hit,step){if(st.nh){return hit(st.pts[0])?[]:[st]}
+  const D=stDense(st,p,step);let any=false;const runs=[];let cur=[];
+  for(const q of D){if(hit(q)){any=true;if(cur.length)runs.push(cur);cur=[]}else cur.push(q)}if(cur.length)runs.push(cur);
+  if(!any)return[st];return runs.filter(r=>r.length>=2||(r.length===1&&st.pts.length===1)).map(r=>({...st,pts:r}))}
 function segD(q,a,b,ar){const ax=a[0],ay=a[1]*ar,bx=b[0],by=b[1]*ar,qx=q[0],qy=q[1]*ar,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?((qx-ax)*dx+(qy-ay)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(qx-ax-t*dx,qy-ay-t*dy)}
 function ecurAt(e){const c=$("ecur"),t=S.tool;if(!(t==="er"||t==="wh")){c.hidden=true;return}const p=page();if(!p){c.hidden=true;return}
   const r=pap.getBoundingClientRect(),k=r.width/p.w;toolPrep();const d=t==="er"?2*S.er.w*k:S.wh.w*k;
   c.hidden=false;c.classList.toggle("wh",t==="wh");c.style.width=c.style.height=Math.max(6,d)+"px";c.style.left=(e.clientX-r.left)+"px";c.style.top=(e.clientY-r.top)+"px"}
-function eraseAt(q){const p=page(),r=((S.er&&S.er.w)||12)/p.w,ar=p.h/p.w;const before=p.ink.length,whb=p.ink.filter(x=>x.wh).length;p.ink=p.ink.filter(st=>{const lim=r+(st.w/p.w)*.5;if(st.pts.length===1)return Math.hypot(st.pts[0][0]-q[0],(st.pts[0][1]-q[1])*ar)>=lim;for(let i=1;i<st.pts.length;i++)if(segD(q,st.pts[i-1],st.pts[i],ar)<lim)return false;return true});if(p.ink.length!==before){renderInk();ink.changed=true;if(p.ink.filter(x=>x.wh).length!==whb)ink.whGone=true}}
+/* the eraser takes away only the part of a line it passes over (the rest of the line stays) */
+function eraseAt(q){const p=page();if(!p)return;const R=((S.er&&S.er.w)||12),cx=q[0]*p.w,cy=q[1]*p.h,whb=(p.ink||[]).filter(x=>x.wh).length;let changed=false;const out=[];
+  for(const st of p.ink||[]){const b=stBox(st,p),lim=R+(st.w||1)*.35;if(cx<b[0]-R||cx>b[2]+R||cy<b[1]-R||cy>b[3]+R){out.push(st);continue}
+    const parts=stCut(st,p,v=>Math.hypot(v[0]*p.w-cx,v[1]*p.h-cy)<lim,Math.max(.6,R/3));if(parts.length!==1||parts[0]!==st)changed=true;out.push(...parts)}
+  if(changed){p.ink=out;renderInk();ink.changed=true;if(p.ink.filter(x=>x.wh).length!==whb)ink.whGone=true}}
 function inkMode(e){
   /* 파트편곡 open: no writing at all — boxes can only be picked and dragged */
   if(!$("app").classList.contains("noTray"))return null;
@@ -1653,7 +1677,7 @@ pap.addEventListener("pointerdown",e=>{
   if(e.pointerType==="pen")penDown=true;
   $("penPop").hidden=true;
   p.ink=p.ink||[];snap();
-  if(mode==="er"){ink={er:true,id:e.pointerId,changed:false};eraseAt(inkPt(e));return}
+  if(mode==="er"){ink={er:true,id:e.pointerId,changed:false};const q0=inkPt(e);ink.lastE=q0;eraseAt(q0);return}
   if(!S.wh)S.wh={c:"#FFFFFF",w:14};const o=mode==="hl"?S.hl:mode==="wh"?S.wh:S.pen;const st={c:mode==="wh"?"#FFFFFF":o.c,w:o.w,hl:mode==="hl",pts:[inkPt(e)]};if(mode==="wh")st.wh=true;
   if(mode==="ln"){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true};return}
   ink={st,id:e.pointerId};
@@ -1662,7 +1686,8 @@ pap.addEventListener("pointerdown",e=>{
 pap.addEventListener("pointermove",e=>{
   if(!ink||e.pointerId!==ink.id)return;e.preventDefault();e.stopPropagation();
   const evs=e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e];
-  if(ink.er){for(const ev of evs)eraseAt(inkPt(ev));return}
+  if(ink.er){/* follow the whole path, even when the hand moves fast */
+    const p=page(),R=((S.er&&S.er.w)||12);for(const ev of evs){const q=inkPt(ev),L=ink.lastE;if(L){const d=Math.hypot((q[0]-L[0])*p.w,(q[1]-L[1])*p.h),n=Math.min(40,Math.floor(d/(R*.5)));for(let j=1;j<=n;j++){const t=j/(n+1);eraseAt([L[0]+(q[0]-L[0])*t,L[1]+(q[1]-L[1])*t])}}eraseAt(q);ink.lastE=q}return}
   if(ink.nhg){const p=page(),ctx=ic.getContext("2d");for(const ev of evs)ink.pts.push(inkPt(ev));inkTo(ctx,p,ic.width,ic.height);ctx.save();ctx.strokeStyle="rgba(120,120,130,.55)";ctx.lineWidth=2*(devicePixelRatio||1);ctx.lineCap=ctx.lineJoin="round";ctx.beginPath();ink.pts.forEach((q,i)=>{const x=q[0]*ic.width,y=q[1]*ic.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.restore();return}
   if(ink.ln){const p=page(),a=ink.st.pts[0],q=inkPt(e);let x=q[0],y=q[1];
     /* snap to level / upright when close */
@@ -1895,7 +1920,7 @@ function pnPlay(m){const ins=PN.ins,I=PINS[ins],k=ins+":"+m,c=pnCtx();pnOff(m,tr
 /* DRUM & PERCUSSION: the General MIDI kit with the bass drum on C3 (B2 acoustic kick ... C7 wind chime); every other key is silent */
 const DKM={47:[35,"어쿠스틱킥"],48:[36,"킥"],49:[37,"사이드스틱"],50:[38,"스네어"],51:[39,"손뼉"],52:[40,"스네어2"],53:[41,"플로어탐L"],54:[42,"클로즈햇"],55:[43,"플로어탐H"],56:[44,"페달햇"],57:[45,"로우탐"],58:[46,"오픈햇"],59:[47,"로우미드탐"],60:[48,"하이미드탐"],61:[49,"크래시1"],62:[50,"하이탐"],63:[51,"라이드1"],64:[52,"차이나"],65:[53,"라이드벨"],66:[54,"탬버린"],67:[55,"스플래시"],68:[56,"카우벨"],69:[57,"크래시2"],70:[58,"비브라슬랩"],71:[59,"라이드2"],72:[60,"봉고H"],73:[61,"봉고L"],74:[62,"콩가뮤트"],75:[63,"콩가H"],76:[64,"콩가L"],77:[65,"팀발레H"],78:[66,"팀발레L"],79:[67,"아고고H"],80:[68,"아고고L"],81:[69,"카바사"],82:[70,"마라카스"],83:[71,"휘슬짧게"],84:[72,"휘슬길게"],85:[73,"귀로짧게"],86:[74,"귀로길게"],87:[75,"클라베스"],88:[76,"우드블럭H"],89:[77,"우드블럭L"],90:[78,"쿠이카뮤트"],91:[79,"쿠이카"],92:[80,"트라이앵글뮤트"],93:[81,"트라이앵글"],94:[82,"쉐이커"],95:[83,"징글벨"],96:[84,"윈드차임"]};
 function dlab(t,blk){const n=[...t].length,lim=document.documentElement.classList.contains("phone")?4:(blk?4:5);if(n<lim)return t;const a=[...t],k=Math.ceil(n/2);return a.slice(0,k).join("")+"<br>"+a.slice(k).join("")}
-try{window.__JPN=PN}catch(e){}
+try{window.__JPN=PN;window.__JS=S}catch(e){}
 function drumOfKey(m){return DKM[m]||null}
 function pnDec(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const c=pnCtx();return new Promise((res,rej)=>c.decodeAudioData(u.buffer,res,rej))}
 async function pnDrumPrep(){if(PN.dbuf)return;if(PN.dbusy)return PN.dbusy;
