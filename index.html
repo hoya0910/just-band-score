@@ -60,7 +60,7 @@ button:disabled{opacity:.4}
 #app .pact{display:none!important}
 .ladd{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:4px 0 10px;min-height:46px;border:2px dashed var(--line);border-radius:12px;background:transparent;color:var(--mute);font-weight:800;font-size:13px}
 .ladd:active{background:var(--chip)}
-.pgm{position:fixed;z-index:420;background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:6px;display:grid;gap:4px;min-width:150px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.tools button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.pgm button[disabled]{opacity:.4}.pgm{position:fixed;z-index:420;background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:6px;display:grid;gap:4px;min-width:150px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .pgm h4{margin:4px 8px 4px;font-size:12px;color:var(--mute)}
 .pgm button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-weight:800;font-size:14px;background:var(--chip);border:0;color:var(--ink);text-align:left}
 .pgm button.del{color:#E8645A}
@@ -585,7 +585,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.23-11:10</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.23-13:40</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1042,6 +1042,12 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
  html:not(.phone) .mettog svg{width:15px;height:15px}
  html:not(.phone) .rail .railhide,html:not(.phone) .rail .impbig{font-size:10.5px!important}
  html:not(.phone) .app.noRail .metbar:not(.inview),html:not(.phone) .app.noRail .subbar{padding-left:120px!important}}
+/* iPad Air / 11" landscape: the tool names don't fit beside the other buttons, so they get their own row too */
+@media (min-width:1101px) and (max-width:1300px){
+ html:not(.phone) header.top .r1{flex-wrap:wrap!important;row-gap:6px!important}
+ html:not(.phone) header.top .r1>.toolw{order:10;flex:1 1 100%!important;min-width:0}
+ html:not(.phone) header.top .r1 .tools{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;justify-content:space-between}
+ html:not(.phone) header.top .r1 .tools button{flex:1 0 auto!important}}
 .appver{display:block;padding:8px 12px 4px;font-size:10.5px;color:var(--mute);text-align:center}
 /* ================= phone layout ================= */
 html.phone .app{grid-template-columns:0 minmax(0,1fr) 0!important}
@@ -1371,8 +1377,12 @@ function drawBg(ctx,p,k){
   }
   ctx.restore();
 }
+/* iPad Safari gives up on canvases past ~16M pixels (and runs out of memory well before that with several),
+   so a zoomed page lowers its sharpness instead of failing — that failure made the pen stall or stop when zoomed in */
+const MAXPX=/iPad|iPhone|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?7.5e6:14e6;
+function dprCap(cssW,cssH,dpr){const a=cssW*cssH*dpr*dpr;return a>MAXPX?dpr*Math.sqrt(MAXPX/a):dpr}
 async function paint(p,cv,cssW,dprMax){
-  const dpr=Math.min(window.devicePixelRatio||1,dprMax);cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssW*p.h/p.w*dpr);
+  const dpr=dprCap(cssW,cssW*p.h/p.w,Math.min(window.devicePixelRatio||1,dprMax));cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssW*p.h/p.w*dpr);
   const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
   const s=SRC.get(p.src);if(!s){drawBg(ctx,p,cv.width/p.w);whiteTo(ctx,p,cv.width,cv.height);return cv}
   if(s.kind==="pdf"){const pg=await s.doc.getPage(p.i+1);const vp=pg.getViewport({scale:cv.width/p.w});await pg.render({canvasContext:ctx,viewport:vp}).promise}
@@ -1496,7 +1506,7 @@ async function renderStage(){
   const tok=++rTok;
   try{const cv=await paint(p,document.createElement("canvas"),cssW,2.5);if(tok!==rTok){cv.width=0;cv.height=0;return}cv.className="pg";const old=paper.querySelector("canvas.pg");if(old){old.remove();old.width=0;old.height=0}paper.prepend(cv);setTimeout(()=>{if(tok===rTok)snapCur()},60)}catch(e){}
 }
-function renderInk(){const p=page(),c=$("ink");if(!p)return;const dpr=Math.min(devicePixelRatio||1,2.5),W=Math.round($("paper").clientWidth*dpr),H=Math.round($("paper").clientHeight*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}inkTo(c.getContext("2d"),p,W,H)}
+function renderInk(){const p=page(),c=$("ink");if(!p)return;const dpr=dprCap($("paper").clientWidth,$("paper").clientHeight,Math.min(devicePixelRatio||1,2.5)),W=Math.round($("paper").clientWidth*dpr),H=Math.round($("paper").clientHeight*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}inkTo(c.getContext("2d"),p,W,H)}
 /* size one text element right away (used while it is being typed in) */
 function txSize(el,t){const p=page();el.style.fontSize=`calc(${t.size}px * var(--s,1))`;if(p&&lnPage(p)&&t.fit){el.style.lineHeight=`calc(${lnLH(t)}px * var(--s,1))`;try{t.y=lnTop(t)/p.h;el.style.top=t.y*100+"%"}catch(e){}}try{txhPlace()}catch(e){}}
 /* texts follow the page size at once when zooming, even while one is being typed */
@@ -1630,6 +1640,23 @@ function renderTray(){
 function renderAll(){try{metSync(S.cur)}catch(e){}if(document.activeElement!==$("pname"))$("pname").value=S.name;renderThumbs();renderStage();renderTray();$("zv").textContent=Math.round(S.zoom*100)+"%"}
 
 /* ---------- tools ---------- */
+/* hold the T button: a menu to wipe the typed text in one go */
+(()=>{let tm=null,fired=0,sx=0,sy=0;const tb=()=>$("tools").querySelector('[data-tool="txt"]');
+  function txMenu(b){document.querySelectorAll(".pgm").forEach(x=>x.remove());const p=page(),n=p?(p.texts||[]).length:0,all=S.pages.reduce((s,q)=>s+((q.texts||[]).length),0);
+    const m=document.createElement("div");m.className="pgm";m.id="txMenu";
+    m.innerHTML=`<h4>텍스트</h4><button data-a="pg" class="del"${n?"":" disabled"}>이 페이지 글자 모두 지우기 (${n})</button><button data-a="all" class="del"${all?"":" disabled"}>모든 페이지 글자 지우기 (${all})</button>`;
+    document.body.appendChild(m);const r=b.getBoundingClientRect(),mw=m.offsetWidth;m.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.left+r.width/2-mw/2))+"px";m.style.top=(r.bottom+8)+"px";
+    m.onclick=e=>{const x=e.target.closest("button");if(!x||x.disabled)return;e.stopPropagation();m.remove();snap();
+      if(x.dataset.a==="pg"){const p=page();if(p)p.texts=[];toast(`이 페이지 글자 ${n}개를 지웠어요 · 되돌리기로 살릴 수 있어요`)}
+      else{S.pages.forEach(q=>q.texts=[]);toast(`모든 페이지 글자 ${all}개를 지웠어요 · 되돌리기로 살릴 수 있어요`)}
+      S.tsel=null;try{document.activeElement&&document.activeElement.blur()}catch(x){}renderAll();save();try{thumbRefresh()}catch(x){}};
+    setTimeout(()=>{const off=e=>{if(!m.contains(e.target)){m.remove();document.removeEventListener("pointerdown",off,true)}};document.addEventListener("pointerdown",off,true)},0)}
+  $("tools").addEventListener("pointerdown",e=>{const b=e.target.closest('[data-tool="txt"]');if(!b)return;sx=e.clientX;sy=e.clientY;clearTimeout(tm);
+    tm=setTimeout(()=>{tm=null;fired=Date.now();try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}txMenu(b)},550)});
+  $("tools").addEventListener("pointermove",e=>{if(tm&&Math.hypot(e.clientX-sx,e.clientY-sy)>10){clearTimeout(tm);tm=null}});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>$("tools").addEventListener(ev,()=>{clearTimeout(tm);tm=null}));
+  $("tools").addEventListener("contextmenu",e=>{if(e.target.closest('[data-tool="txt"]'))e.preventDefault()});
+  $("tools").addEventListener("click",e=>{if(Date.now()-fired<700&&e.target.closest('[data-tool="txt"]')){e.stopImmediatePropagation();e.preventDefault()}},true)})();
 $("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tool;
   /* picking a tool while 파트편곡 is open closes it and the tool works right away */
   if(!$("app").classList.contains("noTray")){setTray(false);if(S.tool===t)S.tool="sel";if(t===S.tool)S.tool="";}
