@@ -50,8 +50,9 @@ function layout(){
     const mw=(R-xh)/mpl,cnt=Math.min(mpl,n-i);
     const sys={y,first,i0:i,xL:L,xh,stH,sysH,staves:sts.map((s,j)=>({...s,y:y+j*(stH+inner)})),ms:[]};
     {const full=cnt===mpl||i+mpl<n?R-xh:mw*cnt;const need=[];for(let m=0;m<cnt;m++)need.push(mGrid(i+m).w);const tot=need.reduce((a,b)=>a+b,0);
-     const fit=tot>full?full/tot:1;let x=xh;const extra=tot<full?(full-tot)/cnt:0;
-     for(let m=0;m<cnt;m++){const w=need[m]*fit+extra;sys.ms.push({i:i+m,a:x,b:x+w});x+=w}}
+     const fit=tot>full?full/tot:1;let x=xh;const empty=[];for(let m=0;m<cnt;m++){const mm=D.measures[i+m];if(!staves().some(t=>(mm[t.k]||[]).length))empty.push(m)}
+     const spare=tot<full?full-tot:0;const extra=m=>empty.length?(empty.includes(m)?spare/empty.length:0):spare*(need[m]/tot);
+     for(let m=0;m<cnt;m++){const w=need[m]*fit+extra(m);sys.ms.push({i:i+m,a:x,b:x+w});x+=w}}
     page.systems.push(sys);y+=sysH+gap;
   }
   return pages;
@@ -62,7 +63,7 @@ function mGrid(mi){const sp=D.sp,m=D.measures[mi],keys=staves().map(s=>s.k),star
   for(const k of keys){let on=0;for(const e of (m[k]||[])){const l=evLen(e);const key=+on.toFixed(4);starts.set(key,Math.min(starts.get(key)??9,l)+0);on+=l}end=Math.max(end,on)}
   const ons=[...starts.keys()].sort((a,b)=>a-b);const pos=new Map();let x=sp*1.9;
   for(let j=0;j<ons.length;j++){pos.set(ons[j],x);const gap=(ons[j+1]??end)-ons[j];const d=Math.min(starts.get(ons[j]),gap);x+=Math.max(space(d)*(gap/d>1?Math.min(2.2,1+Math.log2(gap/d)*.45):1),sp*1.9)}
-  const w=Math.max(x+sp*1.2,ons.length?0:sp*7,sp*6);return{pos,w,raw:x}}
+  const w=Math.max(x+sp*1.2,ons.length?0:sp*9,sp*5);return{pos,w,raw:x}}
 function evPos(m,k){const evs=evsOf(m.i,k),g=mGrid(m.i),sc=(m.b-m.a)/g.w,sp=D.sp;let on=0;
   return evs.map((e,ix)=>{const key=+on.toFixed(4);const x=m.a+(g.pos.get(key)??sp*1.9)*sc;const r={e,ix,on,x};on+=evLen(e);return r})}
 const sy=(stf,s)=>stf.y+4*D.sp-(s-bot(stf.c))*D.sp/2;
@@ -95,7 +96,7 @@ function ledgers(ctx,stf,x,s,col){const sp=D.sp,b=bot(stf.c);ctx.save();ctx.stro
 function fillRests(evs){const L=measLen();let on=evs.reduce((a,e)=>a+evLen(e),0);const out=[];if(!evs.length){return[{d:"w",r:true,on:0,whole:true}]}
   let guard=0;while(on<L-1e-6&&guard++<40){const r=L-on;let d=null;for(const k of ["h","q","e","s","t"]){const v=DUR[k];if(v<=r+1e-6&&Math.abs(on/v-Math.round(on/v))<1e-6){d=k;break}}if(!d)d="t";out.push({d,r:true,on});on+=DUR[d]}return out}
 
-function drawPage(ctx,pi,k,exp){const pg=PAGES[pi];const sp=D.sp;ctx.save();ctx.scale(k,k);ctx.fillStyle="#fff";ctx.fillRect(0,0,PW,PH);ctx.strokeStyle="#000";ctx.fillStyle="#000";
+let CURPI=0;function drawPage(ctx,pi,k,exp){CURPI=pi;const pg=PAGES[pi];const sp=D.sp;ctx.save();ctx.scale(k,k);ctx.fillStyle="#fff";ctx.fillRect(0,0,PW,PH);ctx.strokeStyle="#000";ctx.fillStyle="#000";
   if(pi===0){ctx.save();ctx.strokeStyle="#777";ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(PW/2-130,TY);ctx.lineTo(PW/2+130,TY);ctx.stroke();ctx.textAlign="center";ctx.textBaseline="alphabetic";
     ctx.restore();
     /* handwritten title */
@@ -113,7 +114,7 @@ function drawPage(ctx,pi,k,exp){const pg=PAGES[pi];const sp=D.sp;ctx.save();ctx.
       x=sys.xL+sp*3.5;const ac=D.key>0?SHARP_T:FLAT_T,off=stf.c==="G"?0:-14;
       for(let i=0;i<Math.abs(D.key);i++){const s=ac[i]+off;glyph(ctx,D.key>0?"\u266F":"\u266D",x+i*sp*1.05+sp*.5,D.key>0?sy(stf,s):sy(stf,s)-sp*.55,D.key>0?sp*2.7:sp*2.5,"c")}
       if(sys.first){const tx=sys.xL+sp*3.6+keyW()+sp*1.35,ts=D.ts||D.time.join("/");
-        if(ts==="C"||ts==="¢")glyph(ctx,ts==="C"?"\u{1D134}":"\u{1D135}",tx,stf.y+2*sp,ts==="C"?sp*2:sp*2.9,"c");
+        if(ts==="C"||ts==="¢"){commonC(ctx,tx,stf.y+2*sp,ts==="¢")}
         else{const num=(t,yc)=>{ctx.save();ctx.font=`900 100px Georgia,'Times New Roman',serif`;const m=ctx.measureText(t),h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent,k=(sp*1.98)/h;ctx.font=`900 ${100*k}px Georgia,'Times New Roman',serif`;
           const mm=ctx.measureText(t);ctx.fillStyle="#000";ctx.textBaseline="alphabetic";ctx.fillText(t,tx-(mm.actualBoundingBoxRight-mm.actualBoundingBoxLeft)/2+mm.actualBoundingBoxLeft,yc+(mm.actualBoundingBoxAscent-mm.actualBoundingBoxDescent)/2);ctx.restore()};
           num(String(D.time[0]),stf.y+sp);num(String(D.time[1]),stf.y+3*sp)}}}
@@ -141,7 +142,7 @@ function drawVoice(ctx,sys,stf,m,ps,exp){const sp=D.sp,mid=bot(stf.c)+4;
   const done=new Set();
   for(const p of ps){const e=p.e;const col=!exp&&st.sel&&st.sel.m===m.i&&st.sel.k===stf.k&&st.sel.ix===p.ix?SEL:"#000";
     HIT.push({pg:PAGES.indexOf(PAGES.find(pp=>pp.systems.includes(sys))),m:m.i,k:stf.k,ix:p.ix,x:p.x,y0:e.r?stf.y:Math.min(...e.ks.map(q=>sy(stf,q.s))),y1:e.r?stf.y+4*sp:Math.max(...e.ks.map(q=>sy(stf,q.s)))});
-    if(!e.id)e.id=nid();POS.set(e.id,{x:p.x,stf,sys,m,e,up:null,yT:e.r?stf.y:Math.min(...e.ks.map(q=>sy(stf,q.s))),yB:e.r?stf.y+4*sp:Math.max(...e.ks.map(q=>sy(stf,q.s)))});
+    if(!e.id)e.id=nid();POS.set(e.id,{pi:CURPI,x:p.x,stf,sys,m,e,up:null,yT:e.r?stf.y:Math.min(...e.ks.map(q=>sy(stf,q.s))),yB:e.r?stf.y+4*sp:Math.max(...e.ks.map(q=>sy(stf,q.s)))});
     if(e.r){restG(ctx,stf,p.x+sp*.2,e.d,col);if(e.dot){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x+sp*1.3,stf.y+1.5*sp,sp*.2,0,7);ctx.fill()}continue}
     const ks=e.ks.slice().sort((a,b)=>a.s-b.s),gr=inBeam.get(p);
     const avg=gr?gr.list.reduce((a,q)=>a+q.e.ks.reduce((x,y)=>x+y.s,0)/q.e.ks.length,0)/gr.list.length:ks.reduce((a,q)=>a+q.s,0)/ks.length;
@@ -179,6 +180,12 @@ function drawVoice(ctx,sys,stf,m,ps,exp){const sp=D.sp,mid=bot(stf.c)+4;
   }
 }
 
+/* common time: a bold C two spaces tall with a ball at the top (as in printed music); ¢ adds the line */
+function commonC(ctx,cx,cy,cut){const sp=D.sp;ctx.save();ctx.translate(cx,cy);ctx.scale(sp,sp);ctx.fillStyle="#000";ctx.beginPath();
+  ctx.moveTo(.46,-.62);ctx.bezierCurveTo(.40,-.92,.12,-1.0,-.06,-1.0);ctx.bezierCurveTo(-.55,-1.0,-.82,-.52,-.82,0);ctx.bezierCurveTo(-.82,.6,-.45,1.0,.05,1.0);ctx.bezierCurveTo(.38,1.0,.6,.82,.72,.52);ctx.lineTo(.64,.46);
+  ctx.bezierCurveTo(.52,.70,.34,.80,.13,.80);ctx.bezierCurveTo(-.2,.80,-.34,.45,-.34,0);ctx.bezierCurveTo(-.34,-.5,-.18,-.84,.04,-.84);ctx.bezierCurveTo(.16,-.84,.24,-.78,.26,-.70);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.arc(.40,-.56,.24,0,7);ctx.fill();if(cut){ctx.fillRect(-.06,-1.45,.13,2.9)}ctx.restore()}
+function stemEnds(pi){const sp=D.sp,out=[];for(const P of POS.values()){if(P.pi!==pi||P.e.r||P.e.d==="w"||P.up==null)continue;out.push({P,e:P.e,x:P.up?P.x+sp*(HR-.06):P.x-sp*(HR-.06),y:P.up?P.yT-sp*3.5:P.yB+sp*3.5})}return out}
 /* ---------- articulations, ties, slurs, dynamics, notes and handwriting on the score ---------- */
 function arts(ctx,stf,x,up,e,col,ks){if(!e.art)return;const sp=D.sp,below=up,yH=below?sy(stf,ks[0].s):sy(stf,ks[ks.length-1].s);ctx.save();ctx.fillStyle=col;ctx.strokeStyle=col;
   if(e.art==="stac"){let y=yH+(below?1:-1)*sp*1.05;const top=stf.y,bt=stf.y+4*sp;if(y>top&&y<bt){const rel=(y-top)/(sp/2);if(Math.round(rel)%2===0)y+=(below?1:-1)*sp*.5}ctx.beginPath();ctx.arc(x,y,sp*.2,0,7);ctx.fill()}
@@ -232,12 +239,12 @@ function markKind(f){const sp=D.sp,p=f.s.p;if(p.length<4)return null;const[ax,ay
   let imax=0,imin=0;p.forEach((q,i)=>{if(q[0]>p[imax][0])imax=i;if(q[0]<p[imin][0])imin=i});const inner=i=>i>p.length*.15&&i<p.length*.85;
   if(f.w>sp*2.4&&f.h>sp*.5&&f.h<sp*3.2&&f.h<f.w*.6&&len>f.h*.6){if(inner(imin)&&Math.min(ax,bx)>f.x0+f.w*.6)return"cresc";if(inner(imax)&&Math.max(ax,bx)<f.x1-f.w*.6)return"dim"}
   if(f.w>sp*.45&&f.w<sp*2.3&&f.h>sp*.3&&f.h<sp*1.8&&inner(imax)&&Math.max(ax,bx)<f.x1-f.w*.45&&Math.abs(ay-by)>f.h*.55&&f.L<f.diag*2.6)return"acc";
-  if(f.w>sp*1.5&&f.h<f.w*.55&&len>f.w*.7&&sag>Math.max(sp*.3,f.w*.06)&&f.rev<2&&inner(si))return"arc";
+  if(f.w>sp*1.3&&f.h<f.w*.7&&len>f.w*.65&&sag>Math.max(sp*.22,f.w*.045)&&f.rev<=2&&inner(si)&&f.L<len*1.6)return"arc";
   return null}
 const evById=id=>{for(const mm of D.measures)for(const k of Object.keys(mm)){const v=mm[k];if(!Array.isArray(v))continue;const e=v.find(x=>x.id===id);if(e)return e}return null};
 function nearNote(pi,x,y,dxMax,dyMax){let best=null,bd=1e9;for(const h of HIT){if(h.pg!==pi)continue;const e=evsOf(h.m,h.k)[h.ix];if(!e||e.r)continue;const dx=Math.abs(h.x-x);const dy=y<h.y0?h.y0-y:y>h.y1?y-h.y1:0;if(dx<dxMax&&dy<dyMax&&dx+dy<bd){bd=dx+dy;best={h,e}}}return best}
 function attachMark(pi,f){const sp=D.sp;
-  if(f.kind==="arc"){const A=nearNote(pi,f.a[0],f.a[1],sp*2.2,sp*5.5),B=nearNote(pi,f.b[0],f.b[1],sp*2.2,sp*5.5);if(!A||!B||A.e===B.e)return false;
+  if(f.kind==="arc"){const A=nearNote(pi,f.a[0],f.a[1],sp*3,sp*5.5),B=nearNote(pi,f.b[0],f.b[1],sp*3,sp*5.5);if(!A||!B||A.e===B.e)return false;
     let[a,b]=f.a[0]<f.b[0]?[A,B]:[B,A];const up=f.s.p.reduce((m,q)=>Math.min(m,q[1]),1e9)<Math.min(f.a[1],f.b[1])-sp*.2;
     const same=a.e.ks.length===b.e.ks.length&&a.e.ks.every(q=>b.e.ks.some(r=>r.s===q.s));
     const seq=[];D.measures.forEach(mm=>(mm[a.h.k]||[]).forEach(e=>seq.push(e)));const ia=seq.indexOf(a.e),ib=seq.indexOf(b.e);
@@ -317,7 +324,7 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
     if(hits.length){used.add(f);hits.sort((a,b)=>b.ix-a.ix);const seen=new Set();for(const h of hits){const key=h.m+h.k+h.ix;if(seen.has(key))continue;seen.add(key);delEv(h.m,h.k,h.ix);removed++}}}}
   /* slurs, ties, accents, hairpins are read after the notes are in */
   /* short flat lines the writer draws as ledger lines are only guides: skip them */
-  for(const f of F){if(used.has(f))continue;if(f.w>sp*.6&&f.w<sp*3.2&&f.h<sp*.45&&f.L<f.diag*1.3){const L=locate(pi,f.cx,f.cy);if(L&&(f.cy<L.stf.y-sp*.6||f.cy>L.stf.y+4*sp+sp*.6)){const st_=Math.round((L.stf.y+4*sp-f.cy)/(sp/2));if(Math.abs((L.stf.y+4*sp-f.cy)/(sp/2)-st_)<.6&&st_%2===0){used.add(f);f.ok=1;f.ledger=1}}}}
+  for(const f of F){if(used.has(f))continue;if(f.w>sp*.6&&f.w<sp*3.2&&f.h<sp*.32&&f.L<f.diag*1.15){const L=locate(pi,f.cx,f.cy);if(L&&(f.cy<L.stf.y-sp*.6||f.cy>L.stf.y+4*sp+sp*.6)){const st_=Math.round((L.stf.y+4*sp-f.cy)/(sp/2));if(Math.abs((L.stf.y+4*sp-f.cy)/(sp/2)-st_)<.6&&st_%2===0){used.add(f);f.ok=1;f.ledger=1}}}}
   /* writing well clear of the staff (no ledger lines drawn there) is words or dynamics, not notes */
   const writing=[];{const led=F.filter(f=>f.ledger);for(const f of F){if(used.has(f))continue;const L=locate(pi,f.cx,f.cy)||(()=>{const pg=PAGES[pi];let b=null,bd=1e9;for(const sy_ of pg.systems)for(const stf of sy_.staves){const d=Math.abs(f.cy-(stf.y+2*sp));if(d<bd){bd=d;b={stf}}}return b})();if(!L)continue;
     const away=f.y0>L.stf.y+4*sp+sp*1.2||f.y1<L.stf.y-sp*1.2;if(away&&!led.some(l=>l.x0<f.x1+sp*1.5&&l.x1>f.x0-sp*1.5&&Math.abs(l.cy-f.cy)<sp*3)){writing.push(f);used.add(f)}}}
@@ -337,7 +344,7 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
     if(Math.max(f.w,f.h)<=sp*3.2&&f.h>=f.w*.28&&!(straight&&f.diag>sp*1.1)){heads.push(f);continue}
     small.push(f)}
   /* an open stroke that starts or ends at a stem's end is a flag, not a note head */
-  const ends=stems.flatMap(s=>[[s.cx,s.y0],[s.cx,s.y1]]).concat(parts.map(h=>{const f=h.src;return Math.abs(f.y1-h.cy)<Math.abs(f.y0-h.cy)?[f.cx,f.y0]:[f.cx,f.y1]}));
+  const ends=stems.flatMap(s=>[[s.cx,s.y0],[s.cx,s.y1]]).concat(stemEnds(pi).map(o=>[o.x,o.y])).concat((st.recent||[]).filter(r=>r.stem).flatMap(r=>[[r.stem.cx,r.stem.y0],[r.stem.cx,r.stem.y1]])).concat(parts.map(h=>{const f=h.src;return Math.abs(f.y1-h.cy)<Math.abs(f.y0-h.cy)?[f.cx,f.y0]:[f.cx,f.y1]}));
   for(let i=heads.length-1;i>=0;i--){const f=heads[i];const open=Math.hypot(f.a[0]-f.b[0],f.a[1]-f.b[1])>f.diag*.5&&f.rev<3;
     if(open&&ends.some(e=>Math.min(Math.hypot(f.a[0]-e[0],f.a[1]-e[1]),Math.hypot(f.b[0]-e[0],f.b[1]-e[1]))<sp*1.3)){small.push(f);heads.splice(i,1)}}
   for(const h of parts){heads.push(h);stems.push(Object.assign(h.src,{head:h}));h.stem=h.src}
@@ -375,10 +382,11 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   for(const s0 of stems){if(s0.head)continue;const r=st.recent.find(r=>!r.stem&&Math.min(Math.abs(s0.cx-(r.x-sp*HR)),Math.abs(s0.cx-(r.x+sp*HR)),Math.abs(s0.cx-r.x))<sp*1.3&&(Math.abs(s0.y1-r.y)<sp*1.3||Math.abs(s0.y0-r.y)<sp*1.3));
     const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;s0.ok=1;ev.d=r.filled?"q":"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
   const lone=small.concat(beams).filter(f=>!f.head&&!stems.some(s0=>s0.head&&!s0.head.rec&&Math.min(Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y0),Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y1))<sp*1.6));
-  for(const f of lone){const rs=st.recent.filter(r=>r.stem&&recEv(r));if(!rs.length)continue;const endOf=r=>{const t=r.stem;return Math.abs(t.y0-r.y)>Math.abs(t.y1-r.y)?[t.cx,t.y0]:[t.cx,t.y1]};
-    const touch=rs.filter(r=>{const e2=endOf(r);return e2[0]>f.x0-sp*1.4&&e2[0]<f.x1+sp*1.4&&e2[1]>f.y0-sp*1.6&&e2[1]<f.y1+sp*1.6});
+  for(const f of lone){const se=stemEnds(pi);const hand=st.recent.filter(r=>r.stem&&recEv(r)).map(r=>{const t=r.stem;const e2=Math.abs(t.y0-r.y)>Math.abs(t.y1-r.y)?[t.cx,t.y0]:[t.cx,t.y1];return{e:recEv(r),x:e2[0],y:e2[1],m:r.m,k:r.k}});
+    const cand=hand.concat(se.filter(o=>!hand.some(h=>h.e===o.e)).map(o=>({e:o.e,x:o.x,y:o.y,m:o.P.m.i,k:o.P.stf.k})));
+    const touch=cand.filter(o=>o.x>f.x0-sp*1.4&&o.x<f.x1+sp*1.4&&o.y>f.y0-sp*1.8&&o.y<f.y1+sp*1.8).sort((a,b)=>Math.hypot(a.x-f.a[0],a.y-f.a[1])-Math.hypot(b.x-f.a[0],b.y-f.a[1]));
     if(!touch.length)continue;f.ok=1;if(!st.undoMark){push();st.undoMark=1}
-    for(const r of (beams.includes(f)&&touch.length>=2?touch:[touch[0]])){const ev=recEv(r);if(!ev||ev.r)continue;const i=Math.min(5,ORDER.indexOf(ev.d)+1);ev.d=ORDER[Math.max(2,i)];added++;overflow(r.m,r.k)}}
+    const isBeam=beams.includes(f)&&touch.length>=2;for(const o of (isBeam?touch:[touch[0]])){const ev=o.e;if(!ev||ev.r)continue;const i=Math.min(5,ORDER.indexOf(ev.d)+1);ev.d=ORDER[Math.max(3,i)];added++;overflow(o.m,o.k)}}
   st.undoMark=0;
   /* make the notes */
   const sel=st.dur;const made=[];
