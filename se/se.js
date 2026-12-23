@@ -19,6 +19,7 @@ const st={zoom:1,dur:"q",dot:false,rest:false,mode:"pen",sel:null,undo:[],redo:[
 
 /* ---------- data ---------- */
 function blank(clef){return{v:1,id:"sc"+Date.now().toString(36),title:"",clef:clef||"treble",time:[4,4],key:0,mpl:4,gap:8,sp:8,ts:"C",measures:Array.from({length:8},()=>({t:[],b:[]}))}}
+function fixD(){if(!D.ts)D.ts=D.time&&D.time[0]===4&&D.time[1]===4?"C":D.time.join("/")}
 function staves(){return D.clef==="piano"?[{k:"t",c:"G"},{k:"b",c:"F"}]:[{k:"t",c:D.clef==="bass"?"F":"G"}]}
 const bot=c=>c==="G"?30:18;
 const measLen=()=>D.time[0]*4/D.time[1];
@@ -41,13 +42,22 @@ function layout(){
     const xh=L+(sts.length>1?sp*1.4:0)+sp*3.6+keyW()+(first?sp*2.8:sp*.4);
     const mw=(R-xh)/mpl,cnt=Math.min(mpl,n-i);
     const sys={y,first,i0:i,xL:L,xh,stH,sysH,staves:sts.map((s,j)=>({...s,y:y+j*(stH+inner)})),ms:[]};
-    for(let m=0;m<cnt;m++)sys.ms.push({i:i+m,a:xh+m*mw,b:xh+(m+1)*mw});
+    {const full=cnt===mpl||i+mpl<n?R-xh:mw*cnt;const need=[];for(let m=0;m<cnt;m++)need.push(mGrid(i+m).w);const tot=need.reduce((a,b)=>a+b,0);
+     const fit=tot>full?full/tot:1;let x=xh;const extra=tot<full?(full-tot)/cnt:0;
+     for(let m=0;m<cnt;m++){const w=need[m]*fit+extra;sys.ms.push({i:i+m,a:x,b:x+w});x+=w}}
     page.systems.push(sys);y+=sysH+gap;
   }
   return pages;
 }
-function evPos(m,k){const evs=evsOf(m.i,k),tot=Math.max(measLen(),evs.reduce((a,e)=>a+evLen(e),0)),sp=D.sp;
-  const pl=sp*1.9,pr=sp*1.3,w=m.b-m.a-pl-pr;let on=0;return evs.map((e,ix)=>{const r={e,ix,on,x:m.a+pl+on/tot*w};on+=evLen(e);return r})}
+/* the shared onset grid of a bar (both staves of a piano score line up) and how much room each onset needs */
+const space=d=>D.sp*(1.55+1.35*Math.sqrt(d));
+function mGrid(mi){const sp=D.sp,m=D.measures[mi],keys=staves().map(s=>s.k),starts=new Map();let end=measLen();
+  for(const k of keys){let on=0;for(const e of (m[k]||[])){const l=evLen(e);const key=+on.toFixed(4);starts.set(key,Math.min(starts.get(key)??9,l)+0);on+=l}end=Math.max(end,on)}
+  const ons=[...starts.keys()].sort((a,b)=>a-b);const pos=new Map();let x=sp*1.9;
+  for(let j=0;j<ons.length;j++){pos.set(ons[j],x);const gap=(ons[j+1]??end)-ons[j];const d=Math.min(starts.get(ons[j]),gap);x+=Math.max(space(d)*(gap/d>1?Math.min(2.2,1+Math.log2(gap/d)*.45):1),sp*1.9)}
+  const w=Math.max(x+sp*1.2,ons.length?0:sp*7,sp*6);return{pos,w,raw:x}}
+function evPos(m,k){const evs=evsOf(m.i,k),g=mGrid(m.i),sc=(m.b-m.a)/g.w,sp=D.sp;let on=0;
+  return evs.map((e,ix)=>{const key=+on.toFixed(4);const x=m.a+(g.pos.get(key)??sp*1.9)*sc;const r={e,ix,on,x};on+=evLen(e);return r})}
 const sy=(stf,s)=>stf.y+4*D.sp-(s-bot(stf.c))*D.sp/2;
 
 /* ---------- drawing ---------- */
@@ -266,7 +276,7 @@ function bindPage(el){
     /* 지우개: pencil or finger wipes notes it passes over */
     if(st.mode==="er"&&(pen||finger)){e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}st.erasing={id:e.pointerId,pg:pi,pushed:false};eraseAt(pi,pt(e));return}
     /* 음표 찍기: a touch puts the chosen note (or rest) right there */
-    if(st.mode==="note"&&(pen||finger)){e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}const[x,y]=pt(e);st.ghost={pg:pi,id:e.pointerId,x,y:finger?y-D.sp*3:y,fy:finger?D.sp*3:0};drawInk(pi);return}
+    if(st.mode==="note"&&(pen||finger)){el._tap={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,put:true};return}
     const write=st.mode==="pen"&&pen;
     if(!write){el._tap={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId};return}
     e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}clearTimeout(st.timer);
@@ -283,8 +293,8 @@ function bindPage(el){
     st.strokes.push(c);schedule()};
   el.addEventListener("pointerup",up);el.addEventListener("pointercancel",e=>{if(st.ghost){st.ghost=null;drawInk(+el.dataset.i)}if(st.cur&&e.pointerId===st.cur.id){st.cur=null;drawInk(+el.dataset.i)}st.erasing=null;el._tap=null})}
 function putAt(pi,[x,y]){push();if(place(pi,x,y,st.rest?{d:st.dur,dot:st.dot?1:0,r:true}:{d:st.dur,dot:st.dot?1:0})){st.sel=null;render();changed()}else st.undo.pop()}
-function eraseAt(pi,[x,y]){const sp=D.sp;if(pi===0&&y<TY+10&&(D.tink||[]).length){const i=D.tink.findIndex(t=>t.some(q=>Math.hypot(q[0]-x,q[1]-y)<sp*1.2));if(i>=0){if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}D.tink.splice(i,1);render()}return}const h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.1&&y<h.y1+sp*1.1).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(!h)return;
-  if(evsOf(h.m,h.k)[h.ix]&&evsOf(h.m,h.k)[h.ix].r)return;if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}delEv(h.m,h.k,h.ix);st.sel=null;render();changed()}
+function eraseAt(pi,[x,y]){if(pi==null)return;const sp=D.sp;{const n=st.strokes.length;st.strokes=st.strokes.filter(s=>!(s.pg===pi&&s.p.some(q=>Math.hypot(q[0]-x,q[1]-y)<sp*1.2)));if(st.strokes.length!==n)drawInk(pi)}if(pi===0&&y<TY+10&&(D.tink||[]).length){const i=D.tink.findIndex(t=>t.some(q=>Math.hypot(q[0]-x,q[1]-y)<sp*1.2));if(i>=0){if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}D.tink.splice(i,1);render()}return}const h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.1&&y<h.y1+sp*1.1).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(!h)return;
+  if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}delEv(h.m,h.k,h.ix);st.sel=null;render();changed()}
 function tapSelect(pi,[x,y]){const sp=D.sp;const h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.3&&y<h.y1+sp*1.3).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];
   if(h)st.sel={m:h.m,k:h.k,ix:h.ix};else{const L=locate(pi,x,y);st.sel=L?{m:L.m.i,k:L.stf.k,ix:null}:null}
   if(st.sel&&st.sel.ix!=null){const e=selEv();if(e){st.dur=e.d;st.dot=!!e.dot;syncUI()}}render()}
@@ -315,19 +325,19 @@ function syncInfo(){if(!W)return;const e=selEv();W.querySelector(".se-info").tex
 function syncUI(){if(!W)return;W.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("on",b.dataset.d===st.dur));
   W.querySelector("[data-a=dot]").classList.toggle("on",st.dot);W.querySelector("[data-a=rest]").classList.toggle("on",st.rest);
   W.querySelectorAll("[data-clef]").forEach(b=>b.classList.toggle("on",b.dataset.clef===D.clef));
-  W.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));
+  W.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));W.querySelectorAll(".se-nonly").forEach(g=>g.hidden=st.mode!=="note");
   W.querySelector(".se-time").value=D.ts||D.time.join("/");W.querySelector(".se-key").value=String(D.key);
   W.querySelector(".se-mpl").textContent=D.mpl;W.querySelector(".se-gap").textContent=D.gap;W.querySelector(".se-spn").textContent=D.sp;W.querySelector(".se-zm").textContent=Math.round(st.zoom*100)+"%";syncInfo()}
 const CSS=`
 .se-wrap{position:fixed;inset:0;z-index:24;box-shadow:0 0 0 1px var(--line,#2C2C31);background:var(--bg,#0B0B0C);color:var(--ink,#eee);display:flex;flex-direction:column;font-family:Pretendard,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 .se-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;background:var(--pane,#151517);border-bottom:1px solid var(--line,#2C2C31)}
-.se-tools{padding-top:6px;background:var(--bg,#0B0B0C)}.se-l{align-self:center;font-size:11px;opacity:.7;padding-right:4px;white-space:nowrap}.se-wrap .grp{flex:none}
+.se-tools{padding-top:6px;background:var(--bg,#0B0B0C)}.se-l{align-self:center;font-size:11px;opacity:.7;padding-right:4px;white-space:nowrap}.se-wrap .grp{flex:none}.se-wrap [hidden]{display:none!important}
 .se-wrap button{height:38px;min-width:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line,#2C2C31);background:var(--chip,#232327);color:inherit;font:700 13px Pretendard,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
 .se-wrap button.on{background:var(--ac,#F6E08C);color:var(--acInk,#1B1A14);border-color:var(--ac,#F6E08C)}
 .se-wrap button.pri{background:var(--ac,#F6E08C);color:var(--acInk,#1B1A14);border-color:transparent;padding:0 14px}
 .se-wrap .grp{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:rgba(255,255,255,.04)}
 .se-wrap .grp button{height:34px;min-width:34px}.se-wrap button.big{height:46px!important;min-width:54px!important}.se-zm{min-width:44px}
-.se-wrap .nt{font-family:SEMusic,serif;font-size:24px;line-height:1;padding:0 6px;flex-direction:column;gap:0;height:44px!important;min-width:40px!important}
+.se-wrap .nt{font-family:SEMusic,serif;font-size:26px;line-height:1;padding:0 6px;height:44px!important;min-width:42px!important}
 .se-wrap .nt small{font:700 9.5px Pretendard,system-ui;opacity:.7}
 .se-wrap select,.se-wrap input{height:38px;border-radius:10px;border:1px solid var(--line,#2C2C31);background:var(--chip,#232327);color:inherit;font:600 13px Pretendard,system-ui;padding:0 8px}
 .se-title{width:170px}
@@ -357,8 +367,8 @@ function build(){const w=document.createElement("div");w.className="se-wrap";w.i
  </div>
  <div class="se-bar se-tools">
   <span class="grp"><button data-mode="pen" title="펜슬로 그리면 음표로 바뀌어요">✏️ 펜</button><button data-mode="note" title="고른 음표를 톡 찍어 넣어요">🎵 음표 찍기</button><button data-mode="sel" title="음표를 골라 고쳐요">👆 고르기</button><button data-mode="er" title="문지르면 음표가 지워져요">🧽 지우개</button></span>
-  <span class="grp">${ORDER.map(d=>`<button class="nt" data-d="${d}" title="${DNAME[d]} (${Object.keys(NUMKEY).find(k=>NUMKEY[k]===d)})">${DGLYPH[d]}<small>${Object.keys(NUMKEY).find(k=>NUMKEY[k]===d)}</small></button>`).join("")}</span>
-  <button data-a="dot" title="점음표 (.)">점</button><button data-a="rest" title="쉼표 (0)">쉼표</button>
+  <span class="grp se-nonly">${ORDER.map(d=>`<button class="nt" data-d="${d}" title="${DNAME[d]}">${DGLYPH[d]}</button>`).join("")}</span>
+  <span class="grp se-nonly"><button data-a="dot" title="점음표">점</button><button data-a="rest" title="쉼표">쉼표</button></span>
   <span class="grp"><button data-a="sh" title="올림 (+)">♯</button><button data-a="fl" title="내림 (-)">♭</button><button data-a="na" title="제자리 (n)">♮</button></span>
   <span class="grp"><button data-a="up" title="위로 (↑)">▲</button><button data-a="dn" title="아래로 (↓)">▼</button></span>
   <button data-a="del" title="고른 음표 지우기 (Delete)">지우기</button>
@@ -370,7 +380,7 @@ function build(){const w=document.createElement("div");w.className="se-wrap";w.i
   w.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
     if(b.dataset.d){setDur(b.dataset.d);return}
     if(b.dataset.clef){push();D.clef=b.dataset.clef;st.sel=null;syncUI();render();return}
-    if(b.dataset.mode){st.mode=b.dataset.mode;st.rest=false;syncUI();toast({pen:"펜: 오선 위에 음표를 그리세요 · 맨 위 가로선 위에는 제목을 쓰세요",note:"음표 찍기: 누른 채 움직이면 음표가 따라와요 · 떼면 그 자리에 들어가요",sel:"고르기: 음표를 톡 눌러 고르세요",er:"지우개: 지울 음표를 문지르세요"}[st.mode]);return}
+    if(b.dataset.mode){st.mode=b.dataset.mode;st.rest=false;syncUI();toast({pen:"펜: 오선 위에 음표를 그리세요 · 맨 위 가로선 위에는 제목을 쓰세요",note:"음표 찍기: 음표를 고르고 넣을 자리를 톡",sel:"고르기: 음표를 톡 눌러 고르세요",er:"지우개: 지울 음표를 문지르세요"}[st.mode]);return}
     const z=(k,lo,hi,d)=>()=>{const v=D[k]+d;if(v<lo||v>hi)return;push();D[k]=v;syncUI();render()};
     ({done:()=>close(true),folder:()=>close(true,"folder"),undo,redo,dot:togDot,rest:togRest,sh:()=>acc(1),fl:()=>acc(-1),na:()=>acc(0),up:()=>move(1),dn:()=>move(-1),del,madd:addMeasure,mdel:delMeasure,
       "mpl-":z("mpl",1,8,-1),"mpl+":z("mpl",1,8,1),"gap-":z("gap",4,20,-1),"gap+":z("gap",4,20,1),"sp-":z("sp",5,12,-1),"sp+":z("sp",5,12,1),zi:()=>zoomTo(st.zoom*1.25),zo:()=>zoomTo(st.zoom/1.25)}[a]||(()=>{}))()});
@@ -404,7 +414,7 @@ function bindPinch(box){let pz=null;const d=t=>Math.hypot(t[0].clientX-t[1].clie
 SE.isOpen=()=>!!W;SE.close=close;
 let rsT=null;const onRs=()=>{clearTimeout(rsT);rsT=setTimeout(()=>{place2();render()},150)};
 function place2(){if(!W||!OPT.frame)return;const r=OPT.frame();Object.assign(W.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto"})}
-SE.open=async function(opt){OPT=opt||{};D=opt.data?JSON.parse(JSON.stringify(opt.data)):blank("treble");st.sel=null;st.undo=[];st.redo=[];st.strokes=[];st.cur=null;st.rest=false;
+SE.open=async function(opt){OPT=opt||{};D=opt.data?JSON.parse(JSON.stringify(opt.data)):blank("treble");fixD();st.sel=null;st.undo=[];st.redo=[];st.strokes=[];st.cur=null;st.rest=false;
   if(!fontOK){try{const f=new FontFace("SEMusic",`url(${new URL((opt.base||"kc/")+"NotoMusic.woff2",location.href).href})`);await f.load();document.fonts.add(f);fontOK=true}catch(e){console.warn("music font",e)}}
   W=build();document.body.appendChild(W);place2();bindPinch(W.querySelector(".se-pages"));addEventListener("keydown",onKey,true);addEventListener("resize",onRs);syncUI();requestAnimationFrame(render);
   toast(opt.data?"이어서 고쳐요 · 닫으면 자동으로 페이지에 남아요":"펜슬로 오선 위에 음표를 그려 보세요 · 따로 저장하지 않아도 남아요")};
