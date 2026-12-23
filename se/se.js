@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const SE={};window.SE=SE;
-const PW=595.28,PH=841.89;
+const PW=595.28,PH=841.89,TY=72;
 const DUR={w:4,h:2,q:1,e:.5,s:.25,t:.125};
 const FLAGS={w:0,h:0,q:0,e:1,s:2,t:3};
 const ORDER=["w","h","q","e","s","t"];
@@ -18,14 +18,15 @@ let D=null,OPT=null,W=null,PAGES=[],HIT=[],fontOK=false;
 const st={dur:"q",dot:false,rest:false,mode:"pen",sel:null,undo:[],redo:[],strokes:[],cur:null,timer:null,pg:-1,finger:false};
 
 /* ---------- data ---------- */
-function blank(clef){return{v:1,id:"sc"+Date.now().toString(36),title:"",clef:clef||"treble",time:[4,4],key:0,mpl:4,gap:8,sp:7,measures:Array.from({length:8},()=>({t:[],b:[]}))}}
+function blank(clef){return{v:1,id:"sc"+Date.now().toString(36),title:"",clef:clef||"treble",time:[4,4],key:0,mpl:4,gap:8,sp:8,measures:Array.from({length:8},()=>({t:[],b:[]}))}}
 function staves(){return D.clef==="piano"?[{k:"t",c:"G"},{k:"b",c:"F"}]:[{k:"t",c:D.clef==="bass"?"F":"G"}]}
 const bot=c=>c==="G"?30:18;
 const measLen=()=>D.time[0]*4/D.time[1];
 const evLen=e=>DUR[e.d]*(e.dot?1.5:1);
 const beatLen=()=>D.time[1]===8&&D.time[0]%3===0?1.5:D.time[1]===2?2:1;
 const evsOf=(mi,k)=>{const m=D.measures[mi];if(!m[k])m[k]=[];return m[k]};
-function push(){st.undo.push(JSON.stringify(D));if(st.undo.length>80)st.undo.shift();st.redo=[]}
+let drT=null;function changed(){clearTimeout(drT);drT=setTimeout(()=>{try{OPT.onDraft&&OPT.onDraft(JSON.parse(JSON.stringify(D)))}catch(e){}},400)}
+function push(){changed();st.undo.push(JSON.stringify(D));if(st.undo.length>80)st.undo.shift();st.redo=[]}
 function undo(){if(!st.undo.length)return;st.redo.push(JSON.stringify(D));D=JSON.parse(st.undo.pop());st.sel=null;syncUI();render()}
 function redo(){if(!st.redo.length)return;st.undo.push(JSON.stringify(D));D=JSON.parse(st.redo.pop());st.sel=null;syncUI();render()}
 
@@ -36,7 +37,7 @@ function layout(){
   const L=46,R=PW-34,pages=[];let page=null,y=0;const n=D.measures.length,mpl=D.mpl;
   for(let i=0;i<n;i+=mpl){
     const first=i===0;
-    if(!page||y+sysH>PH-46){page={systems:[]};pages.push(page);y=pages.length===1?(D.title?116:80):60}
+    if(!page||y+sysH>PH-46){page={systems:[]};pages.push(page);y=pages.length===1?122:60}
     const xh=L+(sts.length>1?sp*1.4:0)+sp*3.6+keyW()+(first?sp*2.8:sp*.4);
     const mw=(R-xh)/mpl,cnt=Math.min(mpl,n-i);
     const sys={y,first,i0:i,xL:L,xh,stH,sysH,staves:sts.map((s,j)=>({...s,y:y+j*(stH+inner)})),ms:[]};
@@ -54,12 +55,12 @@ function glyph(ctx,ch,x,y,h,mode,col){ctx.save();ctx.fillStyle=col||"#000";ctx.t
   const gh=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent,gw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;if(!gh){ctx.restore();return 0}
   const k=h/gh;ctx.font=`${100*k}px ${fam}`;const Lb=m.actualBoundingBoxLeft*k,A=m.actualBoundingBoxAscent*k,ww=gw*k;
   if(mode==="c")ctx.fillText(ch,x-ww/2+Lb,y-h/2+A);else if(mode==="r")ctx.fillText(ch,x-ww+Lb,y-h/2+A);else ctx.fillText(ch,x+Lb,y+A);ctx.restore();return ww}
-function head(ctx,x,y,d,col){const sp=D.sp;ctx.save();ctx.translate(x,y);ctx.fillStyle=col;ctx.strokeStyle=col;
+function head(ctx,x,y,d,col){const sp=D.sp;if(fontOK){const g=d==="w"?"\u{1D15D}":d==="h"?"\u{1D157}":"\u{1D158}";glyph(ctx,g,x,y,d==="w"?sp*1.02:sp*1.08,"c",col);return}ctx.save();ctx.translate(x,y);ctx.fillStyle=col;ctx.strokeStyle=col;
   if(d==="w"){ctx.beginPath();ctx.ellipse(0,0,sp*.78,sp*.5,0,0,7);ctx.ellipse(0,0,sp*.36,sp*.3,-.9,0,7,true);ctx.fill("evenodd")}
   else{ctx.rotate(-.36);ctx.beginPath();ctx.ellipse(0,0,sp*.64,sp*.45,0,0,7);if(d==="h"){ctx.ellipse(0,0,sp*.5,sp*.2,0,0,7,true);ctx.fill("evenodd")}else ctx.fill()}
   ctx.restore()}
 function flag(ctx,x,y,up,n,col){const sp=D.sp;ctx.save();ctx.fillStyle=col;for(let i=0;i<n;i++){const yy=y+(up?1:-1)*i*sp*.85,s=up?1:-1;ctx.beginPath();ctx.moveTo(x,yy);
-  ctx.bezierCurveTo(x+sp*.2,yy+s*sp*1.1,x+sp*1.4,yy+s*sp*1.3,x+sp*.95,yy+s*sp*2.9);ctx.bezierCurveTo(x+sp*1.15,yy+s*sp*1.7,x+sp*.4,yy+s*sp*1.35,x,yy+s*sp*.95);ctx.closePath();ctx.fill()}ctx.restore()}
+  ctx.bezierCurveTo(x+sp*.15,yy+s*sp*.9,x+sp*1.35,yy+s*sp*1.25,x+sp*1.05,yy+s*sp*2.6);ctx.bezierCurveTo(x+sp*1.02,yy+s*sp*1.75,x+sp*.45,yy+s*sp*1.3,x,yy+s*sp*1.05);ctx.closePath();ctx.fill()}ctx.restore()}
 function restG(ctx,stf,x,d,col){const sp=D.sp,top=stf.y,mid=top+2*sp;ctx.save();ctx.fillStyle=col;
   if(d==="w"){ctx.fillRect(x-sp*.6,top+sp,sp*1.2,sp*.5)}else if(d==="h"){ctx.fillRect(x-sp*.6,mid-sp*.5,sp*1.2,sp*.5)}
   else{const g={q:"\u{1D13D}",e:"\u{1D13E}",s:"\u{1D13F}",t:"\u{1D140}"}[d],h={q:3,e:2,s:3,t:4}[d]*sp,yc={q:mid,e:mid,s:mid+sp*.5,t:mid}[d];glyph(ctx,g,x,yc,h,"c",col)}
@@ -71,14 +72,15 @@ function fillRests(evs){const L=measLen();let on=evs.reduce((a,e)=>a+evLen(e),0)
   let guard=0;while(on<L-1e-6&&guard++<40){const r=L-on;let d=null;for(const k of ["h","q","e","s","t"]){const v=DUR[k];if(v<=r+1e-6&&Math.abs(on/v-Math.round(on/v))<1e-6){d=k;break}}if(!d)d="t";out.push({d,r:true,on});on+=DUR[d]}return out}
 
 function drawPage(ctx,pi,k,exp){const pg=PAGES[pi];const sp=D.sp;ctx.save();ctx.scale(k,k);ctx.fillStyle="#fff";ctx.fillRect(0,0,PW,PH);ctx.strokeStyle="#000";ctx.fillStyle="#000";
-  if(pi===0&&D.title){ctx.font="bold 21px Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.fillText(D.title,PW/2,62);ctx.textAlign="left"}
-  if(pi===0&&!D.title&&!exp){ctx.font="15px Pretendard,system-ui,sans-serif";ctx.fillStyle=FAINT;ctx.textAlign="center";ctx.fillText("제목은 위 칸에 적어요",PW/2,54);ctx.textAlign="left";ctx.fillStyle="#000"}
+  if(pi===0){ctx.save();ctx.strokeStyle="#777";ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(PW/2-130,TY);ctx.lineTo(PW/2+130,TY);ctx.stroke();ctx.textAlign="center";ctx.textBaseline="alphabetic";
+    if(D.title){ctx.fillStyle="#000";ctx.font="bold 21px Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif";ctx.fillText(D.title,PW/2,TY-7)}
+    else if(!exp){ctx.fillStyle=FAINT;ctx.font="13px Pretendard,system-ui,sans-serif";ctx.fillText("여기를 눌러 제목 쓰기",PW/2,TY-8)}ctx.restore()}
   for(const sys of pg.systems){ctx.strokeStyle="#000";ctx.fillStyle="#000";
     const last=sys.ms[sys.ms.length-1];
     /* staff lines */
     ctx.lineWidth=sp*.11;for(const stf of sys.staves)for(let l=0;l<5;l++){const y=stf.y+l*sp;ctx.beginPath();ctx.moveTo(sys.xL,y);ctx.lineTo(last.b,y);ctx.stroke()}
     const top=sys.staves[0].y,bt=sys.staves[sys.staves.length-1].y+4*sp;
-    ctx.lineWidth=sp*.16;ctx.beginPath();ctx.moveTo(sys.xL,top);ctx.lineTo(sys.xL,bt);ctx.stroke();
+    if(sys.staves.length>1){ctx.lineWidth=sp*.16;ctx.beginPath();ctx.moveTo(sys.xL,top);ctx.lineTo(sys.xL,bt);ctx.stroke()}
     if(sys.staves.length>1)glyph(ctx,"\u{1D114}",sys.xL-sp*.5,(top+bt)/2,bt-top+sp*.4,"r");
     /* clef, key, time */
     for(const stf of sys.staves){let x=sys.xL+sp*.5;
@@ -95,8 +97,6 @@ function drawPage(ctx,pi,k,exp){const pg=PAGES[pi];const sp=D.sp;ctx.save();ctx.
       if(end){ctx.lineWidth=sp*.5;ctx.beginPath();ctx.moveTo(m.b-sp*.25,top);ctx.lineTo(m.b-sp*.25,bt);ctx.stroke()}
       for(const stf of sys.staves){const ps=evPos(m,stf.k);drawVoice(ctx,sys,stf,m,ps,exp);
         const tot=ps.reduce((a,p)=>a+evLen(p.e),0);
-        const fr=fillRests(ps.map(p=>p.e));const pl=sp*1.9,pr=sp*1.3,w=m.b-m.a-pl-pr,T=Math.max(measLen(),tot);
-        for(const r of fr){const x=r.whole?(m.a+m.b)/2:m.a+pl+r.on/T*w;restG(ctx,stf,x,r.d,exp?"#000":FAINT)}
         if(tot>measLen()+1e-6&&!exp){ctx.save();ctx.fillStyle="#E5484D";ctx.font=`bold ${sp*1.2}px system-ui`;ctx.fillText("박자 넘침",m.a+sp*.3,stf.y+6.2*sp);ctx.restore()}}
     }
   }
@@ -148,7 +148,7 @@ function drawVoice(ctx,sys,stf,m,ps,exp){const sp=D.sp,mid=bot(stf.c)+4;
 }
 
 /* ---------- editor rendering ---------- */
-function render(){if(!W)return;PAGES=layout();HIT=[];const box=W.querySelector(".se-pages");
+function render(){if(!W)return;changed();PAGES=layout();HIT=[];const box=W.querySelector(".se-pages");
   while(box.children.length>PAGES.length)box.lastChild.remove();
   const cw=Math.min(box.clientWidth-24,980),k=cw/PW,dpr=Math.min(2,devicePixelRatio||1);
   PAGES.forEach((pg,i)=>{let el=box.children[i];if(!el){el=document.createElement("div");el.className="se-pg";el.innerHTML='<canvas class="se-c"></canvas><canvas class="se-i"></canvas>';el.dataset.i=i;box.appendChild(el);bindPage(el)}
@@ -168,12 +168,25 @@ function locate(pi,x,y){const pg=PAGES[pi];if(!pg)return null;let best=null,bd=1
   const s=Math.round((stf.y+4*D.sp-y)/(D.sp/2))+bot(stf.c);return{sys,stf,m,s}}
 
 /* put one note (or rest) where it was written */
-function place(pi,x,y,ev){const L=locate(pi,x,y);if(!L)return false;const{stf,m}=L;const evs=evsOf(m.i,stf.k),ps=evPos(m,stf.k);
-  if(!ev.r){const near=ps.find(p=>!p.e.r&&Math.abs(p.x-x)<D.sp*.95);if(near){if(!near.e.ks.some(q=>q.s===L.s)){near.e.ks.push({s:L.s,a:accFor(L.s)});}st.sel={m:m.i,k:stf.k,ix:near.ix};return true}}
-  let ix=ps.filter(p=>p.x<x).length;if(!ev.r)ev.ks=[{s:L.s,a:accFor(L.s)}];evs.splice(ix,0,ev);st.sel={m:m.i,k:stf.k,ix};overflow(m.i,stf.k);return true}
+function restsFor(from,len){const out=[];let on=from,left=len,g=0;while(left>1e-6&&g++<40){let d=null;for(const k of ORDER){const v=DUR[k];if(v<=left+1e-6&&Math.abs(on/v-Math.round(on/v))<1e-6){d=k;break}}if(!d)d="t";out.push({d,dot:0,r:true});on+=DUR[d];left-=DUR[d]}return out}
+function place(pi,x,y,ev){const L=locate(pi,x,y);if(!L)return false;const{stf,m}=L;const evs=evsOf(m.i,stf.k),ps=evPos(m,stf.k),sp=D.sp;
+  if(!ev.r){const near=ps.find(p=>!p.e.r&&Math.abs(p.x-x)<sp*.95);if(near){if(!near.e.ks.some(q=>q.s===L.s))near.e.ks.push({s:L.s,a:accFor(L.s)});st.sel={m:m.i,k:stf.k,ix:near.ix};return true}}
+  if(!ev.r)ev.ks=[{s:L.s,a:accFor(L.s)}];
+  /* which beat the pen was on */
+  const pl=sp*1.9,pr=sp*1.3,w=m.b-m.a-pl-pr,ML=measLen(),g=Math.min(DUR[ev.d],1);
+  let on=Math.max(0,Math.min(ML-1e-6,(x-(m.a+pl)+sp*.4)/w*ML));on=Math.floor(on/g+1e-6)*g;
+  const tot=evs.reduce((a,e)=>a+evLen(e),0);
+  if(on>=tot-1e-6){const fill=restsFor(tot,on-tot);evs.push(...fill,ev);st.sel={m:m.i,k:stf.k,ix:evs.length-1};overflow(m.i,stf.k);return true}
+  /* written over a rest: the note takes the rest's place */
+  const hit=ps.find(p=>p.on<=on+1e-6&&on<p.on+evLen(p.e)-1e-6);
+  if(hit&&hit.e.r){const ix=hit.ix,before=on-hit.on,after=hit.on+evLen(hit.e)-on-evLen(ev);const rep=[...restsFor(hit.on,before),ev,...(after>1e-6?restsFor(on+evLen(ev),after):[])];
+    evs.splice(ix,1,...rep);st.sel={m:m.i,k:stf.k,ix:ix+restsFor(hit.on,before).length};overflow(m.i,stf.k);return true}
+  let ix=ps.filter(p=>p.x<x).length;evs.splice(ix,0,ev);st.sel={m:m.i,k:stf.k,ix};overflow(m.i,stf.k);return true}
+/* removing a note keeps the others on their beats (it becomes a rest; trailing rests go) */
+function delEv(mi,k,ix){const evs=evsOf(mi,k);if(ix<evs.length-1){const e=evs[ix];e.r=true;delete e.ks}else{evs.splice(ix,1);while(evs.length&&evs[evs.length-1].r)evs.pop()}}
 function accFor(){return st.acc!=null?st.acc:undefined}
 /* notes that no longer fit move on to the next bar */
-function overflow(mi,k){let guard=0;while(guard++<30){const evs=evsOf(mi,k);const sumBut=evs.slice(0,-1).reduce((a,e)=>a+evLen(e),0);if(evs.length<2||sumBut<measLen()-1e-6)break;
+function overflow(mi,k){let guard=0;while(guard++<30){const evs=evsOf(mi,k);{const T=evs.reduce((a,e)=>a+evLen(e),0);if(T>measLen()+1e-6)while(evs.length>1&&evs[evs.length-1].r&&T-evLen(evs[evs.length-1])>=measLen()-1e-6)evs.pop()}const sumBut=evs.slice(0,-1).reduce((a,e)=>a+evLen(e),0);if(evs.length<2||sumBut<measLen()-1e-6)break;
   if(mi+1>=D.measures.length)D.measures.push({t:[],b:[]});const e=evs.pop();evsOf(mi+1,k).unshift(e);if(st.sel&&st.sel.m===mi&&st.sel.k===k&&st.sel.ix===evs.length){st.sel={m:mi+1,k,ix:0}}mi++}}
 
 /* ---------- handwriting → notes ---------- */
@@ -188,17 +201,17 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   push();const F=list.map(feat),used=new Set();let added=0,removed=0;
   /* scratch-out over notes = delete them */
   for(const f of F){if(f.rev>=3&&f.w>sp*1.1&&f.L>f.w*2.5){const hits=HIT.filter(h=>h.pg===pi&&h.x>f.x0-sp*.6&&h.x<f.x1+sp*.6&&h.y1>f.y0-sp*.6&&h.y0<f.y1+sp*.6);
-    if(hits.length){used.add(f);hits.sort((a,b)=>b.ix-a.ix);const seen=new Set();for(const h of hits){const key=h.m+h.k+h.ix;if(seen.has(key))continue;seen.add(key);evsOf(h.m,h.k).splice(h.ix,1);removed++}}}}
+    if(hits.length){used.add(f);hits.sort((a,b)=>b.ix-a.ix);const seen=new Set();for(const h of hits){const key=h.m+h.k+h.ix;if(seen.has(key))continue;seen.add(key);delEv(h.m,h.k,h.ix);removed++}}}}
   /* split "head + stem" drawn in one go */
-  const parts=[];for(const f of F){if(used.has(f))continue;if(f.h>sp*2.4&&f.w<f.h*.75){const p=f.s.p;
+  const parts=[];for(const f of F){if(used.has(f))continue;if(f.h>sp*2.2&&f.w<f.h*.8){const p=f.s.p;
       for(const end of ["lo","hi"]){const yE=end==="lo"?f.y1:f.y0;const pts=p.filter(q=>Math.abs(q[1]-yE)<sp*1.25);if(!pts.length)continue;const xs=pts.map(q=>q[0]);const w=Math.max(...xs)-Math.min(...xs);
         if(w>sp*.75){const hf=feat({p:pts,pg:pi});hf.split=true;hf.src=f;parts.push(hf);f.stemOf=hf;break}}}}
   const heads=[],stems=[],beams=[],small=[],dots=[];
   for(const f of F){if(used.has(f))continue;
-    if(f.h>sp*2.2&&f.w<f.h*.6){stems.push(f);continue}
+    if(f.h>sp*1.8&&f.w<f.h*.45){stems.push(f);continue}
     if(f.w>sp*1.4&&f.h<f.w*.7&&f.L<f.diag*1.35&&f.rev<2){beams.push(f);continue}
     if(f.diag<sp*.55){dots.push(f);continue}
-    if(Math.max(f.w,f.h)<=sp*2.4&&f.h>=f.w*.3){heads.push(f);continue}
+    if(Math.max(f.w,f.h)<=sp*3.2&&f.h>=f.w*.28){heads.push(f);continue}
     small.push(f)}
   /* an open stroke that starts or ends at a stem's end is a flag, not a note head */
   const ends=stems.flatMap(s=>[[s.cx,s.y0],[s.cx,s.y1]]).concat(parts.map(h=>{const f=h.src;return Math.abs(f.y1-h.cy)<Math.abs(f.y0-h.cy)?[f.cx,f.y0]:[f.cx,f.y1]}));
@@ -237,20 +250,34 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
 function schedule(){clearTimeout(st.timer);st.timer=setTimeout(()=>{st.timer=null;if(st.cur)return;const pgs=[...new Set(st.strokes.map(s=>s.pg))];pgs.forEach(recognise)},750)}
 
 /* ---------- pointer input ---------- */
-function bindPage(el){const ink=el.querySelector(".se-i");
+function bindPage(el){
   const pt=e=>{const r=el.getBoundingClientRect();return[(e.clientX-r.left)/r.width*PW,(e.clientY-r.top)/r.height*PH]};
-  el.addEventListener("touchstart",e=>{if([...e.touches].some(t=>t.touchType==="stylus")||st.cur)e.preventDefault()},{passive:false});
-  el.addEventListener("touchmove",e=>{if(st.cur)e.preventDefault()},{passive:false});
-  el.addEventListener("pointerdown",e=>{const pi=+el.dataset.i;const write=st.mode==="pen"&&(e.pointerType==="pen"||e.pointerType==="mouse"||(e.pointerType==="touch"&&st.finger));
+  el.addEventListener("touchstart",e=>{if([...e.touches].some(t=>t.touchType==="stylus")||st.cur||st.erasing)e.preventDefault()},{passive:false});
+  el.addEventListener("touchmove",e=>{if(st.cur||st.erasing)e.preventDefault()},{passive:false});
+  el.addEventListener("pointerdown",e=>{const pi=+el.dataset.i,pen=e.pointerType==="pen"||e.pointerType==="mouse",finger=e.pointerType==="touch";
+    if(e.target.classList.contains('se-tin'))return;
+    if(pi===0&&pt(e)[1]<TY+10&&Math.abs(pt(e)[0]-PW/2)<170){e.preventDefault();titleEdit();return}
+    if(st.strokes.length&&st.strokes[0].pg!==pi)recognise(st.strokes[0].pg);
+    /* 지우개: pencil or finger wipes notes it passes over */
+    if(st.mode==="er"&&(pen||finger)){e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}st.erasing={id:e.pointerId,pg:pi,pushed:false};eraseAt(pi,pt(e));return}
+    /* 음표 찍기: a touch puts the chosen note (or rest) right there */
+    if(st.mode==="note"&&(pen||finger)){if(finger){el._tap={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,put:true};return}e.preventDefault();putAt(pi,pt(e));return}
+    const write=st.mode==="pen"&&(pen||(finger&&st.finger));
     if(!write){el._tap={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId};return}
     e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}clearTimeout(st.timer);
-    if(st.strokes.length&&st.strokes[0].pg!==pi){const o=st.strokes[0].pg;recognise(o)}
-    if(st.rest){const[x,y]=pt(e);push();if(place(pi,x,y,{d:st.dur,dot:st.dot?1:0,r:true}))render();else st.undo.pop();return}
+    if(st.rest){putAt(pi,pt(e));return}
     st.cur={pg:pi,id:e.pointerId,p:[pt(e)]};drawInk(pi)});
-  el.addEventListener("pointermove",e=>{if(!st.cur||e.pointerId!==st.cur.id)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const q of evs)st.cur.p.push(pt(q));drawInk(st.cur.pg)});
-  const up=e=>{if(el._tap&&e.pointerId===el._tap.id){const t=el._tap;el._tap=null;if(Math.hypot(e.clientX-t.x,e.clientY-t.y)<10&&Date.now()-t.t<600)tapSelect(+el.dataset.i,pt(e));return}
+  el.addEventListener("pointermove",e=>{if(st.erasing&&e.pointerId===st.erasing.id){e.preventDefault();eraseAt(st.erasing.pg,pt(e));return}
+    if(!st.cur||e.pointerId!==st.cur.id)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const q of evs)st.cur.p.push(pt(q));drawInk(st.cur.pg)});
+  const up=e=>{if(st.erasing&&e.pointerId===st.erasing.id){st.erasing=null;return}
+    if(el._tap&&e.pointerId===el._tap.id){const t=el._tap;el._tap=null;if(Math.hypot(e.clientX-t.x,e.clientY-t.y)<10&&Date.now()-t.t<600){if(t.put)putAt(+el.dataset.i,pt(e));else tapSelect(+el.dataset.i,pt(e))}return}
     if(!st.cur||e.pointerId!==st.cur.id)return;st.strokes.push(st.cur);st.cur=null;schedule()};
-  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",e=>{if(st.cur&&e.pointerId===st.cur.id){st.cur=null;drawInk(+el.dataset.i)}el._tap=null})}
+  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",e=>{if(st.cur&&e.pointerId===st.cur.id){st.cur=null;drawInk(+el.dataset.i)}st.erasing=null;el._tap=null})}
+function putAt(pi,[x,y]){push();if(place(pi,x,y,st.rest?{d:st.dur,dot:st.dot?1:0,r:true}:{d:st.dur,dot:st.dot?1:0})){st.sel=null;render();changed()}else st.undo.pop()}
+function eraseAt(pi,[x,y]){const sp=D.sp;const h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.1&&y<h.y1+sp*1.1).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(!h)return;
+  if(evsOf(h.m,h.k)[h.ix]&&evsOf(h.m,h.k)[h.ix].r)return;if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}delEv(h.m,h.k,h.ix);st.sel=null;render();changed()}
+function titleEdit(){const el=W.querySelector('.se-pg[data-i="0"]');if(!el)return;let inp=el.querySelector('.se-tin');if(!inp){inp=document.createElement('input');inp.className='se-tin';inp.placeholder='제목';el.appendChild(inp);inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();e.stopPropagation()};inp.onblur=()=>{const v=inp.value.trim();if(v!==(D.title||'')){push();D.title=v}inp.remove();render()}}
+  const k=el.clientWidth/PW;inp.style.cssText=`position:absolute;left:${(PW/2-150)*k}px;top:${(TY-30)*k}px;width:${300*k}px;height:${28*k}px;font:bold ${21*k}px Pretendard,system-ui,sans-serif;text-align:center;border:2px solid #2F7BEA;border-radius:6px;background:#fff;color:#000;z-index:3`;inp.value=D.title||'';setTimeout(()=>inp.focus(),30)}
 function tapSelect(pi,[x,y]){const sp=D.sp;const h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.3&&y<h.y1+sp*1.3).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];
   if(h)st.sel={m:h.m,k:h.k,ix:h.ix};else{const L=locate(pi,x,y);st.sel=L?{m:L.m.i,k:L.stf.k,ix:null}:null}
   if(st.sel&&st.sel.ix!=null){const e=selEv();if(e){st.dur=e.d;st.dot=!!e.dot;syncUI()}}render()}
@@ -262,7 +289,7 @@ function togDot(){st.dot=!st.dot;const e=selEv();if(e){push();e.dot=st.dot?1:0;o
 function togRest(){const e=selEv();if(e){push();if(e.r){e.r=false;e.ks=[{s:34}]}else{e.r=true;delete e.ks}render();syncUI();return}st.rest=!st.rest;syncUI();toast(st.rest?"쉼표: 넣을 자리를 펜으로 톡 찍으세요":"쉼표 끔")}
 function acc(a){const e=selEv();if(!e||e.r){toast("음표를 먼저 고르세요");return}push();for(const q of e.ks)q.a=q.a===a?undefined:a;render()}
 function move(dy){const e=selEv();if(!e||e.r)return;push();for(const q of e.ks)q.s+=dy;render()}
-function del(){const e=selEv();if(e){push();evsOf(st.sel.m,st.sel.k).splice(st.sel.ix,1);const n=evsOf(st.sel.m,st.sel.k).length;st.sel.ix=n?Math.min(st.sel.ix,n-1):null;render();return}
+function del(){const e=selEv();if(e){push();delEv(st.sel.m,st.sel.k,st.sel.ix);const n=evsOf(st.sel.m,st.sel.k).length;st.sel.ix=n?Math.min(st.sel.ix,n-1):null;render();return}
   if(st.sel&&st.sel.ix==null){delMeasure()}}
 function nav(d){if(!st.sel)return;let{m,k,ix}=st.sel;const evs=evsOf(m,k);if(ix==null)ix=d>0?-1:evs.length;ix+=d;
   while(ix<0||ix>=evsOf(m,k).length){if(ix<0){if(m===0){ix=0;break}m--;ix=evsOf(m,k).length-1}else{if(m>=D.measures.length-1){ix=evsOf(m,k).length-1;break}m++;ix=0}if(evsOf(m,k).length)break}
@@ -283,12 +310,12 @@ function syncUI(){if(!W)return;W.querySelectorAll("[data-d]").forEach(b=>b.class
   W.querySelectorAll("[data-clef]").forEach(b=>b.classList.toggle("on",b.dataset.clef===D.clef));
   W.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));
   W.querySelector("[data-a=finger]").classList.toggle("on",st.finger);
-  W.querySelector(".se-time").value=D.time.join("/");W.querySelector(".se-key").value=String(D.key);W.querySelector(".se-title").value=D.title||"";
-  W.querySelector(".se-mpl").textContent=D.mpl;W.querySelector(".se-gap").textContent=D.gap;syncInfo()}
+  W.querySelector(".se-time").value=D.time.join("/");W.querySelector(".se-key").value=String(D.key);
+  W.querySelector(".se-mpl").textContent=D.mpl;W.querySelector(".se-gap").textContent=D.gap;W.querySelector(".se-spn").textContent=D.sp;syncInfo()}
 const CSS=`
-.se-wrap{position:fixed;inset:0;z-index:80;background:var(--bg,#0B0B0C);color:var(--ink,#eee);display:flex;flex-direction:column;font-family:Pretendard,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
-.se-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:var(--pane,#151517);border-bottom:1px solid var(--line,#2C2C31)}
-.se-bar2{padding-top:6px}
+.se-wrap{position:fixed;inset:0;z-index:24;box-shadow:0 0 0 1px var(--line,#2C2C31);background:var(--bg,#0B0B0C);color:var(--ink,#eee);display:flex;flex-direction:column;font-family:Pretendard,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+.se-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;background:var(--pane,#151517);border-bottom:1px solid var(--line,#2C2C31)}
+.se-tools{padding-top:6px;background:var(--bg,#0B0B0C)}.se-l{align-self:center;font-size:11px;opacity:.7;padding-right:4px}
 .se-wrap button{height:38px;min-width:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line,#2C2C31);background:var(--chip,#232327);color:inherit;font:700 13px Pretendard,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
 .se-wrap button.on{background:var(--ac,#F6E08C);color:var(--acInk,#1B1A14);border-color:var(--ac,#F6E08C)}
 .se-wrap button.pri{background:var(--ac,#F6E08C);color:var(--acInk,#1B1A14);border-color:transparent;padding:0 14px}
@@ -311,41 +338,40 @@ const CSS=`
 `;
 function build(){const w=document.createElement("div");w.className="se-wrap";w.innerHTML=`<style>${CSS}</style>
  <div class="se-bar">
-  <button data-a="close">닫기</button>
-  <input class="se-title" placeholder="제목">
   <span class="grp"><button data-clef="treble">높은음자리표</button><button data-clef="bass">낮은음자리표</button><button data-clef="piano">피아노</button></span>
   <select class="se-time" title="박자">${TIMES.map(t=>`<option value="${t.join("/")}">${t.join("/")}</option>`).join("")}</select>
   <select class="se-key" title="조표">${KEYS.map(([v,n])=>`<option value="${v}">${n}${v?` (${v>0?"♯"+v:"♭"+(-v)})`:""}</option>`).join("")}</select>
-  <span class="se-sp"></span>
-  <button data-a="undo" title="되돌리기">↶</button><button data-a="redo" title="다시">↷</button>
-  <button data-a="done" class="pri">JUST PDF 페이지로 넣기</button>
- </div>
- <div class="se-bar se-bar2">
-  <span class="grp"><button data-mode="pen">✏️ 펜으로 쓰기</button><button data-mode="sel">👆 고르기</button></span>
-  <button data-a="finger" title="손가락으로도 쓰기">손가락 쓰기</button>
-  <span class="grp">${ORDER.map(d=>`<button class="nt" data-d="${d}" title="${DNAME[d]} (${Object.keys(NUMKEY).find(k=>NUMKEY[k]===d)})">${DGLYPH[d]}<small>${Object.keys(NUMKEY).find(k=>NUMKEY[k]===d)}</small></button>`).join("")}</span>
-  <button data-a="dot" title="점음표 (.)">점 .</button><button data-a="rest" title="쉼표 (0)">쉼표 0</button>
-  <span class="grp"><button data-a="sh" title="올림 (+)">♯</button><button data-a="fl" title="내림 (-)">♭</button><button data-a="na" title="제자리 (n)">♮</button></span>
-  <span class="grp"><button data-a="up" title="반음 위 (↑)">▲</button><button data-a="dn" title="아래 (↓)">▼</button></span>
-  <button data-a="del" title="지우기 (Delete)">지우기</button>
   <span class="grp"><button data-a="madd">마디 추가</button><button data-a="mdel">마디 삭제</button></span>
-  <span class="grp" title="한 줄 마디 수"><button data-a="mpl-">−</button><span class="se-num se-mpl">4</span><button data-a="mpl+">+</button><small style="align-self:center;font-size:11px;opacity:.7;padding-right:4px">마디/줄</small></span>
-  <span class="grp" title="줄 간격"><button data-a="gap-">−</button><span class="se-num se-gap">8</span><button data-a="gap+">+</button><small style="align-self:center;font-size:11px;opacity:.7;padding-right:4px">줄 간격</small></span>
+  <span class="grp" title="한 줄 마디 수"><button data-a="mpl-">−</button><span class="se-num se-mpl">4</span><button data-a="mpl+">+</button><small class="se-l">마디/줄</small></span>
+  <span class="grp" title="줄 간격"><button data-a="gap-">−</button><span class="se-num se-gap">8</span><button data-a="gap+">+</button><small class="se-l">줄 간격</small></span>
+  <span class="grp" title="오선 크기"><button data-a="sp-">−</button><span class="se-num se-spn">8</span><button data-a="sp+">+</button><small class="se-l">오선 크기</small></span>
+  <span class="se-sp"></span>
+  <button data-a="folder" title="악보를 페이지로 넣고 보관함 폴더에 저장">폴더에 저장</button>
+  <button data-a="done" class="pri" title="닫기 — 악보는 자동으로 페이지에 남아요">닫기</button>
+ </div>
+ <div class="se-bar se-tools">
+  <span class="grp"><button data-mode="pen" title="펜슬로 그리면 음표로 바뀌어요">✏️ 펜</button><button data-mode="note" title="고른 음표를 톡 찍어 넣어요">🎵 음표 찍기</button><button data-mode="sel" title="음표를 골라 고쳐요">👆 고르기</button><button data-mode="er" title="문지르면 음표가 지워져요">🧽 지우개</button></span>
+  <span class="grp">${ORDER.map(d=>`<button class="nt" data-d="${d}" title="${DNAME[d]} (${Object.keys(NUMKEY).find(k=>NUMKEY[k]===d)})">${DGLYPH[d]}<small>${Object.keys(NUMKEY).find(k=>NUMKEY[k]===d)}</small></button>`).join("")}</span>
+  <button data-a="dot" title="점음표 (.)">점</button><button data-a="rest" title="쉼표 (0)">쉼표</button>
+  <span class="grp"><button data-a="sh" title="올림 (+)">♯</button><button data-a="fl" title="내림 (-)">♭</button><button data-a="na" title="제자리 (n)">♮</button></span>
+  <span class="grp"><button data-a="up" title="위로 (↑)">▲</button><button data-a="dn" title="아래로 (↓)">▼</button></span>
+  <button data-a="del" title="고른 음표 지우기 (Delete)">지우기</button>
+  <span class="grp"><button data-a="undo" title="되돌리기 (⌘Z)">↶</button><button data-a="redo" title="다시">↷</button></span>
+  <button data-a="finger" title="펜 모드에서 손가락으로도 그리기">손가락 쓰기</button>
   <span class="se-info"></span>
  </div>
- <div class="se-help">펜슬로 오선 위에 음표를 그리면 깨끗한 음표로 바뀌어요 · 빈 머리=2분/온음표, 꽉 찬 머리+기둥=4분, 꼬리·빔 1개=8분, 2개=16분 · 펜슬로 톡 찍으면 고른 길이로 들어가요 · 음표 위를 지그재그로 문지르면 지워져요 · 키보드: 7 6 5 4 3 2 = 온·2분·4분·8분·16분·32분, . 점, 0 쉼표, + − 올림·내림, ↑↓ 음높이, ←→ 이동, A~G 음이름</div>
  <div class="se-pages"></div><div class="se-toast" hidden></div>`;
   w.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
     if(b.dataset.d){setDur(b.dataset.d);return}
     if(b.dataset.clef){push();D.clef=b.dataset.clef;st.sel=null;syncUI();render();return}
-    if(b.dataset.mode){st.mode=b.dataset.mode;syncUI();return}
-    ({close:()=>close(false),done:()=>close(true),undo,redo,finger:()=>{st.finger=!st.finger;syncUI()},dot:togDot,rest:togRest,sh:()=>acc(1),fl:()=>acc(-1),na:()=>acc(0),up:()=>move(1),dn:()=>move(-1),del,madd:addMeasure,mdel:delMeasure,
-      "mpl-":()=>{if(D.mpl>1){push();D.mpl--;syncUI();render()}},"mpl+":()=>{if(D.mpl<8){push();D.mpl++;syncUI();render()}},"gap-":()=>{if(D.gap>4){push();D.gap--;syncUI();render()}},"gap+":()=>{if(D.gap<20){push();D.gap++;syncUI();render()}}}[a]||(()=>{}))()});
+    if(b.dataset.mode){st.mode=b.dataset.mode;st.rest=false;syncUI();toast({pen:"펜: 오선 위에 음표를 그리세요",note:"음표 찍기: 고른 음표를 넣을 자리를 톡",sel:"고르기: 음표를 톡 눌러 고르세요",er:"지우개: 지울 음표를 문지르세요"}[st.mode]);return}
+    const z=(k,lo,hi,d)=>()=>{const v=D[k]+d;if(v<lo||v>hi)return;push();D[k]=v;syncUI();render()};
+    ({done:()=>close(true),folder:()=>close(true,"folder"),undo,redo,finger:()=>{st.finger=!st.finger;syncUI()},dot:togDot,rest:togRest,sh:()=>acc(1),fl:()=>acc(-1),na:()=>acc(0),up:()=>move(1),dn:()=>move(-1),del,madd:addMeasure,mdel:delMeasure,
+      "mpl-":z("mpl",1,8,-1),"mpl+":z("mpl",1,8,1),"gap-":z("gap",4,20,-1),"gap+":z("gap",4,20,1),"sp-":z("sp",5,12,-1),"sp+":z("sp",5,12,1)}[a]||(()=>{}))()});
   w.querySelector(".se-time").onchange=e=>{push();D.time=e.target.value.split("/").map(Number);render()};
   w.querySelector(".se-key").onchange=e=>{push();D.key=+e.target.value;render()};
-  w.querySelector(".se-title").oninput=e=>{D.title=e.target.value;render()};
   return w}
-function onKey(e){if(!W)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.isContentEditable)){e.stopImmediatePropagation();return}
+function onKey(e){if(!W)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.isContentEditable)){if(e.key==="Enter"&&t.blur)t.blur();e.stopImmediatePropagation();return}
   const k=e.key;let used=true;
   if(NUMKEY[k])setDur(NUMKEY[k]);else if(k==="."||k===">")togDot();else if(k==="0"||k==="r"||k==="R")togRest();
   else if(k==="+"||k==="=")acc(1);else if(k==="-"||k==="_")acc(-1);else if(k==="n"||k==="N")acc(0);
@@ -354,15 +380,17 @@ function onKey(e){if(!W)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.ta
   else if(/^[a-gA-G]$/.test(k)&&!e.metaKey&&!e.ctrlKey)letter(k.toUpperCase());else if(k==="Escape"){st.sel=null;render()}else used=false;
   /* the score window owns the keyboard: page-turner keys must not flip pages behind it */
   if(used)e.preventDefault();e.stopImmediatePropagation()}
-async function close(ok){if(ok){clearTimeout(st.timer);const pgs=[...new Set(st.strokes.map(s=>s.pg))];pgs.forEach(recognise);
-    const has=D.measures.some(m=>(m.t||[]).length||(m.b||[]).length);if(!has){toast("아직 음표가 없어요");return}
-    const blobs=await exportPNG();try{await OPT.onDone(blobs,JSON.parse(JSON.stringify(D)))}catch(e){console.error(e);toast("넣지 못했어요");return}}
-  else if(st.undo.length&&!confirm("작업한 악보를 저장하지 않고 닫을까요?"))return;
-  removeEventListener("keydown",onKey,true);removeEventListener("resize",onRs);W.remove();W=null;try{OPT.onClose&&OPT.onClose()}catch(e){}}
-let rsT=null;const onRs=()=>{clearTimeout(rsT);rsT=setTimeout(render,150)};
+async function close(ok,how){if(!W)return;clearTimeout(st.timer);const pgs=[...new Set(st.strokes.map(s=>s.pg))];pgs.forEach(recognise);
+  const has=D.measures.some(m=>(m.t||[]).length||(m.b||[]).length);
+  if(has&&(st.undo.length||how||!OPT.data||OPT.fresh)){const blobs=await exportPNG();try{await OPT.onDone(blobs,JSON.parse(JSON.stringify(D)),how)}catch(e){console.error(e);toast("페이지로 넣지 못했어요");return}}
+  else if(how==="folder"){toast("아직 음표가 없어요");return}
+  clearTimeout(drT);removeEventListener("keydown",onKey,true);removeEventListener("resize",onRs);W.remove();W=null;try{OPT.onClose&&OPT.onClose(has)}catch(e){}}
+SE.isOpen=()=>!!W;SE.close=close;
+let rsT=null;const onRs=()=>{clearTimeout(rsT);rsT=setTimeout(()=>{place2();render()},150)};
+function place2(){if(!W||!OPT.frame)return;const r=OPT.frame();Object.assign(W.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto"})}
 SE.open=async function(opt){OPT=opt||{};D=opt.data?JSON.parse(JSON.stringify(opt.data)):blank("treble");st.sel=null;st.undo=[];st.redo=[];st.strokes=[];st.cur=null;st.rest=false;
   if(!fontOK){try{const f=new FontFace("SEMusic",`url(${new URL((opt.base||"kc/")+"NotoMusic.woff2",location.href).href})`);await f.load();document.fonts.add(f);fontOK=true}catch(e){console.warn("music font",e)}}
-  W=build();document.body.appendChild(W);addEventListener("keydown",onKey,true);addEventListener("resize",onRs);syncUI();requestAnimationFrame(render);
-  if(!opt.data)toast("펜슬로 오선 위에 음표를 그려 보세요")};
+  W=build();document.body.appendChild(W);place2();addEventListener("keydown",onKey,true);addEventListener("resize",onRs);syncUI();requestAnimationFrame(render);
+  toast(opt.data?"이어서 고쳐요 · 닫으면 자동으로 페이지에 남아요":"펜슬로 오선 위에 음표를 그려 보세요 · 따로 저장하지 않아도 남아요")};
 SE._t={get D(){return D},set D(v){D=v},st,recognise,render,layout,get HIT(){return HIT},get PAGES(){return PAGES},place,exportPNG};
 })();

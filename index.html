@@ -104,7 +104,7 @@ html.phone .piano{height:150px}html.phone .pnvol,html.phone .pnst{display:none}h
 .toast{pointer-events:none!important}body.pnOn .toast{bottom:214px!important}html.phone body.pnOn .toast{bottom:170px!important}
 .ladd span{white-space:nowrap}.ladd{font-size:12px;gap:4px}
 html.phone header.top .r1>.sq{width:40px!important;height:40px!important;min-height:40px!important}html.phone header.top .r1>.sq svg{width:18px!important;height:18px!important}html.phone header.top .r1>.toolw.toolw{flex:1 1 calc(100% - 150px)!important;min-width:0!important;width:auto!important;max-width:none!important}html.phone header.top .r1>.toolw .tools{width:100%!important}
-#bPiano.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+#bPiano.on,#bScore.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
 .mmute{all:unset;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;cursor:pointer;flex:none;color:inherit;-webkit-tap-highlight-color:transparent}
 #metbar #mMute{width:30px!important;min-width:0!important;max-width:30px!important;height:28px!important;min-height:0!important;padding:0!important;flex:none!important;border:0!important}
 .mmute .woff{display:none}.mmute.on .woff{display:inline}.mmute.on .won{display:none}
@@ -589,7 +589,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.23-18:30</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.23-19:10</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -2111,17 +2111,34 @@ function pnShow(on){$("piano").hidden=!on;document.body.classList.toggle("pnOn",
 (()=>{const p2=$("bPiano2");if(!p2)return;const b=document.createElement("button");b.type="button";b.id="bScore2";b.className="mpiano";b.setAttribute("aria-label","악보");b.innerHTML=$("bScore").querySelector("svg").outerHTML+"<span>악보</span>";p2.after(b)})();
 /* 악보: handwriting → clean score, added to this project as pages (open again on such a page to keep editing) */
 function seLoad(){if(window.SE)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement("script");s.src="se/se.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-async function scoreOpen(e){if(e)e.stopPropagation();try{await seLoad()}catch(x){toast("악보 기능을 불러오지 못했어요 · 인터넷 연결을 확인해 주세요");return}
+const SCD="just-score-draft";
+function scoreFrame(){const st=$("stage").getBoundingClientRect(),hd=document.querySelector("header.top").getBoundingClientRect();const top=Math.round(hd.bottom);return{left:Math.round(st.left),top,width:Math.round(st.right-st.left),height:Math.round(Math.max(st.bottom,innerHeight-2)-top)}}
+async function scoreOpen(e){if(e)e.stopPropagation();if(window.SE&&SE.isOpen()){await SE.close(true);return}
+  try{await seLoad()}catch(x){toast("악보 기능을 불러오지 못했어요 · 인터넷 연결을 확인해 주세요");return}
   const p=page(),sid=p&&p.scoreId,first=sid?S.pages.find(q=>q.scoreId===sid&&q.score):null;
+  let draft=null;try{draft=JSON.parse(localStorage.getItem(SCD)||"null")}catch(x){}
+  /* a score not yet put into the project comes back as it was left */
+  const data=first?first.score:(draft&&draft.data&&!S.pages.some(q=>q.scoreId===draft.data.id)?draft.data:null);
   try{pnShow(false)}catch(x){}
-  SE.open({data:first?first.score:null,base:"kc/",onDone:async(blobs,data)=>{if(!S.pid)await newProject();
+  $("bScore").classList.add("on");try{$("bScore2").classList.add("on")}catch(x){}
+  SE.open({data,fresh:!first&&!!data,base:"kc/",frame:scoreFrame,
+    onDraft:d=>{try{localStorage.setItem(SCD,JSON.stringify({data:d,at:Date.now()}))}catch(x){}},
+    onClose:()=>{$("bScore").classList.remove("on");try{$("bScore2").classList.remove("on")}catch(x){}},
+    onDone:async(blobs,data,how)=>{if(!S.pid)await newProject();
     const old=S.pages.filter(q=>q.scoreId===data.id);if(old.length)S.cur=S.pages.indexOf(old[old.length-1]);
     const name=(data.title||"악보").replace(/[^\w가-힣 .-]/g,"").trim()||"악보";
     const files=blobs.map((b,i)=>new File([b],`${name}${blobs.length>1?"-"+(i+1):""}.png`,{type:"image/png"}));
     await addFiles(files,true);const at=S.cur,news=S.pages.slice(at,at+files.length);
     news.forEach((q,i)=>{q.scoreId=data.id;if(i===0)q.score=data});
     if(old.length){S.pages=S.pages.filter(q=>!old.includes(q));S.cur=S.pages.indexOf(news[0])}
-    renderAll();save();toast(old.length?"악보를 고쳐서 바꿨어요":`악보 ${files.length}페이지를 넣었어요 · 이 페이지에서 '악보'를 누르면 다시 고칠 수 있어요`)}})}
+    try{localStorage.removeItem(SCD)}catch(x){}
+    if(!String(S.name||"").trim()||/^(새 프로젝트|이름 없는 프로)/.test(S.name)){if(data.title){S.name=data.title;try{$("pname").value=S.name}catch(x){}}}
+    renderAll();save();
+    if(how==="folder")setTimeout(()=>$("bSave").click(),300);
+    else toast(old.length?"고친 악보로 페이지를 바꿨어요":`악보 ${files.length}페이지를 넣었어요 · 이 페이지에서 '악보'를 누르면 다시 고칠 수 있어요`)}})}
+/* while the score window is open, the top buttons and page list still work: the score is put into the project first */
+document.addEventListener("click",async e=>{if(!window.SE||!SE.isOpen())return;const t=e.target;if(t.closest(".se-wrap")||t.closest("#bScore,#bScore2"))return;
+  const b=t.closest("button,.th,[data-tool]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();await SE.close(true);b.click()},true);
 $("bScore").onclick=scoreOpen;try{$("bScore2").onclick=scoreOpen}catch(x){}
 const pnTog=e=>{e.stopPropagation();pnShow($("piano").hidden);if(!$("piano").hidden)pnCtx()};$("bPiano").onclick=pnTog;try{$("bPiano2").onclick=pnTog}catch(e){}
 $("pnX").onclick=()=>pnShow(false);
