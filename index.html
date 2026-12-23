@@ -316,7 +316,7 @@ html.phone .sbtxt #tDel{display:none}
 .dgrid button.on{background:#E5484D!important;border-color:#E5484D!important;color:#fff!important}.dgrid button.on small{color:#fff}
 .dgrid button.off{grid-column:1/-1;min-height:40px}
 .bdlg{width:min(620px,100%)}
-.bpick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.bpick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.bpick{grid-template-columns:repeat(2,1fr)}}
 .bpick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border-radius:16px;min-height:0}
 .bpick canvas{width:100%;aspect-ratio:595/842;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .bpick b{font-size:17px}
@@ -588,7 +588,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.23-14:55</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.23-16:15</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -785,7 +785,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
     <div class="stack"><div></div><div></div><div></div><span>Chorus</span><i style="top:52px"></i><i style="top:62px"></i><i style="top:72px"></i></div>
     <h2>PDF와 이미지를 한 파일로 묶어 보세요</h2>
     <p>PDF·PNG·JPG를 여러 개 한꺼번에 불러올 수 있어요. 파트 박스를 붙이고, 펜슬로 메모하고, 순서를 바꾼 뒤 저장·공유하면 끝이에요.</p>
-    <div class="row"><button class="pri" id="eImp">파일 불러오기</button><button id="eBlank" data-bg="staff">오선지로 시작</button><button data-bg="blank" class="eb2">백지로 시작</button><button data-bg="lined" class="eb2">줄노트로 시작</button></div>
+    <div class="row"><button class="pri" id="eImp">파일 불러오기</button><button id="eBlank" data-bg="staff">오선지로 시작</button><button data-bg="blank" class="eb2">백지로 시작</button><button data-bg="lined" class="eb2">줄노트로 시작</button><button data-bg="chord" class="eb2">기타 코드로 시작</button></div>
   </div>
   <div class="paper" id="paper" hidden><div class="layer" id="layer"></div><canvas class="ink" id="ink"></canvas><div class="ecur" id="ecur" hidden></div></div>
 </main>
@@ -963,7 +963,7 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
 </div></div>
 <div class="modal" id="mBlank"><div class="dlg bdlg">
   <h2>어떤 빈 페이지를 넣을까요?</h2>
-  <div class="bpick" id="bPick"><button data-bg="staff"><canvas></canvas><b>오선지</b></button><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button></div>
+  <div class="bpick" id="bPick"><button data-bg="staff"><canvas></canvas><b>오선지</b></button><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button><button data-bg="chord"><canvas></canvas><b>기타 코드</b></button></div>
   <div class="row"><button id="bPickX">취소</button></div>
 </div></div>
 <div class="modal" id="mSaveAs"><div class="dlg sdlg">
@@ -1366,6 +1366,17 @@ function drawBg(ctx,p,k){
   if(p.bg==="lined"){
     ctx.lineWidth=.6;ctx.strokeStyle="#9DB7D5";for(let y=72;y<H-36;y+=24){ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(W-36,y);ctx.stroke()}
     ctx.strokeStyle="#E8A0A0";ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(72,36);ctx.lineTo(72,H-36);ctx.stroke();
+  }else if(p.bg==="chord"){
+    /* 기타 코드 노트: 3 boxes a row, 5 rows; each box lies on its side — 6 strings across, 4 wide cells, all lines the same weight */
+    const col="#4A4A4A";ctx.strokeStyle=col;ctx.fillStyle=col;
+    {const half=(W-76)/4;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(W/2-half,62);ctx.lineTo(W/2+half,62);ctx.stroke()}
+    const fs=37,ss=16,bw=fs*4,bh=ss*5,mx=20,gx=(W-2*mx-3*bw)/2,top=112,gy=(H-top-60-5*bh)/4;
+    for(let r=0;r<5;r++)for(let c=0;c<3;c++){
+      const x0=mx+c*(bw+gx),y0=top+r*(bh+gy);
+      ctx.lineWidth=.8;for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(x0,y0+i*ss);ctx.lineTo(x0+bw,y0+i*ss);ctx.stroke()}
+      for(let f=1;f<=4;f++){ctx.beginPath();ctx.moveTo(x0+f*fs,y0);ctx.lineTo(x0+f*fs,y0+bh);ctx.stroke()}
+      ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0,y0+bh);ctx.stroke();
+    }
   }else if(p.bg==="staff"){
     const L=20,Rr=W-20,sp=6.6,gap=80,col="#5A5A5A";ctx.strokeStyle=col;ctx.fillStyle=col;
     /* title line across the top */
