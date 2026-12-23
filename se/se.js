@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const SE={};window.SE=SE;
-const PW=595.28,PH=841.89,TY=72;
+const PW=595.28,PH=841.89,TY=72;let CLEFP=null;const CLEF_D="M376 415l25 -145c3 -18 3 -18 29 -18c147 0 241 -113 241 -241c0 -113 -67 -198 -168 -238c-14 -6 -15 -5 -13 -17c11 -62 29 -157 29 -214c0 -170 -130 -200 -197 -200c-151 0 -190 98 -190 163c0 62 40 115 107 115c61 0 96 -47 96 -102c0 -58 -36 -85 -67 -94 c-23 -7 -32 -10 -32 -17c0 -13 26 -29 80 -29c59 0 159 18 159 166c0 47 -15 134 -27 201c-2 12 -4 11 -15 9c-20 -4 -46 -6 -69 -6c-245 0 -364 165 -364 339c0 202 153 345 297 464c12 10 11 12 9 24c-7 41 -14 106 -14 164c0 104 24 229 98 311c20 22 51 48 65 48 c11 0 37 -28 52 -50c41 -60 65 -146 65 -233c0 -153 -82 -280 -190 -381c-6 -6 -8 -7 -6 -19zM470 943c-61 0 -133 -96 -133 -252c0 -32 2 -66 6 -92c2 -13 6 -14 13 -8c79 69 174 159 174 270c0 55 -27 82 -60 82zM361 262l-21 128c-2 11 -4 12 -14 4 c-47 -38 -93 -75 -153 -142c-83 -94 -93 -173 -93 -232c0 -139 113 -236 288 -236c20 0 40 2 56 5c15 3 16 3 14 14l-50 298c-2 11 -4 12 -20 8c-61 -17 -100 -60 -100 -117c0 -46 30 -89 72 -107c7 -3 15 -6 15 -13c0 -6 -4 -11 -12 -11c-7 0 -19 3 -27 6 c-68 23 -115 87 -115 177c0 85 57 164 145 194c18 6 18 5 15 24zM430 103l49 -285c2 -12 4 -12 16 -6c56 28 94 79 94 142c0 88 -67 156 -148 163c-12 1 -13 -2 -11 -14z";
 const DUR={w:4,h:2,q:1,e:.5,s:.25,t:.125};
 const FLAGS={w:0,h:0,q:0,e:1,s:2,t:3};
 const ORDER=["w","h","q","e","s","t"];
@@ -15,7 +15,7 @@ const SHARP_T=[38,35,39,36,33,37,34],FLAT_T=[34,37,33,36,32,35,31];
 const TIMES=[["C","C (4/4)",[4,4]],["4/4","4/4",[4,4]],["3/4","3/4",[3,4]],["2/4","2/4",[2,4]],["6/8","6/8",[6,8]],["12/8","12/8",[12,8]],["¢","¢ (2/2)",[2,2]],["2/2","2/2",[2,2]]];
 const SEL="#2F7BEA",FAINT="#B9BEC7";
 let D=null,OPT=null,W=null,PAGES=[],HIT=[],fontOK=false;
-const st={zoom:1,dur:"q",dot:false,rest:false,mode:"pen",sel:null,undo:[],redo:[],strokes:[],cur:null,timer:null,pg:-1,finger:false};
+const st={dynT:"mf",zoom:1,dur:"q",dot:false,rest:false,mode:"pen",sel:null,undo:[],redo:[],strokes:[],cur:null,timer:null,pg:-1,finger:false};
 
 /* ---------- data ---------- */
 function blank(clef){return{v:1,id:"sc"+Date.now().toString(36),title:"",clef:clef||"treble",time:[4,4],key:0,mpl:4,gap:8,sp:8,ts:"C",measures:Array.from({length:8},()=>({t:[],b:[]}))}}
@@ -30,6 +30,7 @@ let drT=null,lvT=null,lvBusy=false;function changed(){clearTimeout(drT);drT=setT
   clearTimeout(lvT);lvT=setTimeout(live,1600)}
 async function live(){if(!W||!OPT.onLive||lvBusy)return;if(st.cur||st.strokes.length){lvT=setTimeout(live,1200);return}const has=D.measures.some(m=>(m.t||[]).length||(m.b||[]).length)||(D.tink||[]).length;if(!has)return;
   lvBusy=true;try{const blobs=await exportPNG(2);await OPT.onLive(blobs,JSON.parse(JSON.stringify(D)))}catch(e){console.warn(e)}lvBusy=false;if(W)render(true)}
+let POS=new Map();const nid=()=>"n"+Math.random().toString(36).slice(2,9);
 const SEMI=[0,2,4,5,7,9,11],SH_L=[3,0,4,1,5,2,6],FL_L=[6,2,5,1,4,0,3];
 function midiOf(q){const L=((q.s%7)+7)%7,o=Math.floor(q.s/7);let a=q.a;if(a==null){a=0;if(D.key>0&&SH_L.slice(0,D.key).includes(L))a=1;if(D.key<0&&FL_L.slice(0,-D.key).includes(L))a=-1}return 12*(o+1)+SEMI[L]+a}
 function sound(e){if(!e||e.r||!OPT.play)return;try{OPT.play(e.ks.map(midiOf))}catch(x){}}
@@ -108,7 +109,7 @@ function drawPage(ctx,pi,k,exp){const pg=PAGES[pi];const sp=D.sp;ctx.save();ctx.
     if(sys.staves.length>1)glyph(ctx,"\u{1D114}",sys.xL-sp*.5,(top+bt)/2,bt-top+sp*.4,"r");
     /* clef, key, time */
     for(const stf of sys.staves){let x=sys.xL+sp*.5;
-      if(stf.c==="G")glyph(ctx,"\u{1D11E}",x,stf.y-sp*1.55,sp*7.3,"b");else glyph(ctx,"\u{1D122}",x,stf.y-sp*.05,sp*3.3,"b");
+      if(stf.c==="G"){if(!CLEFP)CLEFP=new Path2D(CLEF_D);ctx.save();ctx.fillStyle="#000";ctx.translate(sys.xL+sp*.45,stf.y+3*sp);ctx.scale(sp/250,-sp/250);ctx.fill(CLEFP);ctx.restore()}else glyph(ctx,"\u{1D122}",x,stf.y-sp*.05,sp*3.3,"b");
       x=sys.xL+sp*3.5;const ac=D.key>0?SHARP_T:FLAT_T,off=stf.c==="G"?0:-14;
       for(let i=0;i<Math.abs(D.key);i++){const s=ac[i]+off;glyph(ctx,D.key>0?"\u266F":"\u266D",x+i*sp*1.05+sp*.5,D.key>0?sy(stf,s):sy(stf,s)-sp*.55,D.key>0?sp*2.7:sp*2.5,"c")}
       if(sys.first){const tx=sys.xL+sp*3.6+keyW()+sp*1.35,ts=D.ts||D.time.join("/");
@@ -128,6 +129,7 @@ function drawPage(ctx,pi,k,exp){const pg=PAGES[pi];const sp=D.sp;ctx.save();ctx.
         if(tot>measLen()+1e-6&&!exp){ctx.save();ctx.fillStyle="#E5484D";ctx.font=`bold ${sp*1.2}px system-ui`;ctx.fillText("박자 넘침",m.a+sp*.3,stf.y+6.2*sp);ctx.restore()}}
     }
   }
+  drawExtras(ctx,pi,exp);
   ctx.restore()}
 
 function drawVoice(ctx,sys,stf,m,ps,exp){const sp=D.sp,mid=bot(stf.c)+4;
@@ -139,6 +141,7 @@ function drawVoice(ctx,sys,stf,m,ps,exp){const sp=D.sp,mid=bot(stf.c)+4;
   const done=new Set();
   for(const p of ps){const e=p.e;const col=!exp&&st.sel&&st.sel.m===m.i&&st.sel.k===stf.k&&st.sel.ix===p.ix?SEL:"#000";
     HIT.push({pg:PAGES.indexOf(PAGES.find(pp=>pp.systems.includes(sys))),m:m.i,k:stf.k,ix:p.ix,x:p.x,y0:e.r?stf.y:Math.min(...e.ks.map(q=>sy(stf,q.s))),y1:e.r?stf.y+4*sp:Math.max(...e.ks.map(q=>sy(stf,q.s)))});
+    if(!e.id)e.id=nid();POS.set(e.id,{x:p.x,stf,sys,m,e,up:null,yT:e.r?stf.y:Math.min(...e.ks.map(q=>sy(stf,q.s))),yB:e.r?stf.y+4*sp:Math.max(...e.ks.map(q=>sy(stf,q.s)))});
     if(e.r){restG(ctx,stf,p.x+sp*.2,e.d,col);if(e.dot){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x+sp*1.3,stf.y+1.5*sp,sp*.2,0,7);ctx.fill()}continue}
     const ks=e.ks.slice().sort((a,b)=>a.s-b.s),gr=inBeam.get(p);
     const avg=gr?gr.list.reduce((a,q)=>a+q.e.ks.reduce((x,y)=>x+y.s,0)/q.e.ks.length,0)/gr.list.length:ks.reduce((a,q)=>a+q.s,0)/ks.length;
@@ -150,6 +153,7 @@ function drawVoice(ctx,sys,stf,m,ps,exp){const sp=D.sp,mid=bot(stf.c)+4;
       if(e.dot){const yy=sy(stf,q.s)-((q.s-bot(stf.c))%2===0?sp*.5:0);ctx.fillStyle=col;ctx.beginPath();ctx.arc(x+sp*1.05,yy,sp*.19,0,7);ctx.fill()}
       prev=q}
     ks.forEach(q=>delete q.side);
+    {const P0=POS.get(e.id);P0.up=up;arts(ctx,stf,p.x,up,e,col,ks)}
     if(e.d==="w")continue;
     const sx=up?p.x+sp*(HR-.06):p.x-sp*(HR-.06),yTop=sy(stf,ks[ks.length-1].s),yBot=sy(stf,ks[0].s);
     p.sx=sx;p.yh=up?yBot:yTop;p.yfar=up?yTop:yBot;p.col=col;
@@ -175,8 +179,77 @@ function drawVoice(ctx,sys,stf,m,ps,exp){const sp=D.sp,mid=bot(stf.c)+4;
   }
 }
 
+/* ---------- articulations, ties, slurs, dynamics, notes and handwriting on the score ---------- */
+function arts(ctx,stf,x,up,e,col,ks){if(!e.art)return;const sp=D.sp,below=up,yH=below?sy(stf,ks[0].s):sy(stf,ks[ks.length-1].s);ctx.save();ctx.fillStyle=col;ctx.strokeStyle=col;
+  if(e.art==="stac"){let y=yH+(below?1:-1)*sp*1.05;const top=stf.y,bt=stf.y+4*sp;if(y>top&&y<bt){const rel=(y-top)/(sp/2);if(Math.round(rel)%2===0)y+=(below?1:-1)*sp*.5}ctx.beginPath();ctx.arc(x,y,sp*.2,0,7);ctx.fill()}
+  else if(e.art==="acc"){let y=yH+(below?1:-1)*sp*1.5;if(below)y=Math.max(y,stf.y+4*sp+sp*.8);else y=Math.min(y,stf.y-sp*.8);ctx.lineWidth=sp*.16;ctx.lineJoin="miter";ctx.beginPath();ctx.moveTo(x-sp*.7,y-sp*.4);ctx.lineTo(x+sp*.7,y);ctx.lineTo(x-sp*.7,y+sp*.4);ctx.stroke()}
+  ctx.restore()}
+function curve(ctx,x1,y1,x2,y2,up,col){const sp=D.sp,s=up?-1:1,h=Math.min(sp*2.2,Math.max(sp*.75,Math.abs(x2-x1)*.12));ctx.save();ctx.fillStyle=col||"#000";ctx.beginPath();ctx.moveTo(x1,y1);
+  ctx.bezierCurveTo(x1+(x2-x1)*.25,y1+s*h,x1+(x2-x1)*.75,y2+s*h,x2,y2);ctx.bezierCurveTo(x1+(x2-x1)*.75,y2+s*(h-sp*.22),x1+(x2-x1)*.25,y1+s*(h-sp*.22),x1,y1);ctx.fill();ctx.restore()}
+function anchorXY(pi,a){/* where a measure-anchored item sits on this page, or null */const pg=PAGES[pi];if(!pg)return null;for(const sys of pg.systems){const m=sys.ms.find(mm=>mm.i===a.m);if(!m)continue;const stf=sys.staves.find(t=>t.k===a.k)||sys.staves[0];return{x:m.a+a.dx,y:stf.y+a.dy,sys,stf,m}}return null}
+function anchorAt(pi,x,y){const pg=PAGES[pi];let best=null,bd=1e9;for(const sys of pg.systems)for(const stf of sys.staves){const d=Math.abs(y-(stf.y+2*D.sp));if(d<bd){bd=d;best={sys,stf}}}if(!best)return null;
+  const{sys,stf}=best;let m=sys.ms.find(mm=>x>=mm.a&&x<mm.b);if(!m)m=x<sys.ms[0].a?sys.ms[0]:sys.ms[sys.ms.length-1];return{m:m.i,k:stf.k,dx:+(x-m.a).toFixed(1),dy:+(y-stf.y).toFixed(1)}}
+const DYNS=["pp","p","mp","mf","f","ff","sfz"];
+function drawExtras(ctx,pi,exp){const sp=D.sp;
+  /* ties */
+  for(const sf of staves()){const seq=[];D.measures.forEach(mm=>(mm[sf.k]||[]).forEach(e=>seq.push(e)));
+    for(let i=0;i<seq.length;i++){const a=seq[i];if(!a.tie||a.r)continue;const b=seq[i+1],A=POS.get(a.id),B=b&&POS.get(b.id);if(!A)continue;const up=A.up===false?true:false;const ya=up?A.yT-sp*.55:A.yB+sp*.55;
+      if(B&&B.sys===A.sys){curve(ctx,A.x+sp*.55,ya,B.x-sp*.55,up?B.yT-sp*.55:B.yB+sp*.55,up)}else{const end=A.sys.ms[A.sys.ms.length-1].b;curve(ctx,A.x+sp*.55,ya,Math.min(end,A.x+sp*4),ya,up)}
+      if(B&&B.sys!==A.sys){const yb=up?B.yT-sp*.55:B.yB+sp*.55;curve(ctx,Math.max(B.sys.xh-sp,B.x-sp*4),yb,B.x-sp*.55,yb,up)}}}
+  /* slurs */
+  D.slurs=(D.slurs||[]).filter(s=>[...D.measures].some(mm=>Object.values(mm).some(v=>Array.isArray(v)&&v.some(e=>e.id===s.a)))&&[...D.measures].some(mm=>Object.values(mm).some(v=>Array.isArray(v)&&v.some(e=>e.id===s.b))));
+  for(const s of D.slurs){const A=POS.get(s.a),B=POS.get(s.b);if(!A&&!B)continue;const up=s.up;const yOf=P=>up?Math.min(P.yT-sp*.9,P.up?P.yT-sp*1.1:P.yT-sp*.9):Math.max(P.yB+sp*.9,P.up===false?P.yB+sp*1.1:P.yB+sp*.9);
+    if(A&&B&&A.sys===B.sys)curve(ctx,A.x,yOf(A),B.x,yOf(B),up);else{if(A)curve(ctx,A.x,yOf(A),A.sys.ms[A.sys.ms.length-1].b,yOf(A),up);if(B)curve(ctx,B.sys.xh-sp*.5,yOf(B),B.x,yOf(B),up)}}
+  /* dynamics and hairpins */
+  for(const d of D.dyn||[]){const P=anchorXY(pi,d);if(!P)continue;ctx.save();ctx.fillStyle="#000";ctx.strokeStyle="#000";
+    if(d.t==="cresc"||d.t==="dim"){const x1=P.x,x2=P.x+(d.w||sp*6),y=P.y,h=sp*.75;ctx.lineWidth=sp*.12;ctx.beginPath();if(d.t==="cresc"){ctx.moveTo(x2,y-h);ctx.lineTo(x1,y);ctx.lineTo(x2,y+h)}else{ctx.moveTo(x1,y-h);ctx.lineTo(x2,y);ctx.lineTo(x1,y+h)}ctx.stroke()}
+    else{ctx.font=`italic bold ${sp*2.1}px 'Times New Roman',Georgia,serif`;ctx.textBaseline="middle";ctx.fillText(d.t,P.x,P.y)}ctx.restore()}
+  /* typed notes (memo) */
+  for(const t of D.texts||[]){const P=anchorXY(pi,t);if(!P||!t.t)continue;ctx.save();ctx.fillStyle=t.c||"#000";ctx.font=`${t.b?"bold ":""}${t.z||12}px Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif`;ctx.textBaseline="top";
+    String(t.t).split("\n").forEach((ln,i)=>ctx.fillText(ln,P.x,P.y+i*(t.z||12)*1.25));ctx.restore()}
+  /* handwriting kept as written (dynamics, words, signs it could not read) */
+  ctx.save();ctx.strokeStyle="#000";ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=1.5;
+  for(const w of D.ink||[]){const P=anchorXY(pi,w);if(!P)continue;ctx.beginPath();w.p.forEach((q,j)=>{const X=P.x+q[0],Y=P.y+q[1];j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});if(w.p.length===1)ctx.lineTo(P.x+w.p[0][0]+.1,P.y+w.p[0][1]);ctx.stroke()}ctx.restore()}
+/* what kind of mark a stroke is: slur/tie arc, accent ">", hairpin "<" ">" */
+function markKind(f){const sp=D.sp,p=f.s.p;if(p.length<4)return null;const[ax,ay]=f.a,[bx,by]=f.b,len=Math.hypot(bx-ax,by-ay)||1;
+  let sag=0,si=0;p.forEach((q,i)=>{const d=Math.abs((bx-ax)*(ay-q[1])-(ax-q[0])*(by-ay))/len;if(d>sag){sag=d;si=i}});
+  let imax=0,imin=0;p.forEach((q,i)=>{if(q[0]>p[imax][0])imax=i;if(q[0]<p[imin][0])imin=i});const inner=i=>i>p.length*.15&&i<p.length*.85;
+  if(f.w>sp*2.4&&f.h>sp*.5&&f.h<sp*3.2&&f.h<f.w*.6&&len>f.h*.6){if(inner(imin)&&Math.min(ax,bx)>f.x0+f.w*.6)return"cresc";if(inner(imax)&&Math.max(ax,bx)<f.x1-f.w*.6)return"dim"}
+  if(f.w>sp*.45&&f.w<sp*2.3&&f.h>sp*.3&&f.h<sp*1.8&&inner(imax)&&Math.max(ax,bx)<f.x1-f.w*.45&&Math.abs(ay-by)>f.h*.55&&f.L<f.diag*2.6)return"acc";
+  if(f.w>sp*1.5&&f.h<f.w*.55&&len>f.w*.7&&sag>Math.max(sp*.3,f.w*.06)&&f.rev<2&&inner(si))return"arc";
+  return null}
+const evById=id=>{for(const mm of D.measures)for(const k of Object.keys(mm)){const v=mm[k];if(!Array.isArray(v))continue;const e=v.find(x=>x.id===id);if(e)return e}return null};
+function nearNote(pi,x,y,dxMax,dyMax){let best=null,bd=1e9;for(const h of HIT){if(h.pg!==pi)continue;const e=evsOf(h.m,h.k)[h.ix];if(!e||e.r)continue;const dx=Math.abs(h.x-x);const dy=y<h.y0?h.y0-y:y>h.y1?y-h.y1:0;if(dx<dxMax&&dy<dyMax&&dx+dy<bd){bd=dx+dy;best={h,e}}}return best}
+function attachMark(pi,f){const sp=D.sp;
+  if(f.kind==="arc"){const A=nearNote(pi,f.a[0],f.a[1],sp*2.2,sp*5.5),B=nearNote(pi,f.b[0],f.b[1],sp*2.2,sp*5.5);if(!A||!B||A.e===B.e)return false;
+    let[a,b]=f.a[0]<f.b[0]?[A,B]:[B,A];const up=f.s.p.reduce((m,q)=>Math.min(m,q[1]),1e9)<Math.min(f.a[1],f.b[1])-sp*.2;
+    const same=a.e.ks.length===b.e.ks.length&&a.e.ks.every(q=>b.e.ks.some(r=>r.s===q.s));
+    const seq=[];D.measures.forEach(mm=>(mm[a.h.k]||[]).forEach(e=>seq.push(e)));const ia=seq.indexOf(a.e),ib=seq.indexOf(b.e);
+    if(same&&a.h.k===b.h.k&&ib===ia+1){a.e.tie=true;return true}
+    a.e.id=a.e.id||nid();b.e.id=b.e.id||nid();(D.slurs=D.slurs||[]).push({a:a.e.id,b:b.e.id,up});return true}
+  if(f.kind==="acc"){const N=nearNote(pi,f.cx,f.cy,sp*1.8,sp*4.5);if(!N)return false;N.e.art="acc";return true}
+  if(f.kind==="cresc"||f.kind==="dim"){const a=anchorAt(pi,f.x0,f.cy);if(!a)return false;(D.dyn=D.dyn||[]).push({...a,t:f.kind,w:+f.w.toFixed(1)});return true}
+  if(f.kind==="stac"){const N=nearNote(pi,f.cx,f.cy,sp*1,sp*3.4);if(!N)return false;N.e.art="stac";return true}
+  return false}
+function keepInk(pi,f){const a=anchorAt(pi,f.cx,f.cy);if(!a)return false;const P=anchorXY(pi,a);if(!P)return false;(D.ink=D.ink||[]).push({m:a.m,k:a.k,dx:a.dx,dy:a.dy,p:f.s.p.map(q=>[+(q[0]-P.x).toFixed(1),+(q[1]-P.y).toFixed(1)])});return true}
+/* typed memo */
+function textAt(pi,x,y){const el=W.querySelector(`.se-pg[data-i="${pi}"]`);if(!el)return;const sp=D.sp;
+  let t=(D.texts||[]).find(t=>{const P=anchorXY(pi,t);if(!P)return false;const lines=String(t.t).split("\n"),z=t.z||12,w=Math.max(...lines.map(l=>l.length))*z*.62+8;return x>P.x-4&&x<P.x+w&&y>P.y-4&&y<P.y+lines.length*z*1.25+4});
+  if(!t){const a=anchorAt(pi,x,y-6);if(!a)return;t={...a,t:"",z:12};(D.texts=D.texts||[]).push(t)}
+  const P=anchorXY(pi,t),k=el.clientWidth/PW;const ta=document.createElement("textarea");ta.className="se-tx";ta.value=t.t;el.appendChild(ta);
+  ta.style.cssText=`position:absolute;left:${P.x*k-4}px;top:${P.y*k-4}px;min-width:${120*k}px;width:${Math.max(120,(String(t.t).length+2)*7.5)*k}px;height:${(String(t.t).split("\n").length*1.25*12+10)*k}px;font:${12*k}px Pretendard,system-ui,sans-serif;line-height:1.25;border:2px solid #2F7BEA;border-radius:6px;background:rgba(255,255,255,.95);color:#000;z-index:4;padding:2px;resize:both`;
+  ta.oninput=()=>{ta.style.height=(ta.scrollHeight)+"px"};
+  ta.onblur=()=>{const v=ta.value.replace(/\s+$/,"");ta.remove();if(v!==t.t){push();t.t=v}if(!t.t)D.texts=D.texts.filter(x=>x!==t);render()};setTimeout(()=>ta.focus(),30)}
+function eraseExtras(pi,x,y){const sp=D.sp;let hit=false;
+  D.ink=(D.ink||[]).filter(w=>{const P=anchorXY(pi,w);if(!P)return true;const near=w.p.some(q=>Math.hypot(P.x+q[0]-x,P.y+q[1]-y)<sp*1.1);if(near)hit=true;return!near});
+  D.texts=(D.texts||[]).filter(t=>{const P=anchorXY(pi,t);if(!P)return true;const near=x>P.x-4&&x<P.x+String(t.t).length*7.5+6&&y>P.y-4&&y<P.y+16*String(t.t).split("\n").length;if(near)hit=true;return!near});
+  D.dyn=(D.dyn||[]).filter(d=>{const P=anchorXY(pi,d);if(!P)return true;const w=d.w||sp*3;const near=x>P.x-sp&&x<P.x+w+sp&&Math.abs(y-P.y)<sp*1.5;if(near)hit=true;return!near});
+  D.slurs=(D.slurs||[]).filter(s=>{const A=POS.get(s.a),B=POS.get(s.b);if(!A||!B||A.sys!==B.sys)return true;const mx=(A.x+B.x)/2,my=s.up?Math.min(A.yT,B.yT)-sp*1.8:Math.max(A.yB,B.yB)+sp*1.8;const near=x>Math.min(A.x,B.x)&&x<Math.max(A.x,B.x)&&Math.abs(y-my)<sp*1.6;if(near)hit=true;return!near});
+  for(const[id,P]of POS){const e=P.e;if(e.tie&&Math.abs(x-(P.x+sp*1.6))<sp*1.4&&(Math.abs(y-P.yT+sp)<sp*1.3||Math.abs(y-P.yB-sp)<sp*1.3)){e.tie=false;hit=true}
+    if(e.art&&Math.abs(x-P.x)<sp*.9&&(Math.abs(y-(P.yT-sp*1.3))<sp*.9||Math.abs(y-(P.yB+sp*1.3))<sp*.9)){delete e.art;hit=true}}
+  return hit}
 /* ---------- editor rendering ---------- */
-function render(quiet){if(!W)return;if(!quiet)changed();PAGES=layout();HIT=[];const box=W.querySelector(".se-pages");
+function render(quiet){if(!W)return;POS=new Map();if(!quiet)changed();PAGES=layout();HIT=[];const box=W.querySelector(".se-pages");
   while(box.children.length>PAGES.length)box.lastChild.remove();
   const cw=Math.round(Math.min(box.clientWidth-24,980)*st.zoom),k=cw/PW,ch=PH*k,dpr=Math.max(.6,Math.min(2,devicePixelRatio||1,Math.sqrt(6e6/(cw*ch))));
   PAGES.forEach((pg,i)=>{let el=box.children[i];if(!el){el=document.createElement("div");el.className="se-pg";el.innerHTML='<canvas class="se-c"></canvas><canvas class="se-i"></canvas>';el.dataset.i=i;box.appendChild(el);bindPage(el)}
@@ -225,6 +298,8 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   /* scratch-out over notes = delete them */
   for(const f of F){if(f.rev>=3&&f.w>sp*1.1&&f.L>f.w*2.5){const hits=HIT.filter(h=>h.pg===pi&&h.x>f.x0-sp*.6&&h.x<f.x1+sp*.6&&h.y1>f.y0-sp*.6&&h.y0<f.y1+sp*.6);
     if(hits.length){used.add(f);hits.sort((a,b)=>b.ix-a.ix);const seen=new Set();for(const h of hits){const key=h.m+h.k+h.ix;if(seen.has(key))continue;seen.add(key);delEv(h.m,h.k,h.ix);removed++}}}}
+  /* slurs, ties, accents, hairpins are read after the notes are in */
+  const post=[];for(const f of F){if(used.has(f))continue;const k=markKind(f);if(k){f.kind=k;post.push(f);used.add(f)}}
   /* split "head + stem" drawn in one go */
   const parts=[];for(const f of F){if(used.has(f))continue;if(f.h>sp*2.2&&f.w<f.h*.8){const p=f.s.p;
       for(const end of ["lo","hi"]){const yE=end==="lo"?f.y1:f.y0;const pts=p.filter(q=>Math.abs(q[1]-yE)<sp*1.25);if(!pts.length)continue;const xs=pts.map(q=>q[0]);const w=Math.max(...xs)-Math.min(...xs);
@@ -247,13 +322,16 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
     const src=h.split?[h.src.s]:list.filter(s=>{const g=feat(s);return g.x1>h.x0-1&&g.x0<h.x1+1&&g.y1>h.y0-1&&g.y0<h.y1+1&&g.diag<sp*3.4});const mid=coverage(h,src,.3);
     h.filled=mid>.5||h.rev>=2||(!h.split&&h.L>per*1.9);if(!h.split)h.stem=null}
   /* tiny dots: a dot just right of a head = dotted note, otherwise a tapped note */
-  for(const d of dots){const hh=heads.find(h=>d.cx>h.x1-sp*.1&&d.cx<h.x1+sp*1.8&&Math.abs(d.cy-h.cy)<sp*.9);if(hh){hh.dot=true;continue}
+  for(const d of dots){const hh=heads.find(h=>d.cx>h.x1-sp*.1&&d.cx<h.x1+sp*1.8&&Math.abs(d.cy-h.cy)<sp*.9);if(hh){hh.dot=true;d.ok=1;continue}
+    /* a dot straight above or below a note = staccato */
+    const hv=heads.find(h=>Math.abs(d.cx-h.cx)<sp*1&&Math.abs(d.cy-h.cy)>sp*.8&&Math.abs(d.cy-h.cy)<sp*3.4);if(hv&&!stems.some(s=>s.cx>Math.min(d.cx,hv.cx)-sp*.7&&s.cx<Math.max(d.cx,hv.cx)+sp*.7&&d.cy>s.y0&&d.cy<s.y1)){hv.stac=true;d.ok=1;continue}
+    {const N=nearNote(pi,d.cx,d.cy,sp*1,sp*3.4);if(N&&(d.cy<N.h.y0-sp*.6||d.cy>N.h.y1+sp*.6)){d.kind="stac";post.push(d);continue}}
     /* a small blob with a stem next to it is a (filled) head, not a tap */
     const st0=stems.find(s=>Math.min(Math.abs(s.cx-d.x0),Math.abs(s.cx-d.x1))<sp*1.1&&(Math.abs(s.y1-d.cy)<sp*1.2||Math.abs(s.y0-d.cy)<sp*1.2));
-    if(st0)heads.push({...d,filled:true,small:true});else heads.push({...d,tap:true})}
+    d.ok=1;if(st0)heads.push({...d,filled:true,small:true});else heads.push({...d,tap:true})}
   /* stems belong to the nearest head at either end */
   for(const s of stems){if(s.head)continue;let best=null,bd=1e9;for(const h of heads){if(h.stem||h.tap)continue;const dx=Math.min(Math.abs(s.cx-h.x0),Math.abs(s.cx-h.x1),Math.abs(s.cx-h.cx)),dy=Math.min(Math.abs(s.y1-h.cy),Math.abs(s.y0-h.cy));if(dx<sp*1.2&&dy<sp*1.1&&dx+dy<bd){bd=dx+dy;best=h}}
-    if(best){best.stem=s;s.head=best}}
+    if(best){best.stem=s;s.head=best;s.ok=1}}
   /* chords: other heads touching the same stem */
   for(const s of stems){if(!s.head)continue;for(const h of heads){if(h===s.head||h.stem||h.tap)continue;if(Math.abs(h.cx-s.head.cx)<sp*1.3&&h.cy>s.y0-sp*.8&&h.cy<s.y1+sp*.8){h.chordOf=s.head}}}
   /* a straight stroke without a head of its own may be a flag on another stem */
@@ -263,19 +341,19 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   for(const f of small.concat(beams)){const own=stems.filter(s=>s.head).map(s=>({s,e:stemEnd(s)}));
     if(beams.includes(f)){const a=own.filter(o=>Math.hypot(o.e[0]-f.x0,o.e[1]-(f.a[0]<f.b[0]?f.a[1]:f.b[1]))<sp*1.6||Math.hypot(o.e[0]-f.x0,o.e[1]-f.cy)<sp*1.6),b=own.filter(o=>Math.abs(o.e[0]-f.x1)<sp*1.6&&Math.abs(o.e[1]-f.cy)<sp*2);
       const touched=own.filter(o=>o.e[0]>f.x0-sp*1.2&&o.e[0]<f.x1+sp*1.2&&Math.abs(o.e[1]-(f.y0+(f.h)*((o.e[0]-f.x0)/(f.w||1))))<sp*1.8);
-      const tt=touched.length>=2?touched:a.concat(b);if(tt.length>=2){for(const o of tt)o.s.beams=(o.s.beams||0)+1;continue}}
-    let best=null,bd=1e9;for(const o of own){const d=Math.hypot(f.a[0]-o.e[0],f.a[1]-o.e[1]);if(d<sp*1.6&&d<bd){bd=d;best=o}}if(best){best.s.flags=(best.s.flags||0)+1}}
+      const tt=touched.length>=2?touched:a.concat(b);if(tt.length>=2){f.ok=1;for(const o of tt)o.s.beams=(o.s.beams||0)+1;continue}}
+    let best=null,bd=1e9;for(const o of own){const d=Math.hypot(f.a[0]-o.e[0],f.a[1]-o.e[1]);if(d<sp*1.6&&d<bd){bd=d;best=o}}if(best){best.s.flags=(best.s.flags||0)+1;f.ok=1}}
   /* heads written one above the other (no stem needed) make a chord */
   const hs=heads.filter(h=>!h.tap&&!h.chordOf).sort((a,b)=>a.cx-b.cx);for(let i=0;i<hs.length;i++)for(let j=i+1;j<hs.length;j++){const a=hs[i],b=hs[j];if(b.chordOf||a.chordOf)continue;if(Math.abs(a.cx-b.cx)<sp*.9&&Math.abs(a.cy-b.cy)>sp*.4&&!(a.stem&&b.stem&&a.stem!==b.stem)){if(!a.stem&&b.stem){a.chordOf=b}else b.chordOf=a}}
   /* stems, flags and beams with no head in this batch belong to notes written just before */
   const now=Date.now();st.recent=(st.recent||[]).filter(r=>now-r.t<6000&&r.pg===pi);
   const recEv=r=>{const ev=r.ev;return evsOf(r.m,r.k).includes(ev)?ev:null};
   for(const s0 of stems){if(s0.head)continue;const r=st.recent.find(r=>!r.stem&&Math.min(Math.abs(s0.cx-(r.x-sp*HR)),Math.abs(s0.cx-(r.x+sp*HR)),Math.abs(s0.cx-r.x))<sp*1.3&&(Math.abs(s0.y1-r.y)<sp*1.3||Math.abs(s0.y0-r.y)<sp*1.3));
-    const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;ev.d=r.filled?"q":"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
+    const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;s0.ok=1;ev.d=r.filled?"q":"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
   const lone=small.concat(beams).filter(f=>!f.head&&!stems.some(s0=>s0.head&&!s0.head.rec&&Math.min(Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y0),Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y1))<sp*1.6));
   for(const f of lone){const rs=st.recent.filter(r=>r.stem&&recEv(r));if(!rs.length)continue;const endOf=r=>{const t=r.stem;return Math.abs(t.y0-r.y)>Math.abs(t.y1-r.y)?[t.cx,t.y0]:[t.cx,t.y1]};
     const touch=rs.filter(r=>{const e2=endOf(r);return e2[0]>f.x0-sp*1.4&&e2[0]<f.x1+sp*1.4&&e2[1]>f.y0-sp*1.6&&e2[1]<f.y1+sp*1.6});
-    if(!touch.length)continue;if(!st.undoMark){push();st.undoMark=1}
+    if(!touch.length)continue;f.ok=1;if(!st.undoMark){push();st.undoMark=1}
     for(const r of (beams.includes(f)&&touch.length>=2?touch:[touch[0]])){const ev=recEv(r);if(!ev||ev.r)continue;const i=Math.min(5,ORDER.indexOf(ev.d)+1);ev.d=ORDER[Math.max(2,i)];added++;overflow(r.m,r.k)}}
   st.undoMark=0;
   /* make the notes */
@@ -285,13 +363,26 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
     else if(!h.filled)d="h";else{const n=Math.min(3,(h.stem.flags||0)+(h.stem.beams||0));d=n?["q","e","s","t"][n]:"q"}
     made.push({h,d})}
   made.sort((a,b)=>a.h.cx-b.h.cx);
-  for(const{h,d}of made){const ev={d,dot:h.dot||(h.tap&&st.dot)?1:0};
+  for(const{h,d}of made){const ev={d,dot:h.dot||(h.tap&&st.dot)?1:0};h.ok=1;if(h.src)h.src.ok=1;if(h.s)h.s.ok=1;if(h.stac)ev.art="stac";
     /* a pencil tap on a note that is already there plays it instead of adding one */
     if(h.tap){const hh=HIT.find(t=>t.pg===pi&&Math.abs(t.x-h.cx)<sp*.8&&h.cy>t.y0-sp*.7&&h.cy<t.y1+sp*.7);if(hh){sound(evsOf(hh.m,hh.k)[hh.ix]);continue}}
     if(place(pi,h.cx,h.cy,ev,false)){added++;sound(ev);if(!h.tap)st.recent.push({pg:pi,x:h.cx,y:h.cy,filled:!!h.filled,stem:h.stem||null,ev,m:st.sel.m,k:st.sel.k,t:Date.now()})}
-    for(const c of heads.filter(x=>x.chordOf===h)){const L=locate(pi,c.cx,c.cy);if(L&&st.sel){const e=evsOf(st.sel.m,st.sel.k)[st.sel.ix];if(e&&!e.r&&!e.ks.some(q=>q.s===L.s))e.ks.push({s:L.s})}}}
+    for(const c of heads.filter(x=>x.chordOf===h)){c.ok=1;const L=locate(pi,c.cx,c.cy);if(L&&st.sel){const e=evsOf(st.sel.m,st.sel.k)[st.sel.ix];if(e&&!e.r&&!e.ks.some(q=>q.s===L.s))e.ks.push({s:L.s})}}}
   st.sel=null;
+  /* marks need the notes' places, so draw once, then attach them */
+  render(true);let marks=0;const left=[];
+  for(const f of post){if(attachMark(pi,f)){marks++;f.ok=1}else left.push(f)}
+  /* everything else outside the staff lines stays as handwriting (dynamics, words); inside the staff it is dropped */
+  const rest=F.filter(f=>!f.ok&&!(used.has(f)&&!post.includes(f))).concat(left.filter(f=>!F.includes(f)));
+  /* two long lines meeting at one end = hairpin */
+  const lines=rest.filter(f=>f.w>sp*2.4&&f.h<f.w*.5&&f.L<f.diag*1.3);for(let i=0;i<lines.length;i++)for(let j=i+1;j<lines.length;j++){const A=lines[i],B=lines[j];if(A.ok||B.ok)continue;
+    const L1=A.a[0]<A.b[0]?A.a:A.b,L2=B.a[0]<B.b[0]?B.a:B.b,R1=A.a[0]<A.b[0]?A.b:A.a,R2=B.a[0]<B.b[0]?B.b:B.a;
+    const t=Math.hypot(L1[0]-L2[0],L1[1]-L2[1])<sp*1.3?"cresc":Math.hypot(R1[0]-R2[0],R1[1]-R2[1])<sp*1.3?"dim":null;
+    if(t){const a=anchorAt(pi,Math.min(A.x0,B.x0),(A.cy+B.cy)/2);if(a){(D.dyn=D.dyn||[]).push({...a,t,w:+Math.max(A.w,B.w).toFixed(1)});A.ok=B.ok=1;marks++}}}
+  let kept=0,dropped=0;for(const f of rest){if(f.ok)continue;const L=locate(pi,f.cx,f.cy);const out=!L||f.cy<L.stf.y-sp*.7||f.cy>L.stf.y+4*sp+sp*.7;if(out&&keepInk(pi,f))kept++;else dropped++}
+  if(marks||kept){added+=marks+kept}
   if(!added&&!removed){st.undo.pop();if(made.every(x=>x.h.tap)){render();return}toast("알아보지 못했어요 · 음표 머리를 오선 위에 또렷하게 그려 주세요")}
+  else if(dropped)toast("오선 안에서 알아보지 못한 획은 지웠어요");
   else if(removed&&!added)toast(`음표 ${removed}개를 지웠어요`);
   render()}
 function schedule(){clearTimeout(st.timer);st.timer=setTimeout(()=>{st.timer=null;if(st.cur)return;const pgs=[...new Set(st.strokes.map(s=>s.pg))];pgs.forEach(recognise)},1000)}
@@ -305,6 +396,7 @@ function bindPage(el){
     if(st.strokes.length&&st.strokes[0].pg!==pi)recognise(st.strokes[0].pg);
     /* 지우개: pencil or finger wipes notes it passes over */
     if(st.mode==="er"&&(pen||finger)){e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}st.erasing={id:e.pointerId,pg:pi,pushed:false};eraseAt(pi,pt(e));return}
+    if((st.mode==="txt"||st.mode==="dyn")&&(pen||finger)){el._tap={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,mode:st.mode};return}
     /* 음표 찍기: a touch puts the chosen note (or rest) right there */
     if(st.mode==="note"&&(pen||finger)){el._tap={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,put:true};return}
     const write=st.mode==="pen"&&pen;
@@ -317,13 +409,14 @@ function bindPage(el){
     if(!st.cur||e.pointerId!==st.cur.id)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const q of evs)st.cur.p.push(pt(q));drawInk(st.cur.pg)});
   const up=e=>{if(st.ghost&&e.pointerId===st.ghost.id){const g=st.ghost;st.ghost=null;putAt(g.pg,[g.x,g.y]);drawInk(g.pg);return}
     if(st.erasing&&e.pointerId===st.erasing.id){st.erasing=null;return}
-    if(el._tap&&e.pointerId===el._tap.id){const t=el._tap;el._tap=null;if(Math.hypot(e.clientX-t.x,e.clientY-t.y)<10&&Date.now()-t.t<600){if(t.put)putAt(+el.dataset.i,pt(e));else tapPlay(+el.dataset.i,pt(e))}return}
+    if(el._tap&&e.pointerId===el._tap.id){const t=el._tap;el._tap=null;if(Math.hypot(e.clientX-t.x,e.clientY-t.y)<10&&Date.now()-t.t<600){if(t.mode==='txt')textAt(+el.dataset.i,...pt(e));else if(t.mode==='dyn')dynAt(+el.dataset.i,pt(e));else if(t.put)putAt(+el.dataset.i,pt(e));else tapPlay(+el.dataset.i,pt(e))}return}
     if(!st.cur||e.pointerId!==st.cur.id)return;const c=st.cur;st.cur=null;
     if(c.pg===0&&Math.max(...c.p.map(q=>q[1]))<TY+8&&Math.min(...c.p.map(q=>q[1]))>8){push();(D.tink=D.tink||[]).push(c.p.map(q=>[+q[0].toFixed(1),+q[1].toFixed(1)]));render();return}
     st.strokes.push(c);schedule()};
   el.addEventListener("pointerup",up);el.addEventListener("pointercancel",e=>{if(st.ghost){st.ghost=null;drawInk(+el.dataset.i)}if(st.cur&&e.pointerId===st.cur.id){st.cur=null;drawInk(+el.dataset.i)}st.erasing=null;el._tap=null})}
+function dynAt(pi,[x,y]){const L=locate(pi,x,y);if(!L)return;const a=anchorAt(pi,x,y);push();const sp=D.sp;const yy=Math.max(y-L.stf.y,4*sp+sp*2.2);(D.dyn=D.dyn||[]).push({m:a.m,k:a.k,dx:a.dx,dy:+yy.toFixed(1),t:st.dynT,w:st.dynT==='cresc'||st.dynT==='dim'?sp*6:undefined});render()}
 function putAt(pi,[x,y]){const sp=D.sp,hh=HIT.find(t=>t.pg===pi&&Math.abs(t.x-x)<sp*.7&&y>t.y0-sp*.5&&y<t.y1+sp*.5);if(hh&&!st.rest){sound(evsOf(hh.m,hh.k)[hh.ix]);return}push();{const ev=st.rest?{d:st.dur,dot:st.dot?1:0,r:true}:{d:st.dur,dot:st.dot?1:0};if(place(pi,x,y,ev,true)){sound(ev);st.sel=null;render();changed()}else st.undo.pop()}}
-function eraseAt(pi,[x,y]){if(pi==null)return;const sp=D.sp;{const n=st.strokes.length;st.strokes=st.strokes.filter(s=>!(s.pg===pi&&s.p.some(q=>Math.hypot(q[0]-x,q[1]-y)<sp*1.2)));if(st.strokes.length!==n)drawInk(pi)}if(pi===0&&y<TY+10&&(D.tink||[]).length){const i=D.tink.findIndex(t=>t.some(q=>Math.hypot(q[0]-x,q[1]-y)<sp*1.2));if(i>=0){if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}D.tink.splice(i,1);render()}return}const h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.1&&y<h.y1+sp*1.1).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(!h)return;
+function eraseAt(pi,[x,y]){if(pi==null)return;{const snapD=JSON.stringify(D);if(eraseExtras(pi,x,y)){if(!st.erasing||!st.erasing.pushed){st.undo.push(snapD);if(st.erasing)st.erasing.pushed=true}render();return}}const sp=D.sp;{const n=st.strokes.length;st.strokes=st.strokes.filter(s=>!(s.pg===pi&&s.p.some(q=>Math.hypot(q[0]-x,q[1]-y)<sp*1.2)));if(st.strokes.length!==n)drawInk(pi)}if(pi===0&&y<TY+10&&(D.tink||[]).length){const i=D.tink.findIndex(t=>t.some(q=>Math.hypot(q[0]-x,q[1]-y)<sp*1.2));if(i>=0){if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}D.tink.splice(i,1);render()}return}const h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.1&&y<h.y1+sp*1.1).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(!h)return;
   if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}delEv(h.m,h.k,h.ix);st.sel=null;render();changed()}
 function tapPlay(pi,[x,y]){const sp=D.sp,h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.3&&y<h.y1+sp*1.3).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(h)sound(evsOf(h.m,h.k)[h.ix])}
 function tapSelect(pi,[x,y]){const sp=D.sp;const h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.3&&y<h.y1+sp*1.3).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];
@@ -348,7 +441,7 @@ function delMeasure(){if(D.measures.length<=1){toast("마디가 하나뿐이에�
 function letter(L){const idx="CDEFGAB".indexOf(L);const e=selEv();if(!e||e.r||idx<0)return;push();const s0=e.ks[0].s;let best=s0,bd=99;for(let o=-1;o<=1;o++){const s=(Math.floor(s0/7)+o)*7+idx,d=Math.abs(s-s0);if(d<bd){bd=d;best=s}}e.ks=[{s:best}];render()}
 
 /* ---------- export ---------- */
-async function exportPNG(kk){const prev=st.sel;st.sel=null;PAGES=layout();const out=[];for(let i=0;i<PAGES.length;i++){const c=document.createElement("canvas"),k=kk||3;c.width=Math.round(PW*k);c.height=Math.round(PH*k);
+async function exportPNG(kk){const prev=st.sel;st.sel=null;PAGES=layout();POS=new Map();const out=[];for(let i=0;i<PAGES.length;i++){const c=document.createElement("canvas"),k=kk||3;c.width=Math.round(PW*k);c.height=Math.round(PH*k);
     HIT=[];drawPage(c.getContext("2d"),i,k,true);out.push(await new Promise(r=>c.toBlob(r,"image/png")))}st.sel=prev;return out}
 
 /* ---------- UI ---------- */
@@ -357,13 +450,13 @@ function syncInfo(){if(!W)return;const e=selEv();W.querySelector(".se-info").tex
 function syncUI(){if(!W)return;W.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("on",b.dataset.d===st.dur));
   W.querySelector("[data-a=dot]").classList.toggle("on",st.dot);W.querySelector("[data-a=rest]").classList.toggle("on",st.rest);
   W.querySelectorAll("[data-clef]").forEach(b=>b.classList.toggle("on",b.dataset.clef===D.clef));
-  W.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));W.querySelectorAll(".se-nonly").forEach(g=>g.hidden=st.mode!=="note");[["sh",1],["fl",-1],["na",0]].forEach(([k,v])=>{const b=W.querySelector(`[data-a=${k}]`);if(b)b.classList.toggle("on",st.acc===v)});
+  W.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));W.querySelectorAll(".se-nonly").forEach(g=>g.hidden=st.mode!=="note");W.querySelectorAll(".se-donly").forEach(g=>g.hidden=st.mode!=="dyn");W.querySelectorAll("[data-dyn]").forEach(b=>b.classList.toggle("on",b.dataset.dyn===st.dynT));[["sh",1],["fl",-1],["na",0]].forEach(([k,v])=>{const b=W.querySelector(`[data-a=${k}]`);if(b)b.classList.toggle("on",st.acc===v)});
   W.querySelector(".se-time").value=D.ts||D.time.join("/");W.querySelector(".se-key").value=String(D.key);
   W.querySelector(".se-mpl").textContent=D.mpl;W.querySelector(".se-gap").textContent=D.gap;W.querySelector(".se-spn").textContent=D.sp;W.querySelector(".se-zm").textContent=Math.round(st.zoom*100)+"%";syncInfo()}
 const CSS=`
 .se-wrap{position:fixed;inset:0;z-index:24;box-shadow:0 0 0 1px var(--line,#2C2C31);background:var(--bg,#0B0B0C);color:var(--ink,#eee);display:flex;flex-direction:column;font-family:Pretendard,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 .se-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;background:var(--pane,#151517);border-bottom:1px solid var(--line,#2C2C31)}
-.se-tools{padding-top:6px;background:var(--bg,#0B0B0C)}.se-l{align-self:center;font-size:11px;opacity:.7;padding-right:4px;white-space:nowrap}.se-wrap .grp{flex:none}.se-wrap [hidden]{display:none!important}
+.se-tools{padding-top:6px;background:var(--bg,#0B0B0C)}.se-l{align-self:center;font-size:11px;opacity:.7;padding-right:4px;white-space:nowrap}.se-wrap .grp{flex:none}.se-wrap [hidden]{display:none!important}.se-wrap .dy{font:italic 800 16px 'Times New Roman',Georgia,serif}
 .se-wrap button{height:38px;min-width:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line,#2C2C31);background:var(--chip,#232327);color:inherit;font:700 13px Pretendard,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
 .se-wrap button.on{background:var(--ac,#F6E08C);color:var(--acInk,#1B1A14);border-color:var(--ac,#F6E08C)}
 .se-wrap button.pri{background:var(--ac,#F6E08C);color:var(--acInk,#1B1A14);border-color:transparent;padding:0 14px}
@@ -398,7 +491,8 @@ function build(){const w=document.createElement("div");w.className="se-wrap";w.i
   <button data-a="done" class="pri" title="닫기 — 악보는 자동으로 페이지에 남아요">닫기</button>
  </div>
  <div class="se-bar se-tools">
-  <span class="grp"><button data-mode="pen" title="펜슬로 그리면 음표로 바뀌어요">✏️ 펜</button><button data-mode="note" title="고른 음표를 톡 찍어 넣어요">🎵 음표 찍기</button><button data-mode="er" title="문지르면 음표가 지워져요">🧽 지우개</button></span>
+  <span class="grp"><button data-mode="pen" title="펜슬로 그리면 음표로 바뀌어요">✏️ 펜</button><button data-mode="note" title="고른 음표를 톡 찍어 넣어요">🎵 음표 찍기</button><button data-mode="dyn" title="셈여림 기호를 톡 찍어 넣어요">𝆑 셈여림</button><button data-mode="txt" title="악보 위에 글자 메모">T 메모</button><button data-mode="er" title="문지르면 음표가 지워져요">🧽 지우개</button></span>
+  <span class="grp se-donly">${DYNS.map(t=>`<button data-dyn="${t}" class="dy">${t}</button>`).join("")}<button data-dyn="cresc" title="크레셴도">&lt;</button><button data-dyn="dim" title="디크레셴도">&gt;</button></span>
   <span class="grp se-nonly">${ORDER.map(d=>`<button class="nt" data-d="${d}" title="${DNAME[d]}">${DGLYPH[d]}</button>`).join("")}</span>
   <span class="grp se-nonly"><button data-a="dot" title="점음표">점</button><button data-a="rest" title="쉼표">쉼표</button></span>
   <span class="grp se-nonly"><button data-a="sh" title="다음 음표에 올림표">♯</button><button data-a="fl" title="다음 음표에 내림표">♭</button><button data-a="na" title="다음 음표에 제자리표">♮</button></span>
@@ -409,15 +503,16 @@ function build(){const w=document.createElement("div");w.className="se-wrap";w.i
  <div class="se-pages"></div><div class="se-toast" hidden></div>`;
   w.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
     if(b.dataset.d){setDur(b.dataset.d);return}
+    if(b.dataset.dyn){st.dynT=b.dataset.dyn;syncUI();return}
     if(b.dataset.clef){push();D.clef=b.dataset.clef;st.sel=null;syncUI();render();return}
-    if(b.dataset.mode){st.mode=b.dataset.mode;st.rest=false;syncUI();toast({pen:"펜: 오선 위에 음표를 그리세요 · 맨 위 가로선 위에는 제목을 쓰세요",note:"음표 찍기: 음표를 고르고 넣을 자리를 톡",er:"지우개: 지울 음표를 문지르세요"}[st.mode]);return}
+    if(b.dataset.mode){st.mode=b.dataset.mode;st.rest=false;syncUI();toast({pen:"펜: 오선 위에 음표를 그리세요 · 맨 위 가로선 위에는 제목을 쓰세요",note:"음표 찍기: 음표를 고르고 넣을 자리를 톡",dyn:"셈여림: 기호를 고르고 오선 아래 넣을 자리를 톡",txt:"메모: 글자를 넣을 자리를 톡 (있는 메모를 톡 하면 고쳐요)",er:"지우개: 지울 음표를 문지르세요"}[st.mode]);return}
     const z=(k,lo,hi,d)=>()=>{const v=D[k]+d;if(v<lo||v>hi)return;push();D[k]=v;syncUI();render()};
     ({done:()=>close(true),folder:()=>close(true,"folder"),undo,redo,dot:togDot,rest:togRest,sh:()=>nextAcc(1),fl:()=>nextAcc(-1),na:()=>nextAcc(0),up:()=>move(1),dn:()=>move(-1),del,madd:addMeasure,mdel:delMeasure,
       "mpl-":z("mpl",1,8,-1),"mpl+":z("mpl",1,8,1),"gap-":z("gap",4,20,-1),"gap+":z("gap",4,20,1),"sp-":z("sp",5,12,-1),"sp+":z("sp",5,12,1),zi:()=>zoomTo(st.zoom*1.25),zo:()=>zoomTo(st.zoom/1.25)}[a]||(()=>{}))()});
   w.querySelector(".se-time").onchange=e=>{push();const t=TIMES.find(x=>x[0]===e.target.value);D.ts=t[0];D.time=t[2].slice();render()};
   w.querySelector(".se-key").onchange=e=>{push();D.key=+e.target.value;render()};
   return w}
-function onKey(e){if(!W)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.isContentEditable)){if(e.key==="Enter"&&t.blur)t.blur();e.stopImmediatePropagation();return}
+function onKey(e){if(!W)return;const t=e.target;if(t&&(t.tagName==="TEXTAREA"||t.tagName==="INPUT"||t.tagName==="SELECT"||t.isContentEditable)){if(e.key==="Enter"&&t.tagName!=="TEXTAREA"&&t.blur)t.blur();e.stopImmediatePropagation();return}
   const k=e.key;let used=true;
   if(NUMKEY[k])setDur(NUMKEY[k]);else if(k==="."||k===">")togDot();else if(k==="0"||k==="r"||k==="R")togRest();
   else if(k==="+"||k==="=")acc(1);else if(k==="-"||k==="_")acc(-1);else if(k==="n"||k==="N")acc(0);
