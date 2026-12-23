@@ -486,7 +486,7 @@ async function exportPNG(kk){const prev=st.sel;st.sel=null;PAGES=layout();POS=ne
 /* ---------- UI ---------- */
 let toastT=null;function toast(t){const el=W&&W.querySelector(".se-toast");if(!el)return;el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2200)}
 function syncInfo(){if(!W)return;const e=selEv();W.querySelector(".se-info").textContent=e?`${st.sel.m+1}마디 · ${e.r?"쉼표":"음표"} ${DNAME[e.d]}${e.dot?" (점)":""}`:st.sel?`${st.sel.m+1}마디 선택 · 마디 추가는 이 뒤에 들어가요`:`마디 ${D.measures.length}개`}
-function syncUI(){if(!W)return;W.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("on",b.dataset.d===st.dur));
+function syncUI(){if(!W)return;requestAnimationFrame(()=>{try{place2()}catch(e){}});W.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("on",b.dataset.d===st.dur));
   W.querySelector("[data-a=dot]").classList.toggle("on",st.dot);W.querySelector("[data-a=rest]").classList.toggle("on",st.rest);
   W.querySelectorAll("[data-clef]").forEach(b=>b.classList.toggle("on",b.dataset.clef===D.clef));
   W.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));W.querySelectorAll(".se-nonly").forEach(g=>g.hidden=st.mode!=="note");W.querySelectorAll(".se-donly").forEach(g=>g.hidden=st.mode!=="dyn");W.querySelectorAll(".se-aonly").forEach(g=>g.hidden=st.mode!=="art");W.querySelectorAll(".se-honly").forEach(g=>g.hidden=st.mode!=="hp");W.querySelectorAll("[data-art]").forEach(b=>b.classList.toggle("on",b.dataset.art===st.artT));W.querySelectorAll("[data-hp]").forEach(b=>b.classList.toggle("on",b.dataset.hp===st.hpT));W.querySelectorAll("[data-dyn]").forEach(b=>b.classList.toggle("on",b.dataset.dyn===st.dynT));[["sh",1],["fl",-1],["na",0]].forEach(([k,v])=>{const b=W.querySelector(`[data-a=${k}]`);if(b)b.classList.toggle("on",st.acc===v)});
@@ -581,7 +581,10 @@ function bindPinch(box){let pz=null;const d=t=>Math.hypot(t[0].clientX-t[1].clie
   box.addEventListener("touchend",end,true);box.addEventListener("touchcancel",end,true)}
 SE.isOpen=()=>!!W;SE.close=close;
 let rsT=null;const onRs=()=>{clearTimeout(rsT);rsT=setTimeout(()=>{place2();render()},150)};
-function place2(){if(!W||!OPT.frame)return;const r=OPT.frame();Object.assign(W.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto"})}
+function place2(){if(!W||!OPT.frame)return;const r=OPT.frame();Object.assign(W.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto"});
+  /* the round 전체보기 button stays where it is: bars that run under it leave room on the right */
+  W.querySelectorAll(".se-bar").forEach(b=>b.style.paddingRight="");const cov=OPT.cover&&OPT.cover();if(!cov)return;
+  for(const b of W.querySelectorAll(".se-bar")){const br=b.getBoundingClientRect();if(br.top<cov.bottom+4&&br.bottom>cov.top&&cov.left<br.right){b.style.paddingRight=Math.round(br.right-cov.left+10)+"px"}}}
 SE.open=async function(opt){OPT=opt||{};D=opt.data?JSON.parse(JSON.stringify(opt.data)):blank("treble");fixD();st.sel=null;st.undo=[];st.redo=[];st.strokes=[];st.cur=null;st.rest=false;
   if(!fontOK){try{const f=new FontFace("SEMusic",`url(${new URL((opt.base||"kc/")+"NotoMusic.woff2",location.href).href})`);await f.load();document.fonts.add(f);fontOK=true}catch(e){console.warn("music font",e)}}
   W=build();document.body.appendChild(W);place2();bindPinch(W.querySelector(".se-pages"));addEventListener("keydown",onKey,true);addEventListener("resize",onRs);syncUI();requestAnimationFrame(render);
