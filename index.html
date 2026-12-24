@@ -318,7 +318,7 @@ html.phone .sbtxt #tDel{display:none}
 .dgrid button.on{background:#E5484D!important;border-color:#E5484D!important;color:#fff!important}.dgrid button.on small{color:#fff}
 .dgrid button.off{grid-column:1/-1;min-height:40px}
 .bdlg{width:min(620px,100%)}
-.bpick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.bpick{grid-template-columns:repeat(2,1fr)}}
+.bpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.bpick{grid-template-columns:repeat(2,1fr)}}
 .bpick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border-radius:16px;min-height:0}
 .bpick canvas{width:100%;aspect-ratio:595/842;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .bpick b{font-size:17px}
@@ -590,10 +590,10 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.23-22:40</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.24-22:40</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
-  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
+  <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
  <div class="pop" id="txtPop" hidden>
   <h3>텍스트</h3>
   <p class="note">페이지를 누르면 그 자리에 글상자가 생기고 키보드가 열려요. 쓴 글은 끌어서 옮기고, 한 번 더 누르면 고칠 수 있어요.</p>
@@ -755,7 +755,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .ob.osel .ocrop{display:grid;place-items:center}
 .app[data-tool=stf] .paper{cursor:copy}.app[data-tool=ln] .paper{cursor:crosshair}
 .sqI svg{width:24px;height:24px}.sqI span{font-size:11px}
-.stft{white-space:nowrap}
+.stft{white-space:nowrap}.stft .gic{vertical-align:-2px;margin-right:2px}
 .layer.armed{cursor:crosshair;outline:3px dashed var(--ac);outline-offset:4px}
 .ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}
 .app[data-tool=pen] .paper,.app[data-tool=hl] .paper,.app[data-tool=er] .paper{cursor:crosshair}
@@ -788,7 +788,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
     <div class="stack"><div></div><div></div><div></div><span>Chorus</span><i style="top:52px"></i><i style="top:62px"></i><i style="top:72px"></i></div>
     <h2>PDF와 이미지를 한 파일로 묶어 보세요</h2>
     <p>PDF·PNG·JPG를 여러 개 한꺼번에 불러올 수 있어요. 파트 박스를 붙이고, 펜슬로 메모하고, 순서를 바꾼 뒤 저장·공유하면 끝이에요.</p>
-    <div class="row"><button class="pri" id="eImp">파일 불러오기</button><button id="eBlank" data-bg="staff">오선지로 시작</button><button data-bg="blank" class="eb2">백지로 시작</button><button data-bg="lined" class="eb2">줄노트로 시작</button><button data-bg="chord" class="eb2">기타 코드로 시작</button></div>
+    <div class="row"><button class="pri" id="eImp">파일 불러오기</button><button id="eBlank" data-bg="staff">오선지로 시작</button><button data-bg="blank" class="eb2">백지로 시작</button><button data-bg="lined" class="eb2">줄노트로 시작</button></div>
   </div>
   <div class="paper" id="paper" hidden><div class="layer" id="layer"></div><canvas class="ink" id="ink"></canvas><div class="ecur" id="ecur" hidden></div></div>
 </main>
@@ -966,7 +966,7 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
 </div></div>
 <div class="modal" id="mBlank"><div class="dlg bdlg">
   <h2>어떤 빈 페이지를 넣을까요?</h2>
-  <div class="bpick" id="bPick"><button data-bg="staff"><canvas></canvas><b>오선지</b></button><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button><button data-bg="chord"><canvas></canvas><b>기타 코드</b></button></div>
+  <div class="bpick" id="bPick"><button data-bg="staff"><canvas></canvas><b>오선지</b></button><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button></div>
   <div class="row"><button id="bPickX">취소</button></div>
 </div></div>
 <div class="modal" id="mSaveAs"><div class="dlg sdlg">
@@ -1477,7 +1477,7 @@ async function whiteBake(p){if(ink){whiteFlatten(p);return}if(!S.pages.includes(
     for(const [px,py] of [[s[0],s[1]],[s[2],s[3]],[(s[0]+s[2])/2,(s[1]+s[3])/2]])if(px>=x0-s[4]&&px<=x1+s[4]&&py>=y0-s[4]&&py<=y1+s[4])return true;return dSeg(cx,cy,s)<s[4]});
   /* texts / staves / pictures under the white go into the picture; the rest stay movable */
   const tIn=[],tOut=[];for(const t of p.texts||[]){if(!t.text.trim()){tOut.push(t);continue}const r=txtPng(t,1);(hitsRect(t.x*p.w,t.y*p.h,t.x*p.w+r.w,t.y*p.h+r.h)?tIn:tOut).push(t)}
-  const oIn=[],oOut=[];for(const o of p.objs||[]){const oh=o.t==="stf"?stfH(o):o.h*p.h;(hitsRect(o.x*p.w,o.y*p.h,o.x*p.w+o.w*p.w,o.y*p.h+oh)?oIn:oOut).push(o)}
+  const oIn=[],oOut=[];for(const o of p.objs||[]){const oh=objH(o,p);(hitsRect(o.x*p.w,o.y*p.h,o.x*p.w+o.w*p.w,o.y*p.h+oh)?oIn:oOut).push(o)}
   const cv=document.createElement("canvas"),ctx=cv.getContext("2d");
   p.ink=[];await paint(p,cv,W,1);p.ink=keep;const k=cv.width/p.w;
   await objsTo(ctx,{...p,objs:oIn},k);
@@ -1542,6 +1542,11 @@ function renderBoxes(){requestAnimationFrame(()=>{try{txhPlace()}catch(e){}});
 /* ---------- placed objects: one-line staves and inserted images ---------- */
 const STF_COL="#3A3A3A",STF_UP=2.7,STF_DN=2.3;
 const stfH=o=>(STF_UP+4+STF_DN)*o.sp;
+/* 한줄기타: a sideways guitar chord box — 6 strings across, 4 wide cells; o.sp = one cell's width (pt) */
+const GSS=.432,GPAD=.35,gtrH=o=>(5*GSS+2*GPAD)*o.sp;
+const objH=(o,p)=>o.t==="stf"?stfH(o):o.t==="gtr"?gtrH(o):o.h*p.h;
+function drawGuitarAt(ctx,x,y,sp){ctx.save();ctx.strokeStyle=STF_COL;ctx.lineWidth=Math.max(.7,sp*.022);const y0=y+GPAD*sp,ss=GSS*sp,w=4*sp;
+  ctx.beginPath();for(let i=0;i<6;i++){ctx.moveTo(x+.5,y0+i*ss);ctx.lineTo(x+w-.5,y0+i*ss)}for(let f=0;f<=4;f++){const xx=Math.min(x+w-.5,Math.max(x+.5,x+f*sp));ctx.moveTo(xx,y0);ctx.lineTo(xx,y0+5*ss)}ctx.stroke();ctx.restore()}
 function drawStaffAt(ctx,x,y,w,sp){ctx.save();ctx.strokeStyle=STF_COL;ctx.fillStyle=STF_COL;ctx.lineWidth=Math.max(.6,sp*.11);const top=y+STF_UP*sp;
   for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(x,top+i*sp);ctx.lineTo(x+w,top+i*sp);ctx.stroke()}
   ctx.translate(x+.4*sp,top+3*sp);ctx.scale(sp/250,-sp/250);ctx.fill(CLEF);ctx.restore()}
@@ -1551,13 +1556,18 @@ const imgReady=im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(r=
 /* draw every object of a page onto a canvas that covers the whole page (k = canvas px per page unit) */
 async function objsTo(ctx,p,k){for(const o of p.objs||[]){
   if(o.t==="stf")drawStaffAt(ctx,o.x*p.w*k,o.y*p.h*k,o.w*p.w*k,o.sp*k);
+  if(o.t==="gtr")drawGuitarAt(ctx,o.x*p.w*k,o.y*p.h*k,o.sp*k);
   else if(o.t==="img"){const im=objImg(o);await imgReady(im);try{ctx.drawImage(im,o.x*p.w*k,o.y*p.h*k,o.w*p.w*k,o.h*p.h*k)}catch(e){}}}}
-function objsHtml(p,s){return(p.objs||[]).map(o=>{const h=o.t==="stf"?stfH(o)/p.h:o.h;
+function objsHtml(p,s){return(p.objs||[]).map(o=>{const h=objH(o,p)/p.h;
   return `<div class="ob${o.id===S.osel?" osel":""}" data-oid="${o.id}" style="left:${o.x*100}%;top:${o.y*100}%;width:${o.w*100}%;height:${h*100}%">${o.t==="img"?`<img alt="" src="${o.src}">`:"<canvas></canvas>"}<span class="oh" data-h="se"></span>${o.t==="stf"?'<span class="oh" data-h="e"></span>':""}<button class="odel" aria-label="삭제">✕</button>${o.t==="img"?'<button class="ocrop" aria-label="영역 다시 자르기">✂</button>':""}</div>`}).join("")}
 function paintObjs(){const p=page();if(!p)return;const s=$("paper").clientWidth/p.w,dpr=Math.min(devicePixelRatio||1,2.5);
-  $("layer").querySelectorAll(".ob").forEach(el=>{const o=(p.objs||[]).find(x=>x.id===el.dataset.oid);if(!o||o.t!=="stf")return;const cv=el.querySelector("canvas");
-    const W=Math.max(1,Math.round(el.clientWidth*dpr)),H=Math.max(1,Math.round(el.clientHeight*dpr));cv.width=W;cv.height=H;const cx=cv.getContext("2d");cx.clearRect(0,0,W,H);drawStaffAt(cx,0,0,W,o.sp*s*dpr)})}
+  $("layer").querySelectorAll(".ob").forEach(el=>{const o=(p.objs||[]).find(x=>x.id===el.dataset.oid);if(!o||(o.t!=="stf"&&o.t!=="gtr"))return;const cv=el.querySelector("canvas");
+    const W=Math.max(1,Math.round(el.clientWidth*dpr)),H=Math.max(1,Math.round(el.clientHeight*dpr));cv.width=W;cv.height=H;const cx=cv.getContext("2d");cx.clearRect(0,0,W,H);if(o.t==="gtr")drawGuitarAt(cx,0,0,W/4);else drawStaffAt(cx,0,0,W,o.sp*s*dpr)})}
 const ocur=()=>{const p=page();return p&&(p.objs||[]).find(o=>o.id===S.osel)};
+function placeGuitar(e){const p=page();if(!p)return;const r=$("layer").getBoundingClientRect();snap();p.objs=p.objs||[];
+  const sp=34,o={id:uid(),t:"gtr",sp,w:4*sp/p.w,x:0,y:0};
+  o.x=Math.max(0,Math.min(1-o.w,(e.clientX-r.left)/r.width-o.w/2));o.y=Math.max(0,Math.min(1-gtrH(o)/p.h,(e.clientY-r.top)/r.height-gtrH(o)/p.h/2));
+  p.objs.push(o);S.osel=o.id;renderBoxes();renderTray();save();toast("기타표를 넣었어요 · 계속 톡 하면 더 찍혀요 · 끌어서 옮기고 동그라미로 크기를 바꿔요")}
 function placeStaff(e){const p=page();if(!p)return;const r=$("layer").getBoundingClientRect();snap();p.objs=p.objs||[];
   const sp=6.6,w=.6,o={id:uid(),t:"stf",sp,w,x:0,y:0};
   o.x=Math.max(0,Math.min(1-w,(e.clientX-r.left)/r.width-.04));o.y=Math.max(0,Math.min(1-stfH(o)/p.h,(e.clientY-r.top)/r.height-stfH(o)/p.h/2));
@@ -1622,13 +1632,13 @@ function objDown(e,el){const p=page(),o=(p.objs||[]).find(x=>x.id===el.dataset.o
 function objMove(e){if(!odrag||e.pointerId!==odrag.id)return;const d=odrag,o=d.o,p=page(),dx=e.clientX-d.sx,dy=e.clientY-d.sy;
   if(!d.moved&&Math.hypot(dx,dy)<3)return;if(!d.moved){snap();d.moved=true}
   if(!d.h){o.x=Math.max(0,Math.min(1-o.w,d.o0.x+dx/d.W));o.y=Math.max(0,Math.min(.97,d.o0.y+dy/d.H))}
-  else if(d.h==="e"){o.w=Math.max(.08,Math.min(1-o.x,d.o0.w+dx/d.W))}
+  else if(d.h==="e"&&o.t!=="gtr"){o.w=Math.max(.08,Math.min(1-o.x,d.o0.w+dx/d.W))}
   else{const k=Math.max(.15,Math.min((1-o.x)/d.o0.w,(d.o0.w*d.W+dx)/(d.o0.w*d.W)));o.w=d.o0.w*k;
-    if(o.t==="stf")o.sp=Math.max(2.5,Math.min(30,d.o0.sp*k));else o.h=d.o0.h*(o.w/d.o0.w)}
-  const hh=o.t==="stf"?stfH(o)/p.h:o.h;d.el.style.left=o.x*100+"%";d.el.style.top=o.y*100+"%";d.el.style.width=o.w*100+"%";d.el.style.height=hh*100+"%";
-  if(o.t==="stf"&&d.h)paintObjs()}
+    if(o.t==="stf")o.sp=Math.max(2.5,Math.min(30,d.o0.sp*k));else if(o.t==="gtr")o.sp=o.w*p.w/4;else o.h=d.o0.h*(o.w/d.o0.w)}
+  const hh=objH(o,p)/p.h;d.el.style.left=o.x*100+"%";d.el.style.top=o.y*100+"%";d.el.style.width=o.w*100+"%";d.el.style.height=hh*100+"%";
+  if((o.t==="stf"||o.t==="gtr")&&d.h)paintObjs()}
 function objUp(e){if(!odrag||e.pointerId!==odrag.id)return;const d=odrag;odrag=null;if(d.moved){save();paintObjs()}}
-function renderTray(){try{const db=$("tools").querySelector('[data-tool="dot"]'),cp=!!(page()&&page().bg==="chord");db.hidden=!cp;if(!cp&&S.tool==="dot")S.tool="sel";if(cp&&!S.dotTold){S.dotTold=1;}}catch(e){}
+function renderTray(){try{const db=$("tools").querySelector('[data-tool="dot"]'),cp=!!(page()&&(page().bg==="chord"||(page().objs||[]).some(o=>o.t==="gtr")));db.hidden=!cp;if(!cp&&S.tool==="dot")S.tool="sel";if(cp&&!S.dotTold){S.dotTold=1;}}catch(e){}
   const penMode=S.tool!=="sel";
   document.getElementById("app").dataset.tool=S.tool;
   $("tools").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.tool===S.tool));
@@ -1687,8 +1697,8 @@ function renderAll(){try{metSync(S.cur)}catch(e){}if(document.activeElement!==$(
 $("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tool;
   /* picking a tool while 파트편곡 is open closes it and the tool works right away */
   if(!$("app").classList.contains("noTray")){setTray(false);if(S.tool===t)S.tool="sel";if(t===S.tool)S.tool="";}
-  const pop=t==="txt"?$("txtPop"):t==="stf"?null:$("penPop");$("txtPop").hidden=true;$("penPop").hidden=true;
-  if(S.tool===t){S.tool="sel"}else{S.tool=t;if(pop&&t==="txt")pop.hidden=false;if(t==="stf")toast("오선을 넣을 곳을 악보에서 탭하세요")}
+  const pop=t==="txt"?$("txtPop"):t==="stf"||t==="gtr"?null:$("penPop");$("txtPop").hidden=true;$("penPop").hidden=true;
+  if(S.tool===t){S.tool="sel"}else{S.tool=t;if(pop&&t==="txt")pop.hidden=false;if(t==="stf")toast("오선을 넣을 곳을 악보에서 탭하세요");if(t==="gtr")toast("기타표를 넣을 곳을 톡 하세요")}
   if(S.tool!=="txt")S.tsel=null;
 S.armed=null;S.sel=null;renderBoxes();renderTray()});
 function closeMenus(e){document.querySelectorAll(".vmw").forEach(w=>{if(e&&w.contains(e.target))return;w.querySelectorAll(".vmenu,.pop").forEach(m=>m.hidden=true)})}
@@ -1729,7 +1739,7 @@ function eraseAt(q){const p=page();if(!p)return;const R=((S.er&&S.er.w)||12),cx=
 function inkMode(e){
   /* 파트편곡 open: no writing at all — boxes can only be picked and dragged */
   if(!$("app").classList.contains("noTray"))return null;
-  if(S.tool==="txt"||S.tool==="stf")return null;
+  if(S.tool==="txt"||S.tool==="stf"||S.tool==="gtr")return null;
   if(S.tool!=="sel")return S.tool;
   if(e.pointerType==="pen"&&!e.target.closest(".bx,.tx,.ob"))return "pen";
   return null;
@@ -1745,12 +1755,13 @@ pap.addEventListener("pointerdown",e=>{
   /* first touch on the page only closes an open pen/highlighter menu — nothing is drawn */
   if(!$("penPop").hidden){e.preventDefault();e.stopPropagation();$("penPop").hidden=true;pap.lastPlace=Date.now();return}
   /* a one-line staff or picture being adjusted: touching anywhere else fixes it in place */
-  if(S.osel&&!e.target.closest(".ob")){e.preventDefault();e.stopPropagation();S.osel=null;renderBoxes();pap.lastPlace=Date.now();return}
+  if(S.osel&&!e.target.closest(".ob")&&S.tool!=="gtr"){e.preventDefault();e.stopPropagation();S.osel=null;renderBoxes();pap.lastPlace=Date.now();return}
   /* 파트편곡 open: pencil/finger only select and drag boxes; a tap on empty paper just deselects */
   if(!$("app").classList.contains("noTray")&&!e.target.closest(".bx")){if(e.pointerType==="pen"){e.preventDefault();e.stopPropagation()}
     if(S.sel){S.sel=null;renderBoxes();renderTray()}if(e.pointerType==="pen"&&Date.now()-(pap.trayHint||0)>8000){pap.trayHint=Date.now();toast("파트편곡 중에는 필기가 꺼져요 · 박스만 골라서 옮길 수 있어요")}return}
   /* Apple Pencil touches don't produce a click on iPad, so place staves / start text right on pointer-down */
   if(S.tool==="stf"&&!e.target.closest(".ob,.bx,.tx")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();placeStaff(e);return}
+  if(S.tool==="gtr"&&!e.target.closest(".ob,.bx,.tx")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();placeGuitar(e);return}
   if(S.tool==="txt"&&e.pointerType==="pen"&&!e.target.closest(".tx,.bx,.ob,#txh")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();txtCreate(e);return}
   const mode=inkMode(e);if(!mode)return;
   if(e.pointerType==="pen"&&penDown&&!ink)penDown=false;
@@ -1973,6 +1984,7 @@ $("layer").addEventListener("pointerup",e=>{if(odrag){objUp(e);return}if(tdrag)t
 $("layer").addEventListener("click",e=>{
   if(Date.now()-(pap.lastPlace||0)<500)return;
   if(S.tool==="stf"){placeStaff(e);return}
+  if(S.tool==="gtr"){placeGuitar(e);return}
   if(e.target.closest(".bx,.tx,.ob"))return;
   if(e.target&&e.target.id==="txh")return;
   if(S.tool==="txt"){txtCreate(e);return}
@@ -2536,6 +2548,7 @@ async function buildPdf(pages,onp,attach){
     }else if(p.bg&&p.bg!=="blank"){const cv=document.createElement("canvas");cv.width=Math.round(p.w*3);cv.height=Math.round(p.h*3);const cx=cv.getContext("2d");drawBg(cx,p,3);const im=await out.embedPng(cv.toDataURL("image/png"));pg.drawImage(im,{x:0,y:0,width:p.w,height:p.h})}
     for(const o of p.objs||[]){try{
       if(o.t==="img"){const im=/^data:image\/png/.test(o.src)?await out.embedPng(o.src):await out.embedJpg(o.src.startsWith("data:image/jp")?o.src:await (async()=>{const i=objImg(o);await imgReady(i);const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);return c.toDataURL("image/jpeg",.92)})());pg.drawImage(im,{x:o.x*p.w,y:p.h-(o.y+o.h)*p.h,width:o.w*p.w,height:o.h*p.h})}
+      else if(o.t==="gtr"){const K=4,hh=gtrH(o),c=document.createElement("canvas");c.width=Math.ceil(o.w*p.w*K);c.height=Math.ceil(hh*K);drawGuitarAt(c.getContext("2d"),0,0,o.sp*K);const im=await out.embedPng(c.toDataURL("image/png"));pg.drawImage(im,{x:o.x*p.w,y:p.h-o.y*p.h-hh,width:o.w*p.w,height:hh})}
       else if(o.t==="stf"){const K=4,hh=stfH(o),c=document.createElement("canvas");c.width=Math.ceil(o.w*p.w*K);c.height=Math.ceil(hh*K);drawStaffAt(c.getContext("2d"),0,0,c.width,o.sp*K);const im=await out.embedPng(c.toDataURL("image/png"));pg.drawImage(im,{x:o.x*p.w,y:p.h-o.y*p.h-hh,width:o.w*p.w,height:hh})}
     }catch(e){console.warn(e)}}
     for(const t of p.texts||[]){if(!t.text.trim())continue;const r=txtPng(t,4);const im=await out.embedPng(r.c.toDataURL("image/png"));pg.drawImage(im,{x:t.x*p.w,y:p.h-t.y*p.h-r.h,width:r.w,height:r.h})}
