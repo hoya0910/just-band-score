@@ -24,6 +24,8 @@ function staves(){return D.clef==="piano"?[{k:"t",c:"G"},{k:"b",c:"F"}]:[{k:"t",
 const bot=c=>c==="G"?30:18;
 const measLen=()=>D.time[0]*4/D.time[1];
 const evLen=e=>DUR[e.d]*(e.dot?1.5:1);
+const mFull=i=>{const m=D.measures[i];if(!m)return false;return staves().every(t=>(m[t.k]||[]).reduce((a,e)=>a+evLen(e),0)>=measLen()-1e-6)};
+function activeM(){const n=D.measures.length;let a=st.lastM;if(a==null||a>=n){a=0;while(a<n-1&&mFull(a))a++;return a}return mFull(a)&&a<n-1?a+1:a}
 const beatLen=()=>D.time[1]===8&&D.time[0]%3===0?1.5:D.time[1]===2?2:1;
 const evsOf=(mi,k)=>{const m=D.measures[mi];if(!m[k])m[k]=[];return m[k]};
 let drT=null,lvT=null,lvBusy=false;function changed(){clearTimeout(drT);drT=setTimeout(()=>{try{OPT.onDraft&&OPT.onDraft(JSON.parse(JSON.stringify(D)))}catch(e){}},400);
@@ -52,6 +54,14 @@ function layout(){
     {const full=cnt===mpl||i+mpl<n?R-xh:mw*cnt;const need=[];for(let m=0;m<cnt;m++)need.push(mGrid(i+m).w);const tot=need.reduce((a,b)=>a+b,0);
      const empty=[];for(let m=0;m<cnt;m++){const mm=D.measures[i+m];if(!staves().some(t=>(mm[t.k]||[]).length))empty.push(m)}
      const ws=need.slice(),fN=need.reduce((a,v,m)=>a+(empty.includes(m)?0:v),0),eMin=D.sp*12;
+     /* the bar being written gets a big, easy-to-write space; finished bars shrink to what they need */
+     const act=activeM(),ai=act-i;
+     if(ai>=0&&ai<cnt){const big=Math.min(full*.62,Math.max(full*.42,D.sp*24,need[ai]*1.15));const others=[];let fixed=0;
+       for(let m=0;m<cnt;m++){if(m===ai)continue;if(empty.includes(m))others.push(m);else fixed+=need[m]}
+       let room=full-big-fixed;const eW=others.length?Math.max(D.sp*5,room/others.length):0;room=full-big-others.length*eW;const k=fixed>room&&fixed>0?Math.max(.55,room/fixed):1;
+       for(let m=0;m<cnt;m++)ws[m]=m===ai?big:empty.includes(m)?eW:need[m]*k;
+       if(!others.length&&fixed*k+big<full)ws[ai]=full-fixed*k}
+     else
      if(empty.length){const room=full-fN;if(room>=empty.length*eMin){empty.forEach(m=>ws[m]=room/empty.length)}else{const k=Math.max(.7,(full-empty.length*eMin)/Math.max(1,fN));for(let m=0;m<cnt;m++)ws[m]=empty.includes(m)?eMin:need[m]*k}}
      else if(tot<full){for(let m=0;m<cnt;m++)ws[m]=need[m]+(full-tot)*(need[m]/tot)}
      const sum=ws.reduce((a,b)=>a+b,0),sc=sum>full?full/sum:1;let x=xh;
@@ -308,7 +318,7 @@ function locate(pi,x,y){const pg=PAGES[pi];if(!pg)return null;let best=null,bd=1
 function restsFor(from,len){const out=[];let on=from,left=len,g=0;while(left>1e-6&&g++<40){let d=null;for(const k of ORDER){const v=DUR[k];if(v<=left+1e-6&&Math.abs(on/v-Math.round(on/v))<1e-6){d=k;break}}if(!d)d="t";out.push({d,dot:0,r:true});on+=DUR[d];left-=DUR[d]}return out}
 function place(pi,x,y,ev,chord){const L=locate(pi,x,y);if(!L)return false;const{stf,m}=L;const evs=evsOf(m.i,stf.k),ps=evPos(m,stf.k),sp=D.sp;
   if(!ev.r&&chord){const near=ps.find(p=>!p.e.r&&Math.abs(p.x-x)<sp*.8);if(near){if(!near.e.ks.some(q=>q.s===L.s))near.e.ks.push({s:L.s,a:accFor(L.s)});st.sel={m:m.i,k:stf.k,ix:near.ix};return true}}
-  if(!ev.r)ev.ks=[{s:L.s,a:accFor(L.s)}];ev.dx=x;
+  if(!ev.r)ev.ks=[{s:L.s,a:accFor(L.s)}];ev.dx=x;st.lastM=m.i;
   /* order = where it was written compared with where the other notes were written */
   const ix=ps.filter(p=>(p.e.dx!=null?p.e.dx:p.x)<x).length;evs.splice(ix,0,ev);st.sel={m:m.i,k:stf.k,ix};overflow(m.i,stf.k);return true}
 /* removing a note */
