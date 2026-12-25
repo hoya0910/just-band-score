@@ -18,8 +18,8 @@ let D=null,OPT=null,W=null,PAGES=[],HIT=[],fontOK=false;
 const st={dynT:"mf",artT:"acc",hpT:"cresc",zoom:1,dur:"q",dot:false,rest:false,mode:"pen",sel:null,undo:[],redo:[],strokes:[],cur:null,timer:null,pg:-1,finger:false};
 
 /* ---------- data ---------- */
-function blank(clef){return{v:1,id:"sc"+Date.now().toString(36),title:"",clef:clef||"treble",time:[4,4],key:0,mpl:3,gap:8,sp:8,ts:"C",measures:Array.from({length:8},()=>({t:[],b:[]}))}}
-function fixD(){if(!D.ts)D.ts=D.time&&D.time[0]===4&&D.time[1]===4?"C":D.time.join("/")}
+function blank(clef){return{v:1,id:"sc"+Date.now().toString(36),title:"",clef:clef||"treble",time:[4,4],key:0,mpl:4,mpl4:1,gap:8,sp:8,ts:"C",measures:Array.from({length:8},()=>({t:[],b:[]}))}}
+function fixD(){if(!D.mpl4){if(!D.mpl||D.mpl===3)D.mpl=4;D.mpl4=1}if(!D.ts)D.ts=D.time&&D.time[0]===4&&D.time[1]===4?"C":D.time.join("/")}
 function staves(){return D.clef==="piano"?[{k:"t",c:"G"},{k:"b",c:"F"}]:[{k:"t",c:D.clef==="bass"?"F":"G"}]}
 const bot=c=>c==="G"?30:18;
 const measLen=()=>D.time[0]*4/D.time[1];
@@ -85,12 +85,14 @@ function head(ctx,x,y,d,col){const sp=D.sp;ctx.save();ctx.translate(x,y);ctx.fil
   else{ctx.rotate(-.35);ctx.beginPath();ctx.ellipse(0,0,sp*.62,sp*.4,0,0,7);if(d==="h"){ctx.ellipse(0,0,sp*.5,sp*.17,0,0,7,true);ctx.fill("evenodd")}else ctx.fill()}
   ctx.restore()}
 /* eighth-note flag: thick at the stem, sweeping out and back toward the head */
-function flag(ctx,x,y,up,n,col){const sp=D.sp,s=up?1:-1;ctx.save();ctx.fillStyle=col;
-  for(let i=0;i<n;i++){const yy=y+s*i*sp*.78;ctx.beginPath();ctx.moveTo(x-sp*.06,yy);
-    ctx.bezierCurveTo(x+sp*.05,yy+s*sp*.75,x+sp*.95,yy+s*sp*1.05,x+sp*1.02,yy+s*sp*2.05);
-    ctx.bezierCurveTo(x+sp*1.06,yy+s*sp*2.55,x+sp*.86,yy+s*sp*2.95,x+sp*.7,yy+s*sp*3.15);
-    ctx.bezierCurveTo(x+sp*.82,yy+s*sp*2.75,x+sp*.9,yy+s*sp*2.35,x+sp*.74,yy+s*sp*1.95);
-    ctx.bezierCurveTo(x+sp*.55,yy+s*sp*1.5,x+sp*.18,yy+s*sp*1.3,x-sp*.06,yy+s*sp*1.2);ctx.closePath();ctx.fill()}ctx.restore()}
+function flag(ctx,x,y,up,n,col){const sp=D.sp,s=up?1:-1,gap=sp*.82;ctx.save();ctx.fillStyle=col;
+  /* engraved flag: firm where it leaves the stem, then a thin curved tail; several flags stack evenly, each a little shorter */
+  for(let i=0;i<n;i++){const yy=y+s*i*gap,k=n>1?(i===n-1?.9:.72):1,X=a=>x+sp*a,Y=b=>yy+s*sp*b*k;
+    ctx.beginPath();ctx.moveTo(x-sp*.065,yy);
+    ctx.bezierCurveTo(X(.02),Y(.62),X(.96),Y(1.02),X(.98),Y(2.02));
+    ctx.bezierCurveTo(X(1.0),Y(2.5),X(.84),Y(2.86),X(.62),Y(3.1));
+    ctx.bezierCurveTo(X(.76),Y(2.8),X(.84),Y(2.48),X(.8),Y(2.08));
+    ctx.bezierCurveTo(X(.74),Y(1.46),X(.3),Y(1.2),x-sp*.065,yy+s*sp*.74);ctx.closePath();ctx.fill()}ctx.restore()}
 function restG(ctx,stf,x,d,col){const sp=D.sp,top=stf.y,mid=top+2*sp;ctx.save();ctx.fillStyle=col;
   if(d==="w"){ctx.fillRect(x-sp*.6,top+sp,sp*1.2,sp*.5)}else if(d==="h"){ctx.fillRect(x-sp*.6,mid-sp*.5,sp*1.2,sp*.5)}
   else{const g={q:"\u{1D13D}",e:"\u{1D13E}",s:"\u{1D13F}",t:"\u{1D140}"}[d],h={q:3,e:2,s:3,t:4}[d]*sp,yc={q:mid,e:mid,s:mid+sp*.5,t:mid}[d];glyph(ctx,g,x,yc,h,"c",col)}
@@ -352,9 +354,13 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
       const nearHead=end=>{const yE=end==="lo"?f.y1:f.y0,xE=f.s.p.reduce((a,q)=>Math.abs(q[1]-yE)<Math.abs(a[1]-yE)?q:a)[0];
         return blobs.some(g=>g!==f&&Math.abs(g.cy-yE)<sp*1.3&&g.x1>xE-sp*1.6&&g.x0<xE+sp*1.6)||HIT.some(h=>h.pg===pi&&Math.abs(h.x-xE)<sp*1.6&&yE>h.y0-sp*1.3&&yE<h.y1+sp*1.3)};
       const hookN=r=>r&&r.w>sp*.55&&!r.dense?Math.max(1,Math.min(3,Math.floor(r.rv/2)+1)):0;
-      if(nearHead("lo")||nearHead("hi")){const far=nearHead("lo")?hi:lo;const n=hookN(far);if(n){f.inFlags=n}continue}
+      /* flags drawn without lifting the pen (stem, hook, back to the stem, hook again …): count the sweeps out to the right */
+      const hookRuns=end=>{const yE=end==="lo"?f.y1:f.y0;const pts=f.s.p.filter(q=>Math.abs(q[1]-yE)<sp*2.6);let n=0,run=0;
+        for(let i=1;i<pts.length;i++){const dx=pts[i][0]-pts[i-1][0];if(dx>.2)run+=dx;else if(dx<-.2){if(run>sp*.45)n++;run=0}}if(run>sp*.45)n++;return Math.min(3,n)};
+      const flagsAt=end=>{const r=end==="lo"?lo:hi;return Math.max(hookN(r),r&&r.w>sp*.55?hookRuns(end):0)};
+      if(nearHead("lo")||nearHead("hi")){const n=flagsAt(nearHead("lo")?"hi":"lo");if(n){f.inFlags=n}continue}
       let headEnd=null;if(lo&&lo.dense&&!(hi&&hi.dense&&hi.L>lo.L))headEnd="lo";else if(hi&&hi.dense)headEnd="hi";
-      if(headEnd){const r=headEnd==="lo"?lo:hi;const hf=feat({p:r.pts,pg:pi});hf.split=true;hf.src=f;parts.push(hf);f.stemOf=hf;const n=hookN(headEnd==="lo"?hi:lo);if(n)f.inFlags=n}}}
+      if(headEnd){const r=headEnd==="lo"?lo:hi;const hf=feat({p:r.pts,pg:pi});hf.split=true;hf.src=f;parts.push(hf);f.stemOf=hf;const n=flagsAt(headEnd==="lo"?"hi":"lo");if(n)f.inFlags=n}}}
   const heads=[],stems=[],beams=[],small=[],dots=[];
   for(const f of F){if(used.has(f))continue;
     const straight=f.L<f.diag*1.25&&f.rev<2;
@@ -522,7 +528,7 @@ function syncUI(){if(!W)return;requestAnimationFrame(()=>{try{place2()}catch(e){
   W.querySelectorAll("[data-clef]").forEach(b=>b.classList.toggle("on",b.dataset.clef===D.clef));
   W.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));W.querySelectorAll(".se-nonly").forEach(g=>g.hidden=st.mode!=="note");W.querySelectorAll(".se-donly").forEach(g=>g.hidden=st.mode!=="dyn");W.querySelectorAll(".se-aonly").forEach(g=>g.hidden=st.mode!=="art");W.querySelectorAll(".se-honly").forEach(g=>g.hidden=st.mode!=="hp");W.querySelectorAll("[data-art]").forEach(b=>b.classList.toggle("on",b.dataset.art===st.artT));W.querySelectorAll("[data-hp]").forEach(b=>b.classList.toggle("on",b.dataset.hp===st.hpT));W.querySelectorAll("[data-dyn]").forEach(b=>b.classList.toggle("on",b.dataset.dyn===st.dynT));[["sh",1],["fl",-1],["na",0]].forEach(([k,v])=>{const b=W.querySelector(`[data-a=${k}]`);if(b)b.classList.toggle("on",st.acc===v)});
   W.querySelector(".se-time").value=D.ts||D.time.join("/");W.querySelector(".se-key").value=String(D.key);
-  W.querySelector(".se-mpl").textContent=["","가장 넓게","아주 넓게","넓게","보통","좁게","좁게","아주 좁게","가장 좁게"][D.mpl]||D.mpl;W.querySelector(".se-gap").textContent=D.gap;W.querySelector(".se-spn").textContent=D.sp;W.querySelector(".se-zm").textContent=Math.round(st.zoom*100)+"%";syncInfo()}
+  W.querySelector(".se-mpl").textContent="한 줄 "+D.mpl+"마디";W.querySelector(".se-gap").textContent=D.gap;W.querySelector(".se-spn").textContent=D.sp;W.querySelector(".se-zm").textContent=Math.round(st.zoom*100)+"%";syncInfo()}
 const CSS=`
 .se-wrap{position:fixed;inset:0;z-index:24;box-shadow:0 0 0 1px var(--line,#2C2C31);background:var(--bg,#0B0B0C);color:var(--ink,#eee);display:flex;flex-direction:column;font-family:Pretendard,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 .se-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;background:var(--pane,#151517);border-bottom:1px solid var(--line,#2C2C31)}
@@ -553,7 +559,7 @@ function build(){const w=document.createElement("div");w.className="se-wrap";w.i
   <select class="se-time" title="박자표">${TIMES.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join("")}</select>
   <select class="se-key" title="조표">${KEYS.map(([v,n])=>`<option value="${v}">${n}${v?` (${v>0?"♯"+v:"♭"+(-v)})`:""}</option>`).join("")}</select>
   <span class="grp"><button data-a="madd">마디 추가</button><button data-a="mdel">마디 삭제</button></span>
-  <span class="grp" title="마디 너비 (넓게 하면 한 줄에 마디가 적어져요)"><button data-a="mw-">−</button><span class="se-num se-mpl">3</span><button data-a="mw+">+</button><small class="se-l">마디 너비</small></span>
+  <span class="grp" title="마디 간격 — +를 누르면 마디가 넓어지고 한 줄에 마디 수가 줄어요"><button data-a="mw-">−</button><span class="se-num se-mpl">한 줄 4마디</span><button data-a="mw+">+</button><small class="se-l">마디 간격</small></span>
   <span class="grp" title="줄 간격"><button data-a="gap-">−</button><span class="se-num se-gap">8</span><button data-a="gap+">+</button><small class="se-l">줄 간격</small></span>
   <span class="grp" title="오선 크기"><button data-a="sp-">−</button><span class="se-num se-spn">8</span><button data-a="sp+">+</button><small class="se-l">오선 크기</small></span>
   <span class="se-sp"></span>
