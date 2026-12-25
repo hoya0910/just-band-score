@@ -606,6 +606,8 @@ function bindPinch(box){let pz=null;const d=t=>Math.hypot(t[0].clientX-t[1].clie
     box.scrollLeft=pz.sl-(mx-pz.mx);box.scrollTop=pz.stp-(my-pz.my);const r=box.getBoundingClientRect();box.querySelectorAll(".se-pg").forEach(p=>{const pr=p.getBoundingClientRect();const ox=mx-pr.left,oy=my-pr.top;p.style.transformOrigin=`${ox}px ${oy}px`;p.style.transform=`scale(${pz.k})`});pz.lx=mx;pz.ly=my},{passive:false,capture:true});
   const end=e=>{if(!pz||(e.touches&&e.touches.length>=2))return;const q=pz;pz=null;box.querySelectorAll(".se-pg").forEach(p=>{p.style.transform="";p.style.transformOrigin=""});if(Math.abs(q.k-1)>.03)zoomTo(st.zoom*q.k,q.lx??q.mx,q.ly??q.my)};
   box.addEventListener("touchend",end,true);box.addEventListener("touchcancel",end,true)}
+/* 초기화 while drawing: back to the first setting (empty treble-clef score), undo can bring it back */
+SE.reset=function(){if(!W)return;push();const id=D.id;D=blank("treble");D.id=id;st.sel=null;st.lastM=null;st.strokes=[];st.recent=[];syncUI();render();toast("처음 상태(높은음자리표)로 돌렸어요 · 되돌리기로 살릴 수 있어요")};
 SE.isOpen=()=>!!W;SE.close=close;
 let rsT=null;const onRs=()=>{clearTimeout(rsT);rsT=setTimeout(()=>{place2();render()},150)};
 function place2(){if(!W||!OPT.frame)return;const r=OPT.frame();Object.assign(W.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto"});
