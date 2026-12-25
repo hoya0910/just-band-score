@@ -332,12 +332,22 @@ function coverage(f,list,inner){/* how much of the head's oval is inked */const 
     let near=false;for(const s of list){const p=s.p;for(let k=0;k<p.length;k++){const a=p[k],b=p[Math.min(p.length-1,k+1)];const vx=b[0]-a[0],vy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*vx+(y-a[1])*vy)/((vx*vx+vy*vy)||1)));if(Math.hypot(a[0]+vx*t-x,a[1]+vy*t-y)<r){near=true;break}}if(near)break}if(near)hit++}
   return tot?hit/tot:0}
 function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.strokes.filter(s=>s.pg!==pi);if(!list.length)return;const sp=D.sp;
+  /* the Pencil sends many tiny steps (more when zoomed in or drawing slowly): even the spacing out first, so every
+     check below sees the same shape however fast or slow it was drawn */
+  for(const s0 of list){const p=s0.p;if(!p||p.length<2)continue;const step=sp*.2,out=[p[0]];let acc=0;
+    for(let i=1;i<p.length;i++){let a=out[out.length-1];const b=p[i];let d=Math.hypot(b[0]-p[i-1][0],b[1]-p[i-1][1]);let from=p[i-1];
+      while(acc+d>=step){const t=(step-acc)/d,q=[from[0]+(b[0]-from[0])*t,from[1]+(b[1]-from[1])*t];out.push(q);from=q;d=Math.hypot(b[0]-q[0],b[1]-q[1]);acc=0}acc+=d}
+    const last=p[p.length-1],lo=out[out.length-1];if(Math.hypot(last[0]-lo[0],last[1]-lo[1])>sp*.05)out.push(last);s0.p=out}
+  /* one slanted line across a note may be the first half of an X: wait a little longer for the second line */
+  if(list.length===1&&!list[0].xWait){const f=feat(list[0]);if(f.L<f.diag*1.45&&f.w>sp*.5&&f.h>sp*.5&&f.w<f.h*2.6&&f.h<f.w*2.6&&f.diag<sp*6&&
+      HIT.some(h=>h.pg===pi&&h.x>f.x0-sp*.3&&h.x<f.x1+sp*.3&&h.y1>f.y0-sp*.3&&h.y0<f.y1+sp*.3)){list[0].xWait=1;st.strokes.push(list[0]);clearTimeout(st.timer);
+      st.timer=setTimeout(()=>{st.timer=null;if(st.cur)return;const pgs=[...new Set(st.strokes.map(s=>s.pg))];pgs.forEach(recognise)},1600);return}}
   push();const F=list.map(feat),used=new Set();let added=0,removed=0;
   /* an X (two crossing strokes) over a note or rest deletes it */
-  {const diag=F.filter(f=>f.L<f.diag*1.3&&f.w>sp*.5&&f.h>sp*.5&&f.diag<sp*6);
+  {const diag=F.filter(f=>f.L<f.diag*1.45&&f.w>sp*.5&&f.h>sp*.5&&f.diag<sp*6);
    for(let i=0;i<diag.length;i++)for(let j=i+1;j<diag.length;j++){const f=diag[i],g=diag[j];if(used.has(f)||used.has(g))continue;
      const sl=q=>Math.sign((q.b[0]-q.a[0])*(q.b[1]-q.a[1]));if(sl(f)===sl(g))continue;
-     const ox=Math.min(f.x1,g.x1)-Math.max(f.x0,g.x0),oy=Math.min(f.y1,g.y1)-Math.max(f.y0,g.y0);if(ox<Math.min(f.w,g.w)*.5||oy<Math.min(f.h,g.h)*.5)continue;
+     const ox=Math.min(f.x1,g.x1)-Math.max(f.x0,g.x0),oy=Math.min(f.y1,g.y1)-Math.max(f.y0,g.y0);if(ox<Math.min(f.w,g.w)*.35||oy<Math.min(f.h,g.h)*.35)continue;
      const x0=Math.min(f.x0,g.x0),x1=Math.max(f.x1,g.x1),y0=Math.min(f.y0,g.y0),y1=Math.max(f.y1,g.y1);
      const hits=HIT.filter(h=>h.pg===pi&&h.x>x0-sp*.3&&h.x<x1+sp*.3&&h.y1>y0-sp*.3&&h.y0<y1+sp*.3);if(!hits.length)continue;
      used.add(f);used.add(g);hits.sort((a,b)=>b.ix-a.ix);const seen=new Set();for(const h of hits){const key=h.m+"/"+h.k+"/"+h.ix;if(seen.has(key))continue;seen.add(key);delEv(h.m,h.k,h.ix);removed++}}}
@@ -639,6 +649,8 @@ function bindPinch(box){let pz=null;const d=t=>Math.hypot(t[0].clientX-t[1].clie
   const end=e=>{if(!pz||(e.touches&&e.touches.length>=2))return;const q=pz;pz=null;box.querySelectorAll(".se-pg").forEach(p=>{p.style.transform="";p.style.transformOrigin=""});if(Math.abs(q.k-1)>.03)zoomTo(st.zoom*q.k,q.lx??q.mx,q.ly??q.my)};
   box.addEventListener("touchend",end,true);box.addEventListener("touchcancel",end,true)}
 /* 초기화 while drawing: back to the first setting (empty treble-clef score), undo can bring it back */
+/* a fresh, empty score for a page made here, drawn without opening the editor */
+SE.blankPNG=async function(old){const keep=D,kp=PAGES,kpos=POS,kh=HIT;D=blank("treble");if(old&&old.id)D.id=old.id;fixD();let blobs;try{blobs=await exportPNG(1.6)}finally{}const data=D;D=keep;PAGES=kp;POS=kpos;HIT=kh;return{blobs,data:JSON.parse(JSON.stringify(data))}};
 SE.reset=function(){if(!W)return;push();const id=D.id;D=blank("treble");D.id=id;st.sel=null;st.lastM=null;st.strokes=[];st.recent=[];syncUI();render();toast("처음 상태(높은음자리표)로 돌렸어요 · 되돌리기로 살릴 수 있어요")};
 SE.isOpen=()=>!!W;SE.close=close;
 let rsT=null;const onRs=()=>{clearTimeout(rsT);rsT=setTimeout(()=>{place2();render()},150)};
