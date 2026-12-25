@@ -118,7 +118,10 @@ html.lightL .tools button.twh:not(.on){color:#111!important;text-shadow:none!imp
 #metbar .mpiano svg{width:24px;height:24px}
 #metbar .mpiano.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
 #metbar.inview .mpiano{display:none!important}
-#app:not(.metOff) #bPiano,#app:not(.metOff) #bScore{display:none!important}
+/* 피아노 · 악보 always live in the top bar; the metronome bar copies stay hidden */
+#bPiano2,#bScore2{display:none!important}
+@media (max-width:900px){html:not(.phone) header.top .sq{width:47px!important;padding:0 1px!important}html:not(.phone) header.top .sq svg{width:19px!important;height:19px!important}html:not(.phone) header.top .sq span,html:not(.phone) header.top .sq small{font-size:9.2px!important;letter-spacing:-.5px;max-width:45px}html:not(.phone) header.top .r1{column-gap:4px!important}}
+@media (max-width:820px){html:not(.phone) header.top .lg{width:78px!important;height:26px!important}html:not(.phone) header.top .sq{width:41px!important}html:not(.phone) header.top .sq span,html:not(.phone) header.top .sq small{font-size:9px!important;max-width:41px}html:not(.phone) header.top .r1{column-gap:3px!important}html:not(.phone) #bInsImg span{font-size:0!important}html:not(.phone) #bInsImg span::after{content:"이미지";font-size:9px}html:not(.phone) header.top .urgrp button{padding:0 5px!important}html:not(.phone) header.top .r1>.pn{flex:0 0 auto!important;min-width:0!important}}
 @media (max-width:1100px){#metbar .mpiano{width:60px;font-size:10.5px}}
 html.phone #metbar .mpiano{order:6;width:56px!important;height:42px!important;font-size:9.5px}
 /* tap tempo a little narrower */
@@ -590,7 +593,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.25-13:05</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.25-13:20</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1093,6 +1096,7 @@ html.phone #metbar#metbar .mbpm b{font-size:26px!important}html.phone #metbar#me
 html.phone #metbar#metbar .mt3 button:not(.mbpm){width:34px!important;min-width:34px!important}
 html.phone #metbar#metbar .mgrid{order:3;flex:1 1 170px;min-width:160px;grid-auto-rows:20px!important;grid-template-columns:1fr 1fr}
 html.phone #metbar#metbar .mgrid>*{font-size:10.5px!important}
+html.phone #metbar#metbar .mgrid #mNewSong,html.phone #metbar#metbar .mgrid #mCont{font-size:12px!important;min-width:0}
 html.phone #metbar#metbar .swrap{order:4}html.phone #metbar#metbar .mset{width:56px!important;height:42px!important;min-height:42px!important;flex-direction:row;gap:3px}html.phone #metbar#metbar .mset small{display:none}
 html.phone #metbar#metbar .dwrap{order:5}html.phone #metbar#metbar .mdrum{width:56px!important;min-width:56px!important;height:42px!important;min-height:42px!important;font-size:9.5px!important}
 html.phone #metbar .mr2{height:34px!important;gap:5px!important}html.phone #metbar .mr2 .mvol2{height:32px!important;padding:0 6px!important}html.phone #metbar .mr2 .mvol2 input{width:52px!important}
@@ -1171,8 +1175,8 @@ html.phone #app .rail .railhide{width:auto!important;margin-left:8px!important;m
 #metbar .mgrid>*{min-height:0!important;height:100%;font-size:12px!important;padding:0 10px!important;border-radius:10px!important;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 #metbar .mgrid .mvol2{background:var(--chip);border:1px solid var(--line);padding:0 8px!important}
 #metbar .mgrid .mvol2 input{width:58px!important}
-#metbar .mgrid #mNewSong,#metbar .mgrid #mCont{background:var(--chip)}
-#metbar .mgrid #mNewSong.on,#metbar .mgrid #mCont.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+#metbar#metbar .mgrid #mNewSong,#metbar#metbar .mgrid #mCont{background:var(--chip);font-size:14px!important;padding:0 8px!important;font-weight:900!important;letter-spacing:-.02em;color:var(--tx)!important;border:1.5px solid color-mix(in srgb,var(--ac) 45%,var(--line))!important;min-width:66px}
+#metbar#metbar .mgrid #mNewSong.on,#metbar#metbar .mgrid #mCont.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
 #metbar .mgo{height:var(--tH)!important;min-height:var(--tH)!important;flex:none}
 #metbar .mt3{height:var(--tH);flex:none}
 #metbar .mt3 button{height:var(--tH)!important;min-height:var(--tH)!important}
