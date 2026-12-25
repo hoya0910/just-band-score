@@ -309,9 +309,13 @@ function locate(pi,x,y){const pg=PAGES[pi];if(!pg)return null;let best=null,bd=1
 function restsFor(from,len){const out=[];let on=from,left=len,g=0;while(left>1e-6&&g++<40){let d=null;for(const k of ORDER){const v=DUR[k];if(v<=left+1e-6&&Math.abs(on/v-Math.round(on/v))<1e-6){d=k;break}}if(!d)d="t";out.push({d,dot:0,r:true});on+=DUR[d];left-=DUR[d]}return out}
 function place(pi,x,y,ev,chord){const L=locate(pi,x,y);if(!L)return false;const{stf,m}=L;const evs=evsOf(m.i,stf.k),ps=evPos(m,stf.k),sp=D.sp;
   if(!ev.r&&chord){const near=ps.find(p=>!p.e.r&&Math.abs(p.x-x)<sp*.8);if(near){if(!near.e.ks.some(q=>q.s===L.s))near.e.ks.push({s:L.s,a:accFor(L.s)});st.sel={m:m.i,k:stf.k,ix:near.ix};return true}}
-  if(!ev.r)ev.ks=[{s:L.s,a:accFor(L.s)}];ev.dx=x;st.lastM=m.i;
-  /* order = where it was written compared with where the other notes were written */
-  const ix=ps.filter(p=>(p.e.dx!=null?p.e.dx:p.x)<x).length;evs.splice(ix,0,ev);st.sel={m:m.i,k:stf.k,ix};overflow(m.i,stf.k);return true}
+  if(!ev.r)ev.ks=[{s:L.s,a:accFor(L.s)}];ev.dx=x;ev._f=1;st.lastM=m.i;
+  /* written right on top of a note or rest that was already there: the new one takes its place */
+  {const old=ps.filter(p=>!p.e._f&&Math.abs(p.x-x)<sp*.75).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];
+   if(old){evs[old.ix]=ev;st.sel={m:m.i,k:stf.k,ix:old.ix};overflow(m.i,stf.k);return true}}
+  /* order = where it sits on the page now (notes just written in this same go: where they were written) */
+  const ix=ps.filter(p=>(p.e._f&&p.e.dx!=null?p.e.dx:p.x)<x).length;evs.splice(ix,0,ev);st.sel={m:m.i,k:stf.k,ix};overflow(m.i,stf.k);return true}
+function unfresh(){for(const m of D.measures)for(const k of ["t","b"])for(const e of (m[k]||[]))delete e._f}
 /* removing a note */
 function delEv(mi,k,ix){evsOf(mi,k).splice(ix,1)}
 function accFor(){return st.acc!=null?st.acc:undefined}
@@ -329,6 +333,14 @@ function coverage(f,list,inner){/* how much of the head's oval is inked */const 
   return tot?hit/tot:0}
 function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.strokes.filter(s=>s.pg!==pi);if(!list.length)return;const sp=D.sp;
   push();const F=list.map(feat),used=new Set();let added=0,removed=0;
+  /* an X (two crossing strokes) over a note or rest deletes it */
+  {const diag=F.filter(f=>f.L<f.diag*1.3&&f.w>sp*.5&&f.h>sp*.5&&f.diag<sp*6);
+   for(let i=0;i<diag.length;i++)for(let j=i+1;j<diag.length;j++){const f=diag[i],g=diag[j];if(used.has(f)||used.has(g))continue;
+     const sl=q=>Math.sign((q.b[0]-q.a[0])*(q.b[1]-q.a[1]));if(sl(f)===sl(g))continue;
+     const ox=Math.min(f.x1,g.x1)-Math.max(f.x0,g.x0),oy=Math.min(f.y1,g.y1)-Math.max(f.y0,g.y0);if(ox<Math.min(f.w,g.w)*.5||oy<Math.min(f.h,g.h)*.5)continue;
+     const x0=Math.min(f.x0,g.x0),x1=Math.max(f.x1,g.x1),y0=Math.min(f.y0,g.y0),y1=Math.max(f.y1,g.y1);
+     const hits=HIT.filter(h=>h.pg===pi&&h.x>x0-sp*.3&&h.x<x1+sp*.3&&h.y1>y0-sp*.3&&h.y0<y1+sp*.3);if(!hits.length)continue;
+     used.add(f);used.add(g);hits.sort((a,b)=>b.ix-a.ix);const seen=new Set();for(const h of hits){const key=h.m+"/"+h.k+"/"+h.ix;if(seen.has(key))continue;seen.add(key);delEv(h.m,h.k,h.ix);removed++}}}
   /* scratch-out over notes = delete them */
   for(const f of F){if(f.rev>=3&&f.w>sp*1.1&&f.L>f.w*2.5){const hits=HIT.filter(h=>h.pg===pi&&h.x>f.x0-sp*.6&&h.x<f.x1+sp*.6&&h.y1>f.y0-sp*.6&&h.y0<f.y1+sp*.6);
     if(hits.length){used.add(f);hits.sort((a,b)=>b.ix-a.ix);const seen=new Set();for(const h of hits){const key=h.m+h.k+h.ix;if(seen.has(key))continue;seen.add(key);delEv(h.m,h.k,h.ix);removed++}}}}
@@ -355,12 +367,19 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
         return blobs.some(g=>g!==f&&Math.abs(g.cy-yE)<sp*1.3&&g.x1>xE-sp*1.6&&g.x0<xE+sp*1.6)||HIT.some(h=>h.pg===pi&&Math.abs(h.x-xE)<sp*1.6&&yE>h.y0-sp*1.3&&yE<h.y1+sp*1.3)};
       const hookN=r=>r&&r.w>sp*.55&&!r.dense?Math.max(1,Math.min(3,Math.floor(r.rv/2)+1)):0;
       /* flags drawn without lifting the pen (stem, hook, back to the stem, hook again …): count the sweeps out to the right */
-      const hookRuns=end=>{const yE=end==="lo"?f.y1:f.y0;const pts=f.s.p.filter(q=>Math.abs(q[1]-yE)<sp*2.6);let n=0,run=0;
-        for(let i=1;i<pts.length;i++){const dx=pts[i][0]-pts[i-1][0];if(dx>.2)run+=dx;else if(dx<-.2){if(run>sp*.45)n++;run=0}}if(run>sp*.45)n++;return Math.min(3,n)};
-      const flagsAt=end=>{const r=end==="lo"?lo:hi;return Math.max(hookN(r),r&&r.w>sp*.55?hookRuns(end):0)};
+      /* where the stem runs: the middle part of the stroke */
+      const stemX=(()=>{const p=f.s.p;let best=0,bx=f.cx,dy=0,sx=0,c=0;for(let i=1;i<=p.length;i++){const q=p[i],o=p[i-1];if(q&&Math.abs(q[0]-o[0])<=Math.abs(q[1]-o[1])*.3+.15){dy+=Math.abs(q[1]-o[1]);sx+=q[0]+o[0];c+=2}else{if(dy>best&&c){best=dy;bx=sx/c}dy=0;sx=0;c=0}}return bx})();
+      /* flags drawn without lifting the pen (stem, hook, back to the stem, hook again …): count the sweeps that leave from the stem;
+         a shaky tail at the end of one flag is not another flag */
+      const ok=(from,run)=>run>sp*.45&&from-stemX<sp*.3&&from-stemX>-sp*.3;const hookRuns=end=>{const yE=end==="lo"?f.y1:f.y0;const pts=f.s.p.filter(q=>Math.abs(q[1]-yE)<sp*2.6);let n=0,run=0,from=null;
+        for(let i=1;i<pts.length;i++){const dx=pts[i][0]-pts[i-1][0],dy=Math.abs(pts[i][1]-pts[i-1][1]);if(dx>.2&&dx>dy*.25){if(!run)from=pts[i-1][0];run+=dx}else if(dx<-.2||dy>.5){if(ok(from,run))n++;run=0}}if(ok(from,run))n++;return Math.min(3,n)};
+      /* a flag never reaches left of the stem; a head drawn on an up-stem does */
+      const leftOf=r=>r?Math.max(0,stemX-Math.min(...r.pts.map(q=>q[0]))):0;
+      const flagsAt=end=>{const r=end==="lo"?lo:hi;const v=(r&&r.w>sp*.55?hookRuns(end):0)||Math.min(1,hookN(r));return v};
       if(nearHead("lo")||nearHead("hi")){const n=flagsAt(nearHead("lo")?"hi":"lo");if(n){f.inFlags=n}continue}
-      let headEnd=null;if(lo&&lo.dense&&!(hi&&hi.dense&&hi.L>lo.L))headEnd="lo";else if(hi&&hi.dense)headEnd="hi";
-      if(headEnd){const r=headEnd==="lo"?lo:hi;const hf=feat({p:r.pts,pg:pi});hf.split=true;hf.src=f;parts.push(hf);f.stemOf=hf;const n=flagsAt(headEnd==="lo"?"hi":"lo");if(n)f.inFlags=n}}}
+      let headEnd=null;if(lo&&lo.dense&&hi&&hi.dense&&Math.abs(leftOf(lo)-leftOf(hi))>sp*.35)headEnd=leftOf(lo)>leftOf(hi)?"lo":"hi";
+      else if(lo&&lo.dense&&!(hi&&hi.dense&&hi.L>lo.L))headEnd="lo";else if(hi&&hi.dense)headEnd="hi";
+      if(headEnd){const r=headEnd==="lo"?lo:hi;const yE=headEnd==="lo"?f.y1:f.y0;const own=r.pts.filter(q=>Math.abs(q[0]-stemX)>sp*.22&&Math.abs(q[1]-yE)<sp*1.05);const hf=feat({p:own.length>=4?own:r.pts,pg:pi});hf.split=true;hf.src=f;parts.push(hf);f.stemOf=hf;const n=flagsAt(headEnd==="lo"?"hi":"lo");if(n)f.inFlags=n}}}
   const heads=[],stems=[],beams=[],small=[],dots=[];
   for(const f of F){if(used.has(f))continue;
     const straight=f.L<f.diag*1.25&&f.rev<2;
@@ -387,8 +406,11 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
     const st0=stems.find(s=>Math.min(Math.abs(s.cx-d.x0),Math.abs(s.cx-d.x1))<sp*1.1&&(Math.abs(s.y1-d.cy)<sp*1.2||Math.abs(s.y0-d.cy)<sp*1.2));
     d.ok=1;if(st0)heads.push({...d,filled:true,small:true});else heads.push({...d,tap:true})}
   /* stems belong to the nearest head at either end */
-  for(const s of stems){if(s.head)continue;let best=null,bd=1e9;for(const h of heads){if(h.stem||h.tap)continue;const dx=Math.min(Math.abs(s.cx-h.x0),Math.abs(s.cx-h.x1),Math.abs(s.cx-h.cx)),dy=Math.min(Math.abs(s.y1-h.cy),Math.abs(s.y0-h.cy));if(dx<sp*1.2&&dy<sp*1.1&&dx+dy<bd){bd=dx+dy;best=h}}
-    if(best){best.stem=s;s.head=best;s.ok=1}}
+  /* matched best pair first, so two notes written close together each keep their own stem (and don't turn into a chord) */
+  {const pairs=[];for(const s of stems){if(s.head)continue;for(const h of heads){if(h.stem||h.tap)continue;const dx=Math.min(Math.abs(s.cx-h.x0),Math.abs(s.cx-h.x1),Math.abs(s.cx-h.cx)),dU=Math.abs(s.y1-h.cy),dD=Math.abs(s.y0-h.cy),dy=Math.min(dU,dD);if(!(dx<sp*1.2&&dy<sp*1.1))continue;
+      /* an up-stem leaves the head's right edge, a down-stem its left edge */
+      const ex=dU<=dD?Math.abs(s.cx-h.x1):Math.abs(s.cx-h.x0);pairs.push({s,h,c:ex*1.5+dx+dy})}}
+    pairs.sort((p,q)=>p.c-q.c);for(const {s,h} of pairs){if(s.head||h.stem)continue;h.stem=s;s.head=h;s.ok=1}}
   /* chords: other heads touching the same stem */
   for(const s of stems){if(!s.head)continue;for(const h of heads){if(h===s.head||h.stem||h.tap)continue;if(Math.abs(h.cx-s.head.cx)<sp*1.3&&h.cy>s.y0-sp*.8&&h.cy<s.y1+sp*.8){h.chordOf=s.head}}}
   /* a straight stroke without a head of its own may be a flag on another stem */
@@ -406,7 +428,7 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   const now=Date.now();st.recent=(st.recent||[]).filter(r=>now-r.t<6000&&r.pg===pi);
   const recEv=r=>{const ev=r.ev;return evsOf(r.m,r.k).includes(ev)?ev:null};
   for(const s0 of stems){if(s0.head)continue;const r=st.recent.find(r=>!r.stem&&Math.min(Math.abs(s0.cx-(r.x-sp*HR)),Math.abs(s0.cx-(r.x+sp*HR)),Math.abs(s0.cx-r.x))<sp*1.3&&(Math.abs(s0.y1-r.y)<sp*1.3||Math.abs(s0.y0-r.y)<sp*1.3));
-    const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;s0.ok=1;ev.d=r.filled?(["q","e","s","t"][Math.min(3,s0.inFlags||0)]):"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
+    const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;s0.ok=1;ev.d=r.filled||s0.inFlags?(["q","e","s","t"][Math.min(3,s0.inFlags||0)]):"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
   const lone=small.concat(beams).filter(f=>!f.head&&!stems.some(s0=>s0.head&&!s0.head.rec&&Math.min(Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y0),Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y1))<sp*1.6));
   for(const f of lone){const se=stemEnds(pi);const hand=st.recent.filter(r=>r.stem&&recEv(r)).map(r=>{const t=r.stem;const e2=Math.abs(t.y0-r.y)>Math.abs(t.y1-r.y)?[t.cx,t.y0]:[t.cx,t.y1];return{e:recEv(r),x:e2[0],y:e2[1],m:r.m,k:r.k}});
     /* where the stems are drawn now counts first; a hand-drawn stem only for notes not drawn with one yet */
@@ -419,7 +441,7 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   const sel=st.dur;const made=[];
   for(const h of heads){if(h.chordOf)continue;let d;
     if(h.tap)d=sel;else if(!h.stem)d=h.filled?(sel==="w"||sel==="h"?"q":sel):"w";
-    else if(!h.filled)d="h";else{const n=Math.min(3,(h.stem.flags||0)+(h.stem.beams||0)+(h.stem.inFlags||0));d=n?["q","e","s","t"][n]:"q"}
+    else if(!h.filled&&!(h.stem&&(h.stem.inFlags||h.stem.flags||h.stem.beams)))d="h";else{const n=Math.min(3,(h.stem.flags||0)+(h.stem.beams||0)+(h.stem.inFlags||0));d=n?["q","e","s","t"][n]:"q"}
     made.push({h,d})}
   made.sort((a,b)=>a.h.cx-b.h.cx);
   for(const{h,d}of made){const ev={d,dot:h.dot||(h.tap&&st.dot)?1:0};h.ok=1;if(h.src)h.src.ok=1;if(h.s)h.s.ok=1;if(h.stac)ev.art="stac";
@@ -429,7 +451,7 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
     for(const c of heads.filter(x=>x.chordOf===h)){c.ok=1;const L=locate(pi,c.cx,c.cy);if(L&&st.sel){const e=evsOf(st.sel.m,st.sel.k)[st.sel.ix];if(e&&!e.r&&!e.ks.some(q=>q.s===L.s))e.ks.push({s:L.s})}}}
   st.sel=null;
   /* marks need the notes' places, so draw once, then attach them */
-  render(true);let marks=0;const left=[];
+  unfresh();render(true);let marks=0;const left=[];
   /* notes move to their rhythmic place: later stems/flags are matched against where they are now */
   for(const r of st.recent||[]){const P=r.ev&&r.ev.id&&POS.get(r.ev.id);if(P){r.x=P.x;r.y=(P.yT+P.yB)/2}}
   for(const f of post){if(attachMark(pi,f)){marks++;f.ok=1}else left.push(f)}
@@ -491,7 +513,7 @@ function bindPage(el){
   el.addEventListener("pointerup",up);el.addEventListener("pointercancel",e=>{if(st.ghost){st.ghost=null;drawInk(+el.dataset.i)}if(st.cur&&e.pointerId===st.cur.id){st.cur=null;drawInk(+el.dataset.i)}st.erasing=null;el._tap=null})}
 function artAt(pi,[x,y]){const N=nearNote(pi,x,y,D.sp*1.4,D.sp*4.5);if(!N){toast("음표 가까이를 톡 하세요");return}push();if(N.e.art===st.artT)delete N.e.art;else N.e.art=st.artT;render()}
 function dynAt(pi,[x,y]){const L=locate(pi,x,y);if(!L)return;const a=anchorAt(pi,x,y);push();const sp=D.sp;const yy=Math.max(y-L.stf.y,4*sp+sp*2.2);(D.dyn=D.dyn||[]).push({m:a.m,k:a.k,dx:a.dx,dy:+yy.toFixed(1),t:st.dynT,w:st.dynT==='cresc'||st.dynT==='dim'?sp*6:undefined});render()}
-function putAt(pi,[x,y]){const sp=D.sp,hh=HIT.find(t=>t.pg===pi&&Math.abs(t.x-x)<sp*.7&&y>t.y0-sp*.5&&y<t.y1+sp*.5);if(hh&&!st.rest){sound(evsOf(hh.m,hh.k)[hh.ix]);return}push();{const ev=st.rest?{d:st.dur,dot:st.dot?1:0,r:true}:{d:st.dur,dot:st.dot?1:0};if(place(pi,x,y,ev,true)){sound(ev);st.sel=null;render();changed()}else st.undo.pop()}}
+function putAt(pi,[x,y]){push();{const ev=st.rest?{d:st.dur,dot:st.dot?1:0,r:true}:{d:st.dur,dot:st.dot?1:0};const ok=place(pi,x,y,ev,false);unfresh();if(ok){sound(ev);st.sel=null;render();changed()}else st.undo.pop()}}
 function eraseAt(pi,[x,y]){if(pi==null)return;{const snapD=JSON.stringify(D);if(eraseExtras(pi,x,y)){if(!st.erasing||!st.erasing.pushed){st.undo.push(snapD);if(st.erasing)st.erasing.pushed=true}render();return}}const sp=D.sp;{const n=st.strokes.length;st.strokes=st.strokes.filter(s=>!(s.pg===pi&&s.p.some(q=>Math.hypot(q[0]-x,q[1]-y)<sp*1.2)));if(st.strokes.length!==n)drawInk(pi)}if(pi===0&&y<TY+10&&(D.tink||[]).length){const i=D.tink.findIndex(t=>t.some(q=>Math.hypot(q[0]-x,q[1]-y)<sp*1.2));if(i>=0){if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}D.tink.splice(i,1);render()}return}const h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.1&&y<h.y1+sp*1.1).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(!h)return;
   if(!st.erasing||!st.erasing.pushed){push();if(st.erasing)st.erasing.pushed=true}delEv(h.m,h.k,h.ix);st.sel=null;render();changed()}
 function tapPlay(pi,[x,y]){const sp=D.sp,h=HIT.filter(h=>h.pg===pi&&Math.abs(h.x-x)<sp*1.1&&y>h.y0-sp*1.3&&y<h.y1+sp*1.3).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(h)sound(evsOf(h.m,h.k)[h.ix])}
@@ -628,6 +650,6 @@ SE.open=async function(opt){OPT=opt||{};D=opt.data?JSON.parse(JSON.stringify(opt
   if(!fontOK){try{const f=new FontFace("SEMusic",`url(${new URL((opt.base||"kc/")+"NotoMusic.woff2",location.href).href})`);await f.load();document.fonts.add(f);fontOK=true}catch(e){console.warn("music font",e)}}
   W=build();document.body.appendChild(W);place2();bindPinch(W.querySelector(".se-pages"));addEventListener("keydown",onKey,true);addEventListener("resize",onRs);syncUI();requestAnimationFrame(render);
   if(!opt.data||opt.fresh)setTimeout(()=>live(true),400);
-  toast(opt.data?"이어서 고쳐요 · 닫으면 자동으로 페이지에 남아요":"펜슬로 오선 위에 음표를 그려 보세요 · 따로 저장하지 않아도 남아요")};
+  toast(opt.data?"이어서 고쳐요 · 닫으면 자동으로 페이지에 남아요":"펜슬로 음표를 그려 보세요 · 틀린 음표는 X로 그으면 지워져요")};
 SE._t={midiOf:q=>midiOf(q),sound:e=>sound(e),get D(){return D},set D(v){D=v},st,recognise,render,layout,get HIT(){return HIT},get PAGES(){return PAGES},place,exportPNG};
 })();
