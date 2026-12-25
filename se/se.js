@@ -403,7 +403,8 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
     const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;s0.ok=1;ev.d=r.filled?(["q","e","s","t"][Math.min(3,s0.inFlags||0)]):"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
   const lone=small.concat(beams).filter(f=>!f.head&&!stems.some(s0=>s0.head&&!s0.head.rec&&Math.min(Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y0),Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y1))<sp*1.6));
   for(const f of lone){const se=stemEnds(pi);const hand=st.recent.filter(r=>r.stem&&recEv(r)).map(r=>{const t=r.stem;const e2=Math.abs(t.y0-r.y)>Math.abs(t.y1-r.y)?[t.cx,t.y0]:[t.cx,t.y1];return{e:recEv(r),x:e2[0],y:e2[1],m:r.m,k:r.k}});
-    const cand=hand.concat(se.filter(o=>!hand.some(h=>h.e===o.e)).map(o=>({e:o.e,x:o.x,y:o.y,m:o.P.m.i,k:o.P.stf.k})));
+    /* where the stems are drawn now counts first; a hand-drawn stem only for notes not drawn with one yet */
+    const cand=se.map(o=>({e:o.e,x:o.x,y:o.y,m:o.P.m.i,k:o.P.stf.k})).concat(hand.filter(h=>!se.some(o=>o.e===h.e)));
     const touch=cand.filter(o=>o.x>f.x0-sp*1.4&&o.x<f.x1+sp*1.4&&o.y>f.y0-sp*1.8&&o.y<f.y1+sp*1.8).sort((a,b)=>Math.hypot(a.x-f.a[0],a.y-f.a[1])-Math.hypot(b.x-f.a[0],b.y-f.a[1]));
     if(!touch.length)continue;f.ok=1;if(!st.undoMark){push();st.undoMark=1}
     const isBeam=beams.includes(f)&&touch.length>=2;for(const o of (isBeam?touch:[touch[0]])){const ev=o.e;if(!ev||ev.r)continue;const i=Math.min(5,ORDER.indexOf(ev.d)+1);ev.d=ORDER[Math.max(3,i)];added++;overflow(o.m,o.k)}}
