@@ -28,7 +28,7 @@ const beatLen=()=>D.time[1]===8&&D.time[0]%3===0?1.5:D.time[1]===2?2:1;
 const evsOf=(mi,k)=>{const m=D.measures[mi];if(!m[k])m[k]=[];return m[k]};
 let drT=null,lvT=null,lvBusy=false;function changed(){clearTimeout(drT);drT=setTimeout(()=>{try{OPT.onDraft&&OPT.onDraft(JSON.parse(JSON.stringify(D)))}catch(e){}},400);
   clearTimeout(lvT);lvT=setTimeout(live,1600)}
-async function live(){if(!W||!OPT.onLive||lvBusy)return;if(st.cur||st.strokes.length||Date.now()-(st.lastIn||0)<4000){lvT=setTimeout(live,1500);return}const has=D.measures.some(m=>(m.t||[]).length||(m.b||[]).length)||(D.tink||[]).length;if(!has)return;
+async function live(force){if(!W||!OPT.onLive||lvBusy)return;if(!force&&(st.cur||st.strokes.length||Date.now()-(st.lastIn||0)<4000)){lvT=setTimeout(live,1500);return}const has=force||D.measures.some(m=>(m.t||[]).length||(m.b||[]).length)||(D.tink||[]).length;if(!has)return;
   lvBusy=true;try{const blobs=await exportPNG(1.6);await OPT.onLive(blobs,JSON.parse(JSON.stringify(D)))}catch(e){console.warn(e)}lvBusy=false;if(W)render(true)}
 let POS=new Map();const nid=()=>"n"+Math.random().toString(36).slice(2,9);
 const SEMI=[0,2,4,5,7,9,11],SH_L=[3,0,4,1,5,2,6],FL_L=[6,2,5,1,4,0,3];
@@ -50,20 +50,26 @@ function layout(){
     const mw=(R-xh)/mpl,cnt=Math.min(mpl,n-i);
     const sys={y,first,i0:i,xL:L,xh,stH,sysH,staves:sts.map((s,j)=>({...s,y:y+j*(stH+inner)})),ms:[]};
     {const full=cnt===mpl||i+mpl<n?R-xh:mw*cnt;const need=[];for(let m=0;m<cnt;m++)need.push(mGrid(i+m).w);const tot=need.reduce((a,b)=>a+b,0);
-     const fit=tot>full?full/tot:1;let x=xh;const empty=[];for(let m=0;m<cnt;m++){const mm=D.measures[i+m];if(!staves().some(t=>(mm[t.k]||[]).length))empty.push(m)}
-     const spare=tot<full?full-tot:0;const extra=m=>empty.length?(empty.includes(m)?spare/empty.length:0):spare*(need[m]/tot);
-     for(let m=0;m<cnt;m++){const w=need[m]*fit+extra(m);sys.ms.push({i:i+m,a:x,b:x+w});x+=w}}
+     const empty=[];for(let m=0;m<cnt;m++){const mm=D.measures[i+m];if(!staves().some(t=>(mm[t.k]||[]).length))empty.push(m)}
+     const ws=need.slice(),fN=need.reduce((a,v,m)=>a+(empty.includes(m)?0:v),0),eMin=D.sp*12;
+     if(empty.length){const room=full-fN;if(room>=empty.length*eMin){empty.forEach(m=>ws[m]=room/empty.length)}else{const k=Math.max(.7,(full-empty.length*eMin)/Math.max(1,fN));for(let m=0;m<cnt;m++)ws[m]=empty.includes(m)?eMin:need[m]*k}}
+     else if(tot<full){for(let m=0;m<cnt;m++)ws[m]=need[m]+(full-tot)*(need[m]/tot)}
+     const sum=ws.reduce((a,b)=>a+b,0),sc=sum>full?full/sum:1;let x=xh;
+     for(let m=0;m<cnt;m++){const w=ws[m]*sc;sys.ms.push({i:i+m,a:x,b:x+w});x+=w}}
     page.systems.push(sys);y+=sysH+gap;
   }
   return pages;
 }
 /* the shared onset grid of a bar (both staves of a piano score line up) and how much room each onset needs */
-const space=d=>D.sp*(1.55+1.35*Math.sqrt(d));
+const space=d=>D.sp*(1.25+1.05*Math.sqrt(d));
 function mGrid(mi){const sp=D.sp,m=D.measures[mi],keys=staves().map(s=>s.k),starts=new Map();let end=measLen();
   for(const k of keys){let on=0;for(const e of (m[k]||[])){const l=evLen(e);const key=+on.toFixed(4);starts.set(key,Math.min(starts.get(key)??9,l)+0);on+=l}end=Math.max(end,on)}
-  const ons=[...starts.keys()].sort((a,b)=>a-b);const pos=new Map();let x=sp*1.9;
-  for(let j=0;j<ons.length;j++){pos.set(ons[j],x);const gap=(ons[j+1]??end)-ons[j];const d=Math.min(starts.get(ons[j]),gap);x+=Math.max(space(d)*(gap/d>1?Math.min(2.2,1+Math.log2(gap/d)*.45):1),sp*1.9)}
-  const w=Math.max(x+sp*1.2,ons.length?0:sp*9,sp*5);return{pos,w,raw:x}}
+  const ons=[...starts.keys()].sort((a,b)=>a-b);const pos=new Map();let x=sp*1.5;let filled=0;
+  for(const k of keys){filled=Math.max(filled,(m[k]||[]).reduce((a,e)=>a+evLen(e),0))}
+  for(let j=0;j<ons.length;j++){pos.set(ons[j],x);const nx=ons[j+1]??Math.min(end,filled);const gap=nx-ons[j];const d=Math.min(starts.get(ons[j]),Math.max(gap,1e-3));x+=Math.max(space(d)*(gap/d>1?Math.min(2,1+Math.log2(gap/d)*.4):1),sp*1.6)}
+  /* beats not yet written get writing room */
+  const left=Math.max(0,measLen()-filled);if(ons.length&&left>1e-6)x+=left*sp*2.6;
+  const w=ons.length?x+sp*.9:sp*13;return{pos,w,raw:x,empty:!ons.length}}
 function evPos(m,k){const evs=evsOf(m.i,k),g=mGrid(m.i),sc=(m.b-m.a)/g.w,sp=D.sp;let on=0;
   return evs.map((e,ix)=>{const key=+on.toFixed(4);const x=m.a+(g.pos.get(key)??sp*1.9)*sc;const r={e,ix,on,x};on+=evLen(e);return r})}
 const sy=(stf,s)=>stf.y+4*D.sp-(s-bot(stf.c))*D.sp/2;
@@ -107,7 +113,7 @@ let CURPI=0;function drawPage(ctx,pi,k,exp){CURPI=pi;const pg=PAGES[pi];const sp
     ctx.lineWidth=sp*.11;for(const stf of sys.staves)for(let l=0;l<5;l++){const y=stf.y+l*sp;ctx.beginPath();ctx.moveTo(sys.xL,y);ctx.lineTo(last.b,y);ctx.stroke()}
     const top=sys.staves[0].y,bt=sys.staves[sys.staves.length-1].y+4*sp;
     if(sys.staves.length>1){ctx.lineWidth=sp*.16;ctx.beginPath();ctx.moveTo(sys.xL,top);ctx.lineTo(sys.xL,bt);ctx.stroke()}
-    if(sys.staves.length>1)glyph(ctx,"\u{1D114}",sys.xL-sp*.5,(top+bt)/2,bt-top+sp*.4,"r");
+    if(sys.staves.length>1)brace(ctx,sys.xL-sp*.35,top,bt);
     /* clef, key, time */
     for(const stf of sys.staves){let x=sys.xL+sp*.5;
       if(stf.c==="G"){if(!CLEFP)CLEFP=new Path2D(CLEF_D);ctx.save();ctx.fillStyle="#000";ctx.translate(sys.xL+sp*.45,stf.y+3*sp);ctx.scale(sp/250,-sp/250);ctx.fill(CLEFP);ctx.restore()}else glyph(ctx,"\u{1D122}",x,stf.y-sp*.05,sp*3.3,"b");
@@ -181,6 +187,9 @@ function drawVoice(ctx,sys,stf,m,ps,exp){const sp=D.sp,mid=bot(stf.c)+4;
 }
 
 /* common time: a bold C two spaces tall with a ball at the top (as in printed music); ¢ adds the line */
+function brace(ctx,x,top,bot){const sp=D.sp,h=bot-top,m=(top+bot)/2,w=Math.min(sp*1.25,h*.06);ctx.save();ctx.fillStyle="#000";ctx.beginPath();
+  ctx.moveTo(x,top);ctx.bezierCurveTo(x-w*1.25,top+h*.06,x-w*.05,m-h*.2,x-w*1.05,m);ctx.bezierCurveTo(x-w*.05,m+h*.2,x-w*1.25,bot-h*.06,x,bot);
+  ctx.bezierCurveTo(x-w*.75,bot-h*.08,x+w*.35,m+h*.18,x-w*.82,m);ctx.bezierCurveTo(x+w*.35,m-h*.18,x-w*.75,top+h*.08,x,top);ctx.closePath();ctx.fill();ctx.restore()}
 function commonC(ctx,cx,cy,cut){const sp=D.sp;ctx.save();ctx.translate(cx,cy);ctx.scale(sp,sp);ctx.fillStyle="#000";ctx.beginPath();
   ctx.moveTo(.46,-.62);ctx.bezierCurveTo(.40,-.92,.12,-1.0,-.06,-1.0);ctx.bezierCurveTo(-.55,-1.0,-.82,-.52,-.82,0);ctx.bezierCurveTo(-.82,.6,-.45,1.0,.05,1.0);ctx.bezierCurveTo(.38,1.0,.6,.82,.72,.52);ctx.lineTo(.64,.46);
   ctx.bezierCurveTo(.52,.70,.34,.80,.13,.80);ctx.bezierCurveTo(-.2,.80,-.34,.45,-.34,0);ctx.bezierCurveTo(-.34,-.5,-.18,-.84,.04,-.84);ctx.bezierCurveTo(.16,-.84,.24,-.78,.26,-.70);ctx.closePath();ctx.fill();
@@ -596,6 +605,7 @@ function place2(){if(!W||!OPT.frame)return;const r=OPT.frame();Object.assign(W.s
 SE.open=async function(opt){OPT=opt||{};D=opt.data?JSON.parse(JSON.stringify(opt.data)):blank("treble");fixD();st.sel=null;st.undo=[];st.redo=[];st.strokes=[];st.cur=null;st.rest=false;
   if(!fontOK){try{const f=new FontFace("SEMusic",`url(${new URL((opt.base||"kc/")+"NotoMusic.woff2",location.href).href})`);await f.load();document.fonts.add(f);fontOK=true}catch(e){console.warn("music font",e)}}
   W=build();document.body.appendChild(W);place2();bindPinch(W.querySelector(".se-pages"));addEventListener("keydown",onKey,true);addEventListener("resize",onRs);syncUI();requestAnimationFrame(render);
+  if(!opt.data||opt.fresh)setTimeout(()=>live(true),400);
   toast(opt.data?"이어서 고쳐요 · 닫으면 자동으로 페이지에 남아요":"펜슬로 오선 위에 음표를 그려 보세요 · 따로 저장하지 않아도 남아요")};
 SE._t={midiOf:q=>midiOf(q),sound:e=>sound(e),get D(){return D},set D(v){D=v},st,recognise,render,layout,get HIT(){return HIT},get PAGES(){return PAGES},place,exportPNG};
 })();
