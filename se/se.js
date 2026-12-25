@@ -153,7 +153,8 @@ function drawVoice(ctx,sys,stf,m,ps,exp){const sp=D.sp,mid=bot(stf.c)+4;
     if(e.r){restG(ctx,stf,p.x+sp*.2,e.d,col);if(e.dot){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x+sp*1.3,stf.y+1.5*sp,sp*.2,0,7);ctx.fill()}continue}
     const ks=e.ks.slice().sort((a,b)=>a.s-b.s),gr=inBeam.get(p);
     const avg=gr?gr.list.reduce((a,q)=>a+q.e.ks.reduce((x,y)=>x+y.s,0)/q.e.ks.length,0)/gr.list.length:ks.reduce((a,q)=>a+q.s,0)/ks.length;
-    const up=avg<mid;p.up=up;
+    /* a stem drawn by hand keeps its direction (a beamed group follows what most of its notes were drawn with) */
+    let up=avg<mid;if(gr){const u=gr.list.filter(q=>q.e.sd==="u").length,d=gr.list.filter(q=>q.e.sd==="d").length;if(u!==d)up=u>d}else if(e.sd)up=e.sd==="u";p.up=up;
     /* heads (seconds pushed to the other side) */
     let prev=null;for(const q of (up?ks:ks.slice().reverse())){let x=p.x;if(prev!=null&&Math.abs(q.s-prev.s)===1&&!prev.side){x+=up?sp*(HR*2-.12):-sp*(HR*2-.12);q.side=1}else q.side=0;
       ledgers(ctx,stf,x,q.s,col);head(ctx,x,sy(stf,q.s),e.d,col);
@@ -429,7 +430,9 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   const stemEnd=s=>{const h=s.head;return Math.abs(s.y0-h.cy)>Math.abs(s.y1-h.cy)?[s.cx,s.y0]:[s.cx,s.y1]};
   for(const f of small.concat(beams)){const own=stems.filter(s=>s.head).map(s=>({s,e:stemEnd(s)}));
     if(beams.includes(f)){const a=own.filter(o=>Math.hypot(o.e[0]-f.x0,o.e[1]-(f.a[0]<f.b[0]?f.a[1]:f.b[1]))<sp*1.6||Math.hypot(o.e[0]-f.x0,o.e[1]-f.cy)<sp*1.6),b=own.filter(o=>Math.abs(o.e[0]-f.x1)<sp*1.6&&Math.abs(o.e[1]-f.cy)<sp*2);
-      const touched=own.filter(o=>o.e[0]>f.x0-sp*1.2&&o.e[0]<f.x1+sp*1.2&&Math.abs(o.e[1]-(f.y0+(f.h)*((o.e[0]-f.x0)/(f.w||1))))<sp*1.8);
+      const pL=f.s.p.reduce((m,q)=>q[0]<m[0]?q:m),pR=f.s.p.reduce((m,q)=>q[0]>m[0]?q:m),yAt=x=>pL[1]+(pR[1]-pL[1])*((x-pL[0])/((pR[0]-pL[0])||1));
+      /* the beam's own slant (up or down), not its box */
+      const touched=own.filter(o=>o.e[0]>f.x0-sp*1.2&&o.e[0]<f.x1+sp*1.2&&Math.abs(o.e[1]-yAt(o.e[0]))<sp*1.6);
       const tt=touched.length>=2?touched:a.concat(b);if(tt.length>=2){f.ok=1;for(const o of tt)o.s.beams=(o.s.beams||0)+1;continue}}
     let best=null,bd=1e9;for(const o of own){const d=Math.hypot(f.a[0]-o.e[0],f.a[1]-o.e[1]);if(d<sp*1.6&&d<bd){bd=d;best=o}}if(best){best.s.flags=(best.s.flags||0)+1;f.ok=1}}
   /* heads written one above the other (no stem needed) make a chord */
@@ -438,7 +441,7 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   const now=Date.now();st.recent=(st.recent||[]).filter(r=>now-r.t<6000&&r.pg===pi);
   const recEv=r=>{const ev=r.ev;return evsOf(r.m,r.k).includes(ev)?ev:null};
   for(const s0 of stems){if(s0.head)continue;const r=st.recent.find(r=>!r.stem&&Math.min(Math.abs(s0.cx-(r.x-sp*HR)),Math.abs(s0.cx-(r.x+sp*HR)),Math.abs(s0.cx-r.x))<sp*1.3&&(Math.abs(s0.y1-r.y)<sp*1.3||Math.abs(s0.y0-r.y)<sp*1.3));
-    const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;s0.ok=1;ev.d=r.filled||s0.inFlags?(["q","e","s","t"][Math.min(3,s0.inFlags||0)]):"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
+    const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;s0.ok=1;ev.sd=Math.abs(s0.y1-r.y)<Math.abs(s0.y0-r.y)?"u":"d";ev.d=r.filled||s0.inFlags?(["q","e","s","t"][Math.min(3,s0.inFlags||0)]):"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
   const lone=small.concat(beams).filter(f=>!f.head&&!stems.some(s0=>s0.head&&!s0.head.rec&&Math.min(Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y0),Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y1))<sp*1.6));
   for(const f of lone){const se=stemEnds(pi);const hand=st.recent.filter(r=>r.stem&&recEv(r)).map(r=>{const t=r.stem;const e2=Math.abs(t.y0-r.y)>Math.abs(t.y1-r.y)?[t.cx,t.y0]:[t.cx,t.y1];return{e:recEv(r),x:e2[0],y:e2[1],m:r.m,k:r.k}});
     /* where the stems are drawn now counts first; a hand-drawn stem only for notes not drawn with one yet */
@@ -454,7 +457,7 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
     else if(!h.filled&&!(h.stem&&(h.stem.inFlags||h.stem.flags||h.stem.beams)))d="h";else{const n=Math.min(3,(h.stem.flags||0)+(h.stem.beams||0)+(h.stem.inFlags||0));d=n?["q","e","s","t"][n]:"q"}
     made.push({h,d})}
   made.sort((a,b)=>a.h.cx-b.h.cx);
-  for(const{h,d}of made){const ev={d,dot:h.dot||(h.tap&&st.dot)?1:0};h.ok=1;if(h.src)h.src.ok=1;if(h.s)h.s.ok=1;if(h.stac)ev.art="stac";
+  for(const{h,d}of made){const ev={d,dot:h.dot||(h.tap&&st.dot)?1:0};h.ok=1;if(h.stem&&h.stem.y1!=null){const t=h.stem;ev.sd=Math.abs(t.y1-h.cy)<Math.abs(t.y0-h.cy)?"u":"d"}if(h.src)h.src.ok=1;if(h.s)h.s.ok=1;if(h.stac)ev.art="stac";
     /* a pencil tap on a note that is already there plays it instead of adding one */
     if(h.tap){const hh=HIT.find(t=>t.pg===pi&&Math.abs(t.x-h.cx)<sp*.8&&h.cy>t.y0-sp*.7&&h.cy<t.y1+sp*.7);if(hh){sound(evsOf(hh.m,hh.k)[hh.ix]);continue}}
     if(place(pi,h.cx,h.cy,ev,false)){added++;sound(ev);if(!h.tap)st.recent.push({pg:pi,x:h.cx,y:h.cy,filled:!!h.filled,stem:h.stem||null,ev,m:st.sel.m,k:st.sel.k,t:Date.now()})}
@@ -663,5 +666,5 @@ SE.open=async function(opt){OPT=opt||{};D=opt.data?JSON.parse(JSON.stringify(opt
   W=build();document.body.appendChild(W);place2();bindPinch(W.querySelector(".se-pages"));addEventListener("keydown",onKey,true);addEventListener("resize",onRs);syncUI();requestAnimationFrame(render);
   if(!opt.data||opt.fresh)setTimeout(()=>live(true),400);
   toast(opt.data?"이어서 고쳐요 · 닫으면 자동으로 페이지에 남아요":"펜슬로 음표를 그려 보세요 · 틀린 음표는 X로 그으면 지워져요")};
-SE._t={midiOf:q=>midiOf(q),sound:e=>sound(e),get D(){return D},set D(v){D=v},st,recognise,render,layout,get HIT(){return HIT},get PAGES(){return PAGES},place,exportPNG};
+SE._t={stemEnds:pi=>stemEnds(pi),midiOf:q=>midiOf(q),sound:e=>sound(e),get D(){return D},set D(v){D=v},st,recognise,render,layout,get HIT(){return HIT},get PAGES(){return PAGES},place,exportPNG};
 })();
