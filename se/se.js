@@ -339,14 +339,26 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   const post=[];for(const f of F){if(used.has(f))continue;const k=markKind(f);if(k){f.kind=k;post.push(f);used.add(f)}}
   /* hairpins and accents can sit out there too */
   for(let i=writing.length-1;i>=0;i--){const f=writing[i],k=markKind(f);if(k==="cresc"||k==="dim"||k==="acc"||k==="arc"){f.kind=k;post.push(f);writing.splice(i,1)}}
-  /* split "head + stem" drawn in one go */
-  const parts=[];for(const f of F){if(used.has(f))continue;if(f.h>sp*2.2&&f.w<f.h*.8){const p=f.s.p;
-      for(const end of ["lo","hi"]){const yE=end==="lo"?f.y1:f.y0;const pts=p.filter(q=>Math.abs(q[1]-yE)<sp*1.25);if(!pts.length)continue;const xs=pts.map(q=>q[0]);const w=Math.max(...xs)-Math.min(...xs);
-        if(w>sp*.75){const hf=feat({p:pts,pg:pi});hf.split=true;hf.src=f;parts.push(hf);f.stemOf=hf;break}}}}
+  /* one long stroke can carry a head at one end and a flag (hook) at the other:
+     the head end is the dense blob (or where a separately drawn head sits); the other end's hook counts as flags */
+  const region=(f,end)=>{const yE=end==="lo"?f.y1:f.y0;const pts=f.s.p.filter(q=>Math.abs(q[1]-yE)<sp*1.25);if(pts.length<2)return null;const xs=pts.map(q=>q[0]);
+    let L=0,rv=0,ld=0;for(let i=1;i<pts.length;i++){const dx=pts[i][0]-pts[i-1][0];L+=Math.hypot(dx,pts[i][1]-pts[i-1][1]);if(Math.abs(dx)>.4){if(ld&&Math.sign(dx)!==Math.sign(ld))rv++;ld=dx}}
+    const w=Math.max(...xs)-Math.min(...xs);let loop=false;for(let i=0;i<pts.length&&!loop;i++)for(let j=i+6;j<pts.length;j++)if(Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1])<sp*.3){loop=true;break}
+    /* a head is scribbled (back and forth) or a closed loop; a flag just sweeps out one way */
+    return{pts,w,L,rv,loop,dense:w>sp*.5&&(rv>=3||loop)}};
+  const blobs=F.filter(g=>!used.has(g)&&g.diag<sp*3.2&&g.h<sp*2.4&&!(g.L<g.diag*1.3&&g.diag>sp*1.1));
+  const parts=[];for(const f of F){if(used.has(f))continue;if(f.h>sp*2.2&&f.w<f.h*.9){
+      const lo=region(f,"lo"),hi=region(f,"hi");
+      const nearHead=end=>{const yE=end==="lo"?f.y1:f.y0,xE=f.s.p.reduce((a,q)=>Math.abs(q[1]-yE)<Math.abs(a[1]-yE)?q:a)[0];
+        return blobs.some(g=>g!==f&&Math.abs(g.cy-yE)<sp*1.3&&g.x1>xE-sp*1.6&&g.x0<xE+sp*1.6)||HIT.some(h=>h.pg===pi&&Math.abs(h.x-xE)<sp*1.6&&yE>h.y0-sp*1.3&&yE<h.y1+sp*1.3)};
+      const hookN=r=>r&&r.w>sp*.55&&!r.dense?Math.max(1,Math.min(3,Math.floor(r.rv/2)+1)):0;
+      if(nearHead("lo")||nearHead("hi")){const far=nearHead("lo")?hi:lo;const n=hookN(far);if(n){f.inFlags=n}continue}
+      let headEnd=null;if(lo&&lo.dense&&!(hi&&hi.dense&&hi.L>lo.L))headEnd="lo";else if(hi&&hi.dense)headEnd="hi";
+      if(headEnd){const r=headEnd==="lo"?lo:hi;const hf=feat({p:r.pts,pg:pi});hf.split=true;hf.src=f;parts.push(hf);f.stemOf=hf;const n=hookN(headEnd==="lo"?hi:lo);if(n)f.inFlags=n}}}
   const heads=[],stems=[],beams=[],small=[],dots=[];
   for(const f of F){if(used.has(f))continue;
     const straight=f.L<f.diag*1.25&&f.rev<2;
-    if(f.h>sp*1.6&&(f.w<f.h*.45||(straight&&f.w<f.h*.8))){stems.push(f);continue}
+    if(f.inFlags||(f.h>sp*1.6&&(f.w<f.h*.45||(straight&&f.w<f.h*.8)))){stems.push(f);continue}
     if(f.w>sp*1.4&&f.h<f.w*.7&&f.L<f.diag*1.35&&f.rev<2){beams.push(f);continue}
     if(f.diag<sp*.55){dots.push(f);continue}
     if(Math.max(f.w,f.h)<=sp*3.2&&f.h>=f.w*.28&&!(straight&&f.diag>sp*1.1)){heads.push(f);continue}
@@ -388,7 +400,7 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   const now=Date.now();st.recent=(st.recent||[]).filter(r=>now-r.t<6000&&r.pg===pi);
   const recEv=r=>{const ev=r.ev;return evsOf(r.m,r.k).includes(ev)?ev:null};
   for(const s0 of stems){if(s0.head)continue;const r=st.recent.find(r=>!r.stem&&Math.min(Math.abs(s0.cx-(r.x-sp*HR)),Math.abs(s0.cx-(r.x+sp*HR)),Math.abs(s0.cx-r.x))<sp*1.3&&(Math.abs(s0.y1-r.y)<sp*1.3||Math.abs(s0.y0-r.y)<sp*1.3));
-    const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;s0.ok=1;ev.d=r.filled?"q":"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
+    const ev=r&&recEv(r);if(ev&&!ev.r){if(!st.undoMark){push();st.undoMark=1}r.stem=s0;s0.ok=1;ev.d=r.filled?(["q","e","s","t"][Math.min(3,s0.inFlags||0)]):"h";s0.head={cx:r.x,cy:r.y,rec:r};added++;overflow(r.m,r.k)}}
   const lone=small.concat(beams).filter(f=>!f.head&&!stems.some(s0=>s0.head&&!s0.head.rec&&Math.min(Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y0),Math.hypot(f.a[0]-s0.cx,f.a[1]-s0.y1))<sp*1.6));
   for(const f of lone){const se=stemEnds(pi);const hand=st.recent.filter(r=>r.stem&&recEv(r)).map(r=>{const t=r.stem;const e2=Math.abs(t.y0-r.y)>Math.abs(t.y1-r.y)?[t.cx,t.y0]:[t.cx,t.y1];return{e:recEv(r),x:e2[0],y:e2[1],m:r.m,k:r.k}});
     const cand=hand.concat(se.filter(o=>!hand.some(h=>h.e===o.e)).map(o=>({e:o.e,x:o.x,y:o.y,m:o.P.m.i,k:o.P.stf.k})));
@@ -400,7 +412,7 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   const sel=st.dur;const made=[];
   for(const h of heads){if(h.chordOf)continue;let d;
     if(h.tap)d=sel;else if(!h.stem)d=h.filled?(sel==="w"||sel==="h"?"q":sel):"w";
-    else if(!h.filled)d="h";else{const n=Math.min(3,(h.stem.flags||0)+(h.stem.beams||0));d=n?["q","e","s","t"][n]:"q"}
+    else if(!h.filled)d="h";else{const n=Math.min(3,(h.stem.flags||0)+(h.stem.beams||0)+(h.stem.inFlags||0));d=n?["q","e","s","t"][n]:"q"}
     made.push({h,d})}
   made.sort((a,b)=>a.h.cx-b.h.cx);
   for(const{h,d}of made){const ev={d,dot:h.dot||(h.tap&&st.dot)?1:0};h.ok=1;if(h.src)h.src.ok=1;if(h.s)h.s.ok=1;if(h.stac)ev.art="stac";
@@ -411,6 +423,8 @@ function recognise(pi){const list=st.strokes.filter(s=>s.pg===pi);st.strokes=st.
   st.sel=null;
   /* marks need the notes' places, so draw once, then attach them */
   render(true);let marks=0;const left=[];
+  /* notes move to their rhythmic place: later stems/flags are matched against where they are now */
+  for(const r of st.recent||[]){const P=r.ev&&r.ev.id&&POS.get(r.ev.id);if(P){r.x=P.x;r.y=(P.yT+P.yB)/2}}
   for(const f of post){if(attachMark(pi,f)){marks++;f.ok=1}else left.push(f)}
   /* everything else outside the staff lines stays as handwriting (dynamics, words); inside the staff it is dropped */
   const rest=F.filter(f=>!f.ok&&(writing.includes(f)||!(used.has(f)&&!post.includes(f))));
