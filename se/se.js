@@ -18,7 +18,7 @@ let D=null,OPT=null,W=null,PAGES=[],HIT=[],fontOK=false;
 const st={dynT:"mf",artT:"acc",hpT:"cresc",zoom:1,dur:"q",dot:false,rest:false,mode:"pen",sel:null,undo:[],redo:[],strokes:[],cur:null,timer:null,pg:-1,finger:false};
 
 /* ---------- data ---------- */
-function blank(clef){return{v:1,id:"sc"+Date.now().toString(36),title:"",clef:clef||"treble",time:[4,4],key:0,mpl:4,gap:8,sp:8,ts:"C",measures:Array.from({length:8},()=>({t:[],b:[]}))}}
+function blank(clef){return{v:1,id:"sc"+Date.now().toString(36),title:"",clef:clef||"treble",time:[4,4],key:0,mpl:3,gap:8,sp:8,ts:"C",measures:Array.from({length:8},()=>({t:[],b:[]}))}}
 function fixD(){if(!D.ts)D.ts=D.time&&D.time[0]===4&&D.time[1]===4?"C":D.time.join("/")}
 function staves(){return D.clef==="piano"?[{k:"t",c:"G"},{k:"b",c:"F"}]:[{k:"t",c:D.clef==="bass"?"F":"G"}]}
 const bot=c=>c==="G"?30:18;
@@ -52,19 +52,8 @@ function layout(){
     const mw=(R-xh)/mpl,cnt=Math.min(mpl,n-i);
     const sys={y,first,i0:i,xL:L,xh,stH,sysH,staves:sts.map((s,j)=>({...s,y:y+j*(stH+inner)})),ms:[]};
     {const full=cnt===mpl||i+mpl<n?R-xh:mw*cnt;const need=[];for(let m=0;m<cnt;m++)need.push(mGrid(i+m).w);const tot=need.reduce((a,b)=>a+b,0);
-     const empty=[];for(let m=0;m<cnt;m++){const mm=D.measures[i+m];if(!staves().some(t=>(mm[t.k]||[]).length))empty.push(m)}
-     const ws=need.slice(),fN=need.reduce((a,v,m)=>a+(empty.includes(m)?0:v),0),eMin=D.sp*12;
-     /* the bar being written gets a big, easy-to-write space; finished bars shrink to what they need */
-     const act=activeM(),ai=act-i;
-     if(ai>=0&&ai<cnt){const big=Math.min(full*.62,Math.max(full*.42,D.sp*24,need[ai]*1.15));const others=[];let fixed=0;
-       for(let m=0;m<cnt;m++){if(m===ai)continue;if(empty.includes(m))others.push(m);else fixed+=need[m]}
-       let room=full-big-fixed;const eW=others.length?Math.max(D.sp*5,room/others.length):0;room=full-big-others.length*eW;const k=fixed>room&&fixed>0?Math.max(.55,room/fixed):1;
-       for(let m=0;m<cnt;m++)ws[m]=m===ai?big:empty.includes(m)?eW:need[m]*k;
-       if(!others.length&&fixed*k+big<full)ws[ai]=full-fixed*k}
-     else
-     if(empty.length){const room=full-fN;if(room>=empty.length*eMin){empty.forEach(m=>ws[m]=room/empty.length)}else{const k=Math.max(.7,(full-empty.length*eMin)/Math.max(1,fN));for(let m=0;m<cnt;m++)ws[m]=empty.includes(m)?eMin:need[m]*k}}
-     else if(tot<full){for(let m=0;m<cnt;m++)ws[m]=need[m]+(full-tot)*(need[m]/tot)}
-     const sum=ws.reduce((a,b)=>a+b,0),sc=sum>full?full/sum:1;let x=xh;
+     /* every bar on a line has the same width and stays put while you write */
+     const ws=need.map(()=>(R-xh)/mpl),sc=1;let x=xh;
      for(let m=0;m<cnt;m++){const w=ws[m]*sc;sys.ms.push({i:i+m,a:x,b:x+w});x+=w}}
     page.systems.push(sys);y+=sysH+gap;
   }
@@ -518,7 +507,7 @@ function syncUI(){if(!W)return;requestAnimationFrame(()=>{try{place2()}catch(e){
   W.querySelectorAll("[data-clef]").forEach(b=>b.classList.toggle("on",b.dataset.clef===D.clef));
   W.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));W.querySelectorAll(".se-nonly").forEach(g=>g.hidden=st.mode!=="note");W.querySelectorAll(".se-donly").forEach(g=>g.hidden=st.mode!=="dyn");W.querySelectorAll(".se-aonly").forEach(g=>g.hidden=st.mode!=="art");W.querySelectorAll(".se-honly").forEach(g=>g.hidden=st.mode!=="hp");W.querySelectorAll("[data-art]").forEach(b=>b.classList.toggle("on",b.dataset.art===st.artT));W.querySelectorAll("[data-hp]").forEach(b=>b.classList.toggle("on",b.dataset.hp===st.hpT));W.querySelectorAll("[data-dyn]").forEach(b=>b.classList.toggle("on",b.dataset.dyn===st.dynT));[["sh",1],["fl",-1],["na",0]].forEach(([k,v])=>{const b=W.querySelector(`[data-a=${k}]`);if(b)b.classList.toggle("on",st.acc===v)});
   W.querySelector(".se-time").value=D.ts||D.time.join("/");W.querySelector(".se-key").value=String(D.key);
-  W.querySelector(".se-mpl").textContent=D.mpl;W.querySelector(".se-gap").textContent=D.gap;W.querySelector(".se-spn").textContent=D.sp;W.querySelector(".se-zm").textContent=Math.round(st.zoom*100)+"%";syncInfo()}
+  W.querySelector(".se-mpl").textContent=["","가장 넓게","아주 넓게","넓게","보통","좁게","좁게","아주 좁게","가장 좁게"][D.mpl]||D.mpl;W.querySelector(".se-gap").textContent=D.gap;W.querySelector(".se-spn").textContent=D.sp;W.querySelector(".se-zm").textContent=Math.round(st.zoom*100)+"%";syncInfo()}
 const CSS=`
 .se-wrap{position:fixed;inset:0;z-index:24;box-shadow:0 0 0 1px var(--line,#2C2C31);background:var(--bg,#0B0B0C);color:var(--ink,#eee);display:flex;flex-direction:column;font-family:Pretendard,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 .se-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;background:var(--pane,#151517);border-bottom:1px solid var(--line,#2C2C31)}
@@ -533,7 +522,7 @@ const CSS=`
 .se-wrap select,.se-wrap input{height:38px;border-radius:10px;border:1px solid var(--line,#2C2C31);background:var(--chip,#232327);color:inherit;font:600 13px Pretendard,system-ui;padding:0 8px}
 .se-title{width:170px}
 .se-sp{flex:1}
-.se-num{min-width:22px;text-align:center;font-weight:800}
+.se-num{min-width:22px;text-align:center;font-weight:800;font-size:12px;white-space:nowrap;align-self:center}
 .se-pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 12px 120px;background:#3a3b40;overscroll-behavior:contain}.se-pages>.se-pg{margin:0 auto 16px}
 .se-pg{position:relative;flex:none;box-shadow:0 6px 24px rgba(0,0,0,.45);touch-action:pan-x pan-y}
 .se-pg canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -549,7 +538,7 @@ function build(){const w=document.createElement("div");w.className="se-wrap";w.i
   <select class="se-time" title="박자표">${TIMES.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join("")}</select>
   <select class="se-key" title="조표">${KEYS.map(([v,n])=>`<option value="${v}">${n}${v?` (${v>0?"♯"+v:"♭"+(-v)})`:""}</option>`).join("")}</select>
   <span class="grp"><button data-a="madd">마디 추가</button><button data-a="mdel">마디 삭제</button></span>
-  <span class="grp" title="한 줄 마디 수"><button data-a="mpl-">−</button><span class="se-num se-mpl">4</span><button data-a="mpl+">+</button><small class="se-l">마디/줄</small></span>
+  <span class="grp" title="마디 너비 (넓게 하면 한 줄에 마디가 적어져요)"><button data-a="mw-">−</button><span class="se-num se-mpl">3</span><button data-a="mw+">+</button><small class="se-l">마디 너비</small></span>
   <span class="grp" title="줄 간격"><button data-a="gap-">−</button><span class="se-num se-gap">8</span><button data-a="gap+">+</button><small class="se-l">줄 간격</small></span>
   <span class="grp" title="오선 크기"><button data-a="sp-">−</button><span class="se-num se-spn">8</span><button data-a="sp+">+</button><small class="se-l">오선 크기</small></span>
   <span class="se-sp"></span>
@@ -578,7 +567,7 @@ function build(){const w=document.createElement("div");w.className="se-wrap";w.i
     if(b.dataset.mode){st.mode=b.dataset.mode;st.rest=false;syncUI();toast({pen:"펜: 오선 위에 음표를 그리세요 · 맨 위 가로선 위에는 제목을 쓰세요",note:"음표 찍기: 음표를 고르고 넣을 자리를 톡",dyn:"셈여림: 기호를 고르고 오선 아래 넣을 자리를 톡",art:"악센트: 고르고 음표를 톡 (한 번 더 톡 하면 빠져요)",hp:"크레셴도: 시작점을 누른 채 오른쪽으로 끌어요 · 있는 것은 끝을 잡고 끌면 길이가 바뀌어요",txt:"메모: 글자를 넣을 자리를 톡 (있는 메모를 톡 하면 고쳐요)",er:"지우개: 지울 음표를 문지르세요"}[st.mode]);return}
     const z=(k,lo,hi,d)=>()=>{const v=D[k]+d;if(v<lo||v>hi)return;push();D[k]=v;syncUI();render()};
     ({done:()=>close(true),folder:()=>close(true,"folder"),undo,redo,dot:togDot,rest:togRest,sh:()=>nextAcc(1),fl:()=>nextAcc(-1),na:()=>nextAcc(0),up:()=>move(1),dn:()=>move(-1),del,madd:addMeasure,mdel:delMeasure,
-      "mpl-":z("mpl",1,8,-1),"mpl+":z("mpl",1,8,1),"gap-":z("gap",4,20,-1),"gap+":z("gap",4,20,1),"sp-":z("sp",5,12,-1),"sp+":z("sp",5,12,1),zi:()=>zoomTo(st.zoom*1.25),zo:()=>zoomTo(st.zoom/1.25)}[a]||(()=>{}))()});
+      "mw+":z("mpl",1,8,-1),"mw-":z("mpl",1,8,1),"gap-":z("gap",4,20,-1),"gap+":z("gap",4,20,1),"sp-":z("sp",5,12,-1),"sp+":z("sp",5,12,1),zi:()=>zoomTo(st.zoom*1.25),zo:()=>zoomTo(st.zoom/1.25)}[a]||(()=>{}))()});
   w.querySelector(".se-time").onchange=e=>{push();const t=TIMES.find(x=>x[0]===e.target.value);D.ts=t[0];D.time=t[2].slice();render()};
   w.querySelector(".se-key").onchange=e=>{push();D.key=+e.target.value;render()};
   return w}
