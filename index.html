@@ -104,7 +104,7 @@ html.phone .piano{height:150px}html.phone .pnvol,html.phone .pnst{display:none}h
 .toast{pointer-events:none!important}body.pnOn .toast{bottom:214px!important}html.phone body.pnOn .toast{bottom:170px!important}
 .ladd span{white-space:nowrap}.ladd{font-size:12px;gap:4px}
 html.phone header.top .r1>.sq{width:40px!important;height:40px!important;min-height:40px!important}html.phone header.top .r1>.sq svg{width:18px!important;height:18px!important}html.phone header.top .r1>.toolw.toolw{flex:1 1 calc(100% - 150px)!important;min-width:0!important;width:auto!important;max-width:none!important}html.phone header.top .r1>.toolw .tools{width:100%!important}
-#bPiano.on,#bScore.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
+#bPiano.on{background:var(--ac)!important;color:var(--acInk)!important;border-color:var(--ac)!important}
 .mmute{all:unset;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;cursor:pointer;flex:none;color:inherit;-webkit-tap-highlight-color:transparent}
 #metbar #mMute{width:30px!important;min-width:0!important;max-width:30px!important;height:28px!important;min-height:0!important;padding:0!important;flex:none!important;border:0!important}
 .mmute .woff{display:none}.mmute.on .woff{display:inline}.mmute.on .won{display:none}
@@ -119,7 +119,7 @@ html.lightL .tools button.twh:not(.on){color:#111!important;text-shadow:none!imp
 #metbar .mpiano.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
 #metbar.inview .mpiano{display:none!important}
 /* 피아노 · 악보 always live in the top bar; the metronome bar copies stay hidden */
-#bPiano2,#bScore2{display:none!important}
+#bPiano2{display:none!important}
 @media (max-width:900px){html:not(.phone) header.top .sq{width:47px!important;padding:0 1px!important}html:not(.phone) header.top .sq svg{width:19px!important;height:19px!important}html:not(.phone) header.top .sq span,html:not(.phone) header.top .sq small{font-size:9.2px!important;letter-spacing:-.5px;max-width:45px}html:not(.phone) header.top .r1{column-gap:4px!important}}
 @media (max-width:820px){html:not(.phone) header.top .lg{width:78px!important;height:26px!important}html:not(.phone) header.top .sq{width:41px!important}html:not(.phone) header.top .sq span,html:not(.phone) header.top .sq small{font-size:9px!important;max-width:41px}html:not(.phone) header.top .r1{column-gap:3px!important}html:not(.phone) #bInsImg span{font-size:0!important}html:not(.phone) #bInsImg span::after{content:"이미지";font-size:9px}html:not(.phone) header.top .urgrp button{padding:0 5px!important}html:not(.phone) header.top .r1>.pn{flex:0 0 auto!important;min-width:0!important}}
 @media (max-width:1100px){#metbar .mpiano{width:60px;font-size:10.5px}}
@@ -202,7 +202,6 @@ header.top .rsq svg{color:#E5484D;width:24px!important;height:24px!important}hea
 #txm{position:absolute;z-index:6;height:24px;min-width:30px;margin:-30px 0 0 -4px;padding:0 6px;border:none;border-radius:12px;background:var(--ac);color:#111;font:900 16px/24px Pretendard,system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.35);touch-action:none}
 #txm::after{content:"";position:absolute;inset:-10px}
 .tools button[hidden],#toolRow .tools button[hidden]{display:none!important}
-body.scoreOn .vopt,body.scoreOn #vSetMenu{display:none!important}
 .tx:not([contenteditable="true"]){-webkit-touch-callout:none}
 #txtPop{display:none!important}
 .subbar.txmode .sbin{display:none!important}
@@ -593,7 +592,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.25-16:10</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.25-16:30</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -628,7 +627,6 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <button id="bInsImg" class="sq sqA sqI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지삽입</span></button>
   <button id="bKey" class="sq sqA sqI" title="악보 키 변경 (기기 안에서 처리)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V5M3.5 8.5 7 5l3.5 3.5"/><path d="M17 4v15M13.5 15.5 17 19l3.5-3.5"/></svg><span>Key변경</span></button>
   <button id="bPiano" class="sq sqA sqI" title="피아노 건반 열기/닫기"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.2" stroke="currentColor" stroke-width="2"/><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="1.5"/><rect x="6.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/><rect x="12.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/></svg><span>피아노</span></button>
-  <button id="bScore" class="sq sqA sqI" title="악보 그리기 — 펜으로 그리면 깨끗한 악보로 바뀌어요"><svg viewBox="0 0 24 24" fill="none"><path d="M2 6h20M2 9.5h20M2 13h20M2 16.5h20M2 20h20" stroke="currentColor" stroke-width="1.1" opacity=".55"/><ellipse cx="9" cy="16.6" rx="2.6" ry="1.9" transform="rotate(-20 9 16.6)" fill="currentColor"/><path d="M11.4 16V4.2c1.6 1.4 4.4 2 4.6 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>악보</span></button>
   <input type="file" id="insFile" accept="image/*" hidden>
   <div class="vsq vcorner vmw"><button id="bView" class="vmain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체보기</span></button>
    <div class="vopt"><button id="bVSet" title="전체보기 설정"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>설정</span></button></div>
@@ -2157,45 +2155,7 @@ function pnVis(){const K=$("pnKeys");if(!PN.wh)return[PN.lo,PN.lo+24];const a=Ma
 function pnLbl(){const[a,b]=pnVis();const nm=m=>SFN[m%12].replace("b","♭")+(Math.floor(m/12)-1);$("pnLbl").textContent=`${nm(a)} – ${nm(b)}`}
 function pnShow(on){$("piano").hidden=!on;document.body.classList.toggle("pnOn",on);$("app").classList.toggle("pnOn",on);$("bPiano").classList.toggle("on",on);try{$("bPiano2").classList.toggle("on",on)}catch(e){}if(on){pnBuild();$("pnW").value=Math.round(PN.W);setTimeout(pnHApply,0);pnInsUI();pnWarm()}else{[...PN.act.keys()].forEach(m=>pnOff(m))}pnSave()}
 (()=>{const dw=document.querySelector("#metbar .dwrap");if(!dw)return;const b=document.createElement("button");b.type="button";b.id="bPiano2";b.className="mpiano";b.setAttribute("aria-label","피아노");b.innerHTML=$("bPiano").querySelector("svg").outerHTML+"<span>피아노</span>";dw.after(b)})();
-(()=>{const p2=$("bPiano2");if(!p2)return;const b=document.createElement("button");b.type="button";b.id="bScore2";b.className="mpiano";b.setAttribute("aria-label","악보");b.innerHTML=$("bScore").querySelector("svg").outerHTML+"<span>악보</span>";p2.after(b)})();
 /* 악보: handwriting → clean score, added to this project as pages (open again on such a page to keep editing) */
-function seLoad(){if(window.SE)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement("script");s.src="se/se.js?v="+(([...document.querySelectorAll(".appver")].map(e=>e.textContent).find(t=>/^버전/.test(t))||"1").replace(/[^\d]/g,""));s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-const SCD="just-score-draft";
-function scoreFrame(){const st=$("stage").getBoundingClientRect(),hd=document.querySelector("header.top").getBoundingClientRect();const top=Math.round(hd.bottom);return{left:Math.round(st.left),top,width:Math.round(st.right-st.left),height:Math.round(Math.max(st.bottom,innerHeight-2)-top)}}
-async function scoreOpen(e){if(e)e.stopPropagation();if(window.SE&&SE.isOpen()){await SE.close(true);return}
-  try{await seLoad()}catch(x){toast("악보 기능을 불러오지 못했어요 · 인터넷 연결을 확인해 주세요");return}
-  const p=page(),sid=p&&p.scoreId,first=sid?S.pages.find(q=>q.scoreId===sid&&q.score):null;
-  let draft=null;try{draft=JSON.parse(localStorage.getItem(SCD)||"null")}catch(x){}
-  /* a score not yet put into the project comes back as it was left */
-  const data=first?first.score:(draft&&draft.data&&!S.pages.some(q=>q.scoreId===draft.data.id)?draft.data:null);
-  try{pnShow(false)}catch(x){}
-  $("bScore").classList.add("on");try{$("bScore2").classList.add("on")}catch(x){}document.body.classList.add("scoreOn");
-  SE.open({data,fresh:!first&&!!data,base:"kc/",frame:scoreFrame,cover:()=>{const v=document.querySelector("header.top .vcorner");if(!v||!v.offsetParent)return null;const r=v.getBoundingClientRect();let b=r.bottom;v.querySelectorAll("*").forEach(c=>{if(c.offsetParent&&getComputedStyle(c).display!=="none"){const cr=c.getBoundingClientRect();if(cr.height)b=Math.max(b,cr.bottom)}});return{left:r.left,top:r.top,bottom:b,right:r.right}},
-    onDraft:d=>{try{localStorage.setItem(SCD,JSON.stringify({data:d,at:Date.now()}))}catch(x){}},
-    onClose:()=>{document.body.classList.remove("scoreOn");$("bScore").classList.remove("on");try{$("bScore2").classList.remove("on")}catch(x){}},
-    onLive:(blobs,data)=>scoreApply(blobs,data,"live"),
-    play:ms=>scorePlay(ms),
-    onDone:(blobs,data,how)=>scoreApply(blobs,data,how)})}
-/* the score's pages in the project: put in, or swapped for the new drawing (old pictures are cleaned up) */
-async function scoreApply(blobs,data,how){if(!S.pid)await newProject();
-  const old=S.pages.filter(q=>q.scoreId===data.id),oldSrc=old.map(q=>q.src),keepCur=S.cur;if(old.length)S.cur=S.pages.indexOf(old[old.length-1]);
-  const name=(data.title||"악보").replace(/[^\w가-힣 .-]/g,"").trim()||"악보";
-  const files=blobs.map((b,i)=>new File([b],`${name}${blobs.length>1?"-"+(i+1):""}.png`,{type:"image/png"}));
-  const t0=toast;if(how==="live")toast=()=>{};try{await addFiles(files,true)}finally{toast=t0}
-  const at=S.cur,news=S.pages.slice(at,at+files.length);news.forEach((q,i)=>{q.scoreId=data.id;if(i===0)q.score=data});
-  if(old.length){S.pages=S.pages.filter(q=>!old.includes(q));S.cur=S.pages.indexOf(news[0])}
-  for(const id of oldSrc){if(id&&!S.pages.some(q=>q.src===id)){try{SRC.delete(id);await DB.del("src:"+id)}catch(x){}}}
-  if(how!=="live"){try{localStorage.removeItem(SCD)}catch(x){}}
-  renderAll();save();
-  if(how==="folder")setTimeout(()=>$("bSave").click(),300);
-  else if(how!=="live")toast(old.length?"악보를 페이지에 반영했어요":`악보 ${files.length}페이지를 넣었어요 · 이 페이지에서 '악보'를 누르면 다시 고칠 수 있어요`)}
-/* tapping a note in the score window plays it on the acoustic piano */
-function scorePlay(ms){try{const was=PN.ins;PN.ins="ap";pnCtx();if(PN.ctx.state!=="running")PN.ctx.resume();for(const m of ms){pnOn(m);setTimeout(()=>{const w=PN.ins;PN.ins="ap";pnRel(m);PN.ins=w},650)}PN.ins=was}catch(e){console.warn(e)}}
-/* while the score window is open, the top buttons and page list still work: the score is put into the project first */
-document.addEventListener("click",async e=>{if(!window.SE||!SE.isOpen())return;const t=e.target;if(t.closest(".se-wrap")||t.closest("#bScore,#bScore2"))return;
-  if(t.closest("#bResetSq,#bResetTop,.rsq,.rstop,#sbReset")){e.preventDefault();e.stopImmediatePropagation();SE.reset();return}
-  const b=t.closest("button,.th,[data-tool]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();await SE.close(true);b.click()},true);
-$("bScore").onclick=scoreOpen;try{$("bScore2").onclick=scoreOpen}catch(x){}
 const pnTog=e=>{e.stopPropagation();pnShow($("piano").hidden);if(!$("piano").hidden)pnCtx()};$("bPiano").onclick=pnTog;try{$("bPiano2").onclick=pnTog}catch(e){}
 $("pnX").onclick=()=>pnShow(false);
 $("pnUp").onclick=()=>{pnGo(PN.lo+12,true);pnSave();setTimeout(pnWarm,400)};$("pnDn").onclick=()=>{pnGo(PN.lo-12,true);pnSave();setTimeout(pnWarm,400)};
@@ -2276,13 +2236,7 @@ $("list").addEventListener("contextmenu",e=>{if(e.target.closest(".th"))e.preven
 $("list").addEventListener("click",e=>{if(Date.now()-(td_end||0)<350)return;if(e.target.closest(".hd"))return;const t=e.target.closest(".th");if(!t)return;S.cur=+t.dataset.k;S.sel=null;renderAll()});
 let td_end=0;
 async function pageReset(k){const p=S.pages[k];if(!p){toast("초기화할 악보가 없어요");return}
-  /* a page made with 악보 그리기: the score itself goes back to an empty treble staff */
-  if(p.scoreId){const ok=await ask({title:`${k+1}페이지 악보를 초기화할까요?`,text:"그린 음표와 펜·형광펜·글자가 모두 지워지고 빈 악보(높은음자리표)로 돌아가요. 되돌리기로 다시 살릴 수 있어요.",ok:"초기화",danger:true});if(!ok)return;
-    try{await seLoad()}catch(x){toast("악보 기능을 불러오지 못했어요");return}
-    snap();const first=S.pages.find(q=>q.scoreId===p.scoreId&&q.score)||p;const {blobs,data}=await SE.blankPNG(first.score||{id:p.scoreId});
-    try{const d=JSON.parse(localStorage.getItem(SCD)||"null");if(d&&d.id===data.id)localStorage.setItem(SCD,JSON.stringify(data))}catch(x){}
-    await scoreApply(blobs,data,"live");const np=S.pages.find(q=>q.scoreId===data.id);if(np){np.ink=[];np.texts=[];np.boxes=[];np.objs=[]}
-    renderAll();save();toast(`${k+1}페이지 악보를 처음 상태로 되돌렸어요`);return}
+
   const ok=await ask({title:`${k+1}페이지를 초기화할까요?`,text:"펜·형광펜·글자·오선·삽입 이미지·파트 표시가 모두 지워지고 원래 악보로 돌아가요. 되돌리기로 다시 살릴 수 있어요.",ok:"초기화",danger:true});if(!ok)return;
   snap();if(p.orig){if(p.orig.src){p.src=p.orig.src;p.i=p.orig.i||0}else{delete p.src;p.i=0}delete p.orig}
   p.ink=[];p.texts=[];p.boxes=[];p.objs=[];delete p.tn;delete p.tnSig;delete p.r0;delete p.kc;S.sel=null;S.osel=null;S.tsel=null;
