@@ -614,7 +614,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-18:30</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-19:00</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -3236,11 +3236,18 @@ async function pasteBlob(b,ty){await insertImage(new File([b],"붙여넣기."+((
 const imgUrlIn=(html,txt)=>{let m=html&&html.match(/<img[^>]+src=["']([^"']+)["']/i);if(m)return m[1].replace(/&amp;/g,"&");
   const t=(txt||"").trim().split(/\s+/)[0];if(/^data:image\//i.test(t))return t;if(/^https?:\/\/\S+\.(png|jpe?g|gif|webp|bmp)(\?\S*)?$/i.test(t)||/^https?:\/\/[^\s]*(gstatic|googleusercontent|ggpht)\.com\//i.test(t))return t;return null};
 async function urlBlob(u){const r=await fetch(u,u.startsWith("data:")?{}:{mode:"cors",credentials:"omit"});const b=await r.blob();if(!/^image\//.test(b.type))throw 0;return b}
+/* does this picture actually show something (dark marks like notes, or colour)? an empty / blank copy is skipped */
+async function hasInk(b){const u=URL.createObjectURL(b);try{const im=new Image();im.src=u;await im.decode();const s=Math.min(1,320/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*s)),h=Math.max(1,Math.round(im.naturalHeight*s));
+  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(im,0,0,w,h);const d=g.getImageData(0,0,w,h).data;let n=0;
+  for(let i=0;i<d.length;i+=4){if(d[i+3]>40&&(d[i]+d[i+1]+d[i+2])/3<215)n++}return n>=3}catch(e){return false}finally{URL.revokeObjectURL(u)}}
+/* try each way the picture may have come, keep the first one that really shows something */
+async function pasteFirstImage(cands){let got=false;for(const f of cands){let b;try{b=await f()}catch(e){continue}if(!b||!b.size)continue;got=true;if(await hasInk(b)){await pasteBlob(b,b.type||"image/png");return "ok"}}return got?"blank":"none"}
+const BLANK_MSG="그림을 가져왔는데 비어 있어요 · 이 웹사이트는 그림을 숨겨서 복사해요. 길게 눌러 「사진에 저장」한 뒤 이미지 추가로 넣어 주세요";
+const FAIL_MSG="이 그림은 웹사이트가 막아서 가져올 수 없어요 · 길게 눌러 「사진에 저장」한 뒤 이미지 추가로 넣어 주세요";
 async function pasteFromParts(types,get){
-  const im=types.find(t=>/^image\//.test(t));if(im){await pasteBlob(await get(im),im);return true}
   const html=types.includes("text/html")?await get("text/html",true):"",uri=types.includes("text/uri-list")?await get("text/uri-list",true):"",txt=types.includes("text/plain")?await get("text/plain",true):"";
-  const u=imgUrlIn(html,uri||txt);
-  if(u){try{const b=await urlBlob(u);await pasteBlob(b,b.type);return true}catch(x){toast("이 그림은 웹사이트가 막아서 바로 가져올 수 없어요 · 사진에 저장한 뒤 이미지삽입으로 넣어 주세요");return true}}
+  const cands=types.filter(t=>/^image\//.test(t)).map(t=>()=>get(t));const u=imgUrlIn(html,uri||txt);if(u)cands.push(()=>urlBlob(u));
+  if(cands.length){const r=await pasteFirstImage(cands);if(r==="ok")return true;if(!(txt&&txt.trim()&&!u)){toast(r==="blank"?BLANK_MSG:FAIL_MSG);return true}}
   if(txt&&txt.trim()){pasteText(txt);return true}
   if(html){const d=document.createElement("div");d.innerHTML=html;const t=d.innerText.trim();if(t){pasteText(t);return true}}
   return false}
@@ -3253,34 +3260,37 @@ async function pasteClip(){try{closeMenus()}catch(e){}
   catch(e){pasteBox()}}
 /* when iPad won't hand the clipboard over directly, a small box opens: hold it and pick iPad's own 붙여넣기 — that always works */
 function pasteBox(){let m=$("pasteBox");if(m)m.remove();m=document.createElement("div");m.id="pasteBox";m.className="pbox";
-  m.innerHTML='<div class="pbin"><b>여기를 꾹 눌러 「붙여넣기」를 눌러 주세요</b><div class="pbarea" contenteditable="true" inputmode="none" aria-label="붙여넣기 칸">꾹 눌러서 붙여넣기</div><p class="pbtip">💡 아이패드가 <b>「붙여넣기를 허용할까요?」</b>라고 물으면<br><b>「붙여넣기 허용」</b>을 눌러 주세요.</p><button class="pbx">닫기</button></div>';
+  let tip=false;try{tip=!localStorage.getItem("just-paste-tip");localStorage.setItem("just-paste-tip","1")}catch(e){}
+  m.innerHTML='<div class="pbin"><b>여기를 꾹 눌러 「붙여넣기」를 눌러 주세요</b><div class="pbarea" contenteditable="true" inputmode="none" aria-label="붙여넣기 칸">꾹 눌러서 붙여넣기</div>'+(tip?'<p class="pbtip">💡 아이패드가 <b>「붙여넣기를 허용할까요?」</b>라고 물으면<br><b>「붙여넣기 허용」</b>을 눌러 주세요.</p>':'')+'<button class="pbx">닫기</button></div>';
   document.body.appendChild(m);const a=m.querySelector(".pbarea"),close=()=>{m.remove();try{keyCatchOn()}catch(e){}};
   m.querySelector(".pbx").onclick=e=>{e.stopPropagation();close()};m.addEventListener("pointerdown",e=>{if(e.target===m)close()});
   a.addEventListener("paste",e=>{e.stopPropagation();const d=e.clipboardData;
-    if(d)for(const it of d.items||[]){if(it.kind==="file"&&/^image\//.test(it.type)){const f=it.getAsFile();if(f&&f.size){e.preventDefault();close();pasteBlob(f,it.type);return}}}
+    const files=[];if(d)for(const it of d.items||[]){if(it.kind==="file"&&/^image\//.test(it.type)){const f=it.getAsFile();if(f&&f.size)files.push(f)}}
     const types=d?[...d.types]:[],txt=d?d.getData("text/plain"):"",html=d?d.getData("text/html"):"";
-    if(txt&&txt.trim()&&!/<img/i.test(html)){e.preventDefault();close();pasteText(txt);return}
-    /* iPad sometimes only drops the picture into the box itself: let it land, then take it from there */
-    a.textContent="";setTimeout(()=>{const im=a.querySelector("img");if(!im){close();if(html||txt)pasteFromParts(types,async t=>t==="text/html"?html:t==="text/plain"?txt:d.getData(t)).then(ok=>{if(!ok)toast("복사해 둔 그림이나 글이 없어요")});else toast("복사해 둔 그림이나 글이 없어요");return}
-      const grab=()=>{try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0);
-          c.toBlob(b=>{close();if(b)pasteBlob(b,"image/png");else toast("이 그림은 가져올 수 없어요 · 사진에 저장한 뒤 이미지삽입으로 넣어 주세요")},"image/png")}
-        catch(x){close();const s=im.getAttribute("src")||"";if(s)urlBlob(s).then(b=>pasteBlob(b,b.type)).catch(()=>toast("이 그림은 가져올 수 없어요 · 사진에 저장한 뒤 이미지삽입으로 넣어 주세요"));else toast("이 그림은 가져올 수 없어요")}};
-      if(im.complete&&im.naturalWidth)grab();else{im.onload=grab;im.onerror=()=>{close();toast("이 그림은 가져올 수 없어요 · 사진에 저장한 뒤 이미지삽입으로 넣어 주세요")}}},150)});
+    if(!files.length&&txt&&txt.trim()&&!/<img/i.test(html)){e.preventDefault();close();pasteText(txt);return}
+    /* let iPad drop its own copy into the box too, then try every source in turn */
+    a.textContent="";setTimeout(async()=>{const cands=files.map(f=>async()=>f);const u=imgUrlIn(html,txt);if(u)cands.push(()=>urlBlob(u));
+      const im=a.querySelector("img");
+      if(im){cands.push(async()=>{const s=im.getAttribute("src")||"";if(/^(blob:|data:)/.test(s))return await (await fetch(s)).blob();throw 0});
+        cands.push(()=>new Promise((res,rej)=>{const go=()=>{try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0);c.toBlob(b=>b?res(b):rej(),"image/png")}catch(x){rej(x)}};if(im.complete&&im.naturalWidth)go();else{im.onload=go;im.onerror=rej;setTimeout(rej,3000)}}))}
+      close();
+      if(!cands.length){if(html||txt){pasteFromParts(types,async t=>t==="text/html"?html:t==="text/plain"?txt:d.getData(t)).then(ok=>{if(!ok)toast("복사해 둔 그림이나 글이 없어요")})}else toast("복사해 둔 그림이나 글이 없어요");return}
+      const r=await pasteFirstImage(cands);if(r!=="ok")toast(r==="blank"?BLANK_MSG:FAIL_MSG)},200)});
   a.addEventListener("beforeinput",e=>{if(e.inputType!=="insertFromPaste")e.preventDefault()});
   setTimeout(()=>{try{a.focus()}catch(e){}},50)}
 $("bPaste").onclick=e=>{e.stopPropagation();pasteClip()};
 /* ⌘V / 키보드 붙여넣기 (not while typing in a box) */
 document.addEventListener("paste",e=>{const a=document.activeElement;if(a&&a!==KEYCATCH&&(a.isContentEditable||a.tagName==="TEXTAREA"||a.tagName==="INPUT"))return;
   const d=e.clipboardData;if(!d)return;e.preventDefault();
-  for(const it of d.items||[]){if(it.kind==="file"&&/^image\//.test(it.type)){const f=it.getAsFile();if(f){pasteBlob(f,it.type);return}}}
+  const files=[];for(const it of d.items||[]){if(it.kind==="file"&&/^image\//.test(it.type)){const f=it.getAsFile();if(f&&f.size)files.push(f)}}
+  if(files.length){pasteFirstImage(files.map(f=>async()=>f)).then(r=>{if(r!=="ok")pasteFromParts([...d.types].filter(t=>!/^image\//.test(t)),async t=>d.getData(t)).then(ok=>{if(!ok)toast(BLANK_MSG)})});return}
   pasteFromParts([...d.types],async t=>d.getData(t)).then(ok=>{if(!ok)toast("복사해 둔 그림이나 글이 없어요")})});
-/* hold a finger still on the page for a moment, then lift → paste right away (iPad then shows only its own small 붙여넣기 check) */
+/* hold a finger still on the page for a moment, then lift → paste right away. Lifting the finger (touchend) is what iPad counts as "you asked for it" */
 (()=>{let lp=null;const P=$("paper");
-  P.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||(S.finger&&S.tool!=="sel")||e.target.closest(".bx,.tx,.ob"))return;lp={x:e.clientX,y:e.clientY,id:e.pointerId,t:Date.now()}},true);
-  P.addEventListener("pointermove",e=>{if(lp&&e.pointerId===lp.id&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10)lp=null},true);
-  P.addEventListener("pointercancel",()=>{lp=null},true);
-  P.addEventListener("pointerup",e=>{const q=lp;lp=null;if(!q||e.pointerId!==q.id)return;if(Date.now()-q.t>=600){e.preventDefault();pasteClip()}},true);
-  document.getElementById("stage").addEventListener("touchstart",e=>{if(e.touches.length>1)lp=null},true)})();
+  P.addEventListener("touchstart",e=>{if(e.touches.length!==1){lp=null;return}const t=e.touches[0];if(t.touchType==="stylus"||(S.finger&&S.tool!=="sel")||e.target.closest(".bx,.tx,.ob")){lp=null;return}lp={x:t.clientX,y:t.clientY,t:Date.now()}},{capture:true,passive:true});
+  P.addEventListener("touchmove",e=>{const t=e.touches[0];if(lp&&(!t||e.touches.length>1||Math.hypot(t.clientX-lp.x,t.clientY-lp.y)>10))lp=null},{capture:true,passive:true});
+  P.addEventListener("touchcancel",()=>{lp=null},true);
+  P.addEventListener("touchend",e=>{const q=lp;lp=null;if(!q||e.touches.length)return;if(Date.now()-q.t>=600){e.preventDefault();pasteClip()}},{capture:true,passive:false})})();
 
 /* tool order: 펜 · 형광펜 · T · 지우개 · 화이트 · 직선 · (동그라미) · 한줄오선 · 한줄베이스 · 한줄드럼 · 한줄기타 */
 (()=>{const T=$("tools");if(!T)return;for(const k of ["pen","hl","txt","er","wh","ln","dot","stf","stfF","stfP","gtr"]){const b=T.querySelector(`:scope>[data-tool="${k}"]`);if(b)T.appendChild(b)}})();
