@@ -385,6 +385,11 @@ html.phone header.top .brand .lg.lgimg img{height:34px}
 .dgrid button small{font-size:10px;color:var(--mute);font-weight:700;margin:0}
 .dgrid button.on{background:#E5484D!important;border-color:#E5484D!important;color:#fff!important}.dgrid button.on small{color:#fff}
 .dgrid button.off{grid-column:1/-1;min-height:40px}
+#drumMenu #drumStop{display:flex!important;align-items:center;justify-content:center;font-size:18px!important;font-weight:900!important;min-height:54px!important;text-align:center}
+.dstop{display:block;width:100%;margin-top:10px;min-height:52px;border-radius:14px;font-size:17px;font-weight:900;background:#E5484D!important;border:0!important;color:#fff!important;box-shadow:0 4px 14px rgba(229,72,77,.35)}
+#thMenu #thDef{display:flex!important;width:auto!important;height:auto!important;padding:0 12px!important;font-size:14px!important;background:var(--chip)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important}
+.thdef{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;min-height:44px;border-radius:12px;font-weight:800;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.thdef i{width:18px;height:18px;border-radius:50%;background:#FC6201;box-shadow:0 0 0 2px #0B0B0C,0 0 0 3px #FC6201}
 .bdlg{width:min(620px,100%)}
 .bpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.bpick{grid-template-columns:repeat(2,1fr)}}
 .bpick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border-radius:16px;min-height:0}
@@ -658,9 +663,9 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg" role="img" aria-label="JUST NOTE"><img src="jn2-logo.png" alt="JUST NOTE" draggable="false"></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-22:30</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-22:40</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
-    <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
+    <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
  <div class="pop" id="txtPop" hidden>
   <h3>텍스트</h3>
@@ -719,7 +724,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
    <label class="msel">소리<select id="mSndSel"><option value="click">클릭</option><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option><option value="cow">카우벨</option></select></label>
   </div>
   <div class="vmw dwrap"><button id="mDrum" class="mdrum" aria-label="드럼비트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="8" ry="3"/><path d="M4 10v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 13l4 5M20 13l-4 5M12 13v6"/><path d="M15 2l-4 6M20 3l-6 5"/></svg><span id="mDrumLbl">드럼비트</span></button>
-   <div class="vmenu drm" id="drumMenu" hidden><h4>드럼비트 <small>메트로놈 템포에 맞춰 연주</small></h4><div class="dgrid" id="drumGrid"></div></div></div>
+   <div class="vmenu drm" id="drumMenu" hidden><h4>드럼비트 <small>메트로놈 템포에 맞춰 연주</small></h4><div class="dgrid" id="drumGrid"></div><button id="drumStop" class="dstop">■ 드럼비트 정지</button></div></div>
   <span id="mSrc" hidden></span><input type="range" id="mRange" min="20" max="300" value="100" hidden>
  </div>
  <div class="mr2">
@@ -2834,6 +2839,7 @@ $("thL").innerHTML=Object.entries(LAY).map(([k,v])=>`<button data-k="${k}" title
 $("thA").innerHTML=Object.entries(ACC).map(([k,v])=>`<button data-k="${k}" title="${v[0]}" aria-label="포인트 ${v[0]}" style="background:${v[1]}"></button>`).join("")+`<button data-k="custom" class="palb" title="원하는 색 고르기" aria-label="원하는 색 고르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="11" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8" r="1.2" fill="currentColor"/></svg></button>`;
 function saveTheme(){try{localStorage.setItem("just-theme",JSON.stringify(TH))}catch(e){}DB.put("theme",{...TH}).catch(()=>{})}
 $("thL").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;TH.l=b.dataset.k;applyTheme();saveTheme()});
+$("thDef").addEventListener("click",e=>{e.stopPropagation();TH.l="black";TH.a="orange";delete TH.c;applyTheme();saveTheme();toast("기본 색(블랙 + JUST 오렌지)으로 바꿨어요")});
 $("thA").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k==="custom"){$("thMenu").hidden=true;palOpen();return}TH.a=b.dataset.k;applyTheme();saveTheme()});
 /* custom accent colour window */
 const PAL={h:48,s:.45,v:.96};
@@ -3196,7 +3202,7 @@ $("mSigSel").addEventListener("change",async e=>{
   metEdit(c=>{c.num=+m[1];c.den=+m[2];c.acc=accFor(c.num,c.den)})});
 $("mSubSel").addEventListener("change",e=>metEdit(c=>c.sub=+e.target.value));
 {const feel=d=>d.r===3?"셋잇단":d.r===4?"16비트":d.r===2?"8비트":"8분",gs=[];Object.entries(DRUMS).forEach(([k,d])=>{let g=gs.find(x=>x.g===d.g);if(!g)gs.push(g={g:d.g,m:d.m,vs:[]});g.vs.push([k,d])});
- $("drumGrid").innerHTML=gs.map(g=>`<div class="drow"><span>${g.g}<small>${g.m[0]}/${g.m[1]}</small></span>${g.vs.map(([k,d])=>`<button data-d="${k}" title="${d.n} · ${feel(d)}">${d.v}</button>`).join("")}</div>`).join("")+`<button data-d="" class="off">드럼 끄기 (클릭 소리)</button>`}
+ $("drumGrid").innerHTML=gs.map(g=>`<div class="drow"><span>${g.g}<small>${g.m[0]}/${g.m[1]}</small></span>${g.vs.map(([k,d])=>`<button data-d="${k}" title="${d.n} · ${feel(d)}">${d.v}</button>`).join("")}</div>`).join("")}
 
 function drumSet(k){const d=DRUMS[k];metEdit(c=>{c.drum=k||"";if(k)c.dpick=k;if(d&&(c.num!==d.m[0]||c.den!==d.m[1])){c.num=d.m[0];c.den=d.m[1];c.acc=accFor(c.num,c.den)}});MET.bar=0}
 $("mDrum").onclick=e=>{e.stopPropagation();const w=$("drumMenu").hidden;closeMenus();$("drumMenu").hidden=!w};
@@ -3205,6 +3211,7 @@ $("drumGrid").onclick=e=>{const btn=e.target.closest("button");if(!btn)return;co
   /* listen right away: if not playing, a 2-bar preview; if already playing, it just switches */
   /* picking a groove plays it right away and keeps playing until ■ 정지 */
   if(!MET.on){metSync(V.on?V.i:S.cur);metStart()}else metRefresh();metUI()};
+$("drumStop").onclick=e=>{e.stopPropagation();drumSet("");try{metStop()}catch(x){}closeMenus();metUI();toast("드럼비트 정지 · 메트로놈은 ▶ 시작을 눌러야 다시 울려요",2600)};
 $("mPgOn").onclick=()=>{const k=V.on?V.i:S.cur,p=S.pages[k];if(!p){toast("페이지가 없어요");return}snap();p.metOn=!metOnAt(k);save();renderThumbs();if(MET.on&&!p.metOn)metStop();metUI();toast(`${k+1}쪽 메트로놈 ${p.metOn?"ON":"OFF"}`)};
 $("mDots").addEventListener("click",e=>{const d=e.target.closest("i");if(!d)return;const i=+d.dataset.i;metEdit(c=>{c.acc=c.acc.slice();c.acc[i]=c.acc[i]===1?2:c.acc[i]===2?0:1})});
 $("mTap").onpointerdown=e=>{e.preventDefault();const el=$("mTap");tapDragStart(e);el.classList.add("tap");setTimeout(()=>el.classList.remove("tap"),90);const t=performance.now();MET.taps=MET.taps.filter(x=>t-x<2500);MET.taps.push(t);if(MET.taps.length>1){const d=MET.taps.slice(1).map((x,i)=>x-MET.taps[i]);setBpm(60000/(d.reduce((a,b)=>a+b,0)/d.length))}};
