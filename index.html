@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="JUST PDF">
 <meta name="application-name" content="JUST PDF">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="https://hoya0910.github.io/just-band-score/jn2-icon-180.png">
-<link rel="apple-touch-icon" href="https://hoya0910.github.io/just-band-score/jn2-icon-180.png">
-<link rel="icon" href="jn2-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://hoya0910.github.io/just-band-score/jn3-icon-180.png">
+<link rel="apple-touch-icon" href="https://hoya0910.github.io/just-band-score/jn3-icon-180.png">
+<link rel="icon" href="jn3-icon-192.png">
 <title>JUST PDF</title>
 <meta name="theme-color" content="#0B0B0C">
 <meta name="claude:search" content="An iPad-friendly PDF editor with a built-in project library. Merge PDFs and images into one document, drop part labels such as A, A', Verse and Chorus as boxed text, write memos with Apple Pencil or a highlighter, reorder pages, then rename, delete, share or export projects as PDF. Looks like a clean tablet app with a library grid, a page thumbnail rail, a paper canvas and a tool tray. Also known as a lead sheet marker, PDF merger or score annotation app.">
@@ -299,6 +299,33 @@ header.top .brand .lg.lgimg img{height:54px;width:auto;display:block;filter:none
 @media (max-width:1150px){header.top .brand .lg.lgimg img{height:48px}}
 @media (max-width:860px){header.top .brand .lg.lgimg img{height:44px}}
 html.phone header.top .brand .lg.lgimg img{height:34px}
+</style>
+<style id="hdV3">
+/* 전체보기: same height as the top-row buttons; the tools row / metronome bar run to the right edge */
+html:not(.phone) header.top .vcorner{width:122px!important}
+html:not(.phone) header.top .vcorner .vmain{aspect-ratio:auto!important;width:122px!important;max-width:none!important;border-radius:16px!important;flex-direction:row!important;gap:6px!important;padding:0 6px 0 22px!important;letter-spacing:-.04em}
+html:not(.phone) header.top .vcorner .vmain svg{width:22px!important;height:22px!important}
+html:not(.phone) header.top .vcorner .vgear{left:4px!important;top:50%!important;transform:translateY(-50%);width:24px!important;height:24px!important;background:rgba(0,0,0,.16)!important}
+html:not(.phone) header.top .vcorner .vgear svg{width:15px!important;height:15px!important}
+html:not(.phone) body header.top .r1>.toolw.toolw{flex-basis:calc(100% + 130px)!important;margin-right:-130px!important}
+@media (max-width:860px){
+ html:not(.phone) body header.top .r1>.toolw.toolw{flex-basis:calc(100% - 50px)!important;margin-right:0!important}
+ html:not(.phone) body #app:not(.noInk) header.top .r1>.hdr.hdr{margin-right:-130px!important}
+ /* 필기 hidden: 초기화 · 되돌리기 · 앞으로 stay in the top row, so nothing is left on a row of its own */
+ html:not(.phone) body #app.noInk header.top .r1{gap:4px!important}
+ html:not(.phone) body #app.noInk header.top .r1>.hdr.hdr{order:0!important;margin-left:2px!important;gap:3px!important}
+ html:not(.phone) body #app.noInk header.top .r1>.hdr.hdr .sq{width:40px!important}
+ html:not(.phone) body #app.noInk header.top .r1>.sq{min-width:36px!important;flex-basis:40px!important}
+ html:not(.phone) body #app.noInk header.top .r1>.sq span{font-size:9px!important;letter-spacing:-.6px;overflow:hidden;white-space:nowrap;text-overflow:clip;max-width:100%!important}}
+@media (max-width:800px){html:not(.phone) body #app.noInk header.top .r1>.sq span{display:none!important}html:not(.phone) body #app.noInk header.top .r1>.sq{min-width:34px!important;flex-basis:38px!important}html:not(.phone) body #app.noInk header.top .r1>.hdr.hdr .sq span{display:none!important}html:not(.phone) body #app.noInk header.top .r1>.hdr.hdr .sq{width:34px!important}html:not(.phone) body #app.noInk header.top .r1>.sq{min-width:30px!important;flex-basis:32px!important}html:not(.phone) body #app.noInk header.top .brand .lg.lgimg{width:50px!important;height:50px!important}}
+</style>
+<style id="lgSq">
+/* JUST NOTE logo: a square tile at the top left, as tall as the top-row buttons */
+header.top .brand .lg.lgimg{width:64px!important;height:64px!important;flex:none;justify-content:center;border-radius:16px!important;background:var(--chip)!important;border:1px solid var(--line)!important;box-sizing:border-box;padding:5px}
+header.top .brand .lg.lgimg img{width:100%!important;height:100%!important;object-fit:contain}
+@media (max-width:1150px){header.top .brand .lg.lgimg{width:60px!important;height:60px!important}}
+@media (max-width:860px){header.top .brand .lg.lgimg{width:54px!important;height:54px!important;padding:4px;border-radius:14px!important}}
+html.phone header.top .brand .lg.lgimg{width:42px!important;height:42px!important;padding:3px;border-radius:11px!important}
 </style>
 </head>
 <body>
@@ -661,9 +688,9 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <button type="button" id="railShow" class="railshow" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 10l2 2-2 2"/></svg><span>메뉴 보기</span></button>
 <header class="top">
 <div class="r1">
-  <div class="brand"><div class="lg lgimg" role="img" aria-label="JUST NOTE"><img src="jn2-logo.png" alt="JUST NOTE" draggable="false"></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
+  <div class="brand"><div class="lg lgimg" role="img" aria-label="JUST NOTE"><img src="jn3-logo.png" alt="JUST NOTE" draggable="false"></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-22:40</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-23:00</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1369,6 +1396,9 @@ function subbarUI(){if(S.tool==="nh")S.tool="pen";try{if(!["er","wh"].includes(S
   sbPlace()}
 /* the sub-window hangs right under the chosen tool */
 function vcFit(){const vc=document.querySelector("header.top .vcorner");if(!vc)return;if(document.documentElement.classList.contains("phone")){vc.style.height="";vc.querySelector(".vmain").style.height="";$("stage").style.paddingTop="";return}const off=$("app").classList.contains("metOff");
+  if(true){/* iPad: 전체보기 is as tall as the top-row buttons, so whatever is below it can use the full width */
+    const ref=$("bPiano")||$("bKey"),rh=ref&&ref.offsetHeight?ref.offsetHeight:64,vm=vc.querySelector(".vmain");vc.style.setProperty("height",rh+"px","important");vm.style.setProperty("height",rh+"px","important");vm.style.setProperty("font-size","18px","important");$("stage").style.paddingTop="";
+    requestAnimationFrame(()=>{const mb=$("metbar");if(!mb||mb.classList.contains("inview"))return;mb.style.removeProperty("padding-right");const a=vc.getBoundingClientRect(),b=mb.getBoundingClientRect();if(a.bottom<=b.top+2)mb.style.setProperty("padding-right","max(12px,env(safe-area-inset-right))","important")});return}
   vc.querySelector(".vmain").style.removeProperty("font-size");if(!off){vc.style.height="";vc.querySelector(".vmain").style.height="";$("stage").style.paddingTop="";
     /* the 전체보기 box ends above the metronome bar → the bar may use the full width */
     requestAnimationFrame(()=>{const mb=$("metbar");if(!mb||mb.classList.contains("inview"))return;mb.style.removeProperty("padding-right");const a=vc.getBoundingClientRect(),b=mb.getBoundingClientRect();if(a.bottom<=b.top+2)mb.style.setProperty("padding-right","max(12px,env(safe-area-inset-right))","important")});return}
@@ -2187,7 +2217,7 @@ $("bResetSq").onclick=e=>{e.stopPropagation();pageReset(S.cur)};$("sbReset").onc
 (()=>{const app=$("app"),tw=document.querySelector("header.top .toolw"),ug=document.querySelector("header.top .urgrp");if(!tw||!ug)return;
   const TR=document.createElement("div");TR.id="toolRow";TR.className="toolrow";TR.hidden=true;app.appendChild(TR);
   const p1=document.createComment("tools"),p2=document.createComment("undo");tw.before(p1);ug.before(p2);
-  const fit=()=>{const vc=document.querySelector("header.top .vcorner");if(!vc)return;const r=vc.getBoundingClientRect(),a=TR.getBoundingClientRect();TR.style.paddingRight=Math.max(12,Math.round(a.right-r.left+10))+"px";let pl=12;for(const id of ["metTog","railShow"]){const e=$(id);if(!e||e.offsetParent===null)continue;const b=e.getBoundingClientRect();if(b.width&&b.bottom>a.top&&b.top<a.bottom)pl=Math.max(pl,Math.round(b.right-a.left+10))}TR.style.paddingLeft=pl+"px";
+  const fit=()=>{const vc=document.querySelector("header.top .vcorner");if(!vc)return;const r=vc.getBoundingClientRect(),a=TR.getBoundingClientRect();TR.style.paddingRight=(r.bottom>a.top+2?Math.max(12,Math.round(a.right-r.left+10)):12)+"px";let pl=12;for(const id of ["metTog","railShow"]){const e=$(id);if(!e||e.offsetParent===null)continue;const b=e.getBoundingClientRect();if(b.width&&b.bottom>a.top&&b.top<a.bottom)pl=Math.max(pl,Math.round(b.right-a.left+10))}TR.style.paddingLeft=pl+"px";
     /* 초기화 sits right above the undo/redo box */
     const rb=$("bResetTop"),u=ug.getBoundingClientRect(),hd=document.querySelector("header.top").getBoundingClientRect();if(rb&&u.width){rb.hidden=false;rb.style.left=Math.round(u.left)+"px";rb.style.width=Math.round(u.width)+"px";const tb=$("bTray").getBoundingClientRect();if(tb.height){rb.style.top=Math.round(tb.top)+"px";rb.style.height=Math.round(tb.height)+"px"}else rb.style.top=Math.round(hd.top+Math.max(8,(hd.height-44)/2))+"px"}};
   function trApply(){let vOn=false;try{vOn=V.on}catch(e){}const want=app.classList.contains("metOff")&&!document.documentElement.classList.contains("phone")&&!vOn;
