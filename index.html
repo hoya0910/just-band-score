@@ -614,7 +614,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-19:30</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-19:45</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -3257,7 +3257,7 @@ async function pasteClip(){try{closeMenus()}catch(e){}
       toast("복사해 둔 그림이나 글이 없어요 ["+items.map(i=>i.types.join("+")).join(" / ")+"]",6000);return}
     if(navigator.clipboard&&navigator.clipboard.readText){const t=await navigator.clipboard.readText();if(t&&t.trim()){if(!(await pasteFromParts(["text/plain"],async()=>t)))toast("복사해 둔 글이 없어요")}else toast("복사해 둔 글이 없어요");return}
     toast("키보드의 ⌘V로 붙여 넣어 주세요")}
-  catch(e){toast("아이패드가 붙여넣기를 막았어요 ["+((e&&e.name)||"?")+(e&&e.message?": "+String(e.message).slice(0,60):"")+"] · 이 화면을 캡처해서 보내 주세요",8000)}}
+  catch(e){toast(e&&e.name==="NotAllowedError"?"아이패드가 붙여넣기를 허락하지 않았어요 · 나오는 「붙여넣기」를 눌러 주세요":"붙여넣기를 못 했어요 ["+((e&&e.name)||"?")+"]",4500)}}
 /* when iPad won't hand the clipboard over directly, a small box opens: hold it and pick iPad's own 붙여넣기 — that always works */
 function pasteBox(){let m=$("pasteBox");if(m)m.remove();m=document.createElement("div");m.id="pasteBox";m.className="pbox";
   let tip=false;try{tip=!localStorage.getItem("just-paste-tip");localStorage.setItem("just-paste-tip","1")}catch(e){}
@@ -3285,12 +3285,13 @@ document.addEventListener("paste",e=>{const a=document.activeElement;if(a&&a!==K
   const files=[];for(const it of d.items||[]){if(it.kind==="file"&&/^image\//.test(it.type)){const f=it.getAsFile();if(f&&f.size)files.push(f)}}
   if(files.length){pasteFirstImage(files.map(f=>async()=>f)).then(r=>{if(r!=="ok")pasteFromParts([...d.types].filter(t=>!/^image\//.test(t)),async t=>d.getData(t)).then(ok=>{if(!ok)toast(BLANK_MSG)})});return}
   pasteFromParts([...d.types],async t=>d.getData(t)).then(ok=>{if(!ok)toast("복사해 둔 그림이나 글이 없어요")})});
-/* hold a finger still on the page for a moment, then lift → paste right away. Lifting the finger (touchend) is what iPad counts as "you asked for it" */
-(()=>{let lp=null;const P=$("paper");
-  P.addEventListener("touchstart",e=>{if(e.touches.length!==1){lp=null;return}const t=e.touches[0];if(t.touchType==="stylus"||(S.finger&&S.tool!=="sel")||e.target.closest(".bx,.tx,.ob")){lp=null;return}lp={x:t.clientX,y:t.clientY,t:Date.now()}},{capture:true,passive:true});
-  P.addEventListener("touchmove",e=>{const t=e.touches[0];if(lp&&(!t||e.touches.length>1||Math.hypot(t.clientX-lp.x,t.clientY-lp.y)>10))lp=null},{capture:true,passive:true});
-  P.addEventListener("touchcancel",()=>{lp=null},true);
-  P.addEventListener("touchend",e=>{const q=lp;lp=null;if(!q||e.touches.length)return;if(Date.now()-q.t>=600){e.preventDefault();pasteClip()}},{capture:true,passive:false})})();
+/* 붙여넣기 = tap the page twice quickly with one finger. iPad only lets a page read the clipboard from a real tap (click) —
+   a long press doesn't count, which is why it was refused before */
+(()=>{const P=$("paper");let last=null,sty=false;
+  P.addEventListener("touchstart",e=>{sty=[...e.touches].some(t=>t.touchType==="stylus")||e.touches.length>1},{capture:true,passive:true});
+  P.addEventListener("click",e=>{if(sty||e.pointerType==="pen"||S.tool==="txt"||e.target.closest(".bx,.tx,.ob,#txh")){last=null;return}
+    const now=Date.now();if(last&&now-last.t<380&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<36){last=null;pasteClip();return}
+    last={t:now,x:e.clientX,y:e.clientY}})})();
 
 /* tool order: 펜 · 형광펜 · T · 지우개 · 화이트 · 직선 · (동그라미) · 한줄오선 · 한줄베이스 · 한줄드럼 · 한줄기타 */
 (()=>{const T=$("tools");if(!T)return;for(const k of ["pen","hl","txt","er","wh","ln","dot","stf","stfF","stfP","gtr"]){const b=T.querySelector(`:scope>[data-tool="${k}"]`);if(b)T.appendChild(b)}})();
