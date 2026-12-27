@@ -234,6 +234,23 @@ html.phone .sbtxt #tDel{display:none}
 @media(max-width:1300px){.pnbar .pncr{display:none}}
 @media(max-width:900px){.pnbar .pnwl span{display:none}}
 </style>
+<style id="hdRightCss">
+/* 초기화 · 되돌리기 · 앞으로: always in the top row, at the far right next to 전체보기 */
+html:not(.phone) header.top .hdr{display:flex;gap:6px;margin-left:auto;flex:none!important;order:5}
+html:not(.phone) header.top .hdr .sq{flex:none}
+html:not(.phone) header.top .hdr .hrst svg{color:#E5484D}
+html:not(.phone) header.top .hdr .sq:disabled{opacity:.38}
+html:not(.phone) header.top .hdr .sq:not(:disabled):not(.hrst) svg{color:var(--ac)}
+html:not(.phone) .urgrp,html:not(.phone) #bResetSq,html:not(.phone) #bResetTop,html:not(.phone) #sbReset,html:not(.phone) #sbUndo{display:none!important}
+html.phone header.top .hdr{display:none!important}
+/* 전체보기 settings: a small gear in its top-left corner instead of a separate button below */
+header.top .vcorner{position:relative}
+header.top .vcorner .vgear{position:absolute;left:6px;top:6px;z-index:3;width:30px;height:30px;min-height:0!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:grid;place-items:center;background:rgba(0,0,0,.14)!important;border:0!important;color:inherit;box-shadow:none!important}
+header.top .vcorner .vgear svg{width:18px;height:18px}
+html:not(.phone) header.top .vcorner .vopt{display:none!important}
+html.phone header.top .vcorner .vgear{display:none!important}
+.pastem button{min-height:44px;padding:0 18px;font-size:15px;font-weight:800}
+</style>
 </head>
 <body>
 <style>
@@ -592,7 +609,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-07:00</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-17:10</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -627,8 +644,9 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <button id="bInsImg" class="sq sqA sqI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지삽입</span></button>
   <button id="bKey" class="sq sqA sqI" title="악보 키 변경 (기기 안에서 처리)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V5M3.5 8.5 7 5l3.5 3.5"/><path d="M17 4v15M13.5 15.5 17 19l3.5-3.5"/></svg><span>Key변경</span></button>
   <button id="bPiano" class="sq sqA sqI" title="피아노 건반 열기/닫기"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.2" stroke="currentColor" stroke-width="2"/><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="1.5"/><rect x="6.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/><rect x="12.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/></svg><span>피아노</span></button>
+  <div class="hdr" id="hdRight"><button id="hReset" class="sq sqA sqI hrst" title="이 페이지 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>초기화</span></button><button id="hUndo" class="sq sqA sqI" title="되돌리기" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>되돌리기</span></button><button id="hRedo" class="sq sqA sqI" title="앞으로" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>앞으로</span></button></div>
   <input type="file" id="insFile" accept="image/*" hidden>
-  <div class="vsq vcorner vmw"><button id="bView" class="vmain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체보기</span></button>
+  <div class="vsq vcorner vmw"><button id="bVGear" class="vgear" title="전체보기 설정" aria-label="전체보기 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="bView" class="vmain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체보기</span></button>
    <div class="vopt"><button id="bVSet" title="전체보기 설정"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>설정</span></button></div>
    <div class="vmenu vsetm" id="vSetMenu" hidden><h4>설정</h4>
     <div class="vsrow"><span>페이지 보기 <small>전체보기 한 화면</small></span><div class="vseg" id="vPgSeg"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div></div>
@@ -1735,10 +1753,21 @@ $("clrInk").onclick=()=>{const p=page();if(!p||!(p.ink||[]).length)return;snap()
 /* ink: Apple Pencil always writes (even in 선택), finger scrolls natively, palm ignored while pencil is down */
 let ink=null,penDown=false;
 const ic=$("ink"),pap=$("paper");
+/* a second, see-through sheet over the page for the line / highlighter being drawn right now:
+   only that one stroke is repainted while the pen moves, not every stroke on the page */
+const lc=document.createElement("canvas");lc.className="ink";lc.id="inkLive";ic.after(lc);
+function liveSize(){if(lc.width!==ic.width||lc.height!==ic.height){lc.width=ic.width;lc.height=ic.height}}
+function liveClear(){const c=lc.getContext("2d");c.clearRect(0,0,lc.width,lc.height);lc.style.opacity=""}
+let liveRaf=0;function livePaint(){if(liveRaf)return;liveRaf=requestAnimationFrame(()=>{liveRaf=0;if(!ink||!ink.st||!ink.live)return;const p=page();if(!p)return;
+  const c=lc.getContext("2d"),W=lc.width,H=lc.height,k=W/p.w,st=ink.st;c.clearRect(0,0,W,H);
+  if(st.hl){/* painted solid, the sheet itself is see-through — crossings never get darker */lc.style.opacity=".35";const P=st.pts;c.save();c.lineCap="round";c.lineJoin="round";c.strokeStyle=st.c;c.lineWidth=st.w*k;c.beginPath();c.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)c.lineTo(q[0]*W,q[1]*H);if(P.length===1)c.lineTo(P[0][0]*W+.1,P[0][1]*H);c.stroke();c.restore()}
+  else{lc.style.opacity="";drawStroke(c,st,W,H,k)}})}
+/* the eraser repaints the page at most once per screen frame, however many bits it takes away */
+let erRaf=0;function erRender(){if(erRaf)return;erRaf=requestAnimationFrame(()=>{erRaf=0;renderInk()})}
 ["pointermove","pointerdown"].forEach(ev=>pap.addEventListener(ev,e=>{try{ecurAt(e)}catch(x){}},true));
 pap.addEventListener("pointerleave",()=>{$("ecur").hidden=true});pap.addEventListener("pointerup",e=>{if(e.pointerType==="touch"||e.pointerType==="pen")setTimeout(()=>{if(!ink)$("ecur").hidden=true},250)},true);pap.addEventListener("pointercancel",()=>{setTimeout(()=>{if(!ink)$("ecur").hidden=true},250)},true);
 
-function inkPt(e,prev){const r=ic.getBoundingClientRect();let pr=e.pointerType==="pen"?Math.max(.12,e.pressure||.5):.5;if(prev)pr=prev[2]*.55+pr*.45;return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,pr]}
+function inkPt(e,prev){const r=(ink&&ink.rect)||ic.getBoundingClientRect();let pr=e.pointerType==="pen"?Math.max(.12,e.pressure||.5):.5;if(prev)pr=prev[2]*.55+pr*.45;return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,pr]}
 /* page-unit helpers for cutting strokes */
 function stDense(st,p,step){const P=st.pts,out=[P[0]];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],d=Math.hypot((b[0]-a[0])*p.w,(b[1]-a[1])*p.h),n=Math.max(1,Math.ceil(d/step));
     for(let j=1;j<=n;j++){const t=j/n;out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}return out}
@@ -1757,7 +1786,7 @@ function eraseAt(q){const p=page();if(!p)return;const R=((S.er&&S.er.w)||12),cx=
   const keepLn=!(S.er&&S.er.lnToo);
   for(const st of p.ink||[]){if(keepLn&&st.ln&&!st.hl){out.push(st);continue}const b=stBox(st,p),lim=R+(st.w||1)*.35;if(cx<b[0]-R||cx>b[2]+R||cy<b[1]-R||cy>b[3]+R){out.push(st);continue}
     const parts=stCut(st,p,v=>Math.hypot(v[0]*p.w-cx,v[1]*p.h-cy)<lim,Math.max(.6,R/3));if(parts.length!==1||parts[0]!==st)changed=true;out.push(...parts)}
-  if(changed){p.ink=out;renderInk();ink.changed=true;if(p.ink.filter(x=>x.wh).length!==whb)ink.whGone=true}}
+  if(changed){p.ink=out;erRender();ink.changed=true;if(p.ink.filter(x=>x.wh).length!==whb)ink.whGone=true}}
 function inkMode(e){
   /* 파트편곡 open: no writing at all — boxes can only be picked and dragged */
   if(!$("app").classList.contains("noTray"))return null;
@@ -1772,7 +1801,7 @@ pap.addEventListener("touchstart",e=>{
 },{passive:false});
 const blockMove=e=>{if(penDown||ink||[...e.touches].some(t=>t.touchType==="stylus"))e.preventDefault()};let moveOn=false;
 function holdScroll(on){if(on&&!moveOn){pap.addEventListener("touchmove",blockMove,{passive:false});moveOn=true}else if(!on&&moveOn){pap.removeEventListener("touchmove",blockMove);moveOn=false}}
-pap.addEventListener("pointerdown",e=>{
+const papDown=e=>{
   const p=page();if(!p)return;
   /* first touch on the page only closes an open pen/highlighter menu — nothing is drawn */
   if(!$("penPop").hidden){e.preventDefault();e.stopPropagation();$("penPop").hidden=true;pap.lastPlace=Date.now();return}
@@ -1798,14 +1827,20 @@ pap.addEventListener("pointerdown",e=>{
   p.ink=p.ink||[];snap();
   /* 동그라미: one touch puts a round dot (filled or ring) exactly there — for finger positions on guitar chord boxes */
   if(mode==="dot"){toolPrep();const q=inkPt(e);p.ink.push({dot:true,hollow:!!S.dot.hollow,c:S.dot.c,w:S.dot.w,pts:[[q[0],q[1],.6]]});penDown=false;try{pap.releasePointerCapture(e.pointerId)}catch(x){}renderInk();save();try{thumbRefresh()}catch(x){}return}
-  if(mode==="er"){ink={er:true,id:e.pointerId,changed:false};const q0=inkPt(e);ink.lastE=q0;eraseAt(q0);return}
+  if(mode==="er"){ink={er:true,id:e.pointerId,changed:false,rect:ic.getBoundingClientRect()};const q0=inkPt(e);ink.lastE=q0;eraseAt(q0);return}
   if(!S.wh)S.wh={c:"#FFFFFF",w:14};toolPrep();const o=mode==="hl"?S.hl:mode==="wh"?S.wh:mode==="ln"?S.ln:S.pen;const st={c:mode==="wh"?"#FFFFFF":o.c,w:o.w,hl:mode==="hl",pts:[inkPt(e)]};if(mode==="wh")st.wh=true;
-  if(mode==="hl"&&!(S.hl&&S.hl.free)){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true};inkTo(ic.getContext("2d"),p,ic.width,ic.height,st);return}
-  if(mode==="ln"){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true};return}
-  ink={st,id:e.pointerId};
+  const rect=ic.getBoundingClientRect();liveSize();liveClear();
+  if(mode==="hl"&&!(S.hl&&S.hl.free)){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true,live:true,rect};livePaint();return}
+  if(mode==="ln"){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true,live:true,rect};livePaint();return}
+  ink={st,id:e.pointerId,rect,live:!!st.hl};if(st.hl)livePaint();
   if(!st.hl)drawSeg(ic.getContext("2d"),st,0,ic.width,ic.height,ic.width/p.w);
-},true);
+};
+/* remember when a touch was used up on purpose (closing a menu, placing a staff…) so it isn't turned into writing */
+pap.addEventListener("pointerdown",e=>{pap.used=false;const had=!!ink,t0=pap.lastPlace;papDown(e);if(!ink&&!had&&pap.lastPlace!==t0)pap.used=true},true);
+pap.addEventListener("pointerup",()=>{pap.used=false},true);
 pap.addEventListener("pointermove",e=>{
+  /* iPad sometimes drops the start (or the middle) of a Pencil stroke; while the tip is still pressed, carry on writing */
+  if(!ink&&e.pointerType==="pen"&&(e.buttons&1)&&!pap.used&&!e.target.closest(".bx,.tx,.ob,#txh")&&$("penPop").hidden&&["pen","hl","ln","er","wh"].includes(S.tool)){papDown(e);return}
   if(!ink||e.pointerId!==ink.id)return;e.preventDefault();e.stopPropagation();
   const evs=e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e];
   if(ink.er){/* follow the whole path, even when the hand moves fast */
@@ -1815,11 +1850,11 @@ pap.addEventListener("pointermove",e=>{
     /* snap to level / upright when close */
     const dx=(x-a[0])*p.w,dy=(y-a[1])*p.h,ang=Math.abs(Math.atan2(dy,dx)*180/Math.PI);
     if(ang<4||ang>176)y=a[1];else if(Math.abs(ang-90)<4)x=a[0];
-    ink.st.pts[1]=[x,y,.6];const ctx=ic.getContext("2d");if(ink.st.hl)inkTo(ctx,p,ic.width,ic.height,ink.st);else{inkTo(ctx,p,ic.width,ic.height);drawStroke(ctx,ink.st,ic.width,ic.height,ic.width/p.w)}return}
+    ink.st.pts[1]=[x,y,.6];livePaint();return}
   const p=page(),ctx=ic.getContext("2d"),k=ic.width/p.w,P=ink.st.pts;
   for(const ev of evs){const last=P[P.length-1],q=inkPt(ev,last);if(Math.hypot(q[0]-last[0],q[1]-last[1])<.0005)continue;P.push(q);
     if(!ink.st.hl)drawSeg(ctx,ink.st,P.length-1,ic.width,ic.height,k)}
-  if(ink.st.hl)inkTo(ctx,p,ic.width,ic.height,ink.st)
+  if(ink.st.hl)livePaint()
 },true);
 /* note-head gesture: a scribble/colouring becomes a black head (4분·8분·16분), a drawn ring becomes a half-note head, a tap uses the ●/○ choice */
 function nhClassify(p,P){const ar=p.h/p.w;let x0=1,x1=0,y0=1,y1=0,cx=0,cy=0,L=0;
@@ -1829,7 +1864,7 @@ function nhClassify(p,P){const ar=p.h/p.w;let x0=1,x1=0,y0=1,y1=0,cx=0,cy=0,L=0;
   const mx=(x0+x1)/2,my=(y0+y1)/2,per=2*(bw+bh),closed=Math.hypot(P[0][0]-P[P.length-1][0],(P[0][1]-P[P.length-1][1])*ar)<size*.45;
   const r=Math.min(bw,bh)/2,inner=P.filter(q=>Math.hypot(q[0]-mx,(q[1]-my)*ar)<r*.45).length/P.length;
   const ring=closed&&L<per*1.35&&inner<.12;return{x:mx,y:my,hollow:ring}}
-function endInk(e){if(!ink||e.pointerId!==ink.id)return;e.stopPropagation();const p=page();
+function endInk(e){if(!ink||e.pointerId!==ink.id)return;e.stopPropagation();const p=page();if(ink.live){liveClear()}if(ink.er&&erRaf){cancelAnimationFrame(erRaf);erRaf=0;renderInk()}
   if(ink.nhg){const c=nhClassify(p,ink.pts);snap();p.ink=p.ink||[];p.ink.push({nh:true,c:S.nh.c,w:S.nh.w,hollow:c.tap?!!S.nh.hollow:c.hollow,pts:[[c.x,c.y,.5]]});renderInk();save();thumbRefresh()}
   else if(ink.st&&ink.ln&&Math.hypot(ink.st.pts[1][0]-ink.st.pts[0][0],ink.st.pts[1][1]-ink.st.pts[0][1])<.004){undo.pop();renderInk()}
   else if(ink.st){p.ink.push(ink.st);renderInk();if(ink.st.wh)whiteFlatten(p);save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
@@ -2050,7 +2085,7 @@ function keyCatchOn(){try{keyCatchHome();const a=document.activeElement;if(a===K
   KEYCATCH.focus({preventScroll:true})}catch(x){}}
 /* every tap that isn't on something you type into hands focus back to the pedal field */
 /* iPad only lets a page focus a field while the finger/pencil is still in the tap, so this runs right away (not later) */
-const keyCatchTap=e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable],[contenteditable=true],.tx,.txt"))return;keyCatchOn()};
+const keyCatchTap=e=>{/* Pencil writing leaves focus alone */if(e.pointerType==="pen"||(e.changedTouches&&[...e.changedTouches].some(t=>t.touchType==="stylus")))return;const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable],[contenteditable=true],.tx,.txt"))return;keyCatchOn()};
 ["pointerup","touchend","click"].forEach(ev=>document.addEventListener(ev,keyCatchTap,true));
 function turnerOpen(){closeMenus&&closeMenus();const m=$("mTurn");m.classList.add("on");keyCatchOn();TLEARN=null;turnerUI("버튼을 눌러 보세요. 받은 신호가 여기에 나와요.")}
 function turnerUI(msg,last){$("tnMsg").textContent=msg;if(last!==undefined)$("tnLast").textContent=last;$("tnNext").classList.toggle("on",TLEARN==="next");$("tnPrev").classList.toggle("on",TLEARN==="prev");
@@ -2409,9 +2444,11 @@ $("zIn").onclick=()=>{S.zoom=Math.min(3,+(S.zoom+.25).toFixed(2));renderAll()};
 /* two-finger pinch on the score zooms the score, not the whole app */
 (()=>{const st=$("stage");let pz=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
   st.addEventListener("touchstart",e=>{if(e.touches.length!==2||!page())return;e.preventDefault();const r=$("paper").getBoundingClientRect(),cx=(e.touches[0].clientX+e.touches[1].clientX)/2,cy=(e.touches[0].clientY+e.touches[1].clientY)/2;
-    pz={d:dist(e.touches)||1,z:S.zoom,cx,cy,mx:cx,my:cy,ox:cx-r.left,oy:cy-r.top,k:1};const pp=$("paper");pp.style.transformOrigin=`${pz.ox}px ${pz.oy}px`;pp.style.willChange="transform"},{passive:false});
+    pz={d:dist(e.touches)||1,z:S.zoom,cx,cy,mx:cx,my:cy,ox:cx-r.left,oy:cy-r.top,k:1,t:Date.now()};const pp=$("paper");pp.style.transformOrigin=`${pz.ox}px ${pz.oy}px`;pp.style.willChange="transform"},{passive:false});
   st.addEventListener("touchmove",e=>{if(!pz||e.touches.length<2)return;e.preventDefault();const z=Math.max(.5,Math.min(3,pz.z*dist(e.touches)/pz.d));pz.k=z/pz.z;pz.mx=(e.touches[0].clientX+e.touches[1].clientX)/2;pz.my=(e.touches[0].clientY+e.touches[1].clientY)/2;$("paper").style.transform=`translate(${pz.mx-pz.cx}px,${pz.my-pz.cy}px) scale(${pz.k})`},{passive:false});
   const end=e=>{if(!pz||(e.touches&&e.touches.length>=2))return;const q=pz;pz=null;const pp=$("paper");pp.style.transform="";pp.style.willChange="";
+    /* a quick two-finger tap (no pinch, no slide) switches to the eraser and back */
+    if(Date.now()-q.t<320&&Math.abs(q.k-1)<.04&&Math.hypot(q.mx-q.cx,q.my-q.cy)<14){eraserToggle();return}
     const nz=+(Math.max(.5,Math.min(3,q.z*q.k))).toFixed(2);if(nz!==S.zoom){S.zoom=nz;renderAll()}
     /* keep the point under the fingers where the fingers ended up (zoom + move) */
     requestAnimationFrame(()=>{const r=pp.getBoundingClientRect(),k=S.zoom/q.z;st.scrollLeft+=(r.left+q.ox*k)-q.mx;st.scrollTop+=(r.top+q.oy*k)-q.my})};
@@ -3177,6 +3214,48 @@ V.met=(()=>{try{return localStorage.getItem("just-viewmet")==="1"}catch(e){retur
 const vmLbl=()=>{$("bViewMet").classList.toggle("on",V.met);$("bViewMet").textContent=V.met?"ON":"OFF"};vmLbl();
 $("bView").onclick=()=>vOpen(V.pref,V.met);
 $("bVSet").onclick=e=>{e.stopPropagation();const m=$("vSetMenu"),open=m.hidden;closeMenus(e);m.hidden=!open;if(open)pgLbl()};
+
+
+/* 지우개 바로가기: two-finger tap (iPad doesn't let web apps see the Pencil's own double-tap) */
+function eraserToggle(){const T=$("tools");const go=k=>{const b=T&&T.querySelector(`[data-tool="${k}"]`);if(b)b.click();try{$("penPop").hidden=true}catch(e){}};
+  if(S.tool==="er"){go(S.preEr&&S.preEr!=="er"?S.preEr:"pen");toast("다시 "+({pen:"펜",hl:"형광펜",ln:"직선",wh:"화이트",txt:"텍스트",stf:"한줄오선",stfF:"한줄베이스",stfP:"한줄드럼",gtr:"한줄기타",dot:"동그라미"}[S.tool]||"이전 도구")+"로 돌아왔어요")}
+  else{S.preEr=S.tool;go("er");toast("지우개 · 두 손가락으로 한 번 더 톡 치면 돌아가요")}}
+/* 붙여넣기: a picture or text copied in another app goes onto this page */
+function pasteText(t){const p=page();if(!p){toast("먼저 페이지를 불러오거나 빈 페이지를 추가해 주세요");return}snap();p.texts=p.texts||[];
+  const y=Math.min(.85,.08+.04*(p.texts.length%10));p.texts.push({id:uid(),x:.08,y,...S.text,text:t.replace(/\r\n?/g,"\n").slice(0,4000)});renderAll();save();try{thumbRefresh()}catch(e){}toast("복사한 글을 붙여 넣었어요 · 글 상자를 끌어 옮길 수 있어요")}
+async function pasteBlob(b,ty){await insertImage(new File([b],"붙여넣기."+((ty||"image/png").split("/")[1]||"png"),{type:ty||"image/png"}))}
+async function pasteClip(){try{closeMenus()}catch(e){}
+  try{if(navigator.clipboard&&navigator.clipboard.read){const items=await navigator.clipboard.read();
+      for(const it of items){const ty=it.types.find(t=>t.startsWith("image/"));if(ty){await pasteBlob(await it.getType(ty),ty);return}}
+      for(const it of items){if(it.types.includes("text/plain")){const t=await (await it.getType("text/plain")).text();if(t.trim()){pasteText(t);return}}}
+      toast("복사해 둔 그림이나 글이 없어요");return}
+    if(navigator.clipboard&&navigator.clipboard.readText){const t=await navigator.clipboard.readText();if(t&&t.trim()){pasteText(t);return}toast("복사해 둔 글이 없어요");return}
+    toast("이 기기에서는 키보드의 ⌘V로 붙여 넣어 주세요")}
+  catch(e){toast("붙여넣기를 못 했어요 · 나오는 '붙여넣기' 확인을 눌러 주세요")}}
+$("bPaste").onclick=e=>{e.stopPropagation();pasteClip()};
+/* ⌘V / 키보드 붙여넣기 (not while typing in a box) */
+document.addEventListener("paste",e=>{const a=document.activeElement;if(a&&a!==KEYCATCH&&(a.isContentEditable||a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&a!==KEYCATCH)))return;
+  const d=e.clipboardData;if(!d)return;for(const it of d.items||[]){if(it.kind==="file"&&it.type.startsWith("image/")){const f=it.getAsFile();if(f){e.preventDefault();pasteBlob(f,it.type);return}}}
+  const t=d.getData("text/plain");if(t&&t.trim()){e.preventDefault();pasteText(t)}});
+/* hold a finger still on the page for a moment → 붙여넣기 bubble */
+(()=>{let lp=null;const P=$("paper");
+  P.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||S.finger&&S.tool!=="sel"||e.target.closest(".bx,.tx,.ob"))return;clearTimeout(lp&&lp.t);
+    lp={x:e.clientX,y:e.clientY,id:e.pointerId,t:setTimeout(()=>{const q=lp;lp=null;if(!q)return;const m=document.createElement("div");m.className="pgm pastem";m.innerHTML='<button>붙여넣기</button>';document.body.appendChild(m);
+      m.style.left=Math.max(8,Math.min(innerWidth-130,q.x-50))+"px";m.style.top=Math.max(8,q.y-64)+"px";m.firstChild.onclick=ev=>{ev.stopPropagation();m.remove();pasteClip()};
+      setTimeout(()=>{const off=ev=>{if(!m.contains(ev.target)){m.remove();document.removeEventListener("pointerdown",off,true)}};document.addEventListener("pointerdown",off,true)},0)},650)}},true);
+  const cancel=e=>{if(lp&&(e.type!=="pointermove"||Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10)){clearTimeout(lp.t);lp=null}};
+  ["pointermove","pointerup","pointercancel"].forEach(t=>P.addEventListener(t,cancel,true));
+  document.getElementById("stage").addEventListener("touchstart",e=>{if(e.touches.length>1&&lp){clearTimeout(lp.t);lp=null}},true)})();
+/* tool order: 펜 · 형광펜 · T · 지우개 · 화이트 · 직선 · (동그라미) · 한줄오선 · 한줄베이스 · 한줄드럼 · 한줄기타 */
+(()=>{const T=$("tools");if(!T)return;for(const k of ["pen","hl","txt","er","wh","ln","dot","stf","stfF","stfP","gtr"]){const b=T.querySelector(`:scope>[data-tool="${k}"]`);if(b)T.appendChild(b)}})();
+/* top-right 초기화 / 되돌리기 / 앞으로 follow the real buttons */
+(()=>{const map=[["hReset","bResetSq"],["hUndo","bUndo"],["hRedo","bRedo"]];
+  for(const [n,o] of map){const a=$(n),b=$(o);if(!a||!b)continue;a.onclick=e=>{e.stopPropagation();if(o==="bResetSq")pageReset(S.cur);else b.click()};
+    if(o!=="bResetSq"){const sync=()=>{a.disabled=b.disabled};sync();new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:["disabled"]})}}
+  $("bVGear").onclick=e=>{e.stopPropagation();$("bVSet").click()};
+  /* the gear sits inside the 전체보기 box's own top-left corner, wherever the box is drawn */
+  const g=$("bVGear"),bv=$("bView"),place=()=>{if(!bv.offsetParent)return;g.style.left=(bv.offsetLeft+6)+"px";g.style.top=(bv.offsetTop+6)+"px"};
+  try{new ResizeObserver(place).observe(bv)}catch(e){}window.addEventListener("resize",()=>setTimeout(place,60));setInterval(place,1500);place()})();
 $("vPgSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();V.pref=b.dataset.n;try{localStorage.setItem("just-viewpg",V.pref)}catch(x){}pgLbl();toast(`전체보기를 ${V.pref}페이지씩 열어요`)};
 
 $("bViewMet").onclick=()=>{V.met=!V.met;try{localStorage.setItem("just-viewmet",V.met?"1":"0")}catch(e){}vmLbl();toast(V.met?"전체보기에 메트로놈을 함께 띄워요":"전체보기에서 메트로놈을 숨겨요")};
