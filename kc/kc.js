@@ -76,13 +76,16 @@ KC.analyze=async function(g,W,H,opt={}){
   for(let i=0;i<W*H;i++)if(hz[i]){const y=Math.floor(i/W),x=i%W;const up=y-2>=0?ns[(y-2)*W+x]:0,dn=y+lt+1<H?ns[(y+lt+1)*W+x]:0;if(!up||!dn)ledg[i]=1}
   const ns2=ns.slice();for(let i=0;i<W*H;i++)if(ledg[i])ns2[i]=0;
   const staffOf=(cx,cy,mx)=>{for(let si=0;si<staves.length;si++){const s=staves[si];if(s[0]-2.35*sp<cy&&cy<s[4]+2.35*sp&&xs[si][0]+mx*sp<cx&&cx<xs[si][1])return si}return -1};
+  /* outside the staff a note sits on ledger lines; chord letters and lyrics there do not */
+  const nearLedger=(cx,cy)=>{const r=Math.ceil(sp*.9);for(let y=Math.max(0,Math.floor(cy-r));y<Math.min(H,cy+r);y++)for(let x=Math.max(0,Math.floor(cx-sp));x<Math.min(W,cx+sp);x++)if(ledg[y*W+x])return true;return false};
+  const inReach=(si,cx,cy)=>{const s=staves[si];return(cy>s[0]-1.15*sp&&cy<s[4]+1.15*sp)||nearLedger(cx,cy)};
   /* filled note heads */
   prog("음표 찾는 중",.15);await tick();
   const op=openEllipse(ns,W,H,Math.floor(sp*.8),Math.floor(sp*.62));const C1=cc(op,W,H);const heads=[];
   for(let i=1;i<=C1.n;i++){const s=C1.st[i];const si=staffOf(s.cx,s.cy,2.6);if(si<0)continue;const inSpace=staves[si].slice(0,4).some((L,k)=>Math.abs(s.cy-(L+staves[si][k+1])/2)<.18*sp);
     /* a head in a staff space loses its top and bottom rows with the lines, so it may look flatter */
     if(!(.85*sp<s.w&&s.w<1.7*sp&&(.75*sp<s.h||(inSpace&&.6*sp<s.h&&s.w<2.1*s.h&&s.a>.7*s.w*s.h))&&s.h<1.25*sp))continue;
-    heads.push({s:si,x:s.cx,y:s.cy,w:s.w,h:s.h,hollow:false})}
+    if(!inReach(si,s.cx,s.cy))continue;heads.push({s:si,x:s.cx,y:s.cy,w:s.w,h:s.h,hollow:false})}
   /* hollow heads (half / whole notes): template match */
   prog("빈 음표 찾는 중",.3);await tick();
   const hw=heads.length?median(heads.map(h=>h.w)):sp*1.25;
@@ -101,7 +104,7 @@ KC.analyze=async function(g,W,H,opt={}){
       const base=y*W+x;let Si=0;for(const o of toff)Si+=ns[base+o];
       const num=tA*Si+tB*(S-Si);const vI=S-S*S/N;if(vI<=0)continue;const R=num/Math.sqrt(sT2*vI);if(R>.45)cands.push([R,x+Tw/2,y+Th/2])}}
   cands.sort((a,b)=>b[0]-a[0]);
-  for(const [R,cx,cy] of cands){const si=staffOf(cx,cy,2.6);if(si<0||cx<xs[si][0]+6*sp)continue;if(heads.some(h=>Math.abs(h.x-cx)<.9*sp&&Math.abs(h.y-cy)<.7*sp))continue;
+  for(const [R,cx,cy] of cands){const si=staffOf(cx,cy,2.6);if(si<0||cx<xs[si][0]+6*sp)continue;if(heads.some(h=>Math.abs(h.x-cx)<.9*sp&&Math.abs(h.y-cy)<.7*sp))continue;if(!inReach(si,cx,cy))continue;
     heads.push({s:si,x:cx,y:cy,w:Math.round(hw),h:Math.round(sp),hollow:true})}
   M.heads=heads;M.dbgT={Tw,Th,T:Array.from(T),hw};
   /* masks used below */
@@ -246,8 +249,9 @@ function strokeKind(lab,w,c){const cols=[];for(let x=c.x;x<=c.x1;x++){let n=0;fo
 const CH=/([A-G])(#|b)?((?:maj|M|m|dim|aug|sus|add|\d|[b#](?=\d)|\+|-|\(|\))*)(?:\/([A-G])(#|b)?)?/g;
 const CHS=/^(?:[A-G](?:#|b)?(?:maj|M|m|dim|aug|sus|add|\d|[b#](?=\d)|\+|-|\(|\))*(?:\/[A-G](?:#|b)?)?)+$/;
 /* common OCR slips in chord names: a sharp read as 4 or H, a flat read as 6 */
+function chordOK(t){const ds=t.match(/\d+/g)||[];return ds.every(d=>/^(2|4|5|6|7|9|11|13|69)$/.test(d))&&t.length<=12}
 function chordFix(t){t=t.replace(/[♯]/g,"#").replace(/[♭]/g,"b");
-  t=t.replace(/^([A-G])(?:3?21?|2?(?:4|H|i|a|s(?!us)|1(?=[679m])|\+(?=\d|m)))(?=\d|m|M|$|\/)/,"$1#").replace(/\/([A-G])4$/,"/$1#");
+  t=t.replace(/^([A-G])(?:3?21?(?=\d)|2?(?:4|H|i|a|s(?!us)|1(?=[679m])|\+(?=\d|m)))(?=\d|m|M|$|\/)/,"$1#").replace(/\/([A-G])4$/,"/$1#");
   t=t.replace(/m7[6]5$/,"m7b5").replace(/m7-5$/,"m7b5");return t}
 async function readChords(M,g,ocr,prog){const {W,H,sp,staves,xs,bw,heads}=M;const out=[];const groups=[];
   for(let si=0;si<staves.length;si++){const s=staves[si];const y0=Math.floor(s[0]-4.4*sp),y1=Math.floor(s[0]-1.4*sp);if(y0<0)continue;const x0=xs[si][0],x1=xs[si][1]+10;
@@ -261,7 +265,7 @@ async function readChords(M,g,ocr,prog){const {W,H,sp,staves,xs,bw,heads}=M;cons
   for(const G of groups){k++;if(k%4===0)prog(`코드 읽는 중 ${k}/${groups.length}`,.66+.3*k/groups.length);
     const votes=new Map();
     const hh=Math.max(8,G.y1-G.y0),s0=Math.max(1.2,Math.min(4,46/hh));for(const sc of[s0,s0*1.4,s0*1.2]){const raw=(await ocr(cropCanvas(g,W,H,G.x0-6,G.y0-6,G.x1+6,G.y1+6,sc))||"").replace(/\s/g,"");const t=chordFix(raw);
-      if(CHS.test(t))votes.set(t,(votes.get(t)||0)+1);if(sc===s0*1.4&&votes.size===1&&[...votes.values()][0]===2)break}
+      if(CHS.test(t)&&chordOK(t))votes.set(t,(votes.get(t)||0)+1);if(sc===s0*1.4&&votes.size===1&&[...votes.values()][0]===2)break}
     if(!votes.size)continue;let best=null,bv=0;for(const[t,v]of votes)if(v>bv){best=t;bv=v}
     out.push({s:G.si,x0:G.x0,y0:G.y0,x1:G.x1,y1:G.y1,text:best})}
   return out}
