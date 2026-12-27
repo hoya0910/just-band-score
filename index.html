@@ -353,6 +353,10 @@ header.top .brand .lg.lgmask .lga{background:var(--ac);-webkit-mask-image:url(jn
 .subbar .sbb button{min-height:32px!important;padding:0 10px!important;border-radius:9px!important;font-size:12.5px!important;font-weight:800!important;background:transparent!important;border:0!important;color:var(--ink);white-space:nowrap;flex:none!important;width:auto!important}
 .subbar .sbb button.on{background:var(--ac)!important;color:var(--acInk)!important}
 </style>
+<style id="vxCss">
+.paper canvas.pgx,.paper canvas.inkx{position:absolute;pointer-events:none;touch-action:none}
+.paper canvas.pgx{z-index:0}
+</style>
 </head>
 <body>
 <style>
@@ -716,7 +720,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-01:00</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-01:10</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1622,11 +1626,11 @@ function brushSeg(ctx,st,i,W,H,k){const P=st.pts,b=P[i],a=i?P[i-1]:b,ww=st.w*k*2
 /* highlighter: every stroke of one colour is painted solid on a side sheet, then laid on the page once at 35% —
    so slow strokes, crossings and overlaps never get darker */
 let HLCV=null;
-function drawHL(ctx,list,W,H,k){if(!list.length)return;if(!HLCV)HLCV=document.createElement("canvas");if(HLCV.width!==W||HLCV.height!==H){HLCV.width=W;HLCV.height=H}const c2=HLCV.getContext("2d");
+function drawHL(ctx,list,W,H,k){if(!list.length)return;if(!HLCV)HLCV=document.createElement("canvas");const CW=ctx.canvas.width,CH=ctx.canvas.height;if(HLCV.width!==CW||HLCV.height!==CH){HLCV.width=CW;HLCV.height=CH}const c2=HLCV.getContext("2d");let T=null;try{T=ctx.getTransform()}catch(e){}
   const by=new Map();for(const st of list){if(!by.has(st.c))by.set(st.c,[]);by.get(st.c).push(st)}
-  for(const [c,sts] of by){c2.clearRect(0,0,W,H);c2.lineCap="round";c2.lineJoin="round";c2.strokeStyle=c;c2.globalAlpha=1;
+  for(const [c,sts] of by){c2.setTransform(1,0,0,1,0,0);c2.clearRect(0,0,CW,CH);if(T)c2.setTransform(T);c2.lineCap="round";c2.lineJoin="round";c2.strokeStyle=c;c2.globalAlpha=1;
     for(const st of sts){const P=st.pts;if(!P.length)continue;c2.lineWidth=st.w*k;c2.beginPath();c2.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)c2.lineTo(q[0]*W,q[1]*H);if(P.length===1)c2.lineTo(P[0][0]*W+.1,P[0][1]*H);c2.stroke()}
-    ctx.save();ctx.globalAlpha=.35;ctx.drawImage(HLCV,0,0);ctx.restore()}}
+    c2.setTransform(1,0,0,1,0,0);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.35;ctx.drawImage(HLCV,0,0);ctx.restore()}}
 function inkTo(ctx,p,W,H,extra){ctx.clearRect(0,0,W,H);const k=W/p.w;const all=(p.ink||[]).concat(extra?[extra]:[]);drawHL(ctx,all.filter(st=>st.hl&&!st.wh),W,H,k);for(const st of all)if(!st.wh&&!st.hl)drawStroke(ctx,st,W,H,k);for(const st of all)if(st.wh)drawStroke(ctx,st,W,H,k)}
 /* 화이트 strokes are painted into the page picture itself, so everything added later sits on top */
 /* 화이트 = real erase: shortly after the last white stroke, everything on the page so far (score, pen, highlighter,
@@ -1682,6 +1686,28 @@ function renderThumbs(){
   ["pUp","pDown","pDup","pDel"].forEach(id=>$(id).disabled=!S.pages.length);
 }
 let rTok=0;
+/* ---------- close-up: when zoomed in so far that the whole page can't be drawn sharply, the part on screen
+   is drawn again at full sharpness (score + writing), and redrawn after scrolling ---------- */
+const ZMAX=6,VX={on:false,tok:0};
+function vxEls(){let a=$("paper").querySelector("canvas.pgx"),b=$("paper").querySelector("canvas.inkx");
+  if(!a){a=document.createElement("canvas");a.className="pgx";$("layer").before(a)}if(!b){b=document.createElement("canvas");b.className="inkx";$("ink").after(b)}return[a,b]}
+function vxOff(){if(!VX.on)return;VX.on=false;const [a,b]=vxEls();a.hidden=b.hidden=true;a.width=a.height=b.width=b.height=0;$("ink").style.clipPath=""}
+function vxGeom(){const p=page(),pp=$("paper");if(!p||pp.hidden)return null;const cw=pp.clientWidth,ch=pp.clientHeight,want=Math.min(devicePixelRatio||1,2.5),ic=$("ink");
+  if(!cw||ic.width/cw>=want*.92)return null;const st=$("stage").getBoundingClientRect(),r=pp.getBoundingClientRect();
+  const x0=Math.max(0,Math.floor(st.left-r.left)),y0=Math.max(0,Math.floor(st.top-r.top)),x1=Math.min(cw,Math.ceil(st.right-r.left)),y1=Math.min(ch,Math.ceil(st.bottom-r.top));if(x1-x0<20||y1-y0<20)return null;
+  const w=x1-x0,h=y1-y0,d=Math.min(want,Math.sqrt(4.5e6/(w*h)));return{p,cw,ch,x:x0,y:y0,w,h,d,W:cw*d,H:ch*d,k:cw*d/p.w}}
+async function vxUpdate(){const g=vxGeom();if(!g){vxOff();return}const tok=++VX.tok,[a,b]=vxEls(),p=g.p;
+  const cv=document.createElement("canvas");cv.width=Math.round(g.w*g.d);cv.height=Math.round(g.h*g.d);const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);
+  x.setTransform(1,0,0,1,-g.x*g.d,-g.y*g.d);
+  try{const s=SRC.get(p.src);if(!s)drawBg(x,p,g.W/p.w);else if(s.kind==="pdf"){const pg=await s.doc.getPage(p.i+1);const vp=pg.getViewport({scale:g.W/p.w,offsetX:-g.x*g.d,offsetY:-g.y*g.d});x.setTransform(1,0,0,1,0,0);await pg.render({canvasContext:x,viewport:vp}).promise;x.setTransform(1,0,0,1,-g.x*g.d,-g.y*g.d)}else x.drawImage(s.img,0,0,g.W,g.H);whiteTo(x,p,g.W,g.H)}catch(e){if(tok===VX.tok)vxOff();return}
+  if(tok!==VX.tok||page()!==p){cv.width=cv.height=0;return}
+  a.width=cv.width;a.height=cv.height;a.getContext("2d").drawImage(cv,0,0);cv.width=cv.height=0;
+  for(const c of [a,b]){c.style.left=g.x+"px";c.style.top=g.y+"px";c.style.width=g.w+"px";c.style.height=g.h+"px";c.hidden=false}
+  VX.on=true;VX.g=g;b.width=a.width;b.height=a.height;vxInk();
+  $("ink").style.clipPath=`polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${g.x}px ${g.y}px,${g.x+g.w}px ${g.y}px,${g.x+g.w}px ${g.y+g.h}px,${g.x}px ${g.y+g.h}px,${g.x}px ${g.y}px)`}
+function vxCtx(){if(!VX.on)return null;const b=$("paper").querySelector("canvas.inkx");if(!b||b.hidden)return null;const g=VX.g,x=b.getContext("2d");x.setTransform(1,0,0,1,-g.x*g.d,-g.y*g.d);return{x,g}}
+function vxInk(){const v=vxCtx();if(!v)return;const p=page();if(!p)return;v.x.save();v.x.setTransform(1,0,0,1,0,0);v.x.clearRect(0,0,v.x.canvas.width,v.x.canvas.height);v.x.restore();try{inkTo(v.x,p,v.g.W,v.g.H)}catch(e){}}
+{let t=0;$("stage").addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{if(!ink)vxUpdate()},140)},{passive:true});addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(vxUpdate,250)})}
 async function renderStage(){
   const p=page();$("empty").hidden=!!p;$("paper").hidden=!p;if(!p)return;
   const avail=$("stage").clientWidth-(innerWidth>900?48:28);
@@ -1690,8 +1716,9 @@ async function renderStage(){
   renderBoxes();renderInk();
   const tok=++rTok;
   try{const cv=await paint(p,document.createElement("canvas"),cssW,2.5);if(tok!==rTok){cv.width=0;cv.height=0;return}cv.className="pg";const old=paper.querySelector("canvas.pg");if(old){old.remove();old.width=0;old.height=0}paper.prepend(cv);setTimeout(()=>{if(tok===rTok)snapCur()},60)}catch(e){}
+  try{vxUpdate()}catch(e){}
 }
-function renderInk(){const p=page(),c=$("ink");if(!p)return;const dpr=dprCap($("paper").clientWidth,$("paper").clientHeight,Math.min(devicePixelRatio||1,2.5)),W=Math.round($("paper").clientWidth*dpr),H=Math.round($("paper").clientHeight*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}inkTo(c.getContext("2d"),p,W,H)}
+function renderInk(){const p=page(),c=$("ink");if(!p)return;const dpr=dprCap($("paper").clientWidth,$("paper").clientHeight,Math.min(devicePixelRatio||1,2.5)),W=Math.round($("paper").clientWidth*dpr),H=Math.round($("paper").clientHeight*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}inkTo(c.getContext("2d"),p,W,H);try{vxInk()}catch(e){}}
 /* size one text element right away (used while it is being typed in) */
 function txSize(el,t){const p=page();el.style.fontSize=`calc(${t.size}px * var(--s,1))`;if(p&&lnPage(p)&&t.fit){el.style.lineHeight=`calc(${lnLH(t)}px * var(--s,1))`;try{t.y=lnTop(t)/p.h;el.style.top=t.y*100+"%"}catch(e){}}try{txhPlace()}catch(e){}}
 /* texts follow the page size at once when zooming, even while one is being typed */
@@ -1973,13 +2000,13 @@ const papDown=e=>{
   if(mode==="hl"&&!(S.hl&&S.hl.free)){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true,live:true,rect};livePaint();return}
   if(mode==="ln"){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true,live:true,rect};livePaint();return}
   ink={st,id:e.pointerId,rect,live:!!st.hl};if(st.hl)livePaint();
-  if(!st.hl)drawSeg(ic.getContext("2d"),st,0,ic.width,ic.height,ic.width/p.w);
+  if(!st.hl){drawSeg(ic.getContext("2d"),st,0,ic.width,ic.height,ic.width/p.w);try{const v=vxCtx();if(v)drawSeg(v.x,st,0,v.g.W,v.g.H,v.g.k)}catch(x){}}
 };
 /* pen strokes are painted once per screen frame: everything that arrived since the last frame, then a live tail
    from the last smoothed point to the tip (and a little beyond, when predicted) */
 let inkRaf=0;function inkFrameReq(){if(!inkRaf)inkRaf=requestAnimationFrame(inkFrame)}
 function inkFrame(){inkRaf=0;if(!ink||!ink.st||ink.st.hl||ink.ln)return;const p=page();if(!p)return;const st=ink.st,P=st.pts,ctx=ic.getContext("2d"),W=ic.width,H=ic.height,k=W/p.w;
-  if(ink.dn==null)ink.dn=0;for(let i=ink.dn+1;i<P.length;i++){try{drawSeg(ctx,st,i,W,H,k)}catch(x){ctx.globalAlpha=1}}ink.dn=P.length-1;
+  if(ink.dn==null)ink.dn=0;const v=vxCtx();for(let i=ink.dn+1;i<P.length;i++){try{drawSeg(ctx,st,i,W,H,k);if(v)drawSeg(v.x,st,i,v.g.W,v.g.H,v.g.k)}catch(x){ctx.globalAlpha=1}}ink.dn=P.length-1;
   liveSize();const lx=lc.getContext("2d");lx.clearRect(0,0,lc.width,lc.height);lc.style.opacity="";if(P.length<2)return;
   try{const T={c:st.c,w:st.w,b:st.b,wh:st.wh,pts:[P[P.length-2],P[P.length-1]].concat(ink.pred||[])};inkTail(lx,T,W,H,k)}catch(x){lx.globalAlpha=1}}
 function inkTail(ctx,T,W,H,k){const Q=T.pts;for(let i=2;i<Q.length;i++)drawSeg(ctx,T,i,W,H,k);
@@ -2019,7 +2046,7 @@ function endInk(e){if(!ink||e.pointerId!==ink.id)return;e.stopPropagation();cons
   if(ink.nhg){const c=nhClassify(p,ink.pts);snap();p.ink=p.ink||[];p.ink.push({nh:true,c:S.nh.c,w:S.nh.w,hollow:c.tap?!!S.nh.hollow:c.hollow,pts:[[c.x,c.y,.5]]});renderInk();save();thumbRefresh()}
   else if(ink.st&&ink.ln&&Math.hypot(ink.st.pts[1][0]-ink.st.pts[0][0],ink.st.pts[1][1]-ink.st.pts[0][1])<.004){undo.pop();renderInk()}
   else if(ink.st&&!ink.st.hl&&!ink.st.wh&&!ink.ln){if(inkRaf){cancelAnimationFrame(inkRaf);inkRaf=0}ink.pred=[];const st=ink.st,P=st.pts,ctx=ic.getContext("2d"),W=ic.width,H=ic.height,k=W/p.w;
-    try{if(ink.dn==null)ink.dn=0;for(let i=ink.dn+1;i<P.length;i++)drawSeg(ctx,st,i,W,H,k);if(P.length>1)inkTail(ctx,{c:st.c,w:st.w,b:st.b,pts:[P[P.length-2],P[P.length-1]]},W,H,k);liveClear();p.ink.push(st)}catch(x){p.ink.push(st);liveClear();renderInk()}save()}
+    try{if(ink.dn==null)ink.dn=0;const v=vxCtx();for(let i=ink.dn+1;i<P.length;i++){drawSeg(ctx,st,i,W,H,k);if(v)drawSeg(v.x,st,i,v.g.W,v.g.H,v.g.k)}const T={c:st.c,w:st.w,b:st.b,pts:[P[P.length-2],P[P.length-1]]};if(P.length>1){inkTail(ctx,T,W,H,k);if(v)inkTail(v.x,T,v.g.W,v.g.H,v.g.k)}liveClear();p.ink.push(st)}catch(x){p.ink.push(st);liveClear();renderInk()}save()}
   else if(ink.st){p.ink.push(ink.st);renderInk();if(ink.st.wh)whiteFlatten(p);save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
   ink=null;pap.lastInk=Date.now();setTimeout(()=>{if(!ink&&!penDown)holdScroll(false)},300);if(e.pointerType==="pen")setTimeout(()=>penDown=false,250)}
 pap.addEventListener("pointerup",endInk,true);pap.addEventListener("pointercancel",endInk,true);pap.addEventListener("lostpointercapture",e=>{if(ink&&e.pointerId===ink.id)endInk(e)},true);
@@ -2597,7 +2624,7 @@ document.querySelectorAll("#empty [data-bg]").forEach(b=>b.onclick=()=>blankPage
 $("bUndo").onclick=doUndo;
 function doRedo(){const s=redo.pop();if(!s)return;undo.push(JSON.stringify({pages:S.pages,cur:S.cur}));$("bUndo").disabled=false;const o=JSON.parse(s);S.pages=o.pages;S.cur=Math.min(o.cur,Math.max(0,o.pages.length-1));S.sel=null;$("bRedo").disabled=!redo.length;renderAll();save()}
 $("bRedo").onclick=doRedo;
-$("zIn").onclick=()=>{S.zoom=Math.min(3,+(S.zoom+.25).toFixed(2));renderAll()};
+$("zIn").onclick=()=>{S.zoom=Math.min(ZMAX,+(S.zoom+.25).toFixed(2));renderAll()};
 /* two-finger pinch on the score zooms the score, not the whole app */
 (()=>{const st=$("stage");let pz=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
   /* the paper holds still under the pencil: the pencil never scrolls or zooms, and a palm resting while the pencil writes doesn't either.
@@ -2613,11 +2640,11 @@ $("zIn").onclick=()=>{S.zoom=Math.min(3,+(S.zoom+.25).toFixed(2));renderAll()};
   st.addEventListener("touchmove",e=>{if(pz)return;if(hasPen(e)||penBusy()){if(e.cancelable)e.preventDefault()}},{passive:false});
   st.addEventListener("touchstart",e=>{if(e.touches.length!==2||!page())return;if(hasPen(e)||penBusy()){if(e.cancelable)e.preventDefault();return}e.preventDefault();const r=$("paper").getBoundingClientRect(),cx=(e.touches[0].clientX+e.touches[1].clientX)/2,cy=(e.touches[0].clientY+e.touches[1].clientY)/2;
     pz={d:dist(e.touches)||1,z:S.zoom,cx,cy,mx:cx,my:cy,ox:cx-r.left,oy:cy-r.top,k:1,t:Date.now()};const pp=$("paper");pp.style.transformOrigin=`${pz.ox}px ${pz.oy}px`;pp.style.willChange="transform"},{passive:false});
-  st.addEventListener("touchmove",e=>{if(!pz||e.touches.length<2)return;e.preventDefault();const z=Math.max(.5,Math.min(3,pz.z*dist(e.touches)/pz.d));pz.k=z/pz.z;pz.mx=(e.touches[0].clientX+e.touches[1].clientX)/2;pz.my=(e.touches[0].clientY+e.touches[1].clientY)/2;$("paper").style.transform=`translate(${pz.mx-pz.cx}px,${pz.my-pz.cy}px) scale(${pz.k})`},{passive:false});
+  st.addEventListener("touchmove",e=>{if(!pz||e.touches.length<2)return;e.preventDefault();const z=Math.max(.5,Math.min(ZMAX,pz.z*dist(e.touches)/pz.d));pz.k=z/pz.z;pz.mx=(e.touches[0].clientX+e.touches[1].clientX)/2;pz.my=(e.touches[0].clientY+e.touches[1].clientY)/2;$("paper").style.transform=`translate(${pz.mx-pz.cx}px,${pz.my-pz.cy}px) scale(${pz.k})`},{passive:false});
   const end=e=>{if(!pz||(e.touches&&e.touches.length>=2))return;const q=pz;pz=null;const pp=$("paper");pp.style.transform="";pp.style.willChange="";
     /* a quick two-finger tap (no pinch, no slide) switches to the eraser and back */
     if(Date.now()-q.t<320&&Math.abs(q.k-1)<.04&&Math.hypot(q.mx-q.cx,q.my-q.cy)<14){eraserToggle();return}
-    const nz=+(Math.max(.5,Math.min(3,q.z*q.k))).toFixed(2);if(nz!==S.zoom){S.zoom=nz;renderAll()}
+    const nz=+(Math.max(.5,Math.min(ZMAX,q.z*q.k))).toFixed(2);if(nz!==S.zoom){S.zoom=nz;renderAll()}
     /* keep the point under the fingers where the fingers ended up (zoom + move) */
     requestAnimationFrame(()=>{const r=pp.getBoundingClientRect(),k=S.zoom/q.z;st.scrollLeft+=(r.left+q.ox*k)-q.mx;st.scrollTop+=(r.top+q.oy*k)-q.my})};
   st.addEventListener("touchend",end);st.addEventListener("touchcancel",end);
@@ -3561,7 +3588,7 @@ $("vb").addEventListener("pointerup",swEnd);$("vb").addEventListener("pointercan
   vw.addEventListener("touchstart",e=>{if(!V.on||e.touches.length!==2)return;e.preventDefault();if(sw&&sw.mode==="down")vDragEnd(0,false);sw=null;const m=mid(e.touches),r=$("vb").getBoundingClientRect();pinch={d:dist(e.touches)||1,k:1,s0:VZ.s,zoom:true,cx:(m.x-r.left)/VZ.s,cy:(m.y-r.top)/VZ.s,ox:r.left-VZ.x,oy:r.top-VZ.y}},{passive:false});
   vw.addEventListener("touchmove",e=>{if(!pinch||e.touches.length<2)return;e.preventDefault();const ratio=dist(e.touches)/pinch.d;
     if(!pinch.zoom&&ratio>1.04)pinch.zoom=true;
-    if(pinch.zoom){const m=mid(e.touches);VZ.s=Math.max(.4,Math.min(4,pinch.s0*ratio));VZ.x=m.x-pinch.ox-pinch.cx*VZ.s;VZ.y=m.y-pinch.oy-pinch.cy*VZ.s;$("vb").style.opacity="";vzApply();return}
+    if(pinch.zoom){const m=mid(e.touches);VZ.s=Math.max(.4,Math.min(6,pinch.s0*ratio));VZ.x=m.x-pinch.ox-pinch.cx*VZ.s;VZ.y=m.y-pinch.oy-pinch.cy*VZ.s;$("vb").style.opacity="";vzApply();return}
     pinch.k=Math.min(1.05,dist(e.touches)/pinch.d);$("vb").style.transform=`scale(${Math.max(.5,pinch.k)})`;$("vb").style.opacity=String(Math.max(.4,pinch.k))},{passive:false});
   const end=e=>{if(!pinch||(e.touches&&e.touches.length>=2))return;const k=pinch.k,wasZoom=pinch.zoom;pinch=null;swiped=Date.now();
     if(wasZoom){if(VZ.s>.93&&VZ.s<1.08)vzReset(true);else if(VZ.s>1)vSharp();else vzApply(true);return}
