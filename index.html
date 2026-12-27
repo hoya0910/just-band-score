@@ -23,7 +23,7 @@
    PICTURE: the page itself, large, in the centre; library shelf of score covers
    COLOUR and TYPE: graphite chrome, white paper, teal accent #0E9F8E; Pretendard throughout
    LAYOUT: top bar / thumbnail rail / paper stage / tool tray; tray drops below in portrait */
-:root{color-scheme:dark;--bg:#0B0B0C;--pane:#151517;--ink:#F3F2EE;--mute:#9C9CA3;--line:#2C2C31;--ac:#F6E08C;--acInk:#1B1A14;--chip:#232327}
+:root{color-scheme:dark;--bg:#0B0B0C;--pane:#151517;--ink:#F3F2EE;--mute:#9C9CA3;--line:#2C2C31;--ac:#FC6201;--acInk:#FFFFFF;--chip:#232327}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -658,7 +658,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg" role="img" aria-label="JUST NOTE"><img src="jn2-logo.png" alt="JUST NOTE" draggable="false"></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-22:20</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-22:30</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -2818,10 +2818,10 @@ $("fname").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
 
 /* ---------- theme ---------- */
 const LAY={black:["블랙","#0B0B0C","#151517","#232327","#2C2C31","#F3F2EE","#9C9CA3",1],charcoal:["차콜","#1A1C20","#23262B","#2E3238","#383C43","#EEF0F3","#A0A6AF",1],navy:["네이비","#0D1424","#141D31","#1E2940","#27334C","#EEF2FA","#97A3BA",1],white:["화이트","#E9ECEF","#FFFFFF","#F3F4F6","#DADDE2","#16181D","#6B7280",0]};
-const ACC={yellow:["파스텔 옐로","#F6E08C","#1B1A14"],mint:["민트","#A3E4CF","#10201A"],lavender:["라벤더","#CDBEF7","#1C1630"],peach:["피치","#F7C6A8","#2A160B"],sky:["스카이","#AFD6F6","#0E1A26"],teal:["틸","#0E9F8E","#FFFFFF"]};
-const TH={l:"black",a:"yellow"};
+const ACC={orange:["JUST 오렌지","#FC6201","#FFFFFF"],yellow:["파스텔 옐로","#F6E08C","#1B1A14"],mint:["민트","#A3E4CF","#10201A"],lavender:["라벤더","#CDBEF7","#1C1630"],peach:["피치","#F7C6A8","#2A160B"],sky:["스카이","#AFD6F6","#0E1A26"],teal:["틸","#0E9F8E","#FFFFFF"]};
+const TH={l:"black",a:"orange"};
 const inkFor=h=>{const n=parseInt(h.slice(1),16),f=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4},Y=.2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255);return Y>.36?"#16140F":"#FFFFFF"};
-function applyTheme(){const L=LAY[TH.l]||LAY.black,A=TH.a==="custom"&&/^#[0-9a-f]{6}$/i.test(TH.c||"")?["직접",TH.c,inkFor(TH.c)]:(ACC[TH.a]||ACC.yellow),r=document.documentElement.style;
+function applyTheme(){const L=LAY[TH.l]||LAY.black,A=TH.a==="custom"&&/^#[0-9a-f]{6}$/i.test(TH.c||"")?["직접",TH.c,inkFor(TH.c)]:(ACC[TH.a]||ACC.orange),r=document.documentElement.style;
   [["--bg",1],["--pane",2],["--chip",3],["--line",4],["--ink",5],["--mute",6]].forEach(([k,i])=>r.setProperty(k,L[i]));
   r.setProperty("--ac",A[1]);r.setProperty("--acInk",A[2]);r.colorScheme=L[7]?"dark":"light";
   document.documentElement.classList.toggle("lightL",!L[7]);
@@ -2851,7 +2851,7 @@ palDrag($("palSq"),(x,y)=>{PAL.s=x;PAL.v=1-y});palDrag($("palHue"),(x,y)=>{PAL.h
 $("palSw").onclick=e=>{const b=e.target.closest("button");if(b)palSet(b.dataset.c)};
 $("palHex").oninput=e=>{let v=e.target.value.trim();if(v[0]!=="#")v="#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){Object.assign(PAL,hex2hsv(v));palDraw("hex")}};
 $("palHex").onkeydown=e=>{if(e.key==="Enter")$("palGo").click()};
-function palOpen(){$("mPal").classList.add("on");palSet(TH.a==="custom"&&TH.c?TH.c:(ACC[TH.a]||ACC.yellow)[1])}
+function palOpen(){$("mPal").classList.add("on");palSet(TH.a==="custom"&&TH.c?TH.c:(ACC[TH.a]||ACC.orange)[1])}
 function palCancel(){$("mPal").classList.remove("on");applyTheme()}
 $("palX").onclick=palCancel;
 $("mPal").addEventListener("click",e=>{if(e.target.id==="mPal")palCancel()});
@@ -2859,8 +2859,11 @@ $("palGo").onclick=()=>{TH.a="custom";TH.c=hsv2hex(PAL.h,PAL.s,PAL.v);applyTheme
 $("bTheme").onclick=e=>{e.stopPropagation();const w=$("thMenu").hidden;closeMenus();$("thMenu").hidden=!w};
 document.addEventListener("click",e=>{if(!e.target.closest(".vmw"))$("thMenu").hidden=true});
 try{Object.assign(TH,JSON.parse(localStorage.getItem("just-theme")||"{}"))}catch(e){}
+/* the logo's orange is the new standard colour: an app still on the old standard (yellow) moves to it once */
+let thV2=false;try{thV2=localStorage.getItem("just-theme-v2")==="1";localStorage.setItem("just-theme-v2","1")}catch(e){}
+if(!thV2&&TH.a==="yellow"){TH.a="orange";try{saveTheme()}catch(e){}}
 applyTheme();
-DB.get("theme").then(t=>{if(t&&(t.l!==TH.l||t.a!==TH.a)){Object.assign(TH,t);applyTheme()}}).catch(()=>{});
+DB.get("theme").then(t=>{if(t&&!thV2&&t.a==="yellow")t.a="orange";if(t&&(t.l!==TH.l||t.a!==TH.a)){Object.assign(TH,t);applyTheme();try{saveTheme()}catch(e){}}}).catch(()=>{});
 
 /* ---------- edit tray toggle ---------- */
 function setTray(show){$("app").classList.toggle("noTray",!show);$("bTray").classList.toggle("on",show);try{localStorage.setItem("just-tray",show?"1":"0")}catch(e){}}
