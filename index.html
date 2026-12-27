@@ -347,6 +347,12 @@ header.top .brand .lg.lgmask .lgk{background:var(--pane)}
 html.lightL header.top .brand .lg.lgmask .lgk{background:#111}
 header.top .brand .lg.lgmask .lga{background:var(--ac);-webkit-mask-image:url(jn3-mask-ac.png);mask-image:url(jn3-mask-ac.png)}
 </style>
+<style id="penKinds">
+.subbar .sbb{display:flex;gap:4px;flex:none;padding:3px;border-radius:12px;background:var(--chip);border:1px solid var(--line);margin-right:6px}
+.subbar .sbb[hidden]{display:none!important}
+.subbar .sbb button{min-height:32px!important;padding:0 10px!important;border-radius:9px!important;font-size:12.5px!important;font-weight:800!important;background:transparent!important;border:0!important;color:var(--ink);white-space:nowrap;flex:none!important;width:auto!important}
+.subbar .sbb button.on{background:var(--ac)!important;color:var(--acInk)!important}
+</style>
 </head>
 <body>
 <style>
@@ -710,7 +716,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-00:10</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-00:20</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -906,7 +912,7 @@ header.top .sq{width:54px!important;gap:3px!important;padding:0 2px!important}he
 </style>
 <div class="piano" id="piano" hidden><div class="pnh" id="pnH" title="위아래로 끌어서 건반 높이 조절 (두 번 누르면 기본)"><i></i><span>건반 높이</span></div><div class="pnbar"><button id="pnDn" aria-label="낮은 옥타브">◀</button><span id="pnLbl">C3 – C6</span><button id="pnUp" aria-label="높은 옥타브">▶</button><label class="pnvol" title="피아노 볼륨"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="pnVol" min="0" max="1" step="0.05" value="0.8"></label><div class="pnins" id="pnIns"><button data-i="ap" title="어쿠스틱 피아노">AP</button><button data-i="ep" title="일렉트릭 피아노">EP</button><button data-i="ag" title="클래식 기타">AG</button><button data-i="eg" title="디스토션 일렉 기타">EG</button><button data-i="bg" title="베이스 기타">BG</button><button data-i="dr" title="Drum &amp; Percussion"><span class="drl">DRUM &amp; PERCUSSION</span><span class="drs">DRUM &amp;<br>PERCUSSION</span></button></div><span class="pnst" id="pnSt"></span><label class="pnwl" title="건반 폭 (두 번 누르면 기본)"><span>건반 폭</span><input type="range" id="pnW" min="18" max="90" step="1" value="40"></label><label class="pnwl pnhl" title="건반 높이 (두 번 누르면 기본)"><span>건반 높이</span><input type="range" id="pnHt" min="120" max="600" step="5" value="190"></label><small class="pncr" title="FluidR3 GM soundfont by Frank Wen, CC BY 3.0">음원 FluidR3 GM · CC BY 3.0</small><button id="pnX" class="pnx">닫기</button></div><div class="pnkeys" id="pnKeys"></div></div>
 <main class="stage" id="stage">
-  <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><button id="sbStr" class="sbstr" hidden title="형광펜: 직선으로 긋기 / 자유롭게 긋기">직선</button><button id="sbMore" class="sbmore">크기 수정</button></div><div class="sbact"><button id="sbReset" class="sbrs" title="이 페이지 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>초기화</button><button id="sbUndo" title="되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>되돌리기</button></div></div>
+  <div class="subbar" id="subbar" hidden><div class="sbin"><span class="sbt" id="sbT">펜</span><div class="sbw" id="sbW"></div><div class="sbc" id="sbC"></div><div class="sbb" id="sbB" hidden><button data-b="pen">일반 펜</button><button data-b="pencil">연필</button><button data-b="paint">페인트</button><button data-b="brush">서예붓</button></div><button id="sbStr" class="sbstr" hidden title="형광펜: 직선으로 긋기 / 자유롭게 긋기">직선</button><button id="sbMore" class="sbmore">크기 수정</button></div><div class="sbact"><button id="sbReset" class="sbrs" title="이 페이지 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>초기화</button><button id="sbUndo" title="되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>되돌리기</button></div></div>
   <div class="hint" id="hint"><span id="hintT"></span><button id="hintX">취소</button></div>
   <div class="empty" id="empty">
     <div class="stack"><div></div><div></div><div></div><span>Chorus</span><i style="top:52px"></i><i style="top:62px"></i><i style="top:72px"></i></div>
@@ -1402,6 +1408,7 @@ const TDEF={pen:[1.5,2.5,4.5],ln:[1,2,3.5],dot:[10,15,20],hl:[5,9,15],wh:[10,20,
 /* 직선 keeps its own colour and thickness, apart from the pen */
 function toolPrep(){if(!S.ln&&S.pen)S.ln={c:S.pen.c||PENC[0]};if(S.dot&&!S.dot.v2&&Array.isArray(S.dot.ws)){if(Math.max(...S.dot.ws)<20){S.dot.ws=[10,15,20];S.dot.w=S.dot.ws[S.dot.wi>=0&&S.dot.wi<3?S.dot.wi:1]}S.dot.v2=1}for(const k of ["pen","ln","dot","hl","wh","er","nh"]){S[k]=S[k]||{};const o=S[k];if(k==="wh")o.c="#FFFFFF";if(k==="er")o.c="#000";if(!o.c)o.c=k==="hl"?HLC[0]:PENC[0];
   if(!Array.isArray(o.ws)||o.ws.length!==3)o.ws=TDEF[k].slice();if(!(o.wi>=0&&o.wi<3)){let bi=1,bd=1e9;o.ws.forEach((w,i)=>{const d=Math.abs(w-(o.w||o.ws[1]));if(d<bd){bd=d;bi=i}});o.wi=bi}o.w=o.ws[o.wi]}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#sbB [data-b]");if(!b)return;e.stopPropagation();S.pen.b=b.dataset.b;toolSave();renderTray();try{toast({pen:"일반 펜",pencil:"연필",paint:"페인트",brush:"서예붓"}[S.pen.b])}catch(x){}},true);
 function toolSave(){try{localStorage.setItem("just-tools",JSON.stringify({pen:S.pen,ln:S.ln,dot:S.dot,hl:S.hl,wh:S.wh,er:S.er,nh:S.nh}))}catch(e){}}
 const nhOn=()=>S.tool==="nh";
 const tobj=()=>S.tool==="dot"?S.dot:S.tool==="ln"?S.ln:S.tool==="hl"?S.hl:S.tool==="wh"?S.wh:S.tool==="er"?S.er:S.tool==="nh"?S.nh:S.pen;
@@ -1410,6 +1417,7 @@ function subbarUI(){if(S.tool==="nh")S.tool="pen";try{if(!["er","wh"].includes(S
   const col=t==="er"?"#9AA1AC":t==="wh"?"#FFFFFF":o.c,mx=Math.max(...o.ws);
   if(!nh)$("sbW").innerHTML=o.ws.map((w,i)=>{const d=Math.round(5+15*w/mx);const mark=t==="hl"?`<i class="hlb" style="height:${d}px;background:${col}"></i>`:`<i style="width:${d}px;height:${d}px;background:${col}"></i>`;
     return `<button data-wi="${i}"${i===o.wi?' class="on"':""} title="${["가늘게","보통","굵게"][i]}">${mark}<small>${+w.toFixed(1)}</small></button>`}).join("");
+  try{const bb=$("sbB");bb.hidden=t!=="pen";const cur=(S.pen&&S.pen.b)||"pen";bb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.b===cur))}catch(e){}
   try{const sb=$("sbStr");sb.hidden=t!=="hl"&&t!=="er"&&t!=="dot";if(t==="dot"){const ho=!!(S.dot&&S.dot.hollow);sb.classList.toggle("on",!ho);sb.textContent=ho?"빈 원":"채운 원"}else if(t==="er"){const too=!!(S.er&&S.er.lnToo);sb.classList.toggle("on",!too);sb.textContent=too?"직선도 지우기":"직선은 남기기"}else{const free=!!(S.hl&&S.hl.free);sb.classList.toggle("on",!free);sb.textContent=free?"자유롭게":"직선"}}catch(e){}
   const cs=t==="hl"?HLC:PENC;$("sbC").hidden=t==="er"||t==="wh";
   $("sbC").innerHTML=cs.map(c=>`<button data-c="${c}"${c===o.c?' class="on"':""} style="background:${c}" aria-label="색 ${c}"></button>`).join("");
@@ -1586,16 +1594,27 @@ function drawStroke(ctx,st,W,H,k){
   const P=st.pts;if(!P.length)return;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
   if(st.hl){ctx.globalAlpha=.35;ctx.lineWidth=st.w*k;ctx.beginPath();ctx.moveTo(P[0][0]*W,P[0][1]*H);for(const q of P)ctx.lineTo(q[0]*W,q[1]*H);if(P.length===1)ctx.lineTo(P[0][0]*W+.1,P[0][1]*H);ctx.stroke();ctx.globalAlpha=1;return}
   for(let i=0;i<P.length;i++)drawSeg(ctx,st,i,W,H,k);
-  if(P.length>1){const a=P[P.length-2],b=P[P.length-1];ctx.lineWidth=st.w*k*(st.wh?1:(.45+.9*b[2]));ctx.beginPath();ctx.moveTo((a[0]+b[0])/2*W,(a[1]+b[1])/2*H);ctx.lineTo(b[0]*W,b[1]*H);ctx.stroke()}
+  if(st.b==="brush"){ctx.globalAlpha=1;return}
+  if(P.length>1){const a=P[P.length-2],b=P[P.length-1];bSty(ctx,st);ctx.lineWidth=st.w*k*bW(st,b[2]);ctx.beginPath();ctx.moveTo((a[0]+b[0])/2*W,(a[1]+b[1])/2*H);ctx.lineTo(b[0]*W,b[1]*H);ctx.stroke()}
 }
 function drawSeg(ctx,st,i,W,H,k){
-  const P=st.pts;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=st.c;ctx.fillStyle=st.c;
-  if(i===0){ctx.beginPath();ctx.arc(P[0][0]*W,P[0][1]*H,st.w*k*(st.wh?1:(.45+.9*P[0][2]))*.5,0,7);ctx.fill();return}
-  const a=P[i-1],b=P[i];ctx.lineWidth=st.w*k*(st.wh?1:(.45+.9*(a[2]+b[2])/2));ctx.beginPath();
+  const P=st.pts;if(st.b==="brush"){brushSeg(ctx,st,i,W,H,k);return}ctx.lineCap="round";ctx.lineJoin="round";bSty(ctx,st);
+  if(i===0){ctx.beginPath();ctx.arc(P[0][0]*W,P[0][1]*H,st.w*k*bW(st,P[0][2])*.5,0,7);ctx.fill();ctx.globalAlpha=1;return}
+  const a=P[i-1],b=P[i];ctx.lineWidth=st.w*k*bW(st,(a[2]+b[2])/2);ctx.beginPath();
   if(i===1){ctx.moveTo(a[0]*W,a[1]*H);ctx.lineTo((a[0]+b[0])/2*W,(a[1]+b[1])/2*H)}
   else{const z=P[i-2];ctx.moveTo((z[0]+a[0])/2*W,(z[1]+a[1])/2*H);ctx.quadraticCurveTo(a[0]*W,a[1]*H,(a[0]+b[0])/2*W,(a[1]+b[1])/2*H)}
-  ctx.stroke();
+  ctx.stroke();ctx.globalAlpha=1;
 }
+/* pen kinds: 일반 펜 · 연필 (grainy, a little lighter) · 페인트 (broad, flat) · 서예붓 (flat nib at 45°: thick and thin by direction) */
+function bW(st,pr){if(st.wh)return 1;if(st.b==="pencil")return .55+.45*pr;if(st.b==="paint")return 2.4*(.85+.3*pr);return .45+.9*pr}
+const PCL=new Map();
+function pencilPat(c){if(PCL.has(c))return PCL.get(c);const cv=document.createElement("canvas");cv.width=cv.height=48;const x=cv.getContext("2d");x.fillStyle=c;
+  let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};for(let i=0;i<48;i++)for(let j=0;j<48;j++){x.globalAlpha=.35+.65*rnd()*rnd()+(rnd()<.55?.25:0);x.fillRect(i,j,1,1)}
+  const pt=x.createPattern(cv,"repeat");PCL.set(c,pt);return pt}
+function bSty(ctx,st){ctx.globalAlpha=1;if(st.b==="pencil"){try{ctx.strokeStyle=ctx.fillStyle=pencilPat(st.c)}catch(e){}ctx.globalAlpha=.85}else{ctx.strokeStyle=st.c;ctx.fillStyle=st.c}}
+function brushSeg(ctx,st,i,W,H,k){const P=st.pts,b=P[i],a=i?P[i-1]:b,ww=st.w*k*2.6,n=[Math.cos(-Math.PI/4),Math.sin(-Math.PI/4)];
+  const ra=ww*(.35+.65*a[2])/2,rb=ww*(.35+.65*b[2])/2,ax=a[0]*W,ay=a[1]*H,bx=b[0]*W,by=b[1]*H;ctx.fillStyle=st.c;ctx.strokeStyle=st.c;ctx.lineWidth=Math.max(1,ww*.08);ctx.lineJoin="round";
+  ctx.beginPath();ctx.moveTo(ax+n[0]*ra,ay+n[1]*ra);ctx.lineTo(bx+n[0]*rb,by+n[1]*rb);ctx.lineTo(bx-n[0]*rb,by-n[1]*rb);ctx.lineTo(ax-n[0]*ra,ay-n[1]*ra);ctx.closePath();ctx.fill();ctx.stroke()}
 /* highlighter: every stroke of one colour is painted solid on a side sheet, then laid on the page once at 35% —
    so slow strokes, crossings and overlaps never get darker */
 let HLCV=null;
@@ -1945,7 +1964,7 @@ const papDown=e=>{
   /* 동그라미: one touch puts a round dot (filled or ring) exactly there — for finger positions on guitar chord boxes */
   if(mode==="dot"){toolPrep();const q=inkPt(e);p.ink.push({dot:true,hollow:!!S.dot.hollow,c:S.dot.c,w:S.dot.w,pts:[[q[0],q[1],.6]]});penDown=false;try{pap.releasePointerCapture(e.pointerId)}catch(x){}renderInk();save();try{thumbRefresh()}catch(x){}return}
   if(mode==="er"){ink={er:true,id:e.pointerId,changed:false,rect:ic.getBoundingClientRect()};const q0=inkPt(e);ink.lastE=q0;eraseAt(q0);return}
-  if(!S.wh)S.wh={c:"#FFFFFF",w:14};toolPrep();const o=mode==="hl"?S.hl:mode==="wh"?S.wh:mode==="ln"?S.ln:S.pen;const st={c:mode==="wh"?"#FFFFFF":o.c,w:o.w,hl:mode==="hl",pts:[inkPt(e)]};if(mode==="wh")st.wh=true;
+  if(!S.wh)S.wh={c:"#FFFFFF",w:14};toolPrep();const o=mode==="hl"?S.hl:mode==="wh"?S.wh:mode==="ln"?S.ln:S.pen;const st={c:mode==="wh"?"#FFFFFF":o.c,w:o.w,hl:mode==="hl",pts:[inkPt(e)]};if(mode==="wh")st.wh=true;if(mode==="pen"&&S.pen.b&&S.pen.b!=="pen")st.b=S.pen.b;
   const rect=ic.getBoundingClientRect();liveSize();liveClear();
   if(mode==="hl"&&!(S.hl&&S.hl.free)){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true,live:true,rect};livePaint();return}
   if(mode==="ln"){const q=inkPt(e);q[2]=.6;st.ln=true;st.pts=[q,[q[0],q[1],.6]];ink={st,id:e.pointerId,ln:true,live:true,rect};livePaint();return}
