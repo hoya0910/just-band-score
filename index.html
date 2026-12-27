@@ -280,7 +280,7 @@ html.phone #bInk,html.phone #bMet{display:none!important}
 header.top #bInk.on svg,header.top #bMet.on svg{color:var(--ac)}
 header.top #bInk.on,header.top #bMet.on{border-color:color-mix(in srgb,var(--ac) 60%,var(--line))!important;background:color-mix(in srgb,var(--ac) 12%,var(--chip))!important}
 /* the icon buttons share the free space up to 초기화 · 되돌리기 · 앞으로 */
-html:not(.phone) header.top .r1>.sq{flex:1 1 56px!important;width:auto!important;min-width:50px!important;max-width:92px!important}
+html:not(.phone) header.top .r1>.sq{flex:1 1 56px!important;width:auto!important;min-width:50px!important;max-width:150px!important}
 html:not(.phone) header.top .r1>.sq svg{width:23px!important;height:23px!important}
 html:not(.phone) header.top .r1>.sq span{font-size:11px!important;letter-spacing:-.3px;max-width:none!important}
 html:not(.phone) header.top .r1>.hdr{margin-left:10px!important}
@@ -326,6 +326,12 @@ header.top .brand .lg.lgimg img{width:100%!important;height:100%!important;objec
 @media (max-width:1150px){header.top .brand .lg.lgimg{width:60px!important;height:60px!important}}
 @media (max-width:860px){header.top .brand .lg.lgimg{width:54px!important;height:54px!important;padding:4px;border-radius:14px!important}}
 html.phone header.top .brand .lg.lgimg{width:42px!important;height:42px!important;padding:3px;border-radius:11px!important}
+</style>
+<style id="lgBigCss">
+html:not(.phone) header.top .r1>.brand.lgBig{position:absolute!important;left:14px;margin:0!important;z-index:2}
+html:not(.phone) header.top .r1>.brand .bcopy{display:none!important}
+@media (max-width:1000px){html:not(.phone) body #app.lgBigOn header.top .r1>.sq{min-width:38px!important;flex-basis:42px!important}html:not(.phone) body #app.lgBigOn header.top .r1>.sq span{font-size:9px!important;letter-spacing:-.6px;overflow:hidden;white-space:nowrap;display:block;max-width:100%!important;text-overflow:clip}html:not(.phone) body #app.lgBigOn header.top .r1>.sq{overflow:hidden}html:not(.phone) body #app.lgBigOn header.top .r1{gap:4px!important}}
+html:not(.phone) header.top .r1>.brand.lgBig .lg.lgimg{border-radius:22px!important;padding:10px!important}
 </style>
 </head>
 <body>
@@ -690,7 +696,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg" role="img" aria-label="JUST NOTE"><img src="jn3-logo.png" alt="JUST NOTE" draggable="false"></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-23:10</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-23:20</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -3432,6 +3438,17 @@ document.addEventListener("paste",e=>{const a=document.activeElement;if(a&&a!==K
 (()=>{const hd=$("hdRight"),bm=$("bMet"),a=$("app");const place=()=>{const TR=$("toolRow");const narrow=innerWidth<=860&&!document.documentElement.classList.contains("phone");
     if(narrow&&a.classList.contains("metOff")&&TR&&!a.classList.contains("noInk")){if(hd.parentElement!==TR)TR.appendChild(hd)}else if(hd.parentElement!==bm.parentElement||hd.previousElementSibling!==bm)bm.after(hd)};
   new MutationObserver(()=>setTimeout(place,0)).observe(a,{attributes:true,attributeFilter:["class"]});addEventListener("resize",()=>setTimeout(place,80));setTimeout(place,300)})();
+/* big square logo: with the tools in the header it spans both rows on the left (up to where 파일 was) */
+(()=>{const app=$("app"),r1=document.querySelector("header.top .r1"),br=r1&&r1.querySelector(".brand"),lg=br&&br.querySelector(".lg.lgimg");if(!lg)return;
+  const fit=()=>{const ph=document.documentElement.classList.contains("phone"),tw=r1.querySelector(":scope>.toolw"),ref=$("bTray");
+    const big=!ph&&!app.classList.contains("noInk")&&!app.classList.contains("metOff")&&tw&&tw.offsetParent&&ref&&ref.offsetParent;
+    if(!big){app.classList.remove("lgBigOn");if(br.classList.contains("lgBig")){br.classList.remove("lgBig");br.style.top="";lg.style.removeProperty("width");lg.style.removeProperty("height");r1.style.removeProperty("padding-left")}
+      /* one-row header: the logo square is as tall as the buttons beside it */
+      if(!ph&&ref&&ref.offsetHeight){const s=ref.offsetHeight;lg.style.setProperty("width",s+"px","important");lg.style.setProperty("height",s+"px","important")}else{lg.style.removeProperty("width");lg.style.removeProperty("height")}return}
+    br.classList.add("lgBig");app.classList.add("lgBigOn");const R=r1.getBoundingClientRect(),a=ref.getBoundingClientRect(),b=tw.getBoundingClientRect(),s=Math.min(Math.round(b.bottom-a.top),Math.round(a.height*2+16));if(s<60)return;
+    br.style.top=Math.round(a.top-R.top)+"px";lg.style.setProperty("width",s+"px","important");lg.style.setProperty("height",s+"px","important");
+    const pl=14+s+10;if(r1.style.paddingLeft!==pl+"px")r1.style.setProperty("padding-left",pl+"px","important")};
+  new MutationObserver(()=>requestAnimationFrame(fit)).observe(app,{attributes:true,attributeFilter:["class"]});addEventListener("resize",()=>setTimeout(fit,60));setInterval(fit,800);setTimeout(fit,50);setTimeout(fit,400)})();
 /* tool order: 펜 · 형광펜 · T · 지우개 · 화이트 · 직선 · (동그라미) · 한줄오선 · 한줄베이스 · 한줄드럼 · 한줄기타 */
 (()=>{const T=$("tools");if(!T)return;for(const k of ["pen","hl","txt","er","wh","ln","dot","stf","stfF","stfP","gtr"]){const b=T.querySelector(`:scope>[data-tool="${k}"]`);if(b)T.appendChild(b)}})();
 /* top-right 초기화 / 되돌리기 / 앞으로 follow the real buttons */
