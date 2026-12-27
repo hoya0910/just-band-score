@@ -400,6 +400,7 @@ html:not(.phone) #subbar.sbPen{padding-right:max(12px,env(safe-area-inset-right)
 #mCo .corow em{font-style:normal;font-size:12px;color:var(--mute);margin-right:4px}
 #mCo .corow button{min-height:34px;padding:0 10px;font-size:12.5px}#mCo .corow.req{border:1px solid var(--ac)}
 #mCo .cotg{display:flex;align-items:center;gap:8px;font-size:14px;margin:10px 0 0;font-weight:700}#mCo .cotg input{width:20px;height:20px}
+#mCo .cofoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}#mCo .cofoot #coEnd[hidden]{display:none}#mCo .cofoot #coX{margin-left:auto}#mCo .cofoot #coEnd{color:#FF6B6B!important;border:1px solid rgba(255,107,107,.55)!important;background:rgba(229,72,77,.1)!important;font-weight:800}
 #mCo .cost{min-height:18px;font-size:13px;font-weight:700;color:var(--ac);margin:10px 0 0}
 .cochip{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:120;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:var(--pane);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:12.5px;font-weight:800;cursor:pointer}
 .cochip[hidden]{display:none!important}.cochip i{width:9px;height:9px;border-radius:50%;background:#30C26B;box-shadow:0 0 0 3px rgba(48,194,107,.25)}.cochip i.w{background:#F5B83D;box-shadow:0 0 0 3px rgba(245,184,61,.25)}
@@ -769,7 +770,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-04:10</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-04:20</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1147,7 +1148,7 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
   <div class="row pin"><span id="palPrev">JUST</span><input class="field" id="palHex" maxlength="7" spellcheck="false" autocapitalize="off"></div>
   <div class="row"><button id="palX">취소</button><button class="pri" id="palGo">적용</button></div>
 </div></div>
-<div class="modal" id="mCo"><div class="dlg codlg"><h2>함께 편집 <small>실시간 공유</small></h2><div id="coBody"></div><div class="row"><button id="coX">닫기</button></div></div></div>
+<div class="modal" id="mCo"><div class="dlg codlg"><h2>함께 편집 <small>실시간 공유</small></h2><div id="coBody"></div><div class="row cofoot"><button id="coEnd" class="danger" hidden>함께 편집 종료</button><button id="coX">닫기</button></div></div></div>
 <div class="cochip" id="coChip" hidden></div>
 <div class="modal" id="mBlank"><div class="dlg bdlg">
   <h2>어떤 빈 페이지를 넣을까요?</h2>
@@ -3764,11 +3765,14 @@ async function coJoin(){const code=($("coCode").value||"").replace(/\D/g,""),nm=
     const rref=coR("req/"+CO.uid),rf=s=>{if(!s.exists()&&CO.state==="wait"){setTimeout(()=>{if(CO.state==="wait")coStop("방장이 거절했어요")},1500)}};rref.on("value",rf);CO.offs.push(()=>rref.off("value",rf))}catch(e){coStop();coStatus("참가하지 못했어요: "+(e.message||e))}}
 function coStop(msg){const was=CO.on;CO.offs.splice(0).forEach(f=>{try{f()}catch(e){}});try{if(CO.db&&CO.code&&CO.role==="guest"){coR("req/"+CO.uid).remove();coR("members/"+CO.uid).remove()}}catch(e){}
   Object.assign(CO,{on:false,code:null,role:null,state:"",perm:"edit",members:{},reqs:{}});coUI();if(msg&&was)toast(msg,2600)}
-async function coClose(){if(CO.role==="host"&&CO.db&&CO.code){const ok=await ask({title:"방을 닫을까요?",text:"참가한 사람들과의 공유가 끝나요. 각자 받은 악보는 그 기기에 남아요.",ok:"방 닫기",danger:true});if(!ok)return;const r=coR();coStop();try{await r.remove()}catch(e){}toast("방을 닫았어요")}else coStop("방에서 나왔어요")}
+async function coClose(){const host=CO.role==="host";
+  const ok=await ask({title:"함께 편집을 종료할까요?",text:host?"방이 닫히고 참가한 모든 사람과의 공유가 끝나요. 각자 받은 악보와 지금까지의 필기는 그 기기에 그대로 남아요.":"이 방에서 나가요. 지금까지 받은 악보와 필기는 이 아이패드에 그대로 남아요.",ok:"종료",danger:true});if(!ok)return;
+  if(host&&CO.db&&CO.code){const r=coR();coStop();try{await r.remove()}catch(e){}toast("함께 편집을 종료했어요")}else coStop("함께 편집을 종료했어요");$("mCo").classList.remove("on")}
+$("coEnd").onclick=e=>{e.stopPropagation();coClose()};
 function coStatus(t){const e=$("coStat");if(e)e.textContent=t||""}
 const coEsc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function coUI(){const chip=$("coChip");if(CO.on&&CO.state==="in"){const n=Object.values(CO.members||{}).filter(m=>m&&m.on!==false).length;chip.hidden=false;chip.innerHTML=`<i></i>함께 편집 · ${CO.code} · ${n}명${CO.perm==="view"?" · 보기":""}`}else if(CO.on&&CO.state==="wait"){chip.hidden=false;chip.innerHTML=`<i class="w"></i>허락 기다리는 중 · ${CO.code}`}else chip.hidden=true;
-  const b=$("coBody");if(!b)return;
+  const b=$("coBody");if(!b)return;try{const eb=$("coEnd");eb.hidden=!(CO.on&&CO.state==="in")}catch(e){}
   if(!CO.on){b.innerHTML=`<p class="cop">같은 방 코드로 들어온 사람과 필기·페이지가 실시간으로 함께 바뀌어요. 방장이 허락한 사람만 들어올 수 있어요. 인터넷(와이파이·데이터·핫스팟)만 연결되어 있으면 돼요.</p>
     <label class="col">내 이름<input id="coName" maxlength="16" placeholder="예: 호야" value="${coEsc(coName())}"></label>
     <div class="cogrid"><div class="cobox"><b>방 만들기</b><small>지금 열린 악보를 올리고 방 코드를 받아요</small><button class="pri" id="coHostB">방 만들기</button></div>
@@ -3781,12 +3785,12 @@ function coUI(){const chip=$("coChip");if(CO.on&&CO.state==="in"){const n=Object
    <h4>참가자</h4>${mem.map(([u,m])=>`<div class="corow"><span><i class="${m.on===false?"off":""}"></i>${coEsc(m.name)}${u===CO.uid?" (나)":""}</span><em>${m.perm==="host"?"방장":m.perm==="view"?"보기":"편집"}</em>${host&&m.perm!=="host"?`<button data-sw="${u}">${m.perm==="view"?"편집 허락":"보기만"}</button><button data-kick="${u}">내보내기</button>`:""}</div>`).join("")}
    <label class="cotg"><input type="checkbox" id="coLead" ${CO.lead?"checked":""}> 내가 넘기는 페이지를 다른 사람도 따라 넘기게</label>
    <label class="cotg"><input type="checkbox" id="coFollow" ${CO.follow?"checked":""}> 다른 사람이 넘기면 나도 따라 넘기기</label>
-   <p class="cost" id="coStat"></p><div class="row"><button id="coLeave" class="${host?"danger":""}">${host?"방 닫기":"방에서 나가기"}</button></div>`;
+   <p class="cost" id="coStat"></p>`;
   b.querySelectorAll("[data-ok]").forEach(x=>x.onclick=async()=>{const u=x.dataset.ok,r=CO.reqs[u];await coR("members/"+u).set({name:r&&r.name||"참가자",perm:x.dataset.p,on:true});await coR("req/"+u).remove()});
   b.querySelectorAll("[data-no]").forEach(x=>x.onclick=()=>coR("req/"+x.dataset.no).remove());
   b.querySelectorAll("[data-sw]").forEach(x=>x.onclick=()=>{const u=x.dataset.sw,m=CO.members[u];coR("members/"+u+"/perm").set(m.perm==="view"?"edit":"view")});
   b.querySelectorAll("[data-kick]").forEach(x=>x.onclick=async()=>{if(await ask({title:"내보낼까요?",text:"이 사람은 더 이상 함께 편집하지 않아요.",ok:"내보내기",danger:true}))coR("members/"+x.dataset.kick).remove()});
-  $("coLead").onchange=e=>{CO.lead=e.target.checked;CO.lastFollow=null};$("coFollow").onchange=e=>{CO.follow=e.target.checked};$("coLeave").onclick=coClose}
+  $("coLead").onchange=e=>{CO.lead=e.target.checked;CO.lastFollow=null};$("coFollow").onchange=e=>{CO.follow=e.target.checked}}
 $("bCo").onclick=e=>{e.stopPropagation();try{$("fMenu").hidden=true}catch(x){}coUI();$("mCo").classList.add("on")};
 $("coX").onclick=()=>$("mCo").classList.remove("on");$("mCo").addEventListener("click",e=>{if(e.target.id==="mCo")$("mCo").classList.remove("on")});
 $("coChip").onclick=()=>{coUI();$("mCo").classList.add("on")};
