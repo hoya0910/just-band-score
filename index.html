@@ -406,6 +406,7 @@ html:not(.phone) #subbar.sbPen{padding-right:max(12px,env(safe-area-inset-right)
 .cochip[hidden]{display:none!important}.cochip i{width:9px;height:9px;border-radius:50%;background:#30C26B;box-shadow:0 0 0 3px rgba(48,194,107,.25)}.cochip i.w{background:#F5B83D;box-shadow:0 0 0 3px rgba(245,184,61,.25)}
 @media (max-width:560px){#mCo .cogrid{grid-template-columns:1fr}}
 </style>
+<style id="omokOvCss">#omokOv{position:fixed;inset:0;z-index:500;background:#000;display:none;touch-action:none;overscroll-behavior:none}#omokOv.on{display:block}#omokOv canvas{display:block}</style>
 </head>
 <body>
 <style>
@@ -770,7 +771,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-04:20</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-04:30</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1152,7 +1153,7 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
 <div class="cochip" id="coChip" hidden></div>
 <div class="modal" id="mBlank"><div class="dlg bdlg">
   <h2>어떤 빈 페이지를 넣을까요?</h2>
-  <div class="bpick" id="bPick"><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button><button data-bg="grid"><canvas></canvas><b>모눈종이</b></button><button data-bg="staff0"><canvas></canvas><b>오선지<small>마디 없음</small></b></button><button data-bg="staff2"><canvas></canvas><b>오선지<small>한 줄 2마디</small></b></button><button data-bg="staff"><canvas></canvas><b>오선지<small>한 줄 4마디</small></b></button><button data-bg="omok"><canvas></canvas><b>오목 노트<small>전체보기에서 터치해 두기</small></b></button></div>
+  <div class="bpick" id="bPick"><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button><button data-bg="grid"><canvas></canvas><b>모눈종이</b></button><button data-bg="staff0"><canvas></canvas><b>오선지<small>마디 없음</small></b></button><button data-bg="staff2"><canvas></canvas><b>오선지<small>한 줄 2마디</small></b></button><button data-bg="staff"><canvas></canvas><b>오선지<small>한 줄 4마디</small></b></button><button data-bg="omok"><canvas></canvas><b>오목<small>바로 전체화면으로 시작</small></b></button></div>
   <div class="row"><button id="bPickX">취소</button></div>
 </div></div>
 <div class="modal" id="mSaveAs"><div class="dlg sdlg">
@@ -1690,7 +1691,7 @@ function omokTap(p,px,py,L){const o=omokState(p),g=L||omokPageLay(p);o.msg="";
   for(const bt of g.btns)if(px>=bt.x&&px<=bt.x+bt.w&&py>=bt.y&&py<=bt.y+bt.h){
     if(bt.id==="undo"){if(o.mv.length){o.mv.pop();o.win=null}else o.msg="무를 수가 없어요"}
     else if(bt.id==="new"){if(o.mv.length&&!o.win&&!confirm("새 게임을 시작할까요? 지금 판은 지워져요."))return true;o.mv=[];o.win=null}
-    else if(bt.id==="exit"){setTimeout(()=>{try{vClose()}catch(e){}},0);return"exit"}
+    else if(bt.id==="exit")return"exit";
     else if(bt.id==="first"){if(o.mv.length){o.msg="수를 두기 전에만 바꿀 수 있어요 (새 게임)"}else o.first=o.first==="w"?"b":"w"}
     return true}
   const c=Math.round((px-g.x0)/g.sx),r=Math.round((py-g.y0)/g.sy);if(c<0||r<0||c>18||r>18)return false;
@@ -2771,7 +2772,7 @@ $("file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
 $("bBlank").onclick=e=>{e.stopPropagation();closeMenus();
   $("bPick").querySelectorAll("button").forEach(b=>{const cv=b.querySelector("canvas"),w=cv.clientWidth||170,k=w/595.28*2;cv.width=Math.round(595.28*k);cv.height=Math.round(841.89*k);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);drawBg(cx,{w:595.28,h:841.89,bg:b.dataset.bg},k)});
   $("mBlank").classList.add("on");requestAnimationFrame(()=>$("bPick").querySelectorAll("button").forEach(b=>{const cv=b.querySelector("canvas"),k=cv.clientWidth/595.28*2;if(Math.abs(cv.width-595.28*k)>2){cv.width=Math.round(595.28*k);cv.height=Math.round(841.89*k);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);drawBg(cx,{w:595.28,h:841.89,bg:b.dataset.bg},k)}}))};
-$("bPick").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("mBlank").classList.remove("on");blankPage(b.dataset.bg)};
+$("bPick").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("mBlank").classList.remove("on");if(b.dataset.bg==="omok"){omokGame();return}blankPage(b.dataset.bg)};
 $("bPickX").onclick=()=>$("mBlank").classList.remove("on");
 $("mBlank").addEventListener("click",e=>{if(e.target.id==="mBlank")$("mBlank").classList.remove("on")});
 document.querySelectorAll("#empty [data-bg]").forEach(b=>b.onclick=()=>blankPage(b.dataset.bg));
@@ -3794,6 +3795,17 @@ function coUI(){const chip=$("coChip");if(CO.on&&CO.state==="in"){const n=Object
 $("bCo").onclick=e=>{e.stopPropagation();try{$("fMenu").hidden=true}catch(x){}coUI();$("mCo").classList.add("on")};
 $("coX").onclick=()=>$("mCo").classList.remove("on");$("mCo").addEventListener("click",e=>{if(e.target.id==="mCo")$("mCo").classList.remove("on")});
 $("coChip").onclick=()=>{coUI();$("mCo").classList.add("on")};
+
+/* 오목: a game of its own — opens straight to the full screen, leaves nothing behind in the notes when closed */
+function omokGame(){let ov=$("omokOv");if(!ov){ov=document.createElement("div");ov.id="omokOv";ov.innerHTML="<canvas></canvas>";document.body.appendChild(ov);
+    ov.addEventListener("touchmove",e=>{if(e.cancelable)e.preventDefault()},{passive:false});ov.addEventListener("touchstart",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false})}
+  const G={w:595.28,h:841.89,bg:"omok",omok:{mv:[],first:"b",win:null}},cv=ov.querySelector("canvas");let L=null;
+  const draw=()=>{const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+"px";cv.style.height=H+"px";
+    const x=cv.getContext("2d");x.setTransform(1,0,0,1,0,0);x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);x.scale(d,d);L=omokScreenLay(G,W,H);L.hint[3]="오목은 손으로 터치해 주세요";omokPaint(x,G,L)};
+  const close=()=>{ov.classList.remove("on");ov.onclick=null;removeEventListener("resize",rs);try{keyCatchOn()}catch(e){}};
+  const rs=()=>draw();addEventListener("resize",rs);
+  ov.onclick=e=>{const r=cv.getBoundingClientRect(),res=omokTap(G,e.clientX-r.left,e.clientY-r.top,L);if(res==="exit"){close();return}if(res)draw()};
+  ov.classList.add("on");draw()}
 /* tool order: 펜 · 형광펜 · T · 지우개 · 화이트 · 직선 · (동그라미) · 한줄오선 · 한줄베이스 · 한줄드럼 · 한줄기타 */
 (()=>{const T=$("tools");if(!T)return;for(const k of ["pen","hl","txt","er","wh","ln","dot","stf","stfF","stfP","gtr"]){const b=T.querySelector(`:scope>[data-tool="${k}"]`);if(b)T.appendChild(b)}})();
 /* top-right 초기화 / 되돌리기 / 앞으로 follow the real buttons */
@@ -3860,7 +3872,7 @@ $("vb").addEventListener("pointerup",swEnd);$("vb").addEventListener("pointercan
 $("vb").addEventListener("click",e=>{
   if(Date.now()-swiped<400)return;
   if(V.m!=="all"){const cv=[...$("vb").querySelectorAll("canvas[data-k]")].find(c=>{const r=c.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
-    const p=cv&&S.pages[+cv.dataset.k];if(p&&p.bg==="omok"){const r=cv.getBoundingClientRect(),res=cv._L?omokTap(p,e.clientX-r.left,e.clientY-r.top,cv._L):omokTap(p,(e.clientX-r.left)/r.width*p.w,(e.clientY-r.top)/r.height*p.h);if(res==="exit"){save();return}if(res){
+    const p=cv&&S.pages[+cv.dataset.k];if(p&&p.bg==="omok"){const r=cv.getBoundingClientRect(),res=cv._L?omokTap(p,e.clientX-r.left,e.clientY-r.top,cv._L):omokTap(p,(e.clientX-r.left)/r.width*p.w,(e.clientY-r.top)/r.height*p.h);if(res==="exit"){save();setTimeout(()=>{try{vClose()}catch(x){}},0);return}if(res){
       for(const key of [...VCACHE.keys()])if(key.startsWith(p.id+":"))VCACHE.delete(key);V.dir=0;vRender();save();try{keyCatchOn()}catch(x){}return}}}
   if(V.m==="all"){const t=e.target.closest(".vt");if(t){V.i=+t.dataset.k;V.m="1";$("view").classList.add("clean");vRender()}return}
   if(VZ.s>1&&!$("view").classList.contains("omokv")){const now=Date.now();if(now-(V.lastTap||0)<320){V.lastTap=0;vzReset(true);return}V.lastTap=now;vExitToggle();return}
