@@ -143,7 +143,7 @@ KC.analyze=async function(g,W,H,opt={}){
   /* accidentals and dots next to heads */
   const rest=ns2.slice();for(let i=0;i<W*H;i++)if(headmask[i]||stems[i])rest[i]=0;
   const RC=cc(rest,W,H);M.restCC=RC;const dots=[];
-  for(let i=1;i<=RC.n;i++){const s=RC.st[i];if(s.w<.6*sp&&s.h<.6*sp&&s.a>4){for(const h of heads){if(0<s.cx-(h.x+h.w/2)&&s.cx-(h.x+h.w/2)<1.3*sp&&Math.abs(s.cy-h.y)<.6*sp){dots.push({i,h});break}}}}
+  for(let i=1;i<=RC.n;i++){const s=RC.st[i];if(s.w<.6*sp&&s.h<.6*sp&&s.a>4&&s.w>=.2*sp&&s.h>=.2*sp&&s.w<1.6*s.h&&s.h<1.6*s.w&&s.a>.55*s.w*s.h){for(const h of heads){if(dots.some(d=>d.h===h))continue;if(.1*sp<s.cx-(h.x+h.w/2)&&s.cx-(h.x+h.w/2)<1.3*sp&&Math.abs(s.cy-h.y)<.6*sp){dots.push({i,h});break}}}}
   M.dots=dots;
   const acc=[];
   for(const hd of heads){const x0=Math.floor(hd.x-hd.w/2-1.5*sp),x1=Math.floor(hd.x-hd.w/2-1),y0=Math.floor(hd.y-1.9*sp),y1=Math.floor(hd.y+1.4*sp);
@@ -247,7 +247,7 @@ const CH=/([A-G])(#|b)?((?:maj|M|m|dim|aug|sus|add|\d|[b#](?=\d)|\+|-|\(|\))*)(?
 const CHS=/^(?:[A-G](?:#|b)?(?:maj|M|m|dim|aug|sus|add|\d|[b#](?=\d)|\+|-|\(|\))*(?:\/[A-G](?:#|b)?)?)+$/;
 /* common OCR slips in chord names: a sharp read as 4 or H, a flat read as 6 */
 function chordFix(t){t=t.replace(/[♯]/g,"#").replace(/[♭]/g,"b");
-  t=t.replace(/^([A-G])(?:3?2|2?(?:4|H|i|a|\+(?=\d|m)))(?=\d|m|M|$|\/)/,"$1#").replace(/\/([A-G])4$/,"/$1#");
+  t=t.replace(/^([A-G])(?:3?21?|2?(?:4|H|i|a|s(?!us)|1(?=[679m])|\+(?=\d|m)))(?=\d|m|M|$|\/)/,"$1#").replace(/\/([A-G])4$/,"/$1#");
   t=t.replace(/m7[6]5$/,"m7b5").replace(/m7-5$/,"m7b5");return t}
 async function readChords(M,g,ocr,prog){const {W,H,sp,staves,xs,bw,heads}=M;const out=[];const groups=[];
   for(let si=0;si<staves.length;si++){const s=staves[si];const y0=Math.floor(s[0]-4.4*sp),y1=Math.floor(s[0]-1.4*sp);if(y0<0)continue;const x0=xs[si][0],x1=xs[si][1]+10;
@@ -324,7 +324,11 @@ KC.render=function(M,toKey,dir,iv){
   /* small leftovers near the staves (bits of old stems, ties, heads) go */
   {const bin=new Uint8Array(W*H);for(const s of staves){const y0=Math.max(0,Math.floor(s[0]-4*sp)),y1=Math.min(H,Math.ceil(s[4]+2.6*sp));for(let y=y0;y<y1;y++)for(let x=0;x<W;x++){const i=y*W+x;if(out[i]<160&&!hk[i])bin[i]=1}}
     staves.forEach((s,si)=>{for(const bx of M.bars[si]||[])for(let y=Math.floor(s[0]-1);y<=Math.ceil(s[4]+1);y++)for(let x=bx-1;x<=bx+4;x++)bin[y*W+x]=0});
-    const C=cc(bin,W,H);const kill=new Uint8Array(C.n+1);for(let i=1;i<=C.n;i++){const t=C.st[i];if(t.a<14||(Math.min(t.w,t.h)<=3&&t.a<sp*6))kill[i]=1}
+    const C=cc(bin,W,H);const kill=new Uint8Array(C.n+1);
+    /* specks left next to the old heads (ends of old ties, old dots, rims of old heads) */
+    const nearHead=(x,y)=>heads.some(h=>Math.abs(h.x-x)<1.9*sp&&Math.abs(h.y-y)<1.4*sp);
+    for(let i=1;i<=C.n;i++){const t=C.st[i];if(t.a<14||(Math.min(t.w,t.h)<=3&&t.a<sp*6))kill[i]=1;
+      else if(t.w<=.62*sp&&t.h<=.62*sp&&t.a<.3*sp*sp&&nearHead(t.cx,t.cy))kill[i]=1}
     for(let i=0;i<W*H;i++){const l=C.lab[i];if(l&&kill[l])out[i]=255}
     for(let i=0;i<W*H;i++)if(!bin[i]&&out[i]<255&&out[i]>=160&&!hk[i]){const y=(i/W)|0;if(staves.some(s=>y>s[0]-4*sp&&y<s[4]+2.6*sp))out[i]=255}}
   /* staff lines back */
