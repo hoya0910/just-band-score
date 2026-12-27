@@ -384,6 +384,27 @@ html:not(.phone) #subbar.sbPen{padding-right:max(12px,env(safe-area-inset-right)
 </style>
 <style id="omokv">.view.omokv .vnav{display:none!important}</style>
 <style>.view.omokv,.view.omokv .vb{background:#000!important}</style>
+<style id="coCss">
+#mCo .dlg{width:min(560px,94vw);max-height:88vh;overflow:auto}
+#mCo h2 small{font-size:13px;color:var(--mute);font-weight:700;margin-left:6px}
+#mCo .cop{color:var(--mute);font-size:13.5px;line-height:1.5;margin:4px 0 12px}
+#mCo .col{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:13px;margin-bottom:12px}
+#mCo input:not([type=checkbox]){height:44px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 12px;font-size:16px}
+#mCo .cogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mCo .cobox{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--chip);border:1px solid var(--line)}
+#mCo .cobox b{font-size:16px}#mCo .cobox small{color:var(--mute);font-size:12px;min-height:30px}
+#mCo .cocode{font-size:44px;font-weight:900;letter-spacing:.18em;text-align:center;color:var(--ac);margin:6px 0}
+#mCo h4{margin:14px 0 6px;font-size:13px;color:var(--mute)}
+#mCo .corow{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;background:var(--chip);margin-bottom:6px}
+#mCo .corow span{flex:1;font-weight:800;display:flex;align-items:center;gap:8px}#mCo .corow span i{width:9px;height:9px;border-radius:50%;background:#30C26B}#mCo .corow span i.off{background:#888}
+#mCo .corow em{font-style:normal;font-size:12px;color:var(--mute);margin-right:4px}
+#mCo .corow button{min-height:34px;padding:0 10px;font-size:12.5px}#mCo .corow.req{border:1px solid var(--ac)}
+#mCo .cotg{display:flex;align-items:center;gap:8px;font-size:14px;margin:10px 0 0;font-weight:700}#mCo .cotg input{width:20px;height:20px}
+#mCo .cost{min-height:18px;font-size:13px;font-weight:700;color:var(--ac);margin:10px 0 0}
+.cochip{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:120;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:var(--pane);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:12.5px;font-weight:800;cursor:pointer}
+.cochip[hidden]{display:none!important}.cochip i{width:9px;height:9px;border-radius:50%;background:#30C26B;box-shadow:0 0 0 3px rgba(48,194,107,.25)}.cochip i.w{background:#F5B83D;box-shadow:0 0 0 3px rgba(245,184,61,.25)}
+@media (max-width:560px){#mCo .cogrid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <style>
@@ -748,7 +769,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-03:30</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-04:00</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1126,6 +1147,8 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
   <div class="row pin"><span id="palPrev">JUST</span><input class="field" id="palHex" maxlength="7" spellcheck="false" autocapitalize="off"></div>
   <div class="row"><button id="palX">취소</button><button class="pri" id="palGo">적용</button></div>
 </div></div>
+<div class="modal" id="mCo"><div class="dlg codlg"><h2>함께 편집 <small>실시간 공유</small></h2><div id="coBody"></div><div class="row"><button id="coX">닫기</button></div></div></div>
+<div class="cochip" id="coChip" hidden></div>
 <div class="modal" id="mBlank"><div class="dlg bdlg">
   <h2>어떤 빈 페이지를 넣을까요?</h2>
   <div class="bpick" id="bPick"><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button><button data-bg="grid"><canvas></canvas><b>모눈종이</b></button><button data-bg="staff0"><canvas></canvas><b>오선지<small>마디 없음</small></b></button><button data-bg="staff2"><canvas></canvas><b>오선지<small>한 줄 2마디</small></b></button><button data-bg="staff"><canvas></canvas><b>오선지<small>한 줄 4마디</small></b></button><button data-bg="omok"><canvas></canvas><b>오목 노트<small>전체보기에서 터치해 두기</small></b></button></div>
@@ -1512,7 +1535,7 @@ const DB={d:null,async open(){if(this.d)return this.d;this.d=await new Promise((
  put(k,v){return this.tx("readwrite",s=>s.put(v,k))},get(k){return this.tx("readonly",s=>s.get(k))},del(k){return this.tx("readwrite",s=>s.delete(k))},
  all(p){return this.tx("readonly",s=>s.getAll(IDBKeyRange.bound(p,p+"￿")))},keys(p){return this.tx("readonly",s=>s.getAllKeys(IDBKeyRange.bound(p,p+"￿")))}};
 function rec(){return{id:S.pid,folder:S.folder,name:S.name||"이름 없는 프로젝트",created:S.created,updated:Date.now(),pages:S.pages,def:S.def,pen:S.pen,hl:S.hl,metDef:S.metDef,text:S.text,songV:2}}
-function save(){if(!S.pid)return;try{thumbRefresh()}catch(e){}clearTimeout(save.t);$("saved").textContent="저장 중…";save.t=setTimeout(function go(){if(typeof ink!=="undefined"&&ink){save.t=setTimeout(go,500);return}saveNow()},700)}
+function save(){try{coPushSoon()}catch(e){}if(!S.pid)return;try{thumbRefresh()}catch(e){}clearTimeout(save.t);$("saved").textContent="저장 중…";save.t=setTimeout(function go(){if(typeof ink!=="undefined"&&ink){save.t=setTimeout(go,500);return}saveNow()},700)}
 async function saveNow(){clearTimeout(save.t);if(!S.pid)return;try{const r=rec();r.thumb=S.pages[0]?await thumb(S.pages[0]).catch(()=>""):"";await DB.put("proj:"+S.pid,r);await DB.put("last",S.pid);$("saved").textContent="보관함에 저장됨"}catch(e){$("saved").textContent="이 기기에 저장 안 됨"}}
 const redo=[];
 function snap(){undo.push(JSON.stringify({pages:S.pages,cur:S.cur}));if(undo.length>60)undo.shift();redo.length=0;$("bUndo").disabled=false;$("bRedo").disabled=true}
@@ -2090,7 +2113,7 @@ pap.addEventListener("touchstart",e=>{
 const blockMove=e=>{if(penDown||ink||[...e.touches].some(t=>t.touchType==="stylus"))e.preventDefault()};let moveOn=false;
 function holdScroll(on){if(on&&!moveOn){pap.addEventListener("touchmove",blockMove,{passive:false});moveOn=true}else if(!on&&moveOn){pap.removeEventListener("touchmove",blockMove);moveOn=false}}
 const papDown=e=>{
-  const p=page();if(!p)return;
+  const p=page();if(!p)return;if(CO.on&&CO.perm==="view"){try{toast("보기 권한이에요 · 방장이 편집을 허락하면 쓸 수 있어요",1800)}catch(x){}return}
   /* first touch on the page only closes an open pen/highlighter menu — nothing is drawn */
   if(!$("penPop").hidden){e.preventDefault();e.stopPropagation();$("penPop").hidden=true;pap.lastPlace=Date.now();return}
   /* a one-line staff or picture being adjusted: touching anywhere else fixes it in place */
@@ -3671,6 +3694,96 @@ document.addEventListener("paste",e=>{const a=document.activeElement;if(a&&a!==K
 (()=>{const hd=$("hdRight"),bm=$("bMet"),a=$("app");const place=()=>{const TR=$("toolRow");const narrow=innerWidth<=860&&!document.documentElement.classList.contains("phone");
     if(narrow&&a.classList.contains("metOff")&&TR&&!a.classList.contains("noInk")){if(hd.parentElement!==TR)TR.appendChild(hd)}else if(hd.parentElement!==bm.parentElement||hd.previousElementSibling!==bm)bm.after(hd)};
   new MutationObserver(()=>setTimeout(place,0)).observe(a,{attributes:true,attributeFilter:["class"]});addEventListener("resize",()=>setTimeout(place,80));setTimeout(place,300)})();
+
+/* ---------- 함께 편집: real-time sharing through Firebase (rooms with a code, the host lets people in) ---------- */
+const FBCFG={apiKey:"AIzaSyAjFoWaMvd9_Cy84BVnhYGG5M6kz5QJto4",authDomain:"justnote-7b64c.firebaseapp.com",databaseURL:"https://justnote-7b64c-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"justnote-7b64c",storageBucket:"justnote-7b64c.firebasestorage.app",messagingSenderId:"211106165719",appId:"1:211106165719:web:e986f5fe7bc1cd537cd192"};
+const CO={on:false,code:null,role:null,perm:"edit",uid:null,db:null,offs:[],pushed:new Map(),srcUp:new Set(),order:"",lead:true,follow:true,lastFollow:null,members:{},reqs:{},state:""};
+function coName(){try{return localStorage.getItem("just-co-name")||""}catch(e){return""}}
+function coLoad(){if(window.firebase&&firebase.database&&firebase.auth)return Promise.resolve();const base="https://cdn.jsdelivr.net/npm/firebase@10.12.2/";
+  const load=s=>new Promise((res,rej)=>{const e=document.createElement("script");e.src=base+s;e.onload=res;e.onerror=()=>rej(new Error("인터넷 연결을 확인해 주세요"));document.head.appendChild(e)});
+  return(window.firebase?Promise.resolve():load("firebase-app-compat.js")).then(()=>Promise.all([firebase.auth?0:load("firebase-auth-compat.js"),firebase.database?0:load("firebase-database-compat.js")]))}
+async function coInit(){await coLoad();if(!firebase.apps.length)firebase.initializeApp(FBCFG);if(!CO.uid){const c=await firebase.auth().signInAnonymously();CO.uid=c.user.uid}CO.db=firebase.database();return CO.db}
+const coR=p=>CO.db.ref("rooms/"+CO.code+(p?"/"+p:""));
+function coListen(ref,ev,fn){ref.on(ev,fn,err=>{coStatus("연결이 거절됐어요: "+(err&&err.code||err))});CO.offs.push(()=>ref.off(ev,fn))}
+const coPageOut=p=>{const o={};for(const k in p)if(k!=="tn"&&k!=="tnSig")o[k]=p[k];return JSON.stringify(o)};
+function b64(buf){const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+function unb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+/* score files go up once, in 512 KB pieces */
+async function coUpSrc(id){if(CO.srcUp.has(id))return;CO.srcUp.add(id);const ex=await coR("src/"+id+"/meta").get();if(ex.exists())return;const r=await DB.get("src:"+id);if(!r||!r.bytes){CO.srcUp.delete(id);return}
+  const u=new Uint8Array(r.bytes),N=524288,n=Math.ceil(u.length/N);for(let i=0;i<n;i++)await coR("src/"+id+"/c/"+i).set(b64(u.subarray(i*N,(i+1)*N)));
+  const meta={};for(const k in r)if(k!=="bytes"&&k!=="id"&&(typeof r[k]!=="object"||r[k]===null))meta[k]=r[k];await coR("src/"+id+"/meta").set({...meta,n,len:u.length})}
+async function coGetSrc(id){if(SRC.has(id))return;try{const loc=await DB.get("src:"+id);if(loc){await hydrate(loc);return}}catch(e){}
+  const m=(await coR("src/"+id+"/meta").get()).val();if(!m)return;const out=new Uint8Array(m.len);let at=0;for(let i=0;i<m.n;i++){const s=(await coR("src/"+id+"/c/"+i).get()).val();const u=unb64(s||"");out.set(u,at);at+=u.length}
+  const r={...m,id,bytes:out.buffer};delete r.n;delete r.len;try{await DB.put("src:"+id,r)}catch(e){}await hydrate(r)}
+/* local edits -> room (a whole page at a time; only pages that changed) */
+let coT=0;function coPushSoon(){if(!CO.on||CO.state!=="in"||CO.perm==="view")return;clearTimeout(coT);coT=setTimeout(coPush,60)}
+async function coPush(){if(!CO.on||CO.perm==="view")return;const ids=S.pages.map(p=>p.id),o=JSON.stringify(ids);
+  for(const p of S.pages){if(p.src)coUpSrc(p.src).catch(()=>{});const j=coPageOut(p);if(CO.pushed.get(p.id)!==j){CO.pushed.set(p.id,j);coR("pages/"+p.id).set({j,by:CO.uid,t:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}}
+  if(o!==CO.order){CO.order=o;coR("order").set({j:o,by:CO.uid}).catch(()=>{})}}
+/* room -> this iPad */
+const coRemote=new Map();let coPend=null;
+function coApply(){coPend=null;if(typeof ink!=="undefined"&&ink){coPend=setTimeout(coApply,250);return}let ord;try{ord=JSON.parse(CO.order||"[]")}catch(e){ord=[]}
+  const curId=page()&&page().id,old=new Map(S.pages.map(p=>[p.id,p]));let changed=false;const next=[];
+  for(const id of ord){const j=coRemote.get(id);let p=old.get(id);if(j&&(!p||coPageOut(p)!==j)){const np=JSON.parse(j);if(p&&p.tn){np.tn=p.tn}p=np;changed=true;CO.pushed.set(id,j)}if(p)next.push(p)}
+  if(next.length!==S.pages.length||next.some((p,i)=>p!==S.pages[i]))changed=true;if(!changed)return;
+  S.pages=next;const ci=S.pages.findIndex(p=>p.id===curId);S.cur=ci>=0?ci:Math.min(S.cur,Math.max(0,S.pages.length-1));
+  hydratePages(S.pages).then(()=>Promise.all([...new Set(S.pages.map(p=>p.src).filter(s=>s&&!SRC.has(s)))].map(coGetSrc))).then(()=>{renderAll();try{if(V.on){for(const k of [...VCACHE.keys()])VCACHE.delete(k);vRender()}}catch(e){}});
+  clearTimeout(save.t);save.t=setTimeout(saveNow,800)}
+function coApplySoon(){if(!coPend)coPend=setTimeout(coApply,40)}
+function coSync(){coListen(coR("pages"),"child_added",s=>{const v=s.val();if(v&&v.j){coRemote.set(s.key,v.j);coApplySoon()}});
+  coListen(coR("pages"),"child_changed",s=>{const v=s.val();if(v&&v.j){coRemote.set(s.key,v.j);coApplySoon()}});
+  coListen(coR("order"),"value",s=>{const v=s.val();if(v&&v.j&&v.j!==CO.order){CO.order=v.j;coApplySoon()}});
+  coListen(coR("follow"),"value",s=>{const v=s.val();if(!v||v.by===CO.uid||!CO.follow)return;const k=S.pages.findIndex(p=>p.id===v.id);if(k<0)return;CO.lastFollow=v.id;
+    try{if(V.on){if(V.i!==k){V.i=k;V.dir=0;vRender()}}else if(S.cur!==k){S.cur=k;renderAll()}}catch(e){}});
+  coListen(coR("info"),"value",s=>{if(!s.exists()&&CO.on){coStop("방이 닫혔어요")}});
+  coListen(coR("members"),"value",s=>{CO.members=s.val()||{};if(CO.role!=="host"){const me=CO.members[CO.uid];if(!me&&CO.state==="in"){coStop("방장이 내보냈어요");return}if(me&&me.perm&&me.perm!==CO.perm){CO.perm=me.perm;toast(CO.perm==="view"?"보기 권한으로 바뀌었어요":"편집할 수 있어요")}}coUI()});
+  const me=coR("members/"+CO.uid+"/on");me.set(true);me.onDisconnect().set(false)}
+/* the leader's page goes to everyone who follows */
+setInterval(()=>{if(!CO.on||CO.state!=="in"||!CO.lead||CO.perm==="view")return;let p=null;try{p=V.on?S.pages[V.i]:page()}catch(e){p=page()}if(!p||p.id===CO.lastFollow)return;CO.lastFollow=p.id;coR("follow").set({id:p.id,by:CO.uid,t:Date.now()}).catch(()=>{})},350);
+async function coHost(){const nm=($("coName")&&$("coName").value.trim())||"방장";try{localStorage.setItem("just-co-name",nm)}catch(e){}
+  if(!S.pages.length){toast("먼저 악보나 노트를 열어 주세요");return}coStatus("방을 만드는 중…");
+  try{await coInit();let code="";for(let t=0;t<8;t++){code=String(Math.floor(100000+Math.random()*900000));if(!(await CO.db.ref("rooms/"+code+"/info").get()).exists())break}
+    Object.assign(CO,{on:true,code,role:"host",perm:"edit",state:"in",lead:true,follow:false,order:"",lastFollow:null});CO.pushed.clear();CO.srcUp.clear();coRemote.clear();
+    await coR("info").set({host:CO.uid,name:S.name||"악보",t:Date.now()});await coR("members/"+CO.uid).set({name:nm,perm:"host",on:true});
+    coStatus("악보를 올리는 중…");for(const id of new Set(S.pages.map(p=>p.src).filter(Boolean)))await coUpSrc(id);await coPush();coSync();
+    coListen(coR("req"),"value",s=>{CO.reqs=s.val()||{};coUI();if(Object.keys(CO.reqs).length){$("mCo").classList.add("on");toast("참가 요청이 왔어요")}});
+    coR("info").onDisconnect().cancel();coStatus("");coUI();toast("방을 만들었어요 · 코드 "+code)}catch(e){coStop();coStatus("방을 만들지 못했어요: "+(e.message||e))}}
+async function coJoin(){const code=($("coCode").value||"").replace(/\D/g,""),nm=($("coName").value||"").trim()||"참가자";if(code.length!==6){coStatus("6자리 방 코드를 넣어 주세요");return}try{localStorage.setItem("just-co-name",nm)}catch(e){}
+  coStatus("방을 찾는 중…");try{await coInit();const info=(await CO.db.ref("rooms/"+code+"/info").get()).val();if(!info){coStatus("그 코드의 방이 없어요");return}
+    Object.assign(CO,{on:true,code,role:"guest",state:"wait",lead:false,follow:true,order:"",lastFollow:null});CO.pushed.clear();coRemote.clear();CO.roomName=info.name;
+    await coR("req/"+CO.uid).set({name:nm,t:Date.now()});coR("req/"+CO.uid).onDisconnect().remove();coUI();coStatus("방장이 허락하기를 기다리는 중…");
+    const mref=coR("members/"+CO.uid),fn=async s=>{const v=s.val();if(!v||CO.state!=="wait")return;mref.off("value",fn);CO.perm=v.perm||"edit";CO.state="in";coR("req/"+CO.uid).remove().catch(()=>{});
+      coStatus("악보를 받는 중…");await newProject();S.name="함께: "+(CO.roomName||"악보");coSync();coStatus("");coUI();toast("참가했어요 · "+(CO.perm==="view"?"보기 권한":"함께 편집"))};
+    mref.on("value",fn);CO.offs.push(()=>mref.off("value",fn));
+    const rref=coR("req/"+CO.uid),rf=s=>{if(!s.exists()&&CO.state==="wait"){setTimeout(()=>{if(CO.state==="wait")coStop("방장이 거절했어요")},1500)}};rref.on("value",rf);CO.offs.push(()=>rref.off("value",rf))}catch(e){coStop();coStatus("참가하지 못했어요: "+(e.message||e))}}
+function coStop(msg){const was=CO.on;CO.offs.splice(0).forEach(f=>{try{f()}catch(e){}});try{if(CO.db&&CO.code&&CO.role==="guest"){coR("req/"+CO.uid).remove();coR("members/"+CO.uid).remove()}}catch(e){}
+  Object.assign(CO,{on:false,code:null,role:null,state:"",perm:"edit",members:{},reqs:{}});coUI();if(msg&&was)toast(msg,2600)}
+async function coClose(){if(CO.role==="host"&&CO.db&&CO.code){const ok=await ask({title:"방을 닫을까요?",text:"참가한 사람들과의 공유가 끝나요. 각자 받은 악보는 그 기기에 남아요.",ok:"방 닫기",danger:true});if(!ok)return;const r=coR();coStop();try{await r.remove()}catch(e){}toast("방을 닫았어요")}else coStop("방에서 나왔어요")}
+function coStatus(t){const e=$("coStat");if(e)e.textContent=t||""}
+const coEsc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function coUI(){const chip=$("coChip");if(CO.on&&CO.state==="in"){const n=Object.values(CO.members||{}).filter(m=>m&&m.on!==false).length;chip.hidden=false;chip.innerHTML=`<i></i>함께 편집 · ${CO.code} · ${n}명${CO.perm==="view"?" · 보기":""}`}else if(CO.on&&CO.state==="wait"){chip.hidden=false;chip.innerHTML=`<i class="w"></i>허락 기다리는 중 · ${CO.code}`}else chip.hidden=true;
+  const b=$("coBody");if(!b)return;
+  if(!CO.on){b.innerHTML=`<p class="cop">같은 방 코드로 들어온 사람과 필기·페이지가 실시간으로 함께 바뀌어요. 방장이 허락한 사람만 들어올 수 있어요. 인터넷(와이파이·데이터·핫스팟)만 연결되어 있으면 돼요.</p>
+    <label class="col">내 이름<input id="coName" maxlength="16" placeholder="예: 호야" value="${coEsc(coName())}"></label>
+    <div class="cogrid"><div class="cobox"><b>방 만들기</b><small>지금 열린 악보를 올리고 방 코드를 받아요</small><button class="pri" id="coHostB">방 만들기</button></div>
+    <div class="cobox"><b>방 참가하기</b><small>방장에게 받은 6자리 코드</small><input id="coCode" inputmode="numeric" maxlength="6" placeholder="123456"><button class="pri" id="coJoinB">참가 요청</button></div></div><p class="cost" id="coStat"></p>`;
+    $("coHostB").onclick=coHost;$("coJoinB").onclick=coJoin;return}
+  if(CO.state==="wait"){b.innerHTML=`<div class="cocode">${CO.code}</div><p class="cop">방장이 허락하면 악보를 받아서 바로 시작해요.</p><p class="cost" id="coStat">방장이 허락하기를 기다리는 중…</p><div class="row"><button id="coLeave">요청 취소</button></div>`;$("coLeave").onclick=()=>coStop("요청을 취소했어요");return}
+  const host=CO.role==="host",mem=Object.entries(CO.members||{}),reqs=Object.entries(CO.reqs||{});
+  b.innerHTML=`<div class="cocode">${CO.code}</div><p class="cop">${host?"이 코드를 알려 주면 참가 요청이 와요. 허락한 사람만 들어와요.":"방에 참가했어요."}</p>
+   ${host&&reqs.length?`<h4>참가 요청</h4>`+reqs.map(([u,r])=>`<div class="corow req"><span>${coEsc(r.name)}</span><button data-ok="${u}" data-p="edit" class="pri">편집 허락</button><button data-ok="${u}" data-p="view">보기만</button><button data-no="${u}">거절</button></div>`).join(""):""}
+   <h4>참가자</h4>${mem.map(([u,m])=>`<div class="corow"><span><i class="${m.on===false?"off":""}"></i>${coEsc(m.name)}${u===CO.uid?" (나)":""}</span><em>${m.perm==="host"?"방장":m.perm==="view"?"보기":"편집"}</em>${host&&m.perm!=="host"?`<button data-sw="${u}">${m.perm==="view"?"편집 허락":"보기만"}</button><button data-kick="${u}">내보내기</button>`:""}</div>`).join("")}
+   <label class="cotg"><input type="checkbox" id="coLead" ${CO.lead?"checked":""}> 내가 넘기는 페이지를 다른 사람도 따라 넘기게</label>
+   <label class="cotg"><input type="checkbox" id="coFollow" ${CO.follow?"checked":""}> 다른 사람이 넘기면 나도 따라 넘기기</label>
+   <p class="cost" id="coStat"></p><div class="row"><button id="coLeave" class="${host?"danger":""}">${host?"방 닫기":"방에서 나가기"}</button></div>`;
+  b.querySelectorAll("[data-ok]").forEach(x=>x.onclick=async()=>{const u=x.dataset.ok,r=CO.reqs[u];await coR("members/"+u).set({name:r&&r.name||"참가자",perm:x.dataset.p,on:true});await coR("req/"+u).remove()});
+  b.querySelectorAll("[data-no]").forEach(x=>x.onclick=()=>coR("req/"+x.dataset.no).remove());
+  b.querySelectorAll("[data-sw]").forEach(x=>x.onclick=()=>{const u=x.dataset.sw,m=CO.members[u];coR("members/"+u+"/perm").set(m.perm==="view"?"edit":"view")});
+  b.querySelectorAll("[data-kick]").forEach(x=>x.onclick=async()=>{if(await ask({title:"내보낼까요?",text:"이 사람은 더 이상 함께 편집하지 않아요.",ok:"내보내기",danger:true}))coR("members/"+x.dataset.kick).remove()});
+  $("coLead").onchange=e=>{CO.lead=e.target.checked;CO.lastFollow=null};$("coFollow").onchange=e=>{CO.follow=e.target.checked};$("coLeave").onclick=coClose}
+$("bCo").onclick=e=>{e.stopPropagation();try{$("fMenu").hidden=true}catch(x){}coUI();$("mCo").classList.add("on")};
+$("coX").onclick=()=>$("mCo").classList.remove("on");$("mCo").addEventListener("click",e=>{if(e.target.id==="mCo")$("mCo").classList.remove("on")});
+$("coChip").onclick=()=>{coUI();$("mCo").classList.add("on")};
 /* tool order: 펜 · 형광펜 · T · 지우개 · 화이트 · 직선 · (동그라미) · 한줄오선 · 한줄베이스 · 한줄드럼 · 한줄기타 */
 (()=>{const T=$("tools");if(!T)return;for(const k of ["pen","hl","txt","er","wh","ln","dot","stf","stfF","stfP","gtr"]){const b=T.querySelector(`:scope>[data-tool="${k}"]`);if(b)T.appendChild(b)}})();
 /* top-right 초기화 / 되돌리기 / 앞으로 follow the real buttons */

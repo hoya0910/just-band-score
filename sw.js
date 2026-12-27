@@ -1,4 +1,4 @@
-const C="just-pdf-v388";
+const C="just-pdf-v389";
 const CORE=["./","./index.html","./manifest.webmanifest","./jn3-icon-180.png","./jn3-icon-192.png","./jn3-icon-512.png",
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
 "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js","https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css"];
@@ -15,4 +15,6 @@ self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;const u=new
     .then(r=>r||caches.match("./index.html").then(c=>c||net)).catch(()=>caches.match("./index.html").then(c=>c||net)));return}
   /* other files of the app (sounds, fonts, key-change tools): the saved copy at once, refreshed quietly in the background */
   e.respondWith(caches.open(C).then(c=>c.match(e.request).then(hit=>{const net=fetch(e.request,{cache:"no-cache"}).then(r=>{if(r&&r.ok)c.put(e.request,r.clone());return r});if(hit){net.catch(()=>{});return hit}return net})));return}
+ /* only the code libraries are kept; live data (함께 편집) always goes straight to the network */
+ if(!/(^|\.)(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)$/.test(u.hostname))return;
  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(e.request,cp));return res})))});
