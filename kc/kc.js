@@ -79,7 +79,9 @@ KC.analyze=async function(g,W,H,opt={}){
   /* filled note heads */
   prog("음표 찾는 중",.15);await tick();
   const op=openEllipse(ns,W,H,Math.floor(sp*.8),Math.floor(sp*.62));const C1=cc(op,W,H);const heads=[];
-  for(let i=1;i<=C1.n;i++){const s=C1.st[i];const si=staffOf(s.cx,s.cy,2.6);if(si<0)continue;if(!(.85*sp<s.w&&s.w<1.7*sp&&.75*sp<s.h&&s.h<1.25*sp))continue;
+  for(let i=1;i<=C1.n;i++){const s=C1.st[i];const si=staffOf(s.cx,s.cy,2.6);if(si<0)continue;const inSpace=staves[si].slice(0,4).some((L,k)=>Math.abs(s.cy-(L+staves[si][k+1])/2)<.18*sp);
+    /* a head in a staff space loses its top and bottom rows with the lines, so it may look flatter */
+    if(!(.85*sp<s.w&&s.w<1.7*sp&&(.75*sp<s.h||(inSpace&&.6*sp<s.h&&s.w<2.1*s.h&&s.a>.7*s.w*s.h))&&s.h<1.25*sp))continue;
     heads.push({s:si,x:s.cx,y:s.cy,w:s.w,h:s.h,hollow:false})}
   /* hollow heads (half / whole notes): template match */
   prog("빈 음표 찾는 중",.3);await tick();
@@ -168,7 +170,11 @@ KC.analyze=async function(g,W,H,opt={}){
     const [um,ux]=colMax(r-4,r+1,cy-Math.floor(2.5*sp),cy),[dm,dx]=colMax(l-2,l+3,cy,cy+Math.floor(2.5*sp));
     const thAt=(x,y)=>{let n=0;for(let k=-3;k<=3;k++)n+=stems[y*W+x+k];return Math.max(2,n)};
     if(um>=dm&&um>sp)h.stem={d:"up",sx:ux,th:thAt(ux,cy-Math.floor(sp*1.5))};
-    else if(dm>sp)h.stem={d:"down",sx:dx,th:thAt(dx,cy+Math.floor(sp*1.5))}}
+    else if(dm>sp)h.stem={d:"down",sx:dx,th:thAt(dx,cy+Math.floor(sp*1.5))};
+    if(!h.stem&&!h.hollow){const cm=(x0,x1,y0,y1)=>{let best=0,bx=x0;for(let x=Math.max(0,x0);x<=Math.min(W-1,x1);x++){let n=0,run=0,gap=0;const st=y0<y1?1:-1;for(let y=y0;y!==y1&&y>=0&&y<H;y+=st){if(bw[y*W+x]){run++;gap=0}else if(++gap>2)break}n=run;if(n>best){best=n;bx=x}}return[best,bx]};
+      const a=Math.floor(sp*.3),[u2,ux2]=cm(r-4,r+1,cy-a,cy-Math.floor(4*sp)),[d2,dx2]=cm(l-2,l+3,cy+a,cy+Math.floor(4*sp));
+      const tb=x=>{let n=0;for(let k=-3;k<=3;k++)n+=bw[(cy+(u2>=d2?-1:1)*Math.floor(sp*1.5))*W+x+k]||0;return Math.max(2,Math.min(n,Math.ceil(sp*.2)))};
+      if(u2>=d2&&u2>1.8*sp)h.stem={d:"up",sx:ux2,th:tb(ux2)};else if(d2>1.8*sp)h.stem={d:"down",sx:dx2,th:tb(dx2)}}}
   /* stem units (one stem may carry several heads), tips, beams, flags */
   const beamL=ns.slice();for(let i=0;i<W*H;i++)if(stems[i]||headmask[i])beamL[i]=0;
   const beamT=openRect(beamL,W,H,Math.max(3,Math.floor(sp*.7)),Math.max(3,Math.floor(sp*.28)));
@@ -189,6 +195,11 @@ KC.analyze=async function(g,W,H,opt={}){
     if(u.nb===0){const x0=sx+Math.floor(u.th/2)+1,x1=sx+Math.floor(1.6*sp),ya=u.d==="up"?y:Math.floor(y-3.2*sp),yb=u.d==="up"?Math.floor(y+3.2*sp):y+1;
       const m=new Uint8Array((x1-x0)*(yb-ya));let s=0;for(let yy=ya;yy<yb;yy++)for(let xx=x0;xx<x1;xx++){const v=(yy>=0&&yy<H&&xx<W)?beamL[yy*W+xx]:0;m[(yy-ya)*(x1-x0)+xx-x0]=v;s+=v}
       if(s>sp*2)u.flag={m,w:x1-x0,h:yb-ya,ox:x0-sx,oy:ya-y}}}
+  /* a "stem" much shorter than a real one, with no beam or flag, means it was not a note (time signature digits and the like) */
+  {const bad=new Set();for(let k=units.length-1;k>=0;k--){const u=units[k];const ys=u.heads.map(h=>h.y);const near=u.d==="up"?Math.min(...ys):Math.max(...ys);
+      if(u.nb===0&&Math.abs(u.tip-near)<2.1*sp){for(const h of u.heads)bad.add(h);units.splice(k,1)}}
+    for(let k=units.length-1;k>=0;k--){const u=units[k];if((u.nb>0||units.some(v=>v!==u&&v.s===u.s&&Math.abs(v.sx-u.sx)<=4&&!v.heads.some(h=>h.hollow)))&&u.heads.some(h=>h.hollow)){for(const h of u.heads)if(h.hollow)bad.add(h);u.heads=u.heads.filter(h=>!h.hollow);if(!u.heads.length)units.splice(k,1)}}
+    if(bad.size){for(let k=heads.length-1;k>=0;k--)if(bad.has(heads[k]))heads.splice(k,1);if(M.acc)M.acc=M.acc.filter(q=>!bad.has(q.hd))}}
   M.units=units;
   const bgs=[];for(const u of units)if(u.beams.length>=2)bgs.push(Math.abs(u.beams[1]-u.beams[0]));
   M.BG=bgs.length?median(bgs):.75*sp;M.BT=Math.max(3,Math.round(M.BG*.62));
@@ -219,7 +230,10 @@ KC.analyze=async function(g,W,H,opt={}){
         if(thick)continue;
         if(pts.length>4){const n=pts.length;let mx=0,my=0;for(const[x,y]of pts){mx+=x;my+=y}mx/=n;my/=n;let sxx=0,sxy=0;for(const[x,y]of pts){sxx+=(x-mx)**2;sxy+=(x-mx)*(y-my)}const b=sxx?sxy/sxx:0;let lo=1e9,hi=-1e9;for(const[x,y]of pts){const r=y-(my+b*(x-mx));lo=Math.min(lo,r);hi=Math.max(hi,r)}if(hi-lo<.12*sp)continue}
         ties.push({h,nx,side,xa,xb,r0,r1,si});break}}}
-  M.ties=ties;
+  /* a real tie bends; ledger lines and beam edges found between two heads are straight */
+  M.ties=ties.filter(t=>{const xa=t.xa,xb=t.xb,ya=t.r0,yb=t.r1;if(xb-xa<4||yb<ya)return false;const cs=[];
+    for(let x=xa;x<=xb;x++){let n=0,sy=0;for(let y=ya;y<=yb;y++){const i=y*W+x;if(bw[i]&&!hk[i]&&!stems[i]&&!headmask[i]){n++;sy+=y}}if(n)cs.push(sy/n)}
+    if(cs.length<(xb-xa+1)*.5)return false;const mid=cs[Math.floor(cs.length/2)],ends=(cs[0]+cs[cs.length-1])/2;return Math.abs(mid-ends)>=Math.max(1.5,sp*.09)});
   prog("읽기 완료",1);
   return M};
 
@@ -229,8 +243,12 @@ function strokeKind(lab,w,c){const cols=[];for(let x=c.x;x<=c.x1;x++){let n=0;fo
   let s=0;for(let k=0;k<cols.length;k++)if(cols[k]>.55*c.h&&(k===0||cols[k-1]<=.55*c.h))s++;return s>=2?"sharp":"flat"}
 
 /* ---------- chord symbols ---------- */
-const CH=/([A-G])(#|b)?((?:maj|M|m|dim|aug|sus|add|\d|\+|-|\(|\))*)(?:\/([A-G])(#|b)?)?/g;
-const CHS=/^(?:[A-G](?:#|b)?(?:maj|M|m|dim|aug|sus|add|\d|\+|-|\(|\))*(?:\/[A-G](?:#|b)?)?)+$/;
+const CH=/([A-G])(#|b)?((?:maj|M|m|dim|aug|sus|add|\d|[b#](?=\d)|\+|-|\(|\))*)(?:\/([A-G])(#|b)?)?/g;
+const CHS=/^(?:[A-G](?:#|b)?(?:maj|M|m|dim|aug|sus|add|\d|[b#](?=\d)|\+|-|\(|\))*(?:\/[A-G](?:#|b)?)?)+$/;
+/* common OCR slips in chord names: a sharp read as 4 or H, a flat read as 6 */
+function chordFix(t){t=t.replace(/[♯]/g,"#").replace(/[♭]/g,"b");
+  t=t.replace(/^([A-G])(?:3?2|2?(?:4|H|i|a|\+(?=\d|m)))(?=\d|m|M|$|\/)/,"$1#").replace(/\/([A-G])4$/,"/$1#");
+  t=t.replace(/m7[6]5$/,"m7b5").replace(/m7-5$/,"m7b5");return t}
 async function readChords(M,g,ocr,prog){const {W,H,sp,staves,xs,bw,heads}=M;const out=[];const groups=[];
   for(let si=0;si<staves.length;si++){const s=staves[si];const y0=Math.floor(s[0]-4.4*sp),y1=Math.floor(s[0]-1.4*sp);if(y0<0)continue;const x0=xs[si][0],x1=xs[si][1]+10;
     const C=ccWin(bw,W,x0,y0,x1-x0,y1-y0);
@@ -242,8 +260,8 @@ async function readChords(M,g,ocr,prog){const {W,H,sp,staves,xs,bw,heads}=M;cons
   let k=0;
   for(const G of groups){k++;if(k%4===0)prog(`코드 읽는 중 ${k}/${groups.length}`,.66+.3*k/groups.length);
     const votes=new Map();
-    for(const sc of[2,3,2.5]){const t=(await ocr(cropCanvas(g,W,H,G.x0-6,G.y0-6,G.x1+6,G.y1+6,sc))||"").replace(/\s/g,"");
-      if(CHS.test(t))votes.set(t,(votes.get(t)||0)+1);if(sc===3&&votes.size===1&&[...votes.values()][0]===2)break}
+    const hh=Math.max(8,G.y1-G.y0),s0=Math.max(1.2,Math.min(4,46/hh));for(const sc of[s0,s0*1.4,s0*1.2]){const raw=(await ocr(cropCanvas(g,W,H,G.x0-6,G.y0-6,G.x1+6,G.y1+6,sc))||"").replace(/\s/g,"");const t=chordFix(raw);
+      if(CHS.test(t))votes.set(t,(votes.get(t)||0)+1);if(sc===s0*1.4&&votes.size===1&&[...votes.values()][0]===2)break}
     if(!votes.size)continue;let best=null,bv=0;for(const[t,v]of votes)if(v>bv){best=t;bv=v}
     out.push({s:G.si,x0:G.x0,y0:G.y0,x1:G.x1,y1:G.y1,text:best})}
   return out}
@@ -280,7 +298,7 @@ KC.render=function(M,toKey,dir,iv){
   for(const h of heads){const x0=Math.floor(h.x-h.w/2-5),x1=Math.floor(h.x+h.w/2+5),y0=Math.floor(h.y-sp*.7),y1=Math.floor(h.y+sp*.7);
     h.patch={x:x0,y:y0,w:x1-x0,h:y1-y0,m:new Uint8Array((x1-x0)*(y1-y0))};
     for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){if(x<0||y<0||x>=W||y>=H)continue;const i=y*W+x;if(M.headmask[i]&&ns2[i])h.patch.m[(y-y0)*(x1-x0)+x-x0]=1}
-    const rx=Math.floor(h.w/2)+3,ry=Math.floor(sp*.6);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const ex=(x-Math.floor(h.x))/rx,ey=(y-Math.floor(h.y))/ry;if(ex*ex+ey*ey<=1&&x>=0&&y>=0&&x<W&&y<H&&out[y*W+x]<254)out[y*W+x]=255}
+    const rx=Math.floor(h.w/2)+4,ry=Math.ceil(sp*.72);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const ex=(x-Math.floor(h.x))/rx,ey=(y-Math.floor(h.y))/ry;if(ex*ex+ey*ey<=1&&x>=0&&y>=0&&x<W&&y<H&&out[y*W+x]<254)out[y*W+x]=255}
     const lx0=Math.floor(h.x-h.w/2-.6*sp),lx1=Math.floor(h.x+h.w/2+.6*sp),p0=M.posOf(h);
     const ps=[];for(let p=10;p<=p0;p+=2)ps.push(p);for(let p=-2;p>=p0;p-=2)ps.push(p);
     for(const p of ps){const yy=Math.round(lineY(h.s,p));clr(lx0,yy-lt,lx1,yy+lt+1,i=>out[i]<250)}
@@ -291,13 +309,13 @@ KC.render=function(M,toKey,dir,iv){
   for(const ks of M.keyComps)for(const a of ks)eraseMask(a.mask,a.w,a.h,a.x,a.y);
   const RC=M.restCC;
   for(const d of M.dots){const s=RC.st[d.i];const m=new Uint8Array(s.w*s.h);for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++)m[y*s.w+x]=RC.lab[(s.y+y)*W+s.x+x]===d.i?1:0;d.m=m;d.s=s;eraseMask(m,s.w,s.h,s.x,s.y)}
-  /* 3. stems, beams, flags (all redrawn) */
+  /* 3. stems keep their side and their tip, so beams and flags stay as printed; only the end at the heads moves */
   const units=M.units;
-  for(const u of units){const th=u.th,sx=u.sx;const ys=u.heads.map(h=>h.y);const ya=Math.floor(Math.min(u.tip,...ys,...ys.map(y=>y+dy)))-2,yb=Math.ceil(Math.max(u.tip,...ys,...ys.map(y=>y+dy)))+2;
-    clr(sx-Math.floor(th/2)-2,ya,sx+Math.floor(th/2)+3,yb,i=>out[i]<254);
-    if(u.flag){const f=u.flag;const fy=u.tip+f.oy,fx=sx+f.ox;for(let y=-1;y<=f.h;y++)for(let x=-1;x<=f.w;x++){let on=false;for(let a=-1;a<=1&&!on;a++)for(let b=-1;b<=1;b++){const Y=y+a,X=x+b;if(Y>=0&&Y<f.h&&X>=0&&X<f.w&&f.m[Y*f.w+X]){on=true;break}}if(on){const Y=fy+y,X=fx+x;if(Y>=0&&Y<H&&X>=0&&X<W)out[Y*W+X]=255}}}}
-  const allIds=new Set();for(const u of units)for(const b of u.ids)if(b)allIds.add(b);
-  if(allIds.size){const m=new Uint8Array(W*H);for(let i=0;i<W*H;i++)if(allIds.has(M.beamLab[i]))m[i]=1;let d=dilateRect(m,W,H,5,5);for(let i=0;i<W*H;i++)d[i]=d[i]&&ns[i]?1:0;d=dilateRect(d,W,H,3,3);for(let i=0;i<W*H;i++)if(d[i]&&out[i]<254)out[i]=255}
+  for(const u of units){const sg=u.d==="up"?-1:1,th=u.th,sx=u.sx;const ys=u.heads.map(h=>h.y);const far=sg<0?Math.max(...ys):Math.min(...ys);const nfar=far+dy;
+    const end=u.tip-sg*2;
+    if(sg<0&&nfar<far)clr(sx-Math.floor(th/2)-2,Math.floor(nfar+sp*.5),sx+Math.ceil(th/2)+3,Math.ceil(far+sp*.8),i=>out[i]<254);
+    if(sg>0&&nfar>far)clr(sx-Math.floor(th/2)-2,Math.floor(far-sp*.8),sx+Math.ceil(th/2)+3,Math.ceil(nfar-sp*.5),i=>out[i]<254);
+    u.end=end;u.nfar=nfar}
   /* 4. old ties */
   for(const t of M.ties){const xa=t.xa-Math.floor(sp*.6),xb=t.xb+Math.floor(sp*.6),ya=t.r0-2,yb=t.r1+2;const w=xb-xa,h=yb-ya;if(w<=0||h<=0)continue;
     const src=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const Y=ya+y,X=xa+x;if(Y>=0&&Y<H&&X>=0&&X<W){const i=Y*W+X;src[y*w+x]=bw[i]&&!hk[i]&&!stems[i]?1:0}}
@@ -314,7 +332,7 @@ KC.render=function(M,toKey,dir,iv){
   /* 5. new ledger lines, heads, dots */
   /* stem direction: B line and higher -> down */
   const newDir=new Map();const plan=[];
-  for(const grp of M.groups){const ps=[];for(const u of grp)for(const h of u.heads)ps.push(M.posOf(h)+steps-4);const dn=Math.max(...ps)>=-Math.min(...ps);const nd=dn?"down":"up";
+  for(const grp of M.groups){const ps=[];for(const u of grp)for(const h of u.heads)ps.push(M.posOf(h)+steps-4);/* keep each group's stem side: flipping breaks beams and leaves stray stems */const nd=grp[0].d==="down"?"down":"up";void ps;
     for(const u of grp){newDir.set(u,nd);if(u.d!==nd)report.flipped+=u.heads.length}
     const sgn=nd==="down"?1:-1;const th=grp[0].th;
     const geo=grp.map(u=>{const ny=u.heads.map(h=>h.y+dy);const x=nd==="down"?Math.min(...u.heads.map(h=>h.x-h.w/2))+th/2+.5:Math.max(...u.heads.map(h=>h.x+h.w/2))-th/2-.5;
@@ -324,21 +342,11 @@ KC.render=function(M,toKey,dir,iv){
       let need=0;for(const G of geo){const mn=2.6*sp+Math.max(0,G.u.nb-1)*M.BG;need=Math.max(need,mn-(line(G.x)-G.ref)*sgn)}for(const G of geo)G.tip=line(G.x)+sgn*need}
     plan.push({grp,geo,nd,sgn,th})}
   for(const t of M.ties){const u=t.h.unit;if(u&&newDir.has(u))t.side=newDir.get(u)==="down"?-1:1}
-  /* flags are pictures: paste them (mirrored when the stem turned) */
-  for(const P of plan){if(P.geo.length!==1)continue;const G=P.geo[0],u=G.u;if(!u.flag)continue;const f=u.flag,chg=u.d!==P.nd;
-    const x0=Math.round(G.x+P.th/2)+1,t=Math.round(G.tip);const y0=chg?t-(f.oy+f.h)+1:t+f.oy;
-    for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){const v=chg?f.m[(f.h-1-y)*f.w+x]:f.m[y*f.w+x];if(!v)continue;const Y=y0+y,X=x0+x;if(Y>=0&&Y<H&&X>=0&&X<W)out[Y*W+X]=0}}
   /* -> canvas */
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d",{willReadFrequently:true});const id=ctx.createImageData(W,H);
   for(let i=0;i<W*H;i++){const o=i*4;id.data[o]=id.data[o+1]=id.data[o+2]=out[i];id.data[o+3]=255}ctx.putImageData(id,0,0);ctx.fillStyle="#000";ctx.strokeStyle="#000";
-  /* stems and beams */
-  for(const P of plan){const {geo,sgn,th}=P;
-    for(const G of geo)ctx.fillRect(Math.round(G.x-th/2),Math.round(Math.min(G.base,G.tip)),th,Math.round(Math.abs(G.tip-G.base))+1);
-    const beam=(xa,ya,xb,yb,l)=>{const o=-sgn*l*M.BG;ctx.beginPath();ctx.moveTo(xa,ya+o);ctx.lineTo(xb,yb+o);ctx.lineTo(xb,yb+o-sgn*M.BT);ctx.lineTo(xa,ya+o-sgn*M.BT);ctx.closePath();ctx.fill()};
-    for(let i=0;i<geo.length-1;i++){const a=geo[i],b=geo[i+1],k=Math.min(a.u.nb,b.u.nb);for(let l=0;l<k;l++)beam(a.x-th/2,a.tip,b.x+th/2,b.tip,l)}
-    if(geo.length>1)geo.forEach((G,i)=>{const kl=i>0?Math.min(G.u.nb,geo[i-1].u.nb):0,kr=i<geo.length-1?Math.min(G.u.nb,geo[i+1].u.nb):0;
-      for(let l=Math.max(kl,kr);l<G.u.nb;l++){const nb=i===0?geo[1]:geo[i-1],L=sp*1.1*(i===0?1:-1);const slope=(nb.tip-G.tip)/(nb.x-G.x);const xe=G.x+L,xa=Math.min(G.x,xe),xb=Math.max(G.x,xe);
-        beam(xa-th/2,G.tip+slope*(xa-G.x),xb+th/2,G.tip+slope*(xb-G.x),l)}})}
+  /* stems: printed tip down (or up) to the moved heads */
+  for(const u of units){if(u.end==null)continue;const y0=Math.round(Math.min(u.end,u.nfar)),y1=Math.round(Math.max(u.end,u.nfar));ctx.fillRect(Math.round(u.sx-u.th/2),y0,u.th,y1-y0+1)}
   /* clefs: one clean shape for every staff */
   if(KC.fontOK)for(let si=0;si<staves.length;si++){const cl=M.clef[si];if(!cl.box)continue;const b=cl.box;drawGlyph(ctx,cl.bass?"𝄢":"𝄞",b.x,b.y,b.x1-b.x+1,b.y1-b.y+1,"box")}
   /* dots */
@@ -352,7 +360,7 @@ KC.render=function(M,toKey,dir,iv){
     for(const p of ps)ctx.fillRect(lx0,Math.round(lineY(h.s,p)-lt/2),lx1-lx0,lt)}
   /* ties */
   for(const t of M.ties){const h=t.h,nx=t.nx,off=t.side*sp*.55;const x1=h.x+h.w*.15,y1=h.y+dy+off;let x2,y2;if(nx){x2=nx.x-nx.w*.15;y2=nx.y+dy+off}else{x2=t.xb-4;y2=y1}
-    const L=x2-x1,sag=Math.min(sp*.75,Math.max(sp*.35,L*.12))*t.side,th=sp*.13;ctx.beginPath();const n=40;
+    if(!nx&&x2-x1<sp*1.6)continue;const L=x2-x1,sag=Math.min(sp*.75,Math.max(sp*.35,L*.12))*t.side,th=sp*.13;ctx.beginPath();const n=40;
     for(let i=0;i<=n;i++){const q=i/n;ctx.lineTo(x1+L*q,y1+(y2-y1)*q+sag*4*q*(1-q))}
     for(let i=n;i>=0;i--){const q=i/n;ctx.lineTo(x1+L*q,y1+(y2-y1)*q+sag*4*q*(1-q)+th*4*q*(1-q)*t.side)}ctx.closePath();ctx.fill()}
   /* accidentals for the new key */
@@ -370,7 +378,7 @@ KC.render=function(M,toKey,dir,iv){
       altOf.set(h,{src:alt,nAlt});
       if(nAlt!==cur&&!tieTo.has(h)){drawAcc(ctx,nAlt,h.x-h.w/2-.85*sp,h.y+dy,sp);report.accidentals++}
       tgt.set(tkey,nAlt)}});
-  drawChords(ctx,M.chords,semi,toKey,sp);
+  drawChords(ctx,M.chords,semi,toKey,sp,steps);
   /* key signature: replace the old one; make room after the clef if needed */
   const n=Math.abs(toKey),kind=toKey>0?1:-1;
   const SHP=[8,5,9,6,3,7,4],FLP=[4,7,3,6,2,5,1];
@@ -397,18 +405,22 @@ KC.render=function(M,toKey,dir,iv){
     for(let k=0;k<n;k++){const p=(kind>0?SHP:FLP)[k]+bass;drawAcc(ctx,kind,clefR+.35*sp+k*.95*sp+.45*sp,lineY(si,p),sp)}}
   /* staff lines drawn whole again, so nothing is broken */
   ctx.fillStyle="#000";
-  for(let si=0;si<staves.length;si++){const [a,b]=xs[si];for(const yl of staves[si])ctx.fillRect(a,Math.round(yl-lt/2),b-a+1,lt)}
-  /* clean faint leftovers */
-  const fin=ctx.getImageData(0,0,W,H);for(let i=0;i<fin.data.length;i+=4){if(fin.data[i]>200){fin.data[i]=fin.data[i+1]=fin.data[i+2]=255}}ctx.putImageData(fin,0,0);
+  const LT=Math.max(lt,2,Math.round(sp*.1));
+  for(let si=0;si<staves.length;si++){const [a,b]=xs[si];for(const yl of staves[si])ctx.fillRect(a,Math.round(yl-LT/2),b-a+1,LT)}
+  /* crisp black and white: faint leftovers go, grey edges turn solid */
+  const fin=ctx.getImageData(0,0,W,H),fd=fin.data;for(let i=0;i<fd.length;i+=4){const v=fd[i];const n=v>=205?255:v<=120?0:Math.round((v-120)*3);fd[i]=fd[i+1]=fd[i+2]=n}ctx.putImageData(fin,0,0);
   report.chordList=M.chords.map(c=>[c.text,c.newText]);
   return{canvas:cv,report}};
 
 /* chord names in the new key, drawn over the old ones */
-function drawChords(ctx,chords,semi,toKey,sp){
+function drawChords(ctx,chords,semi,toKey,sp,steps){
   const NMf=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"],NMs=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],NMc=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
   const NM=toKey<0?NMf:toKey>0?NMs:NMc;const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-  const tr=(n,a)=>NM[mod(PC[n]+(a==="#"?1:a==="b"?-1:0)+semi,12)];
-  const trs=t=>{const r=[];t.replace(CH,(m,R,a,q,b,ba)=>{r.push(tr(R,a)+(q||"")+(b?"/"+tr(b,ba):""));return m});return r.join(" ")};
+  const tr=(n,a)=>{const pc=mod(PC[n]+(a==="#"?1:a==="b"?-1:0)+semi,12);
+    /* spell by letter steps so F# up a minor 3rd is A, C# is E — like the notes */
+    if(steps!=null){const L=LET[mod(LET.indexOf(n)+steps,7)];let d=mod(pc-PC[L],12);if(d>6)d-=12;if(Math.abs(d)<=1){const nm=L+(d===1?"♯":d===-1?"♭":"");return nm}}
+    return NM[pc]};
+  const trs=t=>{const r=[];t.replace(CH,(m,R,a,q,b,ba)=>{r.push(tr(R,a)+(q||"").replace(/b/g,"♭").replace(/#/g,"♯")+(b?"/"+tr(b,ba):""));return m});return r.join(" ")};
   const caps=chords.filter(c=>/^[A-G]$/.test(c.text)).map(c=>c.y1-c.y0);const CAP=caps.length?median(caps):median(chords.map(c=>c.y1-c.y0))||sp*.8;
   ctx.textBaseline="alphabetic";
   for(const c of chords){ctx.fillStyle="#fff";ctx.fillRect(c.x0-3,c.y0-3,c.x1-c.x0+7,c.y1-c.y0+7);ctx.fillStyle="#000";
@@ -441,10 +453,10 @@ KC.prepareChords=async function(canvas,opt={}){const prog=opt.progress||(()=>{})
     const f=KC.KEYS.find(o=>TONIC[o.k]===pc&&(m[2]==="#"?o.k>=0:m[2]==="b"?o.k<=0:true))||KC.KEYS.find(o=>TONIC[o.k]===pc);if(f)key=f.k}}
   prog("읽기 완료",1);
   return{chordOnly:true,gray:g,W,H,sp:mh/.8,chords,key,heads:[]}};
-KC.renderChords=function(M,toKey,dir,iv){const {semi}=iv||KC.interval(M.key,toKey,dir);
+KC.renderChords=function(M,toKey,dir,iv){const {semi,steps}=iv||KC.interval(M.key,toKey,dir);
   const cv=document.createElement("canvas");cv.width=M.W;cv.height=M.H;const ctx=cv.getContext("2d");const id=ctx.createImageData(M.W,M.H);
   for(let i=0;i<M.W*M.H;i++){const o=i*4;id.data[o]=id.data[o+1]=id.data[o+2]=M.gray[i];id.data[o+3]=255}ctx.putImageData(id,0,0);
-  drawChords(ctx,M.chords,semi,toKey,M.sp);
+  drawChords(ctx,M.chords,semi,toKey,M.sp,steps);
   return{canvas:cv,report:{heads:0,chords:M.chords.length,flipped:0,accidentals:0,semi,steps:0,from:M.key,to:toKey,chordOnly:true,chordList:M.chords.map(c=>[c.text,c.newText])}}};
 /* vector accidentals, centred vertically on y, right edge near x+.4sp */
 function drawGlyph(ctx,ch,x,y,w,h,mode){ctx.save();ctx.fillStyle="#000";ctx.textBaseline="alphabetic";ctx.font="100px KCMusic";const m=ctx.measureText(ch);
