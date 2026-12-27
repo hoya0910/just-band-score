@@ -255,6 +255,18 @@ html.phone header.top .vcorner .vgear{display:none!important}
 .pbin b{font-size:15px}.pbarea{min-height:110px;border:2px dashed var(--ac);border-radius:14px;display:grid;place-items:center;font-size:15px;font-weight:700;opacity:.9;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;outline:none;padding:10px}
 .pbx{min-height:44px;border-radius:12px;font-weight:800}
 .pbtip{margin:0;font-size:13px;line-height:1.55;opacity:.9;background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:12px;padding:10px}.pbtip b{font-size:13px}
+.cwrap{padding:20px!important;overflow:visible!important;background:transparent!important}
+#mCrop .dlg{width:min(1000px,96vw)!important;max-width:96vw!important;box-sizing:border-box}
+.cwrap{width:max-content!important;max-width:100%!important;box-sizing:border-box}
+/* the whole picture always fits inside the window, however wide (a landscape score) or tall it is */
+.cwrap .cin img{max-width:calc(min(1000px,96vw) - 100px)!important;max-height:58vh!important;width:auto;height:auto}
+.cwrap .cin{position:relative;overflow:hidden;border-radius:6px;background:#111;line-height:0;width:max-content}
+.cwrap .cbox{pointer-events:none;cursor:default}
+.cwrap .cov{position:absolute;left:20px;top:20px;right:20px;bottom:20px;touch-action:none;cursor:crosshair}
+.cwrap .chnd{position:absolute;cursor:move;touch-action:none}
+.cwrap .chnd i{position:absolute;width:32px;height:32px;border-radius:50%;background:#E5484D;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);touch-action:none}
+.cwrap .chnd i[data-c=nw]{left:-17px;top:-17px;cursor:nwse-resize}.cwrap .chnd i[data-c=ne]{right:-17px;top:-17px;cursor:nesw-resize}
+.cwrap .chnd i[data-c=sw]{left:-17px;bottom:-17px;cursor:nesw-resize}.cwrap .chnd i[data-c=se]{right:-17px;bottom:-17px;cursor:nwse-resize}
 </style>
 </head>
 <body>
@@ -614,7 +626,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-20:15</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-20:50</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1018,9 +1030,9 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
 </div></div>
 <div class="modal" id="mCrop"><div class="dlg cdlg">
   <h2>넣을 부분을 고르세요</h2>
-  <p>네모 모서리를 끌어 영역을 정하고, 가운데를 끌면 위치가 옮겨져요.</p>
+  <p>그림 위를 손가락으로 쓱 그으면 새로 고를 수 있어요 · 모서리를 끌면 크기, 가운데를 끌면 위치가 바뀌어요.</p>
   <p id="cLoad" class="cload" hidden>사진 여는 중…</p>
-  <div class="cwrap" id="cWrap"><img id="cImg" alt=""><div class="cbox" id="cBox"><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div>
+  <div class="cwrap" id="cWrap"><div class="cin"><img id="cImg" alt=""><div class="cbox" id="cBox"></div></div><div class="cov" id="cOv"><div class="chnd" id="cHnd"><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div></div>
   <div class="row"><button id="cX">취소</button><button id="cAll">전체 선택</button><button class="pri" id="cGo">이 부분 넣기</button></div>
 </div></div>
 <div class="modal" id="mTurn"><div class="dlg">
@@ -1652,12 +1664,18 @@ function cropAsk(url,start){return new Promise(res=>{CR={...(start||{x:.05,y:.05
   const done=v=>{$("mCrop").classList.remove("on");const r=CR&&CR.res;CR=null;r&&r(v)};
   $("cX").onclick=()=>done(null);$("cGo").onclick=()=>done({x:CR.x,y:CR.y,w:CR.w,h:CR.h});$("cAll").onclick=()=>{Object.assign(CR,{x:0,y:0,w:1,h:1});cropDraw()};
   })}
-function cropDraw(){if(!CR)return;const b=$("cBox");b.style.left=CR.x*100+"%";b.style.top=CR.y*100+"%";b.style.width=CR.w*100+"%";b.style.height=CR.h*100+"%"}
-(()=>{let d=null;const box=$("cBox");
+function cropDraw(){if(!CR)return;for(const id of ["cBox","cHnd"]){const b=$(id);b.style.left=CR.x*100+"%";b.style.top=CR.y*100+"%";b.style.width=CR.w*100+"%";b.style.height=CR.h*100+"%"}}
+(()=>{let d=null;const box=$("cOv");
+  /* the handles sit on a layer that isn't clipped, so they can be grabbed even when the box fills the whole picture;
+     a drag that starts outside the box (or a quick swipe anywhere when it fills everything) draws a new box */
   box.addEventListener("pointerdown",e=>{if(!CR)return;e.preventDefault();const r=$("cImg").getBoundingClientRect();try{box.setPointerCapture(e.pointerId)}catch(x){}
-    d={c:e.target.dataset.c||"m",sx:e.clientX,sy:e.clientY,W:r.width,H:r.height,o:{x:CR.x,y:CR.y,w:CR.w,h:CR.h},id:e.pointerId}});
+    const px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+    const onH=e.target.closest&&e.target.closest("#cHnd"),full=CR.w>.97&&CR.h>.97;
+    const c=e.target.dataset&&e.target.dataset.c?e.target.dataset.c:(onH&&!full?"m":"new");
+    d={c,sx:e.clientX,sy:e.clientY,W:r.width,H:r.height,px,py,o:{x:CR.x,y:CR.y,w:CR.w,h:CR.h},id:e.pointerId}});
   box.addEventListener("pointermove",e=>{if(!d||e.pointerId!==d.id)return;e.preventDefault();const dx=(e.clientX-d.sx)/d.W,dy=(e.clientY-d.sy)/d.H,o=d.o,m=.04;let{x,y,w,h}=o;
-    if(d.c==="m"){x=Math.max(0,Math.min(1-w,o.x+dx));y=Math.max(0,Math.min(1-h,o.y+dy))}
+    if(d.c==="new"){if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<8)return;const qx=Math.max(0,Math.min(1,d.px+dx)),qy=Math.max(0,Math.min(1,d.py+dy));x=Math.min(d.px,qx);y=Math.min(d.py,qy);w=Math.max(.02,Math.abs(qx-d.px));h=Math.max(.02,Math.abs(qy-d.py));x=Math.min(x,1-w);y=Math.min(y,1-h)}
+    else if(d.c==="m"){x=Math.max(0,Math.min(1-w,o.x+dx));y=Math.max(0,Math.min(1-h,o.y+dy))}
     else{let l=o.x,t=o.y,r=o.x+o.w,bt=o.y+o.h;if(d.c.includes("w"))l=Math.max(0,Math.min(r-m,o.x+dx));if(d.c.includes("e"))r=Math.min(1,Math.max(l+m,o.x+o.w+dx));
       if(d.c.includes("n"))t=Math.max(0,Math.min(bt-m,o.y+dy));if(d.c.includes("s"))bt=Math.min(1,Math.max(t+m,o.y+o.h+dy));x=l;y=t;w=r-l;h=bt-t}
     Object.assign(CR,{x,y,w,h});cropDraw()});
