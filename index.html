@@ -398,7 +398,8 @@ html:not(.phone) #subbar.sbPen{padding-right:max(12px,env(safe-area-inset-right)
 #mCo .corow{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;background:var(--chip);margin-bottom:6px}
 #mCo .corow span{flex:1;font-weight:800;display:flex;align-items:center;gap:8px}#mCo .corow span i{width:9px;height:9px;border-radius:50%;background:#30C26B}#mCo .corow span i.off{background:#888}
 #mCo .corow em{font-style:normal;font-size:12px;color:var(--mute);margin-right:4px}
-#mCo .corow button{min-height:34px;padding:0 10px;font-size:12.5px}#mCo .corow.req{border:1px solid var(--ac)}
+#mCo .corow button{min-height:34px;padding:0 10px;font-size:12.5px}#mCo .corow .omkb{background:#2A2A2E!important;color:#fff!important;border:1px solid #555!important}
+#mCo .corow.req{border:1px solid var(--ac)}
 #mCo .cotg{display:flex;align-items:center;gap:8px;font-size:14px;margin:10px 0 0;font-weight:700}#mCo .cotg input{width:20px;height:20px}
 #mCo .cofoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}#mCo .cofoot #coEnd[hidden]{display:none}#mCo .cofoot #coX{margin-left:auto}#mCo .cofoot #coEnd{color:#FF6B6B!important;border:1px solid rgba(255,107,107,.55)!important;background:rgba(229,72,77,.1)!important;font-weight:800}
 #mCo .cost{min-height:18px;font-size:13px;font-weight:700;color:var(--ac);margin:10px 0 0}
@@ -408,6 +409,7 @@ html:not(.phone) #subbar.sbPen{padding-right:max(12px,env(safe-area-inset-right)
 </style>
 <style id="omokOvCss">#omokOv{position:fixed;inset:0;z-index:500;background:#000;display:none;touch-action:none;overscroll-behavior:none}#omokOv.on{display:block}#omokOv canvas{display:block}</style>
 <style>.vexit.vcap{right:auto!important;left:max(14px,env(safe-area-inset-left))}</style>
+<style>body:has(#omokOv.on) .modal{z-index:700}body:has(#omokOv.on) .toast{z-index:710}</style>
 </head>
 <body>
 <style>
@@ -772,7 +774,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-05:30</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-05:40</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -2804,7 +2806,9 @@ $("file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
 $("bBlank").onclick=e=>{e.stopPropagation();closeMenus();
   $("bPick").querySelectorAll("button").forEach(b=>{const cv=b.querySelector("canvas"),w=cv.clientWidth||170,k=w/595.28*2;cv.width=Math.round(595.28*k);cv.height=Math.round(841.89*k);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);drawBg(cx,{w:595.28,h:841.89,bg:b.dataset.bg},k)});
   $("mBlank").classList.add("on");requestAnimationFrame(()=>$("bPick").querySelectorAll("button").forEach(b=>{const cv=b.querySelector("canvas"),k=cv.clientWidth/595.28*2;if(Math.abs(cv.width-595.28*k)>2){cv.width=Math.round(595.28*k);cv.height=Math.round(841.89*k);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);drawBg(cx,{w:595.28,h:841.89,bg:b.dataset.bg},k)}}))};
-$("bPick").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("mBlank").classList.remove("on");if(b.dataset.bg==="omok"){omokGame();return}blankPage(b.dataset.bg)};
+$("bPick").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("mBlank").classList.remove("on");if(b.dataset.bg==="omok"){try{if(CO.on&&CO.state==="in"){const others=Object.entries(CO.members||{}).filter(([u,m])=>u!==CO.uid&&m&&m.on!==false);
+      if(others.length===1){ask({title:"함께 둘까요?",text:`방에 ${others[0][1].name||"상대"}님이 있어요. 오목 대국을 신청할까요? '취소'를 누르면 이 아이패드에서 혼자 둬요.`,ok:"대국 신청"}).then(y=>{if(y)coOmokInvite(others[0][0]);else omokGame()});return}
+      if(others.length>1){toast("함께 편집 창에서 같이 둘 사람 옆 '⚫ 오목'을 눌러 주세요",2600);coUI();$("mCo").classList.add("on");return}}}catch(e){}omokGame();return}blankPage(b.dataset.bg)};
 $("bPickX").onclick=()=>$("mBlank").classList.remove("on");
 $("mBlank").addEventListener("click",e=>{if(e.target.id==="mBlank")$("mBlank").classList.remove("on")});
 document.querySelectorAll("#empty [data-bg]").forEach(b=>b.onclick=()=>blankPage(b.dataset.bg));
@@ -3776,6 +3780,7 @@ function coSync(){coListen(coR("pages"),"child_added",s=>{const v=s.val();if(v&&
   coListen(coR("follow"),"value",s=>{const v=s.val();if(!v||v.by===CO.uid||!CO.follow)return;const k=S.pages.findIndex(p=>p.id===v.id);if(k<0)return;CO.lastFollow=v.id;
     try{if(V.on){if(V.i!==k){V.i=k;V.dir=0;vRender()}}else if(S.cur!==k){S.cur=k;renderAll()}}catch(e){}});
   coListen(coR("info"),"value",s=>{if(!s.exists()&&CO.on){coStop("방이 닫혔어요")}});
+  coListen(coR("omok"),"value",s=>coOmokWatch(s.val()));
   coListen(coR("members"),"value",s=>{CO.members=s.val()||{};if(CO.role!=="host"){const me=CO.members[CO.uid];if(!me&&CO.state==="in"){coStop("방장이 내보냈어요");return}if(me&&me.perm&&me.perm!==CO.perm){CO.perm=me.perm;toast(CO.perm==="view"?"보기 권한으로 바뀌었어요":"편집할 수 있어요")}}coUI()});
   const me=coR("members/"+CO.uid+"/on");me.set(true);me.onDisconnect().set(false)}
 /* the leader's page goes to everyone who follows */
@@ -3815,11 +3820,12 @@ function coUI(){const chip=$("coChip");if(CO.on&&CO.state==="in"){const n=Object
   const host=CO.role==="host",mem=Object.entries(CO.members||{}),reqs=Object.entries(CO.reqs||{});
   b.innerHTML=`<div class="cocode">${CO.code}</div><p class="cop">${host?"이 코드를 알려 주면 참가 요청이 와요. 허락한 사람만 들어와요.":"방에 참가했어요."}</p>
    ${host&&reqs.length?`<h4>참가 요청</h4>`+reqs.map(([u,r])=>`<div class="corow req"><span>${coEsc(r.name)}</span><button data-ok="${u}" data-p="edit" class="pri">편집 허락</button><button data-ok="${u}" data-p="view">보기만</button><button data-no="${u}">거절</button></div>`).join(""):""}
-   <h4>참가자</h4>${mem.map(([u,m])=>`<div class="corow"><span><i class="${m.on===false?"off":""}"></i>${coEsc(m.name)}${u===CO.uid?" (나)":""}</span><em>${m.perm==="host"?"방장":m.perm==="view"?"보기":"편집"}</em>${host&&m.perm!=="host"?`<button data-sw="${u}">${m.perm==="view"?"편집 허락":"보기만"}</button><button data-kick="${u}">내보내기</button>`:""}</div>`).join("")}
+   <h4>참가자</h4>${mem.map(([u,m])=>`<div class="corow"><span><i class="${m.on===false?"off":""}"></i>${coEsc(m.name)}${u===CO.uid?" (나)":""}</span><em>${m.perm==="host"?"방장":m.perm==="view"?"보기":"편집"}</em>${u!==CO.uid&&m.on!==false?`<button data-omok="${u}" class="omkb">⚫ 오목</button>`:""}${host&&m.perm!=="host"?`<button data-sw="${u}">${m.perm==="view"?"편집 허락":"보기만"}</button><button data-kick="${u}">내보내기</button>`:""}</div>`).join("")}
    <label class="cotg"><input type="checkbox" id="coLead" ${CO.lead?"checked":""}> 내가 넘기는 페이지를 다른 사람도 따라 넘기게</label>
    <label class="cotg"><input type="checkbox" id="coFollow" ${CO.follow?"checked":""}> 다른 사람이 넘기면 나도 따라 넘기기</label>
    <p class="cost" id="coStat"></p>`;
   b.querySelectorAll("[data-ok]").forEach(x=>x.onclick=async()=>{const u=x.dataset.ok,r=CO.reqs[u];await coR("members/"+u).set({name:r&&r.name||"참가자",perm:x.dataset.p,on:true});await coR("req/"+u).remove()});
+  b.querySelectorAll("[data-omok]").forEach(x=>x.onclick=()=>coOmokInvite(x.dataset.omok));
   b.querySelectorAll("[data-no]").forEach(x=>x.onclick=()=>coR("req/"+x.dataset.no).remove());
   b.querySelectorAll("[data-sw]").forEach(x=>x.onclick=()=>{const u=x.dataset.sw,m=CO.members[u];coR("members/"+u+"/perm").set(m.perm==="view"?"edit":"view")});
   b.querySelectorAll("[data-kick]").forEach(x=>x.onclick=async()=>{if(await ask({title:"내보낼까요?",text:"이 사람은 더 이상 함께 편집하지 않아요.",ok:"내보내기",danger:true}))coR("members/"+x.dataset.kick).remove()});
@@ -3829,16 +3835,37 @@ $("coX").onclick=()=>$("mCo").classList.remove("on");$("mCo").addEventListener("
 $("coChip").onclick=()=>{coUI();$("mCo").classList.add("on")};
 
 /* 오목: a game of its own — opens straight to the full screen, leaves nothing behind in the notes when closed */
-function omokGame(){let ov=$("omokOv");if(!ov){ov=document.createElement("div");ov.id="omokOv";ov.innerHTML="<canvas></canvas>";document.body.appendChild(ov);
+function omokGame(on){let ov=$("omokOv");if(!ov){ov=document.createElement("div");ov.id="omokOv";ov.innerHTML="<canvas></canvas>";document.body.appendChild(ov);
     ov.addEventListener("touchmove",e=>{if(e.cancelable)e.preventDefault()},{passive:false});ov.addEventListener("touchstart",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false})}
+  if(window.__OMK&&window.__OMK.close)window.__OMK.close(true);
   const G={w:595.28,h:841.89,bg:"omok",omok:{mv:[],first:"b",win:null}},cv=ov.querySelector("canvas");let L=null;
+  /* online: a game between two people of the 함께 편집 room */
+  const nm=u=>{try{return(CO.members[u]&&CO.members[u].name)||"상대"}catch(e){return"상대"}};
+  const myCol=()=>!on?0:on.b===CO.uid?1:on.w===CO.uid?2:0;
   const draw=()=>{const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+"px";cv.style.height=H+"px";
-    const x=cv.getContext("2d");x.setTransform(1,0,0,1,0,0);x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);x.scale(d,d);L=omokScreenLay(G,W,H);L.hint[3]="오목은 손으로 터치해 주세요";omokPaint(x,G,L)};
-  const close=()=>{ov.classList.remove("on");ov.onclick=null;removeEventListener("resize",rs);try{keyCatchOn()}catch(e){}};
+    const x=cv.getContext("2d");x.setTransform(1,0,0,1,0,0);x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);x.scale(d,d);L=omokScreenLay(G,W,H);
+    if(on){const t=omokCol(G.omok,G.omok.mv.length);L.hint[3]=`● ${nm(on.b)} vs ○ ${nm(on.w)} · ${G.omok.win?"대국 끝":t===myCol()?"내 차례":"상대 차례"}`}else L.hint[3]="오목은 손으로 터치해 주세요";omokPaint(x,G,L)};
+  const close=(quiet)=>{ov.classList.remove("on");ov.onclick=null;removeEventListener("resize",rs);if(window.__OMK&&window.__OMK.G===G)window.__OMK=null;try{keyCatchOn()}catch(e){}};
   const rs=()=>draw();addEventListener("resize",rs);
-  ov.onclick=e=>{const r=cv.getBoundingClientRect(),res=omokTap(G,e.clientX-r.left,e.clientY-r.top,L);if(res==="exit"){close();return}if(res)draw()};
+  const push=()=>{const o=G.omok;coR("omok").update({mv:o.mv.length?o.mv:null,win:o.win||null,first:o.first,b:on.b,w:on.w,t:Date.now()}).catch(()=>{})};
+  ov.onclick=async e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+    if(on){const bt=L.btns.find(b=>px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h);
+      if(bt&&bt.id==="exit"){if(await ask({title:"대국을 끝낼까요?",text:"상대 화면의 오목도 함께 닫혀요.",ok:"끝내기",danger:true})){coR("omok").remove().catch(()=>{});close()}return}
+      if(bt&&bt.id==="first"&&!G.omok.mv.length){on={...on,b:on.w,w:on.b};G.omok.first="b";push();draw();return}
+      if(!bt){const turn=omokCol(G.omok,G.omok.mv.length);if(!G.omok.win&&turn!==myCol()){G.omok.msg="상대 차례예요";draw();return}}}
+    const res=omokTap(G,px,py,L);if(res==="exit"){close();return}if(res){draw();if(on)push()}};
+  window.__OMK={G,draw,close,online:!!on,set(v){on={b:v.b,w:v.w};G.omok={mv:Array.isArray(v.mv)?v.mv:v.mv?Object.values(v.mv):[],first:v.first||"b",win:v.win||null};draw()}};
+  if(on&&on.mv)window.__OMK.set(on);
   ov.classList.add("on");draw()}
-
+/* 함께 편집 room: ask someone for a game, accept, and keep both boards in step */
+async function coOmokInvite(u){if(!CO.on||CO.state!=="in")return;const cur=(await coR("omok").get()).val();if(cur&&cur.state==="play"&&!cur.win){if(!(await ask({title:"진행 중인 오목이 있어요",text:"새로 신청하면 지금 대국은 끝나요.",ok:"새로 신청"})))return}
+  await coR("omok").set({state:"invite",b:CO.uid,w:u,first:"b",by:CO.uid,t:Date.now()});$("mCo").classList.remove("on");toast(`${(CO.members[u]||{}).name||"상대"}님에게 오목 대국을 신청했어요 · 수락하면 바로 시작돼요`,2600)}
+let coOmokAsked=0;
+function coOmokWatch(v){if(!v){if(window.__OMK&&window.__OMK.online){window.__OMK.close();toast("오목 대국이 끝났어요")}return}
+  const me=CO.uid,inGame=v.b===me||v.w===me;if(!inGame)return;
+  if(v.state==="invite"){if(v.w===me&&coOmokAsked!==v.t){coOmokAsked=v.t;const who=(CO.members[v.b]||{}).name||"상대";
+      ask({title:"오목 대국 신청",text:`${who}님이 오목 대국을 신청했어요. 흑은 ${who}님, 백은 나예요.`,ok:"수락"}).then(y=>{if(y)coR("omok/state").set("play");else coR("omok").remove()})}return}
+  if(v.state==="play"){if(!window.__OMK||!window.__OMK.online){try{$("mCo").classList.remove("on")}catch(e){}omokGame({b:v.b,w:v.w,mv:v.mv||[],first:v.first,win:v.win})}else window.__OMK.set(v)}}
 /* 📷 악보 캡처: exactly the score as it is shown (no black margins, no clock/battery bar), saved as a picture */
 function vCapture(){const vb=$("vb"),R0=vb.getBoundingClientRect(),cvs=[...vb.querySelectorAll("canvas[data-k]")];if(!cvs.length){toast("캡처할 악보가 없어요");return}
   const parts=[];let k=1;for(const c of cvs){const r=c.getBoundingClientRect(),x0=Math.max(r.left,R0.left),y0=Math.max(r.top,R0.top),x1=Math.min(r.right,R0.right),y1=Math.min(r.bottom,R0.bottom);if(x1-x0<2||y1-y0<2)continue;k=Math.max(k,c.width/r.width);parts.push({c,r,x0,y0,x1,y1})}
