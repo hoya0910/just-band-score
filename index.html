@@ -250,6 +250,10 @@ header.top .vcorner .vgear svg{width:18px;height:18px}
 html:not(.phone) header.top .vcorner .vopt{display:none!important}
 html.phone header.top .vcorner .vgear{display:none!important}
 .pastem button{min-height:44px;padding:0 18px;font-size:15px;font-weight:800}
+.pbox{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.pbin{background:var(--pane);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(380px,90vw);display:grid;gap:12px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.pbin b{font-size:15px}.pbarea{min-height:110px;border:2px dashed var(--ac);border-radius:14px;display:grid;place-items:center;font-size:15px;font-weight:700;opacity:.9;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;outline:none;padding:10px}
+.pbx{min-height:44px;border-radius:12px;font-weight:800}
 </style>
 </head>
 <body>
@@ -609,7 +613,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg" role="img" aria-label="JUST PDF"><i class="lj"></i><i class="lp"></i></div><p class="bcopy">© 2026 JUST PDF. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-17:45</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bPaste">붙여넣기 (복사한 그림·글)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.27-18:00</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -3242,8 +3246,18 @@ async function pasteClip(){try{closeMenus()}catch(e){}
       for(const it of items){const ok=await pasteFromParts(it.types,async(t,asText)=>{const b=await it.getType(t);return asText?await b.text():b});if(ok)return}
       toast("복사해 둔 그림이나 글이 없어요");return}
     if(navigator.clipboard&&navigator.clipboard.readText){const t=await navigator.clipboard.readText();if(t&&t.trim()){if(!(await pasteFromParts(["text/plain"],async()=>t)))toast("복사해 둔 글이 없어요")}else toast("복사해 둔 글이 없어요");return}
-    toast("이 기기에서는 키보드의 ⌘V로 붙여 넣어 주세요")}
-  catch(e){toast("붙여넣기를 못 했어요 · 아이패드가 묻는 '붙여넣기'를 눌러 주세요")}}
+    pasteBox()}
+  catch(e){pasteBox()}}
+/* when iPad won't hand the clipboard over directly, a small box opens: hold it and pick iPad's own 붙여넣기 — that always works */
+function pasteBox(){let m=$("pasteBox");if(m)m.remove();m=document.createElement("div");m.id="pasteBox";m.className="pbox";
+  m.innerHTML='<div class="pbin"><b>여기를 꾹 눌러 「붙여넣기」를 눌러 주세요</b><div class="pbarea" contenteditable="true" inputmode="none" aria-label="붙여넣기 칸">꾹 눌러서 붙여넣기</div><button class="pbx">닫기</button></div>';
+  document.body.appendChild(m);const a=m.querySelector(".pbarea"),close=()=>{m.remove();try{keyCatchOn()}catch(e){}};
+  m.querySelector(".pbx").onclick=e=>{e.stopPropagation();close()};m.addEventListener("pointerdown",e=>{if(e.target===m)close()});
+  a.addEventListener("paste",e=>{e.preventDefault();e.stopPropagation();const d=e.clipboardData;close();if(!d)return;
+    for(const it of d.items||[]){if(it.kind==="file"&&/^image\//.test(it.type)){const f=it.getAsFile();if(f){pasteBlob(f,it.type);return}}}
+    pasteFromParts([...d.types],async t=>d.getData(t)).then(ok=>{if(!ok)toast("복사해 둔 그림이나 글이 없어요")})});
+  a.addEventListener("beforeinput",e=>{if(e.inputType!=="insertFromPaste")e.preventDefault()});
+  setTimeout(()=>{try{a.focus()}catch(e){}},50)}
 $("bPaste").onclick=e=>{e.stopPropagation();pasteClip()};
 /* ⌘V / 키보드 붙여넣기 (not while typing in a box) */
 document.addEventListener("paste",e=>{const a=document.activeElement;if(a&&a!==KEYCATCH&&(a.isContentEditable||a.tagName==="TEXTAREA"||a.tagName==="INPUT"))return;
