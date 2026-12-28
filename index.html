@@ -420,6 +420,16 @@ html:not(.phone) #subbar.sbPen{padding-right:max(12px,env(safe-area-inset-right)
 #sbStf .clef{font-size:20px;line-height:1}
 #sbStf small{font-size:11.5px;color:var(--mute);font-weight:700;padding:0 8px;white-space:nowrap}
 </style>
+<style id="shareCss">
+#tools .ttray{display:flex;align-items:center;justify-content:center;gap:6px}
+#tools .ttray b{font-family:Georgia,serif;font-size:17px}
+#tools .ttray.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
+.coomk{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--chip);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.coomk b{font-size:15px}.coomk>small{flex:1 1 200px;color:var(--mute);font-size:12px}
+.coomk>button{height:38px;padding:0 16px;border-radius:10px;font-weight:800}
+#coOmokPick{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}#coOmokPick[hidden]{display:none}
+#coOmokPick button{height:38px;padding:0 16px;border-radius:19px;font-weight:800;background:#111;color:#fff;border:2px solid #fff}
+</style>
 </head>
 <body>
 <style>
@@ -784,7 +794,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-17:20</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-17:40</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -816,7 +826,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <div class="grp"><button id="zOut" aria-label="축소">−</button><span class="zoom" id="zv">100%</span><button id="zIn" aria-label="확대">+</button></div>
   <button id="bResetSq" class="sq sqA rsq" title="이 페이지 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>초기화</span></button>
   <button id="bInk" class="sq sqA sqI on" title="필기 도구(펜·형광펜…) 보이기/숨기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg><span>필기</span></button>
-  <button id="bTray" class="sq sqA"><b>A</b><span>파트편곡</span></button>
+  <button id="bShare" class="sq sqA sqI" title="공유 · 함께 편집 · 오목 대전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>공유</span></button><button id="bTray" class="ttray"><b>A</b><span>파트편곡</span></button>
   <button id="bInsImg" class="sq sqA sqI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지삽입</span></button>
   <button id="bKey" class="sq sqA sqI" title="악보 키 변경 (기기 안에서 처리)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V5M3.5 8.5 7 5l3.5 3.5"/><path d="M17 4v15M13.5 15.5 17 19l3.5-3.5"/></svg><span>Key변경</span></button>
   <button id="bPiano" class="sq sqA sqI" title="피아노 건반 열기/닫기"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.2" stroke="currentColor" stroke-width="2"/><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="1.5"/><rect x="6.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/><rect x="12.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/></svg><span>피아노</span></button>
@@ -2027,7 +2037,7 @@ function objUp(e){if(!odrag||e.pointerId!==odrag.id)return;const d=odrag;odrag=n
 function renderTray(){try{const db=$("tools").querySelector('[data-tool="dot"]'),cp=!!(page()&&(page().bg==="chord"||(page().objs||[]).some(o=>o.t==="gtr")));db.hidden=!cp;if(!cp&&S.tool==="dot")S.tool="sel";if(cp&&!S.dotTold){S.dotTold=1;}}catch(e){}
   const penMode=S.tool!=="sel";
   document.getElementById("app").dataset.tool=S.tool;
-  $("tools").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.tool===S.tool||(x.dataset.tool==="stf"&&["stfF","stfP","gtr"].includes(S.tool))));
+  $("tools").querySelectorAll("button[data-tool]").forEach(x=>x.classList.toggle("on",x.dataset.tool===S.tool||(x.dataset.tool==="stf"&&["stfF","stfP","gtr"].includes(S.tool))));
   try{$("dotPen").style.background=S.pen.c;$("dotHl").style.background=S.hl.c}catch(e){}
   try{subbarUI()}catch(e){}
   $("finger").classList.toggle("on",S.finger);
@@ -2080,7 +2090,7 @@ function renderAll(){try{metSync(S.cur)}catch(e){}if(document.activeElement!==$(
   ["pointerup","pointercancel","pointerleave"].forEach(ev=>$("tools").addEventListener(ev,()=>{clearTimeout(tm);tm=null}));
   $("tools").addEventListener("contextmenu",e=>{if(e.target.closest('[data-tool="txt"]'))e.preventDefault()});
   $("tools").addEventListener("click",e=>{if(Date.now()-fired<700&&e.target.closest('[data-tool="txt"]')){e.stopImmediatePropagation();e.preventDefault()}},true)})();
-$("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tool;
+$("tools").addEventListener("click",e=>{const b=e.target.closest("button[data-tool]");if(!b)return;const t=b.dataset.tool;
   /* picking a tool while 파트편곡 is open closes it and the tool works right away */
   if(!$("app").classList.contains("noTray")){setTray(false);if(S.tool===t)S.tool="sel";if(t===S.tool)S.tool="";}
   const pop=t==="txt"?$("txtPop"):/^stf|^gtr/.test(t)?null:$("penPop");$("txtPop").hidden=true;$("penPop").hidden=true;
@@ -3833,16 +3843,20 @@ function coUI(){const chip=$("coChip");if(CO.on&&CO.state==="in"){const n=Object
   if(!CO.on){b.innerHTML=`<p class="cop">같은 방 코드로 들어온 사람과 필기·페이지가 실시간으로 함께 바뀌어요. 방장이 허락한 사람만 들어올 수 있어요. 인터넷(와이파이·데이터·핫스팟)만 연결되어 있으면 돼요.</p>
     <label class="col">내 이름<input id="coName" maxlength="16" placeholder="예: 호야" value="${coEsc(coName())}"></label>
     <div class="cogrid"><div class="cobox"><b>방 만들기</b><small>지금 열린 악보를 올리고 방 코드를 받아요</small><button class="pri" id="coHostB">방 만들기</button></div>
-    <div class="cobox"><b>방 참가하기</b><small>방장에게 받은 6자리 코드</small><input id="coCode" inputmode="numeric" maxlength="6" placeholder="123456"><button class="pri" id="coJoinB">참가 요청</button></div></div><p class="cost" id="coStat"></p>`;
-    $("coHostB").onclick=coHost;$("coJoinB").onclick=coJoin;return}
+    <div class="cobox"><b>방 참가하기</b><small>방장에게 받은 6자리 코드</small><input id="coCode" inputmode="numeric" maxlength="6" placeholder="123456"><button class="pri" id="coJoinB">참가 요청</button></div></div><p class="cost" id="coStat"></p>
+    <div class="coomk"><b>⚫ 오목 대전</b><small>방을 만들거나 참가하면 같은 방 사람과 둘 수 있어요</small><button id="coOmokSolo">이 패드에서 둘이 두기</button></div>`;
+    $("coHostB").onclick=coHost;$("coJoinB").onclick=coJoin;$("coOmokSolo").onclick=()=>{$("mCo").classList.remove("on");omokGame(true)};return}
   if(CO.state==="wait"){b.innerHTML=`<div class="cocode">${CO.code}</div><p class="cop">방장이 허락하면 악보를 받아서 바로 시작해요.</p><p class="cost" id="coStat">방장이 허락하기를 기다리는 중…</p><div class="row"><button id="coLeave">요청 취소</button></div>`;$("coLeave").onclick=()=>coStop("요청을 취소했어요");return}
   const host=CO.role==="host",mem=Object.entries(CO.members||{}),reqs=Object.entries(CO.reqs||{});
   b.innerHTML=`<div class="cocode">${CO.code}</div><p class="cop">${host?"이 코드를 알려 주면 참가 요청이 와요. 허락한 사람만 들어와요.":"방에 참가했어요."}</p>
    ${host&&reqs.length?`<h4>참가 요청</h4>`+reqs.map(([u,r])=>`<div class="corow req"><span>${coEsc(r.name)}</span><button data-ok="${u}" data-p="edit" class="pri">편집 허락</button><button data-ok="${u}" data-p="view">보기만</button><button data-no="${u}">거절</button></div>`).join(""):""}
-   <h4>참가자</h4>${mem.map(([u,m])=>`<div class="corow"><span><i class="${m.on===false?"off":""}"></i>${coEsc(m.name)}${u===CO.uid?" (나)":""}</span><em>${m.perm==="host"?"방장":m.perm==="view"?"보기":"편집"}</em>${u!==CO.uid&&m.on!==false?`<button data-omok="${u}" class="omkb">⚫ 오목</button>`:""}${host&&m.perm!=="host"?`<button data-sw="${u}">${m.perm==="view"?"편집 허락":"보기만"}</button><button data-kick="${u}">내보내기</button>`:""}</div>`).join("")}
+   <h4>참가자</h4>${mem.map(([u,m])=>`<div class="corow"><span><i class="${m.on===false?"off":""}"></i>${coEsc(m.name)}${u===CO.uid?" (나)":""}</span><em>${m.perm==="host"?"방장":m.perm==="view"?"보기":"편집"}</em>${host&&m.perm!=="host"?`<button data-sw="${u}">${m.perm==="view"?"편집 허락":"보기만"}</button><button data-kick="${u}">내보내기</button>`:""}</div>`).join("")}
    <label class="cotg"><input type="checkbox" id="coLead" ${CO.lead?"checked":""}> 내가 넘기는 페이지를 다른 사람도 따라 넘기게</label>
    <label class="cotg"><input type="checkbox" id="coFollow" ${CO.follow?"checked":""}> 다른 사람이 넘기면 나도 따라 넘기기</label>
+   <div class="coomk"><b>⚫ 오목 대전</b><small>상대를 고르면 초대가 가요</small><button id="coOmokB" class="pri">상대 고르기</button>
+     <div id="coOmokPick" hidden>${(()=>{const o=mem.filter(([u,m])=>u!==CO.uid&&m&&m.on!==false);return o.length?o.map(([u,m])=>`<button data-omok="${u}">${coEsc(m.name)}</button>`).join(""):'<small>아직 함께 있는 사람이 없어요</small>'})()}</div></div>
    <p class="cost" id="coStat"></p>`;
+  $("coOmokB").onclick=()=>{const k=$("coOmokPick");k.hidden=!k.hidden};
   b.querySelectorAll("[data-ok]").forEach(x=>x.onclick=async()=>{const u=x.dataset.ok,r=CO.reqs[u];await coR("members/"+u).set({name:r&&r.name||"참가자",perm:x.dataset.p,on:true});await coR("req/"+u).remove()});
   b.querySelectorAll("[data-omok]").forEach(x=>x.onclick=()=>coOmokInvite(x.dataset.omok));
   b.querySelectorAll("[data-no]").forEach(x=>x.onclick=()=>coR("req/"+x.dataset.no).remove());
@@ -3907,6 +3921,8 @@ $("vCap").onclick=e=>{e.stopPropagation();$("vExit").classList.remove("show");$(
 function stfBarUI(){const d=$("sbStf");if(!d)return;d.querySelectorAll("button[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k===S.tool));try{sbPlace()}catch(e){}}
 /* tool order: 펜 · 형광펜 · T · 지우개 · 화이트 · 직선 · (동그라미) · 한줄오선 · 한줄베이스 · 한줄드럼 · 한줄기타 */
 (()=>{const T=$("tools");if(!T)return;for(const k of ["pen","hl","txt","er","wh","ln","dot","stf","stfF","stfP","gtr"]){const b=T.querySelector(`:scope>[data-tool="${k}"]`);if(b)T.appendChild(b)}})();
+/* 파트편곡 lives in the writing tools row; 공유 takes its place on top */
+(()=>{const T=$("tools"),b=$("bTray");if(T&&b)T.appendChild(b);const sh=$("bShare");if(sh)sh.onclick=e=>{e.stopPropagation();coUI();$("mCo").classList.add("on")}})();
 /* top-right 초기화 / 되돌리기 / 앞으로 follow the real buttons */
 (()=>{const map=[["hReset","bResetSq"],["hUndo","bUndo"],["hRedo","bRedo"]];
   for(const [n,o] of map){const a=$(n),b=$(o);if(!a||!b)continue;a.onclick=e=>{e.stopPropagation();if(o==="bResetSq")pageReset(S.cur);else b.click()};
