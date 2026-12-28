@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="JUST NOTE">
 <meta name="application-name" content="JUST NOTE">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="https://hoya0910.github.io/just-band-score/jn3-icon-180.png">
 <link rel="icon" href="jn3-icon-192.png">
 <title>JUST NOTE</title>
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#151517">
 <meta name="claude:search" content="An iPad-friendly PDF editor with a built-in project library. Merge PDFs and images into one document, drop part labels such as A, A', Verse and Chorus as boxed text, write memos with Apple Pencil or a highlighter, reorder pages, then rename, delete, share or export projects as PDF. Looks like a clean tablet app with a library grid, a page thumbnail rail, a paper canvas and a tool tray. Also known as a lead sheet marker, PDF merger or score annotation app.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Black+Han+Sans&family=Gaegu:wght@400;700&display=swap">
@@ -36,7 +36,7 @@ button:disabled{opacity:.4}
 
 /* keep the header clear of the iPad clock/battery bar */
 :root{--sat:env(safe-area-inset-top,0px)}
-@media (display-mode:standalone){:root{--sat:max(env(safe-area-inset-top,0px),24px)}}
+
 .r1{padding-top:calc(var(--sat) + 12px)!important}
 .vcorner{top:calc(var(--sat) + 12px)!important}
 .lib{padding-top:calc(var(--sat) + 20px)!important}
@@ -486,7 +486,7 @@ html,body{overflow:hidden;overscroll-behavior:none}
 #sbBand{position:fixed;left:0;right:0;top:0;height:var(--sat);background:var(--pane);z-index:100000;pointer-events:none}
 html:has(.lib.on) #sbBand{background:var(--bg)}
 html:has(.view.on) #sbBand{background:#1B1D21}
-@media (display-mode:standalone){:root{--sat:max(env(safe-area-inset-top,0px),24px)}
+@media (display-mode:standalone){
   header.top .r1{padding-top:calc(var(--sat) + 10px)!important}}
 </style>
 </head>
@@ -853,7 +853,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-19:40</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-19:55</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -885,7 +885,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <div class="grp"><button id="zOut" aria-label="축소">−</button><span class="zoom" id="zv">100%</span><button id="zIn" aria-label="확대">+</button></div>
   <button id="bResetSq" class="sq sqA rsq" title="이 페이지 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>초기화</span></button>
   <button id="bInk" class="sq sqA sqI on" title="필기 도구(펜·형광펜…) 보이기/숨기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg><span>필기</span></button>
-  <button id="bShare" class="sq sqA sqI" title="공유 · 함께 편집 · 오목 대전"><i class="liveic"><b></b>LIVE</i><span>공유</span></button><button id="bTray" class="ttray"><b>A</b><span>파트편곡</span></button>
+  <button id="bShare" class="sq sqA sqI" title="공유 · 함께 편집"><i class="liveic"><b></b>LIVE</i><span>공유</span></button><button id="bTray" class="ttray"><b>A</b><span>파트편곡</span></button>
   <button id="bInsImg" class="sq sqA sqI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지삽입</span></button>
   <button id="bKey" class="sq sqA sqI" title="악보 키 변경 (기기 안에서 처리)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V5M3.5 8.5 7 5l3.5 3.5"/><path d="M17 4v15M13.5 15.5 17 19l3.5-3.5"/></svg><span>Key변경</span></button>
   <button id="bPiano" class="sq sqA sqI" title="피아노 건반 열기/닫기"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.2" stroke="currentColor" stroke-width="2"/><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="1.5"/><rect x="6.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/><rect x="12.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/></svg><span>피아노</span></button>
@@ -3927,8 +3927,8 @@ function coUI(){const chip=$("coChip");if(CO.on&&CO.state==="in"){const n=Object
     <label class="col">내 이름<input id="coName" maxlength="16" placeholder="예: 호야" value="${coEsc(coName())}"></label>
     <div class="cogrid"><div class="cobox"><b>방 만들기</b><small>지금 열린 악보를 올리고 방 코드를 받아요</small><button class="pri" id="coHostB">방 만들기</button></div>
     <div class="cobox"><b>방 참가하기</b><small>방장에게 받은 6자리 코드</small><input id="coCode" inputmode="numeric" maxlength="6" placeholder="123456"><button class="pri" id="coJoinB">참가 요청</button></div></div><p class="cost" id="coStat"></p>
-    <div class="coomk"><b>⚫ 오목 대전</b><small>방을 만들거나 참가하면 같은 방 사람과 둘 수 있어요</small><button id="coOmokSolo">이 패드에서 둘이 두기</button></div>`;
-    $("coHostB").onclick=coHost;$("coJoinB").onclick=coJoin;$("coOmokSolo").onclick=()=>{$("mCo").classList.remove("on");omokGame(true)};return}
+    `;
+    $("coHostB").onclick=coHost;$("coJoinB").onclick=coJoin;return}
   if(CO.state==="wait"){b.innerHTML=`<div class="cocode">${CO.code}</div><p class="cop">방장이 허락하면 악보를 받아서 바로 시작해요.</p><p class="cost" id="coStat">방장이 허락하기를 기다리는 중…</p><div class="row"><button id="coLeave">요청 취소</button></div>`;$("coLeave").onclick=()=>coStop("요청을 취소했어요");return}
   const host=CO.role==="host",mem=Object.entries(CO.members||{}),reqs=Object.entries(CO.reqs||{});
   b.innerHTML=`<div class="cocode">${CO.code}</div><p class="cop">${host?"이 코드를 알려 주면 참가 요청이 와요. 허락한 사람만 들어와요.":"방에 참가했어요."}</p>
@@ -3936,10 +3936,8 @@ function coUI(){const chip=$("coChip");if(CO.on&&CO.state==="in"){const n=Object
    <h4>참가자</h4>${mem.map(([u,m])=>`<div class="corow"><span><i class="${m.on===false?"off":""}"></i>${coEsc(m.name)}${u===CO.uid?" (나)":""}</span><em>${m.perm==="host"?"방장":m.perm==="view"?"보기":"편집"}</em>${host&&m.perm!=="host"?`<button data-sw="${u}">${m.perm==="view"?"편집 허락":"보기만"}</button><button data-kick="${u}">내보내기</button>`:""}</div>`).join("")}
    <label class="cotg"><input type="checkbox" id="coLead" ${CO.lead?"checked":""}> 내가 넘기는 페이지를 다른 사람도 따라 넘기게</label>
    <label class="cotg"><input type="checkbox" id="coFollow" ${CO.follow?"checked":""}> 다른 사람이 넘기면 나도 따라 넘기기</label>
-   <div class="coomk"><b>⚫ 오목 대전</b><small>상대를 고르면 초대가 가요</small><button id="coOmokB" class="pri">상대 고르기</button>
-     <div id="coOmokPick" hidden>${(()=>{const o=mem.filter(([u,m])=>u!==CO.uid&&m&&m.on!==false);return o.length?o.map(([u,m])=>`<button data-omok="${u}">${coEsc(m.name)}</button>`).join(""):'<small>아직 함께 있는 사람이 없어요</small>'})()}</div></div>
+   
    <p class="cost" id="coStat"></p>`;
-  $("coOmokB").onclick=()=>{const k=$("coOmokPick");k.hidden=!k.hidden};
   b.querySelectorAll("[data-ok]").forEach(x=>x.onclick=async()=>{const u=x.dataset.ok,r=CO.reqs[u];await coR("members/"+u).set({name:r&&r.name||"참가자",perm:x.dataset.p,on:true});await coR("req/"+u).remove()});
   b.querySelectorAll("[data-omok]").forEach(x=>x.onclick=()=>coOmokInvite(x.dataset.omok));
   b.querySelectorAll("[data-no]").forEach(x=>x.onclick=()=>coR("req/"+x.dataset.no).remove());
