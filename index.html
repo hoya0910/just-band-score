@@ -920,7 +920,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST MUSIC NOTE"><i class="lgk"></i><i class="lga"></i><i class="lgw"></i></div></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork" hidden>파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><button id="bLic" class="licb">오픈소스 라이선스</button><small class="appver">© 2026 JUST MUSIC NOTE · 버전 2026.12.29-02:50</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork" hidden>파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><button id="bLic" class="licb">오픈소스 라이선스</button><small class="appver">© 2026 JUST MUSIC NOTE · 버전 2026.12.29-03:05</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -3412,8 +3412,11 @@ applyTheme();
 DB.get("theme").then(t=>{if(t&&!thV2&&t.a==="yellow")t.a="orange";if(t&&(t.l!==TH.l||t.a!==TH.a)){Object.assign(TH,t);applyTheme();try{saveTheme()}catch(e){}}}).catch(()=>{});
 
 /* ---------- edit tray toggle ---------- */
-function setTray(show){$("app").classList.toggle("noTray",!show);$("bTray").classList.toggle("on",show);try{localStorage.setItem("just-tray",show?"1":"0")}catch(e){}}
+function trayPaint(){const b=$("bTray"),on=!$("app").classList.contains("noTray");b.classList.toggle("on",on);["background","color","border-color"].forEach((p,i)=>on?b.style.setProperty(p,["var(--ac)","var(--acInk)","var(--ac)"][i],"important"):b.style.removeProperty(p))}
+function setTray(show){$("app").classList.toggle("noTray",!show);trayPaint();try{localStorage.setItem("just-tray",show?"1":"0")}catch(e){}}
 $("bTray").onclick=()=>setTray($("app").classList.contains("noTray"));
+/* the 파트편곡 button always shows whether its panel is open, whatever opened or closed it */
+try{new MutationObserver(trayPaint).observe($("app"),{attributes:true,attributeFilter:["class"]})}catch(e){}
 try{setTray(localStorage.getItem("just-tray")==="1")}catch(e){setTray(false)}
 
 /* ---------- metronome engine ----------
@@ -3502,16 +3505,16 @@ function metReanchor(restart){if(!MET.on||!MET.ctx)return;const now=MET.ctx.curr
 /* drum grooves: m=[num,den], r=steps per beat, rows: k kick, s snare, h closed hat, o open hat, p pedal hat, y ride, c crash.  X loud, x normal, g ghost */
 const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4], "r": 4, "k": "X.......x.x.....", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x.", "c": "X..............."},
  "ballad2":{"n": "발라드 2", "g": "발라드", "v": 2, "m": [4, 4], "r": 4, "k": "X.....x...x.....", "rm": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
- "ballad3":{"n": "발라드 3", "g": "발라드", "v": 3, "m": [4, 4], "r": 4, "k": "X......x..x.....", "s": "....X.......X...", "h": "xgxgxgxgxgxgxgxg"},
+ "ballad3":{"n": "발라드 3", "g": "발라드", "v": 3, "m": [4, 4], "r": 2, "k": "X..xX...", "s": "..X...X.", "h": "xxxxxxxx"},
  "pop":{"n": "팝 1", "g": "팝", "v": 1, "m": [4, 4], "r": 4, "k": "X......xX.......", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
  "pop2":{"n": "팝 2", "g": "팝", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x.X.......", "s": "....X.......X...", "h": "xgxgxgxgxgxgxgxg"},
  "pop3":{"n": "팝 3", "g": "팝", "v": 3, "m": [4, 4], "r": 4, "k": "X...X...X...X...", "s": "....X.......X...", "h": "x.x.x.x.x.x.x...", "o": "..............x."},
  "rock":{"n": "락 1", "g": "락", "v": 1, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "h": "xxxxxxxx"},
  "rock2":{"n": "락 2", "g": "락", "v": 2, "m": [4, 4], "r": 2, "k": "X...xx..", "s": "..X...X.", "h": "xxxxxxxx"},
  "rock3":{"n": "락 3", "g": "락", "v": 3, "m": [4, 4], "r": 2, "k": "X..xX.x.", "s": "..X...X.", "y": "xxxxxxxx", "c": "X......."},
- "rock4":{"d": "기본 · 킥 1박과 3박 반", "n": "4비트 락 1", "g": "4비트 락", "v": 1, "m": [4, 4], "r": 2, "k": "X....x..", "s": "..X...X.", "o": "x.x.x.x."},
+ "rock4":{"d": "기본 · 킥 1박과 3박 반", "n": "4비트 락 1", "g": "4비트 락", "v": 1, "m": [4, 4], "r": 2, "k": "X....x..", "s": "..X...X.", "h": "x.x.x.x."},
  "rock42":{"d": "힘찬 버전 · 킥이 많고 4마디마다 크래시", "n": "4비트 락 2", "g": "4비트 락", "v": 2, "m": [4, 4], "r": 2, "k": "X...XX.x", "s": "..X...X.", "o": "X.x.X.x.", "c": "X......."},
- "rock43":{"d": "드라이브 · 킥이 매 박마다", "n": "4비트 락 3", "g": "4비트 락", "v": 3, "m": [4, 4], "r": 2, "k": "X.x.X.x.", "s": "..X...X.", "o": "x.x.x.x."},
+ "rock43":{"d": "플로어탐 · 탐이 매 박마다", "n": "4비트 락 3", "g": "4비트 락", "v": 3, "m": [4, 4], "r": 2, "k": "X...X...", "s": "..X...X.", "ft": "x.x.x.x."},
  "funk":{"n": "펑키 1", "g": "펑키", "v": 1, "m": [4, 4], "r": 4, "k": "X.x....x..x..x..", "s": "....X..g.g..X..g", "h": "xxxxxxxxxxxxxxxx"},
  "funk2":{"n": "펑키 2", "g": "펑키", "v": 2, "m": [4, 4], "r": 4, "k": "X..x..x...X..x..", "s": "....X.g..g.gX...", "h": "xxxxxx.xxxxxxx.x", "o": "......x.......x."},
  "funk3":{"n": "펑키 3", "g": "펑키", "v": 3, "m": [4, 4], "r": 4, "k": "X.....xX..x.....", "s": "..g.X..g.g.gX.g.", "h": "x.x.x.x.x.x.x.x."},
@@ -3524,9 +3527,9 @@ const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4]
  "hiphop":{"n": "힙합 1", "g": "힙합", "v": 1, "m": [4, 4], "r": 4, "k": "X......x..X.....", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
  "hiphop2":{"n": "힙합 2", "g": "힙합", "v": 2, "m": [4, 4], "r": 4, "k": "X......X...X....", "s": "........X.......", "h": "xxxxxxxxxxxxxxxx"},
  "hiphop3":{"n": "힙합 3", "g": "힙합", "v": 3, "m": [4, 4], "r": 4, "k": "X.x.......X..x..", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
- "shuffle":{"n": "셔플 1", "g": "셔플", "v": 1, "m": [4, 4], "r": 3, "k": "X..x..x..x..", "s": "...X.....X..", "h": "x.xx.xx.xx.x"},
+ "shuffle":{"n": "셔플 1", "g": "셔플", "v": 1, "m": [4, 4], "r": 3, "k": "X..x..x..x..", "rm": "...X.....X..", "h": "x.xx.xx.xx.x"},
  "shuffle2":{"n": "셔플 2", "g": "셔플", "v": 2, "m": [4, 4], "r": 3, "k": "X.....X..x..", "s": "...X.....X.g", "h": "x.xx.xx.xx.x"},
- "shuffle3":{"n": "셔플 3", "g": "셔플", "v": 3, "m": [4, 4], "r": 3, "k": "X........x..", "s": "..g..gX....g", "h": "x.xx.xx.xx.x"},
+ "shuffle3":{"n": "셔플 3", "g": "셔플", "v": 3, "m": [4, 4], "r": 3, "k": "X........x..", "s": "..g..gX....g", "y": "x.xx.xx.xx.x"},
  "swing":{"n": "스윙 1", "g": "스윙", "v": 1, "m": [4, 4], "r": 3, "k": "g..g..g..g..", "s": "...........g", "y": "X..x.xx..x.x", "p": "...x.....x.."},
  "swing2":{"n": "스윙 2", "g": "스윙", "v": 2, "m": [4, 4], "r": 3, "k": "g.....g.....", "s": "..g.....g..g", "y": "X..x.xx..x.x", "p": "...x.....x.."},
  "swing3":{"n": "스윙 3", "g": "스윙", "v": 3, "m": [4, 4], "r": 3, "k": "X.....x.....", "y": "X..x.xX..x.x", "p": "...x.....x.."},
@@ -3536,21 +3539,21 @@ const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4]
  "samba":{"n": "삼바 1", "g": "삼바", "v": 1, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "rm": "x..x..x...x.x...", "h": "xgxgxgxgxgxgxgxg"},
  "samba2":{"n": "삼바 2", "g": "삼바", "v": 2, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "s": "..g..g.g..g..g.g", "h": "xxxxxxxxxxxxxxxx"},
  "samba3":{"n": "삼바 3", "g": "삼바", "v": 3, "m": [4, 4], "r": 4, "k": "X..xX..xX..xX..x", "s": "g.gxg.gxg.gxg.gx", "h": "x.x.x.x.x.x.x.x."},
- "waltz":{"n": "3/4 드럼 1", "g": "3/4 드럼", "v": 1, "m": [3, 4], "r": 2, "k": "X.....", "s": "..x.x.", "h": "xxxxxx"},
+ "waltz":{"n": "3/4 드럼 3", "g": "3/4 드럼", "v": 3, "m": [3, 4], "r": 2, "k": "X.....", "s": "..x.x.", "h": "xxxxxx"},
  "waltz2":{"n": "3/4 드럼 2", "g": "3/4 드럼", "v": 2, "m": [3, 4], "r": 4, "k": "X...........", "rm": "....x...x...", "h": "x.x.x.x.x.x."},
- "waltz3":{"n": "3/4 드럼 3", "g": "3/4 드럼", "v": 3, "m": [3, 4], "r": 2, "k": "X.....", "s": "....X.", "h": "xxxxxx"},
- "six8":{"n": "6/8 1", "g": "6/8", "v": 1, "m": [6, 8], "r": 1, "k": "X..x..", "s": "...X..", "h": "xxxxxx"},
+ "waltz3":{"n": "3/4 드럼 1", "g": "3/4 드럼", "v": 1, "m": [3, 4], "r": 2, "k": "X.....", "s": "....X.", "h": "xxxxxx"},
+ "six8":{"n": "6/8 1", "g": "6/8", "v": 1, "m": [6, 8], "r": 1, "k": "X..x..", "rm": "...X..", "h": "xxxxxx"},
  "six82":{"n": "6/8 2", "g": "6/8", "v": 2, "m": [6, 8], "r": 2, "k": "X.....x.....", "s": "......X.....", "h": "x.x.x.xxx.x."},
- "six83":{"n": "6/8 3", "g": "6/8", "v": 3, "m": [6, 8], "r": 1, "k": "X..x.x", "s": "...X..", "h": "xxxxxx"}};
+ "six83":{"n": "6/8 3", "g": "6/8", "v": 3, "m": [6, 8], "r": 1, "k": "X..x.x", "s": "...X..", "y": "xxxxxx"}};
 const DLV={X:1,x:.75,g:.28};
 const METAL=[205.3,304.4,369.6,522.7,540,800];
 function metal(c,t,out,dur,mul,bpF,hpF){const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=bpF;bp.Q.value=.6;const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=hpF;bp.connect(hp).connect(out);METAL.forEach(f=>osc(c,t,"square",f*mul,bp,dur))}
 function cymEnv(c,t,peak,dec,att){const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+(att||.003));g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(metOut(c));return g}
 /* drums are rendered once into short samples, so each hit is a single sound file instead of 6-10 live oscillators
    (keeps the iPad audio thread light, which is what made long drum grooves stall) */
-const DLEN={k:.36,s:.22,rm:.07,h:.09,p:.1,o:.46,y:1.6,y2:1.6,c:1.7};let DBUF=null,DBUSY=null;
+const DLEN={k:.36,s:.22,rm:.07,ft:.5,h:.09,p:.1,o:.46,y:1.6,y2:1.6,c:1.7};let DBUF=null,DBUSY=null;
 /* 드럼비트 uses the same recorded kit as the piano panel's DRUM & PERCUSSION (FluidR3 GM, CC BY 3.0); the old synthesised kit is only a fallback */
-const DGM={k:36,s:38,rm:37,h:42,p:44,o:46,y:51,y2:59,c:49};
+const DGM={k:36,s:38,rm:37,ft:41,h:42,p:44,o:46,y:51,y2:59,c:49};
 function drumPrep(){if(DBUF||DBUSY||!MET.ctx)return;const c=MET.ctx;
   DBUSY=(async()=>{let map=null;try{map=await DB.get("sf:drums-v5")}catch(e){}
     if(!map){map=await (await fetch("sf/drums_fluidr3.json")).json();try{await DB.put("sf:drums-v5",map)}catch(e){}}
@@ -3582,6 +3585,7 @@ function drumSynth(c,t,ins,v){
       const pg=cymEnv(c,t,v*.28,.035);noise(c,t,pg,"bandpass",6200,.04,.9);
       const wg=cymEnv(c,t,v*.06,1.1,.01);noise(c,t,wg,"highpass",6500,1.1);
       const bg=cymEnv(c,t,v*.05,.6);osc(c,t,"sine",2950,bg,.6);break}
+    case"ft":{const g=env(c,t,v*.9,.45);osc(c,t,"sine",110,g,.45,78);const g2=env(c,t,v*.3,.03);noise(c,t,g2,"lowpass",1400,.03);break}
     case"rm":{const g=env(c,t,v*.6,.05);osc(c,t,"triangle",1750,g,.05,1400);const g2=env(c,t,v*.35,.03);noise(c,t,g2,"bandpass",2600,.03,1.5);break}
     case"c":{ /* crash: bright metal swell + long noise wash */
       const g=cymEnv(c,t,v*.38,1.6,.008);metal(c,t,g,1.6,1.15,7000,4000);const w=cymEnv(c,t,v*.34,1.5,.006);noise(c,t,w,"highpass",5500,1.2);break}}}
@@ -3602,7 +3606,7 @@ function schedCore(){
     const on=pageOn();
     try{
     if(d&&on){const i=b*n+st;if(st===0)beatFx(b,a===2?3:2,MET.next);
-      for(const ins of ["k","s","rm","h","o","p","y","c"]){const row=d[ins];if(!row)continue;const ch=row[i%row.length];if(ch==="X"&&ins==="c"&&(MET.bar||0)%4)continue;if(DLV[ch])drumHit(MET.next,ins,DLV[ch])}}
+      for(const ins of ["k","s","rm","ft","h","o","p","y","c"]){const row=d[ins];if(!row)continue;const ch=row[i%row.length];if(ch==="X"&&ins==="c"&&(MET.bar||0)%4)continue;if(DLV[ch])drumHit(MET.next,ins,DLV[ch])}}
     else if(!on){if(st===0)beatFx(b,0,MET.next)}
     else if(st===0){const lvl=a===2?3:a===1?2:0;if(lvl)play(MET.next,lvl);beatFx(b,lvl,MET.next)}
     else if(a>0)play(MET.next,1);
@@ -3750,7 +3754,7 @@ $("mSigSel").addEventListener("change",async e=>{
   metEdit(c=>{c.num=+m[1];c.den=+m[2];c.acc=accFor(c.num,c.den)})});
 $("mSubSel").addEventListener("change",e=>metEdit(c=>c.sub=+e.target.value));
 {const feel=d=>d.r===3?"셋잇단":d.r===4?"16비트":d.r===2?"8비트":"8분",gs=[];Object.entries(DRUMS).forEach(([k,d])=>{let g=gs.find(x=>x.g===d.g);if(!g)gs.push(g={g:d.g,m:d.m,vs:[]});g.vs.push([k,d])});
- $("drumGrid").innerHTML=gs.map(g=>`<div class="drow"><span>${g.g}<small>${g.m[0]}/${g.m[1]}</small></span>${g.vs.map(([k,d])=>`<button data-d="${k}" title="${d.n} · ${feel(d)}">${d.v}</button>`).join("")}</div>`).join("")}
+ $("drumGrid").innerHTML=gs.map(g=>`<div class="drow"><span>${g.g}<small>${g.m[0]}/${g.m[1]}</small></span>${g.vs.slice().sort((a,b)=>a[1].v-b[1].v).map(([k,d])=>`<button data-d="${k}" title="${d.n} · ${feel(d)}">${d.v}</button>`).join("")}</div>`).join("")}
 
 function drumSet(k){const d=DRUMS[k];metEdit(c=>{c.drum=k||"";if(k)c.dpick=k;if(d&&(c.num!==d.m[0]||c.den!==d.m[1])){c.num=d.m[0];c.den=d.m[1];c.acc=accFor(c.num,c.den)}});MET.bar=0}
 $("mDrum").onclick=e=>{e.stopPropagation();const w=$("drumMenu").hidden;closeMenus();$("drumMenu").hidden=!w};
