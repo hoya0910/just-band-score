@@ -453,6 +453,11 @@ html:not(.phone) #subbar.sbPen{padding-right:max(12px,env(safe-area-inset-right)
 #selBox.shut{border-bottom:0;padding-bottom:0;margin-bottom:0}
 #selBox.shut:has(#selEdit:not([hidden])),#selBox.shut:has(#selAct:not([hidden])){margin-bottom:12px}
 </style>
+<style id="liveCss">
+.liveic{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border-radius:6px;border:2px solid currentColor;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.06em;line-height:1}
+.liveic b{width:7px;height:7px;border-radius:50%;background:#FF3B30;box-shadow:0 0 0 0 rgba(255,59,48,.6);animation:livep 1.6s infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}70%{box-shadow:0 0 0 6px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+</style>
 </head>
 <body>
 <style>
@@ -817,7 +822,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-18:05</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-18:20</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -849,7 +854,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <div class="grp"><button id="zOut" aria-label="축소">−</button><span class="zoom" id="zv">100%</span><button id="zIn" aria-label="확대">+</button></div>
   <button id="bResetSq" class="sq sqA rsq" title="이 페이지 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>초기화</span></button>
   <button id="bInk" class="sq sqA sqI on" title="필기 도구(펜·형광펜…) 보이기/숨기기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg><span>필기</span></button>
-  <button id="bShare" class="sq sqA sqI" title="공유 · 함께 편집 · 오목 대전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>공유</span></button><button id="bTray" class="ttray"><b>A</b><span>파트편곡</span></button>
+  <button id="bShare" class="sq sqA sqI" title="공유 · 함께 편집 · 오목 대전"><i class="liveic"><b></b>LIVE</i><span>공유</span></button><button id="bTray" class="ttray"><b>A</b><span>파트편곡</span></button>
   <button id="bInsImg" class="sq sqA sqI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지삽입</span></button>
   <button id="bKey" class="sq sqA sqI" title="악보 키 변경 (기기 안에서 처리)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V5M3.5 8.5 7 5l3.5 3.5"/><path d="M17 4v15M13.5 15.5 17 19l3.5-3.5"/></svg><span>Key변경</span></button>
   <button id="bPiano" class="sq sqA sqI" title="피아노 건반 열기/닫기"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.2" stroke="currentColor" stroke-width="2"/><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="1.5"/><rect x="6.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/><rect x="12.9" y="4" width="4.2" height="9.2" rx=".9" fill="currentColor"/></svg><span>피아노</span></button>
@@ -2569,11 +2574,11 @@ async function pnLoad(ins){if(PN.sf[ins])return PN.sf[ins];if(PN.load[ins])retur
     PN.sf[ins]=map;pnStat("");return map})().catch(e=>{PN.load[ins]=null;pnStat("인터넷 연결 후 다시 눌러 주세요");throw e});return PN.load[ins]}
 function pnStat(t){try{$("pnSt").textContent=t}catch(e){}}
 async function pnBuf(ins,m){const k=ins+":"+m;if(PN.buf.has(k))return PN.buf.get(k);const map=await pnLoad(ins);let b64=map[sfName(m)];if(!b64)return null;
-  const p=(async()=>{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const c=pnCtx();return await new Promise((res,rej)=>c.decodeAudioData(u.buffer,res,rej))})();PN.buf.set(k,p);try{return await p}catch(e){PN.buf.delete(k);return null}}
-function pnWarm(){if(PN.ins==="dr"){pnDrumPrep();return}const ins=PN.ins,[lo,hi]=pnVis();pnLoad(ins).then(()=>{let m=Math.max(PNLO,lo-2);const step=()=>{if(PN.ins!==ins||m>hi)return;pnBuf(ins,m++).finally(()=>setTimeout(step,0))};step()}).catch(()=>{})}
-function pnPlay(m){const ins=PN.ins,I=PINS[ins],k=ins+":"+m,c=pnCtx();pnOff(m,true);const rec={ins,t:c.currentTime,g:null,src:null,pend:true,off:false};PN.act.set(m,rec);pnMark(m,true);
+  const p=(async()=>{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const c=pnCtx();const b=await new Promise((res,rej)=>c.decodeAudioData(u.buffer,res,rej));(PN.ready=PN.ready||new Map()).set(k,b);return b})();PN.buf.set(k,p);try{return await p}catch(e){PN.buf.delete(k);return null}}
+function pnWarm(){if(PN.ins==="dr"){pnDrumPrep();return}const ins=PN.ins,[lo,hi]=pnVis();pnLoad(ins).then(()=>{let m=Math.max(PNLO,lo-2);const step=()=>{if(PN.ins!==ins||m>hi)return;pnBuf(ins,m++).finally(()=>setTimeout(step,25))};step()}).catch(()=>{})}
+function pnPlay(m){const ins=PN.ins,I=PINS[ins],k=ins+":"+m,c=pnCtx();const rb=PN.ready&&PN.ready.get(k);if(!rb){pnBuf(ins,m).catch(()=>{});pnSynth(m);return}pnOff(m,true);const rec={ins,t:c.currentTime,g:null,src:null,pend:true,off:false};PN.act.set(m,rec);pnMark(m,true);
   const go=buf=>{if(PN.act.get(m)!==rec)return;if(!buf){PN.act.delete(m);pnSynth(m);return}const t=c.currentTime+.003,g=c.createGain(),src=c.createBufferSource();src.buffer=buf;g.gain.setValueAtTime(.9*I.g,t);src.connect(g);g.connect(PN.bus);src.start(t);rec.g=g;rec.src=src;rec.t=t;rec.pend=false;src.onended=()=>{if(PN.act.get(m)===rec){PN.act.delete(m);pnMark(m,false)}};if(rec.off)pnOff(m)};
-  const p=PN.buf.get(k);if(p&&p.then)p.then(go,()=>go(null));else pnBuf(ins,m).then(go,()=>go(null))}
+  go(rb)}
 /* DRUMS = acoustic kit (FluidR3 GM standard kit, recorded) in General MIDI order, bass drum on C3; percussion above it.
    Only these keys have a name and a sound; every other key stays silent. */
 /* DRUM & PERCUSSION: the General MIDI kit with the bass drum on C3 (B2 acoustic kick ... C7 wind chime); every other key is silent */
@@ -2603,8 +2608,9 @@ function pnDrum(m){const d=drumOfKey(m);if(!d)return;const c=pnCtx(),n=d[0];pnMa
     /* closed / pedal hi-hat cuts the open hi-hat, like a real kit */
     if((n===42||n===44)&&PN.ohh){try{PN.ohh.g.gain.setTargetAtTime(.0001,t,.015);PN.ohh.s.stop(t+.12)}catch(e){}PN.ohh=null}
     const src=c.createBufferSource(),g=c.createGain();src.buffer=b;g.gain.value=n===42?.8:n===53?.55:1.15;src.connect(g);g.connect(PN.bus);src.start(t);if(n===46)PN.ohh={s:src,g}};
-  if(PN.dbuf)go();else pnDrumPrep().then(go)}
-function pnOn(m){if(PN.ins==="dr"){pnDrum(m);return}if(PINS[PN.ins]&&(PN.sf[PN.ins]||PN.load[PN.ins])){pnPlay(m);return}pnLoad(PN.ins).catch(()=>{});pnSynth(m)}
+  if(PN.dbuf)go();else pnDrumPrep()}
+function pnOn(m){const c=pnCtx();if(c.state!=="running"){const t0=performance.now();c.resume().then(()=>{if(performance.now()-t0<180)pnOnNow(m)}).catch(()=>{});return}pnOnNow(m)}
+function pnOnNow(m){if(PN.ins==="dr"){pnDrum(m);return}if(PINS[PN.ins]&&(PN.sf[PN.ins]||PN.load[PN.ins])){pnPlay(m);return}pnLoad(PN.ins).catch(()=>{});pnSynth(m)}
 function pnSynth(m){const c=pnCtx(),t=c.currentTime+.005,f=440*Math.pow(2,(m-69)/12);pnOff(m,true);
   const g=c.createGain(),lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(Math.min(16000,f*14),t);lp.frequency.exponentialRampToValueAtTime(Math.min(9000,f*4),t+1.2);lp.Q.value=.3;
   const amp=.32*Math.pow(Math.max(.25,1-(m-48)/80),.6),dec=Math.max(1.4,7-(m-36)*.09);
@@ -2655,7 +2661,7 @@ $("pnIns").onclick=e=>{const b=e.target.closest("button");if(!b)return;pnCtx();c
     if(lx<0||ly<0||lx>=r.width||ly>r.height)return null;
     if(ly<r.height*.6){/* black keys sit on top */const i=Math.floor((lx+W*.31)/W)-1;if(i>=0&&i<PN.wh.length){const wm=PN.wh[i],bm=wm+1;if(isBlk(bm)&&bm<=PNHI){const bx=(i+1)*W-W*.31;if(lx>=bx-1&&lx<=bx+W*.6+1)return bm}}}
     const i=Math.max(0,Math.min(PN.wh.length-1,Math.floor(lx/W)));return PN.wh[i]};
-  const down=(id,x,y)=>{const m=keyAt(x,y);if(m==null)return;PN.held.set(id,m);pnOn(m)};
+  const down=(id,x,y)=>{try{audioUnlock()}catch(e){}const m=keyAt(x,y);if(m==null)return;PN.held.set(id,m);pnOn(m)};
   const move=(id,x,y)=>{if(!PN.held.has(id))return;const m=keyAt(x,y),o=PN.held.get(id);if(m==null||m===o)return;PN.held.set(id,m);if(![...PN.held.values()].includes(o))pnRel(o);pnOn(m)};
   const lift=id=>{const m=PN.held.get(id);if(m==null)return;PN.held.delete(id);if(![...PN.held.values()].includes(m))pnRel(m)};
   const liftAll=()=>{for(const id of [...PN.held.keys()])lift(id)};
