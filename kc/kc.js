@@ -313,13 +313,28 @@ KC.render=function(M,toKey,dir,iv){
   for(const ks of M.keyComps)for(const a of ks)eraseMask(a.mask,a.w,a.h,a.x,a.y);
   const RC=M.restCC;
   for(const d of M.dots){const s=RC.st[d.i];const m=new Uint8Array(s.w*s.h);for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++)m[y*s.w+x]=RC.lab[(s.y+y)*W+s.x+x]===d.i?1:0;d.m=m;d.s=s;eraseMask(m,s.w,s.h,s.x,s.y)}
-  /* 3. stems keep their side and their tip, so beams and flags stay as printed; only the end at the heads moves */
+  /* 3. each note's stem + beams + flags is one connected shape: lift it off whole; it is put back moved with its notes,
+        or drawn fresh when the stem has to turn over (B line and higher: stems down) */
   const units=M.units;
-  for(const u of units){const sg=u.d==="up"?-1:1,th=u.th,sx=u.sx;const ys=u.heads.map(h=>h.y);const far=sg<0?Math.max(...ys):Math.min(...ys);const nfar=far+dy;
-    const end=u.tip-sg*2;
-    if(sg<0&&nfar<far)clr(sx-Math.floor(th/2)-2,Math.floor(nfar+sp*.5),sx+Math.ceil(th/2)+3,Math.ceil(far+sp*.8),i=>out[i]<254);
-    if(sg>0&&nfar>far)clr(sx-Math.floor(th/2)-2,Math.floor(far-sp*.8),sx+Math.ceil(th/2)+3,Math.ceil(nfar-sp*.5),i=>out[i]<254);
-    u.end=end;u.nfar=nfar}
+  /* only real note heads are left out of the shape (a flag's thick part can look like a head to the head finder) */
+  const TH=new Uint8Array(W*H);for(const h of heads){const rx=h.w/2+2,ry=sp*.62;for(let y=Math.floor(h.y-ry);y<=Math.ceil(h.y+ry);y++)for(let x=Math.floor(h.x-rx);x<=Math.ceil(h.x+rx);x++){if(x<0||y<0||x>=W||y>=H)continue;const ex=(x-h.x)/rx,ey=(y-h.y)/ry;if(ex*ex+ey*ey<=1&&M.headmask[y*W+x])TH[y*W+x]=1}}
+  const SM=new Uint8Array(W*H);for(let i=0;i<W*H;i++)if(bw[i]&&(!hk[i]||stems[i])&&!TH[i])SM[i]=1;
+  const SC=cc(SM,W,H);
+  for(const u of units){u.labs=new Set();const ys=u.heads.map(h=>h.y);const lo=Math.min(u.tip,...ys),hi=Math.max(u.tip,...ys);
+    for(let y=Math.max(0,Math.floor(lo));y<Math.min(H,Math.ceil(hi));y++)for(let x=Math.max(0,u.sx-2);x<=Math.min(W-1,u.sx+2);x++){const i=y*W+x;if(stems[i]&&SC.lab[i])u.labs.add(SC.lab[i])}
+    /* a shape far bigger than the note group (a slur or a line touching it) is not lifted */
+    for(const l of [...u.labs]){const t=SC.st[l];if(t.h>9*sp||t.w>24*sp)u.labs.delete(l)}}
+  /* notes whose shapes touch (one beam over them all) are one group; beams are counted on the shape itself */
+  {const par=units.map((_,i)=>i);const fd=a=>{while(par[a]!==a)a=par[a];return a};const own=new Map();
+    units.forEach((u,i)=>{for(const l of u.labs){if(own.has(l))par[fd(i)]=fd(own.get(l));else own.set(l,i)}});
+    const gm=new Map();units.forEach((u,i)=>{const r=fd(i);if(!gm.has(r))gm.set(r,[]);gm.get(r).push(u)});
+    M.groups=[...gm.values()].map(g=>g.sort((a,b)=>a.sx-b.sx));
+    for(const g of M.groups){if(g.length<2)continue;for(const u of g){const ys=u.heads.map(h=>h.y);const near=u.d==="up"?Math.min(...ys):Math.max(...ys);const reach=Math.min(Math.abs(near-u.tip)-sp*.6,2.4*sp);const a=u.d==="up"?u.tip:u.tip-reach,b=u.d==="up"?u.tip+reach:u.tip;let best=0;
+      for(const side of[-1,1]){const x=u.sx+side*Math.ceil(u.th/2+2);if(x<0||x>=W)continue;let r=0,inr=false;for(let y=Math.max(0,Math.floor(a));y<Math.min(H,Math.ceil(b));y++){const l=SC.lab[y*W+x];const v=(l&&u.labs.has(l))||(inr&&hk[y*W+x]);if(v&&!inr){r++;inr=true}else if(!v)inr=false}best=Math.max(best,r)}
+      u.nb=Math.max(1,Math.min(4,best))}}}
+  const liftLab=new Set();for(const u of units)for(const l of u.labs)liftLab.add(l);
+  const lifted=new Uint8Array(W*H);for(let i=0;i<W*H;i++)if(liftLab.has(SC.lab[i]))lifted[i]=1;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(hk[i]&&!lifted[i])continue;let on=lifted[i];if(!on)for(let a=-1;a<=1&&!on;a++)for(let b=-1;b<=1;b++){const Y=y+a,X=x+b;if(Y>=0&&Y<H&&X>=0&&X<W&&lifted[Y*W+X]){on=1;break}}if(on)out[i]=255}
   /* 4. old ties */
   for(const t of M.ties){const xa=t.xa-Math.floor(sp*.6),xb=t.xb+Math.floor(sp*.6),ya=t.r0-2,yb=t.r1+2;const w=xb-xa,h=yb-ya;if(w<=0||h<=0)continue;
     const src=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const Y=ya+y,X=xa+x;if(Y>=0&&Y<H&&X>=0&&X<W){const i=Y*W+X;src[y*w+x]=bw[i]&&!hk[i]&&!stems[i]?1:0}}
@@ -340,7 +355,7 @@ KC.render=function(M,toKey,dir,iv){
   /* 5. new ledger lines, heads, dots */
   /* stem direction: B line and higher -> down */
   const newDir=new Map();const plan=[];
-  for(const grp of M.groups){const ps=[];for(const u of grp)for(const h of u.heads)ps.push(M.posOf(h)+steps-4);/* keep each group's stem side: flipping breaks beams and leaves stray stems */const nd=grp[0].d==="down"?"down":"up";void ps;
+  for(const grp of M.groups){const ps=[];for(const u of grp)for(const h of u.heads)ps.push(M.posOf(h)+steps-4);/* keep each group's stem side: flipping breaks beams and leaves stray stems */let far=0;for(const q of ps)if(Math.abs(q)>Math.abs(far)||(Math.abs(q)===Math.abs(far)&&q>far))far=q;const nd=far>=0?"down":"up";
     for(const u of grp){newDir.set(u,nd);if(u.d!==nd)report.flipped+=u.heads.length}
     const sgn=nd==="down"?1:-1;const th=grp[0].th;
     const geo=grp.map(u=>{const ny=u.heads.map(h=>h.y+dy);const x=nd==="down"?Math.min(...u.heads.map(h=>h.x-h.w/2))+th/2+.5:Math.max(...u.heads.map(h=>h.x+h.w/2))-th/2-.5;
@@ -348,13 +363,34 @@ KC.render=function(M,toKey,dir,iv){
     if(geo.length===1){const G=geo[0];G.tip=G.ref+sgn*(3.5*sp+Math.max(0,G.u.nb-1)*M.BG*.9)}
     else{const a=geo[0],b=geo[geo.length-1];const t0=a.ref+sgn*3.5*sp,t1=b.ref+sgn*3.5*sp;const sl=Math.max(-sp,Math.min(sp,t1-t0));const line=x=>t0+sl*(x-a.x)/Math.max(1,b.x-a.x);
       let need=0;for(const G of geo){const mn=2.6*sp+Math.max(0,G.u.nb-1)*M.BG;need=Math.max(need,mn-(line(G.x)-G.ref)*sgn)}for(const G of geo)G.tip=line(G.x)+sgn*need}
+    {const mid=staves[grp[0].s][2];if(geo.length===1){const G=geo[0];if(sgn>0&&G.tip<mid)G.tip=mid;if(sgn<0&&G.tip>mid)G.tip=mid}
+      else{let sh=0;for(const G of geo){if(sgn>0)sh=Math.max(sh,mid-G.tip);else sh=Math.min(sh,mid-G.tip)}if(sh*sgn>0)for(const G of geo)G.tip+=sh}}
     plan.push({grp,geo,nd,sgn,th})}
   for(const t of M.ties){const u=t.h.unit;if(u&&newDir.has(u))t.side=newDir.get(u)==="down"?-1:1}
+  /* groups that keep their side: the printed shape moves with the notes (stems, beams, flags exactly as printed) */
+  const DY=Math.round(dy);
+  for(const P of plan){P.flip=P.grp.some(u=>u.d!==P.nd);if(P.flip)continue;const labs=new Set();for(const u of P.grp)for(const l of u.labs)labs.add(l);
+    if(!labs.size){/* nothing printed to move: draw it, unless another note's stem is already there */
+      P.flip=!units.some(v=>!P.grp.includes(v)&&v.s===P.grp[0].s&&v.labs.size&&P.grp.some(u=>Math.abs(u.sx-v.sx)<=Math.max(4,u.th+2)));P.skip=!P.flip;continue}
+    for(const l of labs){const t=SC.st[l];for(let y=Math.max(0,t.y-lt-3);y<Math.min(H,t.y+t.h+lt+3);y++)for(let x=t.x;x<t.x+t.w;x++){if(SC.lab[y*W+x]!==l){const i=y*W+x;if(!(hk[i]&&bw[i]))continue;const R=lt+3;let up=0,dn=0;for(let k=1;k<=R;k++){if(y-k>=0&&labs.has(SC.lab[i-k*W]))up=1;if(y+k<H&&labs.has(SC.lab[i+k*W]))dn=1}if(!(up&&dn))continue}const Y=y+DY;if(Y>=0&&Y<H)out[Y*W+x]=Math.min(out[Y*W+x],M.gray[y*W+x])}}}
   /* -> canvas */
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d",{willReadFrequently:true});const id=ctx.createImageData(W,H);
   for(let i=0;i<W*H;i++){const o=i*4;id.data[o]=id.data[o+1]=id.data[o+2]=out[i];id.data[o+3]=255}ctx.putImageData(id,0,0);ctx.fillStyle="#000";ctx.strokeStyle="#000";
   /* stems: printed tip down (or up) to the moved heads */
-  for(const u of units){if(u.end==null)continue;const y0=Math.round(Math.min(u.end,u.nfar)),y1=Math.round(Math.max(u.end,u.nfar));ctx.fillRect(Math.round(u.sx-u.th/2),y0,u.th,y1-y0+1)}
+  {const BT=M.BT,BG=M.BG;
+    for(const P of plan){if(!P.flip)continue;const {geo,sgn,th}=P;
+      for(const G of geo){const y0=Math.round(Math.min(G.tip,G.base)),y1=Math.round(Math.max(G.tip,G.base));ctx.fillRect(Math.round(G.x-th/2),y0,th,y1-y0+1)}
+      if(geo.length>1){const yAt=(a,b,x,k)=>{const t=a.tip+(b.tip-a.tip)*(x-a.x)/Math.max(1,b.x-a.x);return t-sgn*k*BG};
+        const bar=(a,b,xa,xb,k)=>{const ya=yAt(a,b,xa,k),yb=yAt(a,b,xb,k);const o=-sgn*BT;ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,yb);ctx.lineTo(xb,yb+o);ctx.lineTo(xa,ya+o);ctx.closePath();ctx.fill()};
+        const A=geo[0],Z=geo[geo.length-1],L=x=>x-th/2,R=x=>x+th/2;
+        bar(A,Z,L(A.x),R(Z.x),0);
+        const nb=G=>Math.max(1,G.u.nb);const maxK=Math.max(...geo.map(nb));
+        for(let k=1;k<maxK;k++)for(let i=0;i<geo.length;i++){const G=geo[i];if(nb(G)<=k)continue;const nx=geo[i+1],pv=geo[i-1];
+          if(nx&&nb(nx)>k){bar(A,Z,L(G.x),R(nx.x),k)}else if(!(pv&&nb(pv)>k)){const len=sp*1.1;if(nx)bar(A,Z,L(G.x),Math.min(G.x+len,nx.x),k);else bar(A,Z,Math.max(G.x-len,pv?pv.x:G.x-len),R(G.x),k)}}}
+      else{const G=geo[0],f=G.u.flag;if(f){let nf=0;{const cx=Math.min(f.w-1,Math.max(0,2));let inr=false;for(let y=0;y<f.h;y++){const v=f.m[y*f.w+cx];if(v&&!inr){nf++;inr=true}else if(!v)inr=false}}nf=Math.max(1,Math.min(3,nf));
+        const X=G.x+th/2-.5,dir=-sgn;/* up stem: flags hang down from the tip, down stem: they rise */
+        for(let k=0;k<nf;k++){const Y=G.tip+dir*k*.85*sp;const q=(dx,dy)=>[X+dx*sp,Y+dir*dy*sp];
+          ctx.beginPath();ctx.moveTo(...q(0,0));ctx.bezierCurveTo(...q(.15,.9),...q(1.25,1.1),...q(.95,2.7));ctx.bezierCurveTo(...q(1.05,1.6),...q(.3,1.15),...q(0,.75));ctx.closePath();ctx.fill()}}}}}
   /* clefs: one clean shape for every staff */
   if(KC.fontOK)for(let si=0;si<staves.length;si++){const cl=M.clef[si];if(!cl.box)continue;const b=cl.box;drawGlyph(ctx,cl.bass?"𝄢":"𝄞",b.x,b.y,b.x1-b.x+1,b.y1-b.y+1,"box")}
   /* dots */
