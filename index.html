@@ -531,6 +531,14 @@ html.coView header.top .toolw,html.coView #subbar,html.coView #bTray,html.coView
 #tunerOv .tft{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;opacity:.8}
 #tunerOv .tft button{border:0;background:#26262A;color:#ddd;width:32px;height:32px;border-radius:10px;font-size:16px;font-weight:800}
 </style>
+<style id="pageAddCss">
+#mBlank .srcrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+#mBlank .srcrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;border-radius:16px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-weight:800}
+#mBlank .srcrow button svg{width:30px;height:30px;color:var(--ac)}
+#mBlank .srcrow button b{font-size:14px}
+#mBlank .srcrow button small{font-size:10.5px;opacity:.6;font-weight:600;margin-top:-4px}
+#mBlank .srcsub{margin:12px 0 6px;font-size:12px;font-weight:800;opacity:.6;letter-spacing:.3px}
+</style>
 </head>
 <body><div id="sbBand" aria-hidden="true"></div>
 <style>
@@ -895,7 +903,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST MUSIC NOTE"><i class="lgk"></i><i class="lga"></i><i class="lgw"></i></div></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">© 2026 JUST MUSIC NOTE · 버전 2026.12.29-00:55</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">© 2026 JUST MUSIC NOTE · 버전 2026.12.29-01:10</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -921,6 +929,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <button id="clrInk" style="width:100%">이 페이지 메모 모두 지우기</button>
  </div>
   </div>
+  <input type="file" id="filePhoto" accept="image/*" multiple hidden><input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
   <input type="file" id="file" accept="application/pdf,image/*,.pdf,application/json,.json" multiple hidden>
   <input type="file" id="wfile" accept="application/pdf,.pdf,application/json,.json" hidden>
   <div class="urgrp"><button id="bUndo" disabled aria-label="되돌리기" title="되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>되돌리기</span></button><button id="bRedo" disabled aria-label="앞으로" title="앞으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>앞으로</span></button></div>
@@ -1030,7 +1039,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <aside class="rail">
   <button type="button" id="mOpen" class="metopen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-2.6-15.5a1.4 1.4 0 0 0-2.8 0z"/><path d="M12 15l5-8"/><path d="M6.5 21h11"/></svg><span>메트로놈 열기</span></button>
   <button type="button" id="railHide" class="railhide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></svg><span>메뉴 가리기</span></button>
-  <button type="button" id="bImp" class="impbig" aria-label="이미지·PDF 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><span class="impL">이미지 추가<small>PDF·사진 → 새 페이지</small></span><b class="impP">+</b><span class="impS">+ 이미지</span></button>
+  <button type="button" id="bImp" class="impbig" aria-label="페이지 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12 10v7M8.5 13.5h7"/></svg><span class="impL">페이지 추가<small>사진·파일·노트</small></span><b class="impP">+</b><span class="impS">+ 페이지</span></button>
   <div class="list" id="list"></div>
   <div class="pact"><div class="vmw padd bw"><button id="bBlank" class="padd"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>빈 페이지 추가</button></div><button id="pUp" hidden>위로</button><button id="pDown" hidden>아래로</button><button id="pDup" class="pico" title="이 페이지 복제" aria-label="복제"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>복제</span></button><button id="pDel" class="pico" title="이 페이지 삭제" aria-label="삭제"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>삭제</span></button></div>
 </aside>
@@ -1279,7 +1288,11 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
 <div class="modal" id="mCo"><div class="dlg codlg"><h2>함께 편집 <small>실시간 공유</small></h2><div id="coBody"></div><div class="row cofoot"><button id="coEnd" class="danger" hidden>함께 편집 종료</button><button id="coX">닫기</button></div></div></div>
 <div class="cochip" id="coChip" hidden></div>
 <div class="modal" id="mBlank"><div class="dlg bdlg">
-  <h2>어떤 빈 페이지를 넣을까요?</h2>
+  <h2>페이지 추가</h2>
+  <div class="srcrow"><button data-src="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg><b>사진 보관함</b></button>
+    <button data-src="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><b>사진 찍기</b></button>
+    <button data-src="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><b>파일 선택</b><small>PDF·사진</small></button></div>
+  <p class="srcsub">노트</p>
   <div class="bpick" id="bPick"><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button><button data-bg="grid"><canvas></canvas><b>모눈종이</b></button><button data-bg="staff0"><canvas></canvas><b>오선지<small>마디 없음</small></b></button><button data-bg="staff"><canvas></canvas><b>오선지<small>한 줄 4마디</small></b></button><button data-bg="omok"><canvas></canvas><b>오목<small>바로 전체화면으로 시작</small></b></button></div>
   <div class="row"><button id="bPickX">취소</button></div>
 </div></div>
@@ -2961,7 +2974,11 @@ $("pDel").onclick=()=>{if(!page())return;snap();S.pages.splice(S.cur,1);S.cur=Ma
 
 /* ---------- top bar ---------- */
 const pick=()=>$("file").click();
-$("bImp").onclick=pick;$("eImp").onclick=pick;
+$("bImp").onclick=e=>{e.stopPropagation();$("bBlank").click()};$("eImp").onclick=pick;
+/* 페이지 추가: photo library, camera, a file, or one of the note pages */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#mBlank [data-src]");if(!b)return;e.stopPropagation();$("mBlank").classList.remove("on");
+  ({photo:"filePhoto",cam:"fileCam",file:"file"})[b.dataset.src]&&$(({photo:"filePhoto",cam:"fileCam",file:"file"})[b.dataset.src]).click()},true);
+["filePhoto","fileCam"].forEach(id=>{$(id).onchange=e=>{addFiles(e.target.files);e.target.value=""}});
 $("file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
 $("bBlank").onclick=e=>{e.stopPropagation();closeMenus();
   $("bPick").querySelectorAll("button").forEach(b=>{const cv=b.querySelector("canvas"),w=cv.clientWidth||170,k=w/595.28*2;cv.width=Math.round(595.28*k);cv.height=Math.round(841.89*k);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);drawBg(cx,{w:595.28,h:841.89,bg:b.dataset.bg},k)});
