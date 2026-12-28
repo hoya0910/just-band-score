@@ -894,7 +894,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST MUSIC NOTE"><i class="lgk"></i><i class="lga"></i><i class="lgw"></i></div></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">© 2026 JUST MUSIC NOTE · 버전 2026.12.29-00:10</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">© 2026 JUST MUSIC NOTE · 버전 2026.12.29-00:20</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -4159,10 +4159,11 @@ let vrz;new ResizeObserver(()=>{if(!V.on)return;clearTimeout(vrz);vrz=setTimeout
 (()=>{const NM=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
   const INST={gt:{n:"기타",lo:60,hi:1400,lp:1100,s:[[40,6],[45,5],[50,4],[55,3],[59,2],[64,1]]},
     bs:{n:"베이스",lo:28,hi:450,lp:450,s:[[28,4],[33,3],[38,2],[43,1]]},
+    b5:{n:"5현 베이스",lo:26,hi:450,lp:450,s:[[23,5],[28,4],[33,3],[38,2],[43,1]]},
     vn:{n:"바이올린",lo:170,hi:2600,lp:3500,s:[[55,4],[62,3],[69,2],[76,1]]},
     uk:{n:"우쿨렐레",lo:200,hi:1400,lp:1800,s:[[67,4],[60,3],[64,2],[69,1]]},
     ch:{n:"크로매틱",lo:28,hi:2600,lp:3500,s:[]}};
-  let prevR=0,cand=0,pkR=0,hp=null,lpF=null,trace=[],stable=0,lvl=0,ov=null,ctx=null,an=null,src=null,stream=null,raf=0,buf=null,A4=440,inst="gt",hist=[],lastHeard=0,shown=null,frame=0;
+  let avR=0,prevR=0,cand=0,pkR=0,hp=null,lpF=null,trace=[],stable=0,lvl=0,ov=null,ctx=null,an=null,src=null,stream=null,raf=0,buf=null,A4=440,inst="gt",hist=[],lastHeard=0,shown=null,frame=0;
   try{A4=+localStorage.getItem("just-tuner-a4")||440;inst=localStorage.getItem("just-tuner-inst")||"gt";if(!INST[inst])inst="gt"}catch(e){}
   const midiOf=f=>69+12*Math.log2(f/A4),nm=m=>{const r=Math.round(m);return[NM[((r%12)+12)%12],Math.floor(r/12)-1]};
   function strRow(){const I=INST[inst];const r=$("tuStr");if(!r)return;r.innerHTML=I.s.map(([m,k])=>{const [a]=nm(m);return`<span data-m="${m}">${a}<small>${k}번줄</small></span>`}).join("")||'<em>모든 음을 읽어요</em>'}
@@ -4191,15 +4192,17 @@ let vrz;new ResizeObserver(()=>{if(!V.on)return;clearTimeout(vrz);vrz=setTimeout
     let l=1;while(l<maxL&&d[l]>0)l++;/* past the first zero crossing */
     const peaks=[];let best=0;
     while(l<maxL){while(l<maxL&&d[l]<=0)l++;let pk=-1,pv=-1;while(l<maxL&&d[l]>0){if(d[l]>pv){pv=d[l];pk=l}l++}if(pk>0){peaks.push(pk);if(pv>best)best=pv}}
-    pitch.clar=best;if(best<.45)return-1;let L=-1;for(const p of peaks)if(d[p]>=.9*best&&p>=minL){L=p;break}if(L<0)return-1;
+    pitch.clar=best;if(best<.45)return-1;/* low instruments: the octave above the true note can look almost as strong, so ask for nearly the best peak */const K=lo<70?.96:.9;let L=-1;for(const p of peaks)if(d[p]>=K*best&&p>=minL){L=p;break}if(L<0)return-1;
     const a=d[L-1],c=d[L+1],q=a-2*d[L]+c;const sh=q?.5*(a-c)/q:0;const f=sr/(L+sh);return f>=lo*.9&&f<=hi*1.1?f:-1}
   function loop(){raf=requestAnimationFrame(loop);if(!an)return;an.getFloatTimeDomainData(buf);const I=INST[inst];
     /* low instruments: halve the sample rate (average pairs) so a long window stays fast */
-    let b=buf,sr=ctx.sampleRate;if(I.lo<70){const h=new Float32Array(buf.length>>1);for(let i=0;i<h.length;i++)h[i]=(buf[2*i]+buf[2*i+1])*.5;b=h;sr/=2}
+    let b=buf,sr=ctx.sampleRate;const dec=(src,k)=>{const h=new Float32Array(src.length/k|0);for(let i=0;i<h.length;i++){let v=0;for(let j=0;j<k;j++)v+=src[k*i+j];h[i]=v/k}return h};
+    /* very low strings (5-string bass B 31 Hz): a longer window at a quarter of the rate; low ones at half; the rest as is */
+    if(I.lo<35){b=dec(buf,4);sr/=4}else if(I.lo<70){b=dec(buf.subarray(buf.length-4096),2);sr/=2}
     else if(I.lo<150){b=buf.subarray(buf.length-2048)}else b=buf.subarray(buf.length-1024);
     let f=pitch(b,sr,I.lo,I.hi);const now=performance.now();const rms=pitch.rms||0;lvl=Math.min(1,rms*12);
     /* the tail of a ringing string turns into noise: keep the last good reading instead of following it */
-    const attack=rms>pkR*.6&&rms>prevR*1.4;pkR=Math.max(rms,pkR*.994);prevR=rms;if(f>0&&(rms<pkR*.08||(pitch.clar||0)<(rms<pkR*.25?.72:.5)))f=-1;
+    const attack=rms>avR*1.35&&rms>pkR*.3;avR=avR*.85+rms*.15;pkR=Math.max(rms,pkR*.994);prevR=rms;if(f>0&&(rms<pkR*.08||(pitch.clar||0)<(rms<pkR*.25?.72:.5)))f=-1;
     /* a new note shows at once; only a lone odd reading in the middle of a held note is skipped */
     if(f>0&&shown&&Math.abs(1200*Math.log2(f/shown))>60&&!attack){/* a different note while one is ringing: believe it after a few matching frames (~50 ms) */if(cand&&Math.abs(1200*Math.log2(f/cand))<30)stable++;else{cand=f;stable=1}if(stable<3)f=-1;else{stable=0;cand=0}}else if(f>0){stable=0;cand=0}
     if(f>0){if(shown&&Math.abs(1200*Math.log2(f/shown))>60)hist=[];hist.push(f);if(hist.length>4)hist.shift();lastHeard=now;const s=hist.slice().sort((x,y)=>x-y),fm=s[s.length>>1];shown=shown&&Math.abs(12*Math.log2(fm/shown))<.3?shown*Math.pow(fm/shown,.6):fm}
@@ -4218,11 +4221,11 @@ let vrz;new ResizeObserver(()=>{if(!V.on)return;clearTimeout(vrz);vrz=setTimeout
       /* far from the string's own note: say which string it is and how far (in cents) */
       if(t!==sm){const dc=Math.round((m-sm)*100),[sa,so]=nm(sm),k=sp[bi].querySelector("small").textContent;msg.textContent=`${k} ${sa}${so}까지 ${dc>0?"+":""}${dc}¢ · ${dc<0?"줄을 조여 주세요":"줄을 풀어 주세요"}`;msg.style.color="#FF9A4D"}}}
   async function open(){if(!ov)ui();ov.classList.add("on");shown=null;hist=[];paint();
-    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true,channelCount:1}});
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
       /* a fresh context made after the microphone is on: on iPad an older one can keep the wrong sample rate, which puts every note off */
       try{ctx&&ctx.close()}catch(x){}ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
       src=ctx.createMediaStreamSource(stream);hp=ctx.createBiquadFilter();hp.type="highpass";hp.Q.value=.7;lpF=ctx.createBiquadFilter();lpF.type="lowpass";lpF.Q.value=.7;setFilt();
-      an=ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;buf=new Float32Array(an.fftSize);
+      an=ctx.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0;buf=new Float32Array(an.fftSize);
       const mute=ctx.createGain();mute.gain.value=0;src.connect(hp);hp.connect(lpF);lpF.connect(an);an.connect(mute);mute.connect(ctx.destination);cancelAnimationFrame(raf);loop()}
     catch(e){$("tuHz").textContent="마이크를 쓸 수 없어요 · 설정에서 마이크를 허용해 주세요"}}
   function setFilt(){const I=INST[inst];try{hp.frequency.value=I.lo*.75;lpF.frequency.value=I.lp}catch(e){}}
