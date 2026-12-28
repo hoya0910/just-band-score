@@ -512,6 +512,7 @@ html.coView header.top .toolw,html.coView #subbar,html.coView #bTray,html.coView
 #tunerOv .thz{font-size:13px;opacity:.55;height:18px;margin-top:4px;font-variant-numeric:tabular-nums}
 #tunerOv svg.tg{width:100%;height:auto;display:block;margin:6px 0 2px}
 #tunerOv .tmsg{font-size:15px;font-weight:700;height:22px}
+#tunerOv .ttr{width:100%;height:45px;display:block;margin:6px 0 0;border-radius:10px;background:#1A1A1D}
 #tunerOv .tlvl{height:4px;border-radius:2px;background:#26262A;margin:8px auto 0;width:60%;overflow:hidden}#tunerOv .tlvl i{display:block;height:100%;width:0;background:#FF6B00;transition:width .08s}
 #tunerOv .tbox{transition:box-shadow .2s,border-color .2s}#tunerOv .tbox.ok #tuNeedle line{stroke:#3DDC84}#tunerOv .tbox.ok .tlvl i{background:#3DDC84}
 #tunerOv .tbox.ok{border-color:#3DDC84;box-shadow:0 0 0 3px rgba(61,220,132,.35),0 0 60px rgba(61,220,132,.45)}
@@ -893,7 +894,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST MUSIC NOTE"><i class="lgk"></i><i class="lga"></i><i class="lgw"></i></div></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">© 2026 JUST MUSIC NOTE · 버전 2026.12.28-23:25</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">© 2026 JUST MUSIC NOTE · 버전 2026.12.28-23:55</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -4156,12 +4157,12 @@ let vrz;new ResizeObserver(()=>{if(!V.on)return;clearTimeout(vrz);vrz=setTimeout
 
 /* ---------- 튜너: microphone → pitch (McLeod normalised autocorrelation), needle in cents; guitar · bass · violin · ukulele · chromatic ---------- */
 (()=>{const NM=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
-  const INST={gt:{n:"기타",lo:60,hi:1400,s:[[40,6],[45,5],[50,4],[55,3],[59,2],[64,1]]},
-    bs:{n:"베이스",lo:28,hi:450,s:[[28,4],[33,3],[38,2],[43,1]]},
-    vn:{n:"바이올린",lo:170,hi:2600,s:[[55,4],[62,3],[69,2],[76,1]]},
-    uk:{n:"우쿨렐레",lo:200,hi:1400,s:[[67,4],[60,3],[64,2],[69,1]]},
-    ch:{n:"크로매틱",lo:28,hi:2600,s:[]}};
-  let lvl=0,ov=null,ctx=null,an=null,src=null,stream=null,raf=0,buf=null,A4=440,inst="gt",hist=[],lastHeard=0,shown=null,frame=0;
+  const INST={gt:{n:"기타",lo:60,hi:1400,lp:1100,s:[[40,6],[45,5],[50,4],[55,3],[59,2],[64,1]]},
+    bs:{n:"베이스",lo:28,hi:450,lp:450,s:[[28,4],[33,3],[38,2],[43,1]]},
+    vn:{n:"바이올린",lo:170,hi:2600,lp:3500,s:[[55,4],[62,3],[69,2],[76,1]]},
+    uk:{n:"우쿨렐레",lo:200,hi:1400,lp:1800,s:[[67,4],[60,3],[64,2],[69,1]]},
+    ch:{n:"크로매틱",lo:28,hi:2600,lp:3500,s:[]}};
+  let pkR=0,hp=null,lpF=null,trace=[],stable=0,lvl=0,ov=null,ctx=null,an=null,src=null,stream=null,raf=0,buf=null,A4=440,inst="gt",hist=[],lastHeard=0,shown=null,frame=0;
   try{A4=+localStorage.getItem("just-tuner-a4")||440;inst=localStorage.getItem("just-tuner-inst")||"gt";if(!INST[inst])inst="gt"}catch(e){}
   const midiOf=f=>69+12*Math.log2(f/A4),nm=m=>{const r=Math.round(m);return[NM[((r%12)+12)%12],Math.floor(r/12)-1]};
   function strRow(){const I=INST[inst];const r=$("tuStr");if(!r)return;r.innerHTML=I.s.map(([m,k])=>{const [a]=nm(m);return`<span data-m="${m}">${a}<small>${k}번줄</small></span>`}).join("")||'<em>모든 음을 읽어요</em>'}
@@ -4175,31 +4176,35 @@ let vrz;new ResizeObserver(()=>{if(!V.on)return;clearTimeout(vrz);vrz=setTimeout
         <text x="26" y="134" fill="#8a8a92" font-size="11" font-weight="700">-50</text><text x="252" y="134" fill="#8a8a92" font-size="11" font-weight="700">+50</text>
         <g id="tuNeedle" style="transition:transform .06s linear;transform-origin:150px 140px"><line x1="150" y1="140" x2="150" y2="30" stroke="#FF6B00" stroke-width="4" stroke-linecap="round"/></g>
         <circle cx="150" cy="140" r="8" fill="#FF6B00"/></svg>
-      <div class="tmsg" id="tuMsg"></div><div class="tlvl"><i id="tuLvl"></i></div>
+      <div class="tmsg" id="tuMsg"></div><canvas id="tuTr" width="600" height="90" class="ttr"></canvas><div class="tlvl"><i id="tuLvl"></i></div>
       <div class="tstr" id="tuStr"></div>
       <div class="tft"><button data-a="-1">−</button><span id="tuA4">A4 = ${A4}Hz</span><button data-a="1">+</button></div></div>`;
     document.body.appendChild(ov);strRow();insUI();
     ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-x]")){close();return}
-      const ib=e.target.closest("[data-i]");if(ib){inst=ib.dataset.i;try{localStorage.setItem("just-tuner-inst",inst)}catch(x){}hist=[];shown=null;strRow();insUI();paint();return}
+      const ib=e.target.closest("[data-i]");if(ib){inst=ib.dataset.i;try{localStorage.setItem("just-tuner-inst",inst)}catch(x){}hist=[];shown=null;trace=[];setFilt();strRow();insUI();paint();return}
       const ab=e.target.closest("[data-a]");if(ab){A4=Math.max(430,Math.min(450,A4+(+ab.dataset.a)));try{localStorage.setItem("just-tuner-a4",A4)}catch(x){}$("tuA4").textContent=`A4 = ${A4}Hz`}})}
   function insUI(){ov.querySelectorAll("[data-i]").forEach(b=>b.classList.toggle("on",b.dataset.i===inst))}
   /* McLeod pitch method: normalised square difference, key maxima after the first zero crossing, first one within 90% of the highest */
-  function pitch(b,sr,lo,hi){let rms=0;for(const v of b)rms+=v*v;rms=Math.sqrt(rms/b.length);pitch.rms=rms;if(rms<.002)return-1;
+  function pitch(b,sr,lo,hi){let rms=0;for(const v of b)rms+=v*v;rms=Math.sqrt(rms/b.length);pitch.rms=rms;if(rms<.0012)return-1;
     const n=b.length,minL=Math.max(2,Math.floor(sr/hi)),maxL=Math.min(Math.ceil(sr/lo),(n>>1)+(n>>2));const d=new Float32Array(maxL+2);
     for(let l=0;l<=maxL+1;l++){let ac=0,m=0;for(let i=0,e=n-l;i<e;i++){const x=b[i],y=b[i+l];ac+=x*y;m+=x*x+y*y}d[l]=m?2*ac/m:0}
     let l=1;while(l<maxL&&d[l]>0)l++;/* past the first zero crossing */
     const peaks=[];let best=0;
     while(l<maxL){while(l<maxL&&d[l]<=0)l++;let pk=-1,pv=-1;while(l<maxL&&d[l]>0){if(d[l]>pv){pv=d[l];pk=l}l++}if(pk>0){peaks.push(pk);if(pv>best)best=pv}}
-    if(best<.6)return-1;let L=-1;for(const p of peaks)if(d[p]>=.9*best&&p>=minL){L=p;break}if(L<0)return-1;
+    pitch.clar=best;if(best<.5)return-1;let L=-1;for(const p of peaks)if(d[p]>=.9*best&&p>=minL){L=p;break}if(L<0)return-1;
     const a=d[L-1],c=d[L+1],q=a-2*d[L]+c;const sh=q?.5*(a-c)/q:0;const f=sr/(L+sh);return f>=lo*.9&&f<=hi*1.1?f:-1}
   function loop(){raf=requestAnimationFrame(loop);if(!an||(frame++&1))return;an.getFloatTimeDomainData(buf);const I=INST[inst];
     /* low instruments: halve the sample rate (average pairs) so a long window stays fast */
     let b=buf,sr=ctx.sampleRate;if(I.lo<70){const h=new Float32Array(buf.length>>1);for(let i=0;i<h.length;i++)h[i]=(buf[2*i]+buf[2*i+1])*.5;b=h;sr/=2}
     else if(I.lo<150){b=buf.subarray(buf.length-2048)}else b=buf.subarray(buf.length-1024);
-    const f=pitch(b,sr,I.lo,I.hi);const now=performance.now();lvl=Math.min(1,(pitch.rms||0)*12);
-    if(f>0){hist.push(f);if(hist.length>3)hist.shift();lastHeard=now;const s=hist.slice().sort((x,y)=>x-y),fm=s[s.length>>1];shown=shown&&Math.abs(12*Math.log2(fm/shown))<.3?shown*Math.pow(fm/shown,.4):fm}
-    else if(now-lastHeard>1000){hist=[];shown=null}
-    paint()}
+    let f=pitch(b,sr,I.lo,I.hi);const now=performance.now();const rms=pitch.rms||0;lvl=Math.min(1,rms*12);
+    /* the tail of a ringing string turns into noise: keep the last good reading instead of following it */
+    pkR=Math.max(rms,pkR*.985);if(f>0&&(rms<pkR*.16||(pitch.clar||0)<(rms<pkR*.35?.8:.6)))f=-1;
+    if(f>0&&hist.length&&Math.abs(1200*Math.log2(f/hist[hist.length-1]))>40){hist=[f];stable=0}else if(f>0){stable++}
+    if(f>0&&stable>=1){hist.push(f);if(hist.length>4)hist.shift();lastHeard=now;const s=hist.slice().sort((x,y)=>x-y),fm=s[s.length>>1];shown=shown&&Math.abs(12*Math.log2(fm/shown))<.3?shown*Math.pow(fm/shown,.4):fm}
+    else if(now-lastHeard>2500){hist=[];shown=null}
+    if(shown){const m=midiOf(shown);trace.push((m-Math.round(m))*100)}else trace.push(null);if(trace.length>110)trace.shift();
+    paint();drawTrace()}
   function paint(){const nE=$("tuNote"),hz=$("tuHz"),msg=$("tuMsg"),nd=$("tuNeedle");if(!nE)return;const lv=$("tuLvl");if(lv)lv.style.width=Math.round(lvl*100)+"%";const box=ov.querySelector(".tbox");
     const sp=[...ov.querySelectorAll("#tuStr [data-m]")];sp.forEach(x=>x.classList.remove("hit","ok"));
     if(shown==null){nE.innerHTML="–";nE.classList.remove("ok");box.classList.remove("ok");hz.textContent=INST[inst].s.length?"줄을 튕기면 자동으로 음을 찾아요":"소리를 내면 자동으로 음을 찾아요";msg.textContent="";nd.style.transform="rotate(0deg)";nd.style.opacity=.3;return}
@@ -4208,14 +4213,23 @@ let vrz;new ResizeObserver(()=>{if(!V.on)return;clearTimeout(vrz);vrz=setTimeout
     const ok=Math.abs(c)<=3;nE.classList.toggle("ok",ok);box.classList.toggle("ok",ok);nd.style.opacity=1;nd.style.transform=`rotate(${Math.max(-50,Math.min(50,c))/50*70}deg)`;
     msg.textContent=ok?"✓ 맞았어요":c<0?(c<-15?"낮아요 · 줄을 조여 주세요":"조금 낮아요 ↑"):(c>15?"높아요 · 줄을 풀어 주세요":"조금 높아요 ↓");msg.style.color=ok?"#3DDC84":"#F2F2F3";
     /* the nearest string lights up by itself: green on its note and in tune */
-    if(sp.length){let bi=0,bd=1e9;sp.forEach((x,i)=>{const d=Math.abs(m-(+x.dataset.m));if(d<bd){bd=d;bi=i}});sp[bi].classList.add(ok&&t===+sp[bi].dataset.m?"ok":"hit")}}
+    if(sp.length){let bi=0,bd=1e9;sp.forEach((x,i)=>{const d=Math.abs(m-(+x.dataset.m));if(d<bd){bd=d;bi=i}});const sm=+sp[bi].dataset.m;sp[bi].classList.add(ok&&t===sm?"ok":"hit");
+      /* far from the string's own note: say which string it is and how far (in cents) */
+      if(t!==sm){const dc=Math.round((m-sm)*100),[sa,so]=nm(sm),k=sp[bi].querySelector("small").textContent;msg.textContent=`${k} ${sa}${so}까지 ${dc>0?"+":""}${dc}¢ · ${dc<0?"줄을 조여 주세요":"줄을 풀어 주세요"}`;msg.style.color="#FF9A4D"}}}
   async function open(){if(!ov)ui();ov.classList.add("on");shown=null;hist=[];paint();
-    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
-      stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-      src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;buf=new Float32Array(an.fftSize);
-      const mute=ctx.createGain();mute.gain.value=0;src.connect(an);an.connect(mute);mute.connect(ctx.destination);cancelAnimationFrame(raf);loop()}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+      /* a fresh context made after the microphone is on: on iPad an older one can keep the wrong sample rate, which puts every note off */
+      try{ctx&&ctx.close()}catch(x){}ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+      src=ctx.createMediaStreamSource(stream);hp=ctx.createBiquadFilter();hp.type="highpass";hp.Q.value=.7;lpF=ctx.createBiquadFilter();lpF.type="lowpass";lpF.Q.value=.7;setFilt();
+      an=ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;buf=new Float32Array(an.fftSize);
+      const mute=ctx.createGain();mute.gain.value=0;src.connect(hp);hp.connect(lpF);lpF.connect(an);an.connect(mute);mute.connect(ctx.destination);cancelAnimationFrame(raf);loop()}
     catch(e){$("tuHz").textContent="마이크를 쓸 수 없어요 · 설정에서 마이크를 허용해 주세요"}}
-  function close(){ov&&ov.classList.remove("on");cancelAnimationFrame(raf);raf=0;try{src&&src.disconnect()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}src=null;an=null;stream=null}
+  function setFilt(){const I=INST[inst];try{hp.frequency.value=I.lo*.75;lpF.frequency.value=I.lp}catch(e){}}
+  function drawTrace(){const c=$("tuTr");if(!c)return;const W=c.width,H=c.height,x=c.getContext("2d");x.clearRect(0,0,W,H);
+    x.fillStyle="rgba(61,220,132,.14)";x.fillRect(0,H/2-H*3/50/2*2,W,H*3/50*2);x.strokeStyle="#3a3a40";x.lineWidth=1;x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();
+    x.lineWidth=2.4;x.lineJoin="round";let on=false;x.beginPath();trace.forEach((v,i)=>{const X=i/(110-1)*W;if(v==null){on=false;return}const Y=H/2-Math.max(-50,Math.min(50,v))/50*(H/2-3);if(!on){x.moveTo(X,Y);on=true}else x.lineTo(X,Y)});
+    const last=trace[trace.length-1];x.strokeStyle=last!=null&&Math.abs(last)<=3?"#3DDC84":"#FF6B00";x.stroke()}
+  function close(){ov&&ov.classList.remove("on");cancelAnimationFrame(raf);raf=0;try{src&&src.disconnect()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}try{ctx&&ctx.close()}catch(e){}ctx=null;src=null;an=null;stream=null;trace=[]}
   $("bTuner").onclick=()=>{if(ov&&ov.classList.contains("on"))close();else open()};
   window.__tuner={pitch,open,close,INST}})();
 /* ---------- offline app ---------- */
