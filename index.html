@@ -784,7 +784,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-13:55</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-17:15</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1528,7 +1528,7 @@ $("sbC").onclick=e=>{e.stopPropagation();if(e.target.closest(".pick"))return;con
 
 $("sbStr").onclick=e=>{e.stopPropagation();if(S.tool==="ln"){S.ln.orth=!S.ln.orth;toolSave();subbarUI();toast(S.ln.orth?"직선: 정확히 가로·세로로만 그어요":"직선: 원하는 각도로 그어요");return}if(S.tool==="dot"){S.dot.hollow=!S.dot.hollow;toolSave();subbarUI();toast(S.dot.hollow?"동그라미: 빈 원으로 찍어요":"동그라미: 채운 원으로 찍어요");return}if(S.tool==="er"){S.er.lnToo=!S.er.lnToo;toolSave();subbarUI();toast(S.er.lnToo?"지우개: 직선도 함께 지워요":"지우개: 직선은 남기고 그 위에 쓴 것만 지워요");return}S.hl.free=!S.hl.free;toolSave();subbarUI();save();toast(S.hl.free?"형광펜: 자유롭게 그어요":"형광펜: 직선으로 그어요 (수평에 가까우면 딱 맞춰져요)")};
 $("sbMore").onclick=e=>{e.stopPropagation();$("penPop").hidden=!$("penPop").hidden;renderTray()};
-const S={pid:null,name:"",created:0,pages:[],cur:0,sel:null,armed:null,zoom:1,tool:"sel",finger:true,
+const S={pid:null,name:"",created:0,pages:[],cur:0,sel:null,armed:null,zoom:1,tool:"sel",finger:false,
   def:DEF(),pen:{c:"#16181D",w:2},hl:{c:"#F5B83D",w:7},wh:{c:"#FFFFFF",w:20}};
 try{const t=JSON.parse(localStorage.getItem("just-tools")||"null");if(t)for(const k of ["pen","ln","dot","hl","wh","er","nh"])if(t[k])S[k]=t[k]}catch(e){}
 toolPrep();
@@ -2157,6 +2157,8 @@ const papDown=e=>{
   if(!$("app").classList.contains("noTray")&&!e.target.closest(".bx")){if(e.pointerType==="pen"){e.preventDefault();e.stopPropagation()}
     if(S.sel){S.sel=null;renderBoxes();renderTray()}if(e.pointerType==="pen"&&Date.now()-(pap.trayHint||0)>8000){pap.trayHint=Date.now();toast("파트편곡 중에는 필기가 꺼져요 · 박스만 골라서 옮길 수 있어요")}return}
   /* Apple Pencil touches don't produce a click on iPad, so place staves / start text right on pointer-down */
+  pap.lastPT=e.pointerType;
+  if(e.pointerType==="touch"&&!S.finger&&/^stf|^gtr/.test(S.tool))return;
   if(S.tool==="stf"&&!e.target.closest(".ob,.bx,.tx")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();placeStaff(e);return}
   if(S.tool==="gtr"&&!e.target.closest(".ob,.bx,.tx")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();placeGuitar(e);return}
   if((S.tool==="stfF"||S.tool==="stfP")&&!e.target.closest(".ob,.bx,.tx")){e.preventDefault();e.stopPropagation();pap.lastPlace=Date.now();placeStaff(e,S.tool==="stfF"?"F":"P");return}
@@ -2435,6 +2437,8 @@ function endDrag(){if(!drag)return;if(drag.moved)save();else if(drag.was){setTra
 $("layer").addEventListener("pointerup",e=>{if(odrag){objUp(e);return}if(tdrag)txtUp(e);else endDrag()});$("layer").addEventListener("pointercancel",()=>{tdrag=null;endDrag()});
 $("layer").addEventListener("click",e=>{
   if(Date.now()-(pap.lastPlace||0)<500)return;
+  /* writing tools answer to the Pencil only; a finger just moves and zooms the paper */
+  if(/^stf|^gtr/.test(S.tool)&&(e.pointerType||pap.lastPT)==="touch"&&!S.finger)return;
   if(S.tool==="stf"){placeStaff(e);return}
   if(S.tool==="gtr"){placeGuitar(e);return}
   if(S.tool==="stfF"||S.tool==="stfP"){placeStaff(e,S.tool==="stfF"?"F":"P");return}
