@@ -493,6 +493,10 @@ html:has(.view.on) #sbBand{background:#1B1D21}
 @media (display-mode:standalone){
   header.top .r1{padding-top:calc(var(--sat) + 10px)!important}}
 </style>
+<style id="coViewCss">
+html.coView #paper{pointer-events:none!important}
+html.coView header.top .toolw,html.coView #subbar,html.coView #bTray,html.coView #bInsImg,html.coView #bKey,html.coView #hUndo,html.coView #hRedo,html.coView #hReset,html.coView #bImp{opacity:.32;filter:grayscale(1)}
+</style>
 </head>
 <body><div id="sbBand" aria-hidden="true"></div>
 <style>
@@ -857,7 +861,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-21:20</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-21:40</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1636,7 +1640,7 @@ function save(){try{coPushSoon()}catch(e){}if(!S.pid)return;try{thumbRefresh()}c
 async function saveNow(){clearTimeout(save.t);if(!S.pid)return;try{const r=rec();r.thumb=S.pages[0]?await thumb(S.pages[0]).catch(()=>""):"";await DB.put("proj:"+S.pid,r);await DB.put("last",S.pid);$("saved").textContent="보관함에 저장됨"}catch(e){$("saved").textContent="이 기기에 저장 안 됨"}}
 const redo=[];
 function snap(){undo.push(JSON.stringify({pages:S.pages,cur:S.cur}));if(undo.length>60)undo.shift();redo.length=0;$("bUndo").disabled=false;$("bRedo").disabled=true}
-function doUndo(){const s=undo.pop();if(!s)return;redo.push(JSON.stringify({pages:S.pages,cur:S.cur}));$("bRedo").disabled=false;const o=JSON.parse(s);S.pages=o.pages;S.cur=Math.min(o.cur,Math.max(0,o.pages.length-1));S.sel=null;$("bUndo").disabled=!undo.length;renderAll();save()}
+function doUndo(){if(coView())return;const s=undo.pop();if(!s)return;redo.push(JSON.stringify({pages:S.pages,cur:S.cur}));$("bRedo").disabled=false;const o=JSON.parse(s);S.pages=o.pages;S.cur=Math.min(o.cur,Math.max(0,o.pages.length-1));S.sel=null;$("bUndo").disabled=!undo.length;renderAll();save()}
 
 /* ---------- sources ---------- */
 async function loadImg(buf,mime){const blob=new Blob([buf],{type:mime||"image/jpeg"});
@@ -2935,7 +2939,7 @@ $("mBlank").addEventListener("click",e=>{if(e.target.id==="mBlank")$("mBlank").c
 document.querySelectorAll("#empty [data-bg]").forEach(b=>b.onclick=()=>blankPage(b.dataset.bg));
 $("eBlank").onclick=e=>{e.stopPropagation();$("bBlank").click()};
 $("bUndo").onclick=doUndo;
-function doRedo(){const s=redo.pop();if(!s)return;undo.push(JSON.stringify({pages:S.pages,cur:S.cur}));$("bUndo").disabled=false;const o=JSON.parse(s);S.pages=o.pages;S.cur=Math.min(o.cur,Math.max(0,o.pages.length-1));S.sel=null;$("bRedo").disabled=!redo.length;renderAll();save()}
+function doRedo(){if(coView())return;const s=redo.pop();if(!s)return;undo.push(JSON.stringify({pages:S.pages,cur:S.cur}));$("bUndo").disabled=false;const o=JSON.parse(s);S.pages=o.pages;S.cur=Math.min(o.cur,Math.max(0,o.pages.length-1));S.sel=null;$("bRedo").disabled=!redo.length;renderAll();save()}
 $("bRedo").onclick=doRedo;
 $("zIn").onclick=()=>{S.zoom=Math.min(ZMAX,+(S.zoom+.25).toFixed(2));renderAll()};
 /* two-finger pinch on the score zooms the score, not the whole app */
@@ -3750,7 +3754,7 @@ $("bVSet").onclick=e=>{e.stopPropagation();const m=$("vSetMenu"),open=m.hidden;c
 
 
 /* 지우개 바로가기: two-finger tap (iPad doesn't let web apps see the Pencil's own double-tap) */
-function eraserToggle(){const T=$("tools");const go=k=>{const b=T&&T.querySelector(`[data-tool="${k}"]`);if(b)b.click();try{$("penPop").hidden=true}catch(e){}};
+function eraserToggle(){if(coView())return;const T=$("tools");const go=k=>{const b=T&&T.querySelector(`[data-tool="${k}"]`);if(b)b.click();try{$("penPop").hidden=true}catch(e){}};
   if(S.tool==="er"){go(S.preEr&&S.preEr!=="er"?S.preEr:"pen");toast("다시 "+({pen:"펜",hl:"형광펜",ln:"직선",wh:"화이트",txt:"텍스트",stf:"한줄오선",stfF:"한줄베이스",stfP:"한줄드럼",gtr:"한줄기타",dot:"동그라미"}[S.tool]||"이전 도구")+"로 돌아왔어요")}
   else{S.preEr=S.tool;go("er");toast("지우개 · 두 손가락으로 한 번 더 톡 치면 돌아가요")}}
 /* 붙여넣기: a picture or text copied in another app goes onto this page */
@@ -3863,6 +3867,7 @@ document.addEventListener("paste",e=>{const a=document.activeElement;if(a&&a!==K
 /* ---------- 함께 편집: real-time sharing through Firebase (rooms with a code, the host lets people in) ---------- */
 const FBCFG={apiKey:"AIzaSyAjFoWaMvd9_Cy84BVnhYGG5M6kz5QJto4",authDomain:"justnote-7b64c.firebaseapp.com",databaseURL:"https://justnote-7b64c-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"justnote-7b64c",storageBucket:"justnote-7b64c.firebasestorage.app",messagingSenderId:"211106165719",appId:"1:211106165719:web:e986f5fe7bc1cd537cd192"};
 const CO={on:false,code:null,role:null,perm:"edit",uid:null,db:null,offs:[],pushed:new Map(),srcUp:new Set(),order:"",lead:true,follow:true,lastFollow:null,members:{},reqs:{},state:""};
+try{window.__CO=CO}catch(e){}
 function coName(){try{return localStorage.getItem("just-co-name")||""}catch(e){return""}}
 function coLoad(){if(window.firebase&&firebase.database&&firebase.auth)return Promise.resolve();const base="https://cdn.jsdelivr.net/npm/firebase@10.12.2/";
   const load=s=>new Promise((res,rej)=>{const e=document.createElement("script");e.src=base+s;e.onload=res;e.onerror=()=>rej(new Error("인터넷 연결을 확인해 주세요"));document.head.appendChild(e)});
@@ -3880,6 +3885,22 @@ async function coUpSrc(id){if(CO.srcUp.has(id))return;CO.srcUp.add(id);const ex=
 async function coGetSrc(id){if(SRC.has(id))return;try{const loc=await DB.get("src:"+id);if(loc){await hydrate(loc);return}}catch(e){}
   const m=(await coR("src/"+id+"/meta").get()).val();if(!m)return;const out=new Uint8Array(m.len);let at=0;for(let i=0;i<m.n;i++){const s=(await coR("src/"+id+"/c/"+i).get()).val();const u=unb64(s||"");out.set(u,at);at+=u.length}
   const r={...m,id,bytes:out.buffer};delete r.n;delete r.len;try{await DB.put("src:"+id,r)}catch(e){}await hydrate(r)}
+/* 보기만: a member who may only look can't touch the notes at all, until they leave the room */
+function coView(){try{return !!(CO.on&&CO.state==="in"&&CO.perm==="view")}catch(e){return false}}
+setInterval(()=>{const v=coView();if(document.documentElement.classList.contains("coView")!==v){document.documentElement.classList.toggle("coView",v);try{if(v){S.sel=null;renderAll()}}catch(e){}}},300);
+(()=>{const BLOCK="#paper,#tools,#subbar,#tray,#bTray,#bInsImg,#bKey,#bUndo,#bRedo,#hUndo,#hRedo,#hReset,#bResetSq,#clrInk,#tBold,#tDel,#bImp,.pgm,.bx,.tx,.ob";
+  const stop=e=>{if(!coView())return;const t=e.target;if(!t||!t.closest||!t.closest(BLOCK))return;e.stopImmediatePropagation();if(e.cancelable&&e.type!=="touchstart"&&e.type!=="pointerdown")e.preventDefault();
+    if(e.type==="click"||e.type==="pointerup"){const n=Date.now();if(n-(stop.t||0)>2500){stop.t=n;try{toast("보기만 할 수 있어요 · 방을 나가면 내 악보로 고칠 수 있어요",1800)}catch(x){}}}};
+  ["pointerdown","pointerup","mousedown","click","dblclick","contextmenu","dragstart","input","keydown"].forEach(t=>document.addEventListener(t,stop,true))})();
+/* page merge: remote copy + what this iPad added or changed since the last sync, minus what either side removed */
+function coMerge(R,L,baseJ){let B={};try{B=baseJ?JSON.parse(baseJ):{}}catch(e){B={}}const out={...R};
+  const key=x=>x&&(x.id!=null?"i"+x.id:x.k!=null?"k"+x.k:"j"+JSON.stringify(x));
+  for(const A of ["ink","objs","texts","boxes"]){const r=R[A]||[],l=L[A]||[],b=B[A]||[];if(!r.length&&!l.length)continue;
+    const Lm=new Map(l.map(x=>[key(x),x])),Bm=new Map(b.map(x=>[key(x),x])),Rm=new Map(r.map(x=>[key(x),x]));const res=[];
+    for(const x of r){const k=key(x);if(Lm.has(k)){const lx=Lm.get(k),bx=Bm.get(k);const J=JSON.stringify;res.push(bx&&J(x)===J(bx)&&J(lx)!==J(bx)?lx:x)}else if(!Bm.has(k))res.push(x)}
+    for(const x of l){const k=key(x);if(!Rm.has(k)&&!Bm.has(k))res.push(x)}
+    out[A]=res}
+  return{p:out,j:coPageOut(out)}}
 /* local edits -> room (a whole page at a time; only pages that changed) */
 let coT=0;function coPushSoon(){if(!CO.on||CO.state!=="in"||CO.perm==="view")return;clearTimeout(coT);coT=setTimeout(coPush,60)}
 async function coPush(){if(!CO.on||CO.perm==="view")return;const ids=S.pages.map(p=>p.id),o=JSON.stringify(ids);
@@ -3889,11 +3910,14 @@ async function coPush(){if(!CO.on||CO.perm==="view")return;const ids=S.pages.map
 const coRemote=new Map();let coPend=null;
 function coApply(){coPend=null;if(typeof ink!=="undefined"&&ink){coPend=setTimeout(coApply,250);return}let ord;try{ord=JSON.parse(CO.order||"[]")}catch(e){ord=[]}
   const curId=page()&&page().id,old=new Map(S.pages.map(p=>[p.id,p]));let changed=false;const next=[];
-  for(const id of ord){const j=coRemote.get(id);let p=old.get(id);if(j&&(!p||coPageOut(p)!==j)){const np=JSON.parse(j);if(p&&p.tn){np.tn=p.tn}p=np;changed=true;CO.pushed.set(id,j)}if(p)next.push(p)}
+  let merged=false;for(const id of ord){const j=coRemote.get(id);let p=old.get(id);if(j&&(!p||coPageOut(p)!==j)){let np=JSON.parse(j);
+    /* two people writing at once: keep what each added; a page is never simply overwritten by the other person's copy */
+    if(p&&!coView()){const m=coMerge(np,p,CO.pushed.get(id));if(m.j!==j){np=m.p;merged=true}}
+    if(p&&p.tn){np.tn=p.tn}p=np;changed=true;CO.pushed.set(id,j)}if(p)next.push(p)}
   if(next.length!==S.pages.length||next.some((p,i)=>p!==S.pages[i]))changed=true;if(!changed)return;
   S.pages=next;const ci=S.pages.findIndex(p=>p.id===curId);S.cur=ci>=0?ci:Math.min(S.cur,Math.max(0,S.pages.length-1));
   hydratePages(S.pages).then(()=>Promise.all([...new Set(S.pages.map(p=>p.src).filter(s=>s&&!SRC.has(s)))].map(coGetSrc))).then(()=>{renderAll();try{if(V.on){for(const k of [...VCACHE.keys()])VCACHE.delete(k);vRender()}}catch(e){}});
-  clearTimeout(save.t);save.t=setTimeout(saveNow,800)}
+  clearTimeout(save.t);save.t=setTimeout(saveNow,800);if(merged)coPushSoon()}
 function coApplySoon(){if(!coPend)coPend=setTimeout(coApply,40)}
 function coSync(){coListen(coR("pages"),"child_added",s=>{const v=s.val();if(v&&v.j){coRemote.set(s.key,v.j);coApplySoon()}});
   coListen(coR("pages"),"child_changed",s=>{const v=s.val();if(v&&v.j){coRemote.set(s.key,v.j);coApplySoon()}});
