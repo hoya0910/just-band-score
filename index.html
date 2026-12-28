@@ -410,6 +410,16 @@ html:not(.phone) #subbar.sbPen{padding-right:max(12px,env(safe-area-inset-right)
 <style id="omokOvCss">#omokOv{position:fixed;inset:0;z-index:500;background:#000;display:none;touch-action:none;overscroll-behavior:none}#omokOv.on{display:block}#omokOv canvas{display:block}</style>
 <style>.vexit.vcap{right:auto!important;left:max(14px,env(safe-area-inset-left))}</style>
 <style>body:has(#omokOv.on) .modal{z-index:700}body:has(#omokOv.on) .toast{z-index:710}</style>
+<style id="stfGroupCss">
+#tools [data-tool="stfF"],#tools [data-tool="stfP"],#tools [data-tool="gtr"]{display:none!important}
+#subbar.txmode .sbin,#subbar.stfmode .sbin,#subbar.stfmode .sbtxt{display:none!important}
+#subbar:not(.stfmode) #sbStf{display:none!important}
+#sbStf{display:flex;align-items:center;gap:6px;padding:3px 6px;background:var(--chip);border:1px solid var(--line);border-radius:14px}
+#sbStf button{display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:800;white-space:nowrap;background:var(--pane);border:1px solid var(--line);color:var(--ink)}
+#sbStf button.on{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
+#sbStf .clef{font-size:20px;line-height:1}
+#sbStf small{font-size:11.5px;color:var(--mute);font-weight:700;padding:0 8px;white-space:nowrap}
+</style>
 </head>
 <body>
 <style>
@@ -774,7 +784,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-09:00</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo">함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-13:40</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1156,7 +1166,7 @@ html.phone .kgrid{grid-template-columns:repeat(5,1fr)}
 <div class="cochip" id="coChip" hidden></div>
 <div class="modal" id="mBlank"><div class="dlg bdlg">
   <h2>어떤 빈 페이지를 넣을까요?</h2>
-  <div class="bpick" id="bPick"><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button><button data-bg="grid"><canvas></canvas><b>모눈종이</b></button><button data-bg="staff0"><canvas></canvas><b>오선지<small>마디 없음</small></b></button><button data-bg="staff2"><canvas></canvas><b>오선지<small>한 줄 2마디</small></b></button><button data-bg="staff"><canvas></canvas><b>오선지<small>한 줄 4마디</small></b></button><button data-bg="omok"><canvas></canvas><b>오목<small>바로 전체화면으로 시작</small></b></button></div>
+  <div class="bpick" id="bPick"><button data-bg="blank"><canvas></canvas><b>백지</b></button><button data-bg="lined"><canvas></canvas><b>줄노트</b></button><button data-bg="grid"><canvas></canvas><b>모눈종이</b></button><button data-bg="staff0"><canvas></canvas><b>오선지<small>마디 없음</small></b></button><button data-bg="staff"><canvas></canvas><b>오선지<small>한 줄 4마디</small></b></button><button data-bg="omok"><canvas></canvas><b>오목<small>바로 전체화면으로 시작</small></b></button></div>
   <div class="row"><button id="bPickX">취소</button></div>
 </div></div>
 <div class="modal" id="mSaveAs"><div class="dlg sdlg">
@@ -1483,7 +1493,7 @@ const FIXC={hl:"#F5B83D"};
 function slotsOf(t,o){const fx=FIXC[t]||"#16181D";if(!Array.isArray(o.cs)||o.cs.length!==3)o.cs=t==="hl"?["#7BE07B","#5EC8F2","#F28AB5"]:["#E8645A","#2F7DD1","#0E9F8E"];
   if(o.c&&o.c.toLowerCase()!==fx.toLowerCase()&&!o.cs.some(c=>c.toLowerCase()===String(o.c).toLowerCase()))o.cs[2]=o.c;return[fx,...o.cs]}
 const tobj=()=>S.tool==="dot"?S.dot:S.tool==="ln"?S.ln:S.tool==="hl"?S.hl:S.tool==="wh"?S.wh:S.tool==="er"?S.er:S.tool==="nh"?S.nh:S.pen;
-function subbarUI(){if(S.tool==="nh")S.tool="pen";try{if(!["er","wh"].includes(S.tool))$("ecur").hidden=true}catch(e){}const t=S.tool;let on=["pen","hl","ln","dot","er","wh","txt"].includes(t);try{if(V.on)on=false}catch(e){}$("subbar").hidden=!on;$("app").classList.toggle("sbOn",on);$("app").classList.toggle("metOff",!!MET.off);$("subbar").classList.toggle("txmode",t==="txt");if(!on)return;if(t==="txt"){try{txtUI()}catch(e){}return}toolPrep();const o=tobj(),nh=t==="nh";
+function subbarUI(){if(S.tool==="nh")S.tool="pen";try{if(!["er","wh"].includes(S.tool))$("ecur").hidden=true}catch(e){}const t=S.tool;let on=["pen","hl","ln","dot","er","wh","txt","stf","stfF","stfP","gtr"].includes(t);try{if(V.on)on=false}catch(e){}$("subbar").hidden=!on;$("app").classList.toggle("sbOn",on);$("app").classList.toggle("metOff",!!MET.off);$("subbar").classList.toggle("txmode",t==="txt");const isStf=["stf","stfF","stfP","gtr"].includes(t);$("subbar").classList.toggle("stfmode",isStf);if(t==="txt"||isStf)$("subbar").classList.remove("sbPen");if(!on)return;if(t==="txt"){try{txtUI()}catch(e){}return}if(isStf){stfBarUI();return}toolPrep();const o=tobj(),nh=t==="nh";
   $("sbT").textContent=t==="pen"?"펜":nh?"음표머리":t==="hl"?"형광펜":t==="ln"?"직선":t==="dot"?"동그라미":t==="er"?"지우개":"화이트";
   const col=t==="er"?"#9AA1AC":t==="wh"?"#FFFFFF":o.c,mx=Math.max(...o.ws);
   if(!nh)$("sbW").innerHTML=o.ws.map((w,i)=>{const d=Math.round(5+15*w/mx);const mark=t==="hl"?`<i class="hlb" style="height:${d}px;background:${col}"></i>`:`<i style="width:${d}px;height:${d}px;background:${col}"></i>`;
@@ -2017,7 +2027,7 @@ function objUp(e){if(!odrag||e.pointerId!==odrag.id)return;const d=odrag;odrag=n
 function renderTray(){try{const db=$("tools").querySelector('[data-tool="dot"]'),cp=!!(page()&&(page().bg==="chord"||(page().objs||[]).some(o=>o.t==="gtr")));db.hidden=!cp;if(!cp&&S.tool==="dot")S.tool="sel";if(cp&&!S.dotTold){S.dotTold=1;}}catch(e){}
   const penMode=S.tool!=="sel";
   document.getElementById("app").dataset.tool=S.tool;
-  $("tools").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.tool===S.tool));
+  $("tools").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.tool===S.tool||(x.dataset.tool==="stf"&&["stfF","stfP","gtr"].includes(S.tool))));
   try{$("dotPen").style.background=S.pen.c;$("dotHl").style.background=S.hl.c}catch(e){}
   try{subbarUI()}catch(e){}
   $("finger").classList.toggle("on",S.finger);
@@ -2223,7 +2233,7 @@ function endInk(e){if(!ink||e.pointerId!==ink.id)return;e.stopPropagation();cons
   ink=null;pap.lastInk=Date.now();setTimeout(()=>{if(!ink&&!penDown)holdScroll(false)},300);if(e.pointerType==="pen")setTimeout(()=>penDown=false,250)}
 pap.addEventListener("pointerup",endInk,true);pap.addEventListener("pointercancel",endInk,true);pap.addEventListener("lostpointercapture",e=>{if(ink&&e.pointerId===ink.id)endInk(e)},true);
 pap.addEventListener("pointermove",e=>{if(e.pointerType==="pen")pap.penAt=Date.now()},true);
-pap.addEventListener("click",e=>{if(e.pointerType==="pen"||Date.now()-(pap.lastInk||0)<300)e.stopPropagation()},true);
+pap.addEventListener("click",e=>{/* a Pencil tap must still place a 한줄 staff */if(["stf","stfF","stfP","gtr"].includes(S.tool)&&!ink)return;if(e.pointerType==="pen"||Date.now()-(pap.lastInk||0)<300)e.stopPropagation()},true);
 
 /* ---------- box tray ---------- */
 $("tags").innerHTML=TAGS.map(t=>`<button data-t="${esc(t)}"${t.length>8?' class="w2"':""}>${esc(t)}</button>`).join("");
@@ -3879,6 +3889,13 @@ function vCapture(){const vb=$("vb"),R0=vb.getBoundingClientRect(),cvs=[...vb.qu
   if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).then(()=>toast("캡처를 보냈어요 · '이미지 저장'을 누르면 사진에 저장돼요")).catch(e=>{if(!e||e.name!=="AbortError")dl()})}else dl();
   function dl(){const a=document.createElement("a");a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();toast("캡처를 저장했어요")}}
 $("vCap").onclick=e=>{e.stopPropagation();$("vExit").classList.remove("show");$("vCap").classList.remove("show");vCapture()};
+/* 한줄 group: the tools row shows only 한줄오선; its sub-bar offers the four kinds */
+(()=>{const sb=$("subbar");if(!sb||$("sbStf"))return;const d=document.createElement("div");d.id="sbStf";
+  const src=k=>{const b=document.querySelector(`#tools [data-tool="${k}"]`);return b?b.innerHTML:k};
+  d.innerHTML=["stf","stfF","stfP","gtr"].map(k=>`<button data-k="${k}">${src(k)}</button>`).join("")+'<small>종이를 누르면 그 자리에 놓여요</small>';
+  d.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;e.stopPropagation();const tb=document.querySelector(`#tools [data-tool="${b.dataset.k}"]`);if(tb)tb.click()});
+  sb.appendChild(d)})();
+function stfBarUI(){const d=$("sbStf");if(!d)return;d.querySelectorAll("button[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k===S.tool));try{sbPlace()}catch(e){}}
 /* tool order: 펜 · 형광펜 · T · 지우개 · 화이트 · 직선 · (동그라미) · 한줄오선 · 한줄베이스 · 한줄드럼 · 한줄기타 */
 (()=>{const T=$("tools");if(!T)return;for(const k of ["pen","hl","txt","er","wh","ln","dot","stf","stfF","stfP","gtr"]){const b=T.querySelector(`:scope>[data-tool="${k}"]`);if(b)T.appendChild(b)}})();
 /* top-right 초기화 / 되돌리기 / 앞으로 follow the real buttons */
