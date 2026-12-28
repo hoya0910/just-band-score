@@ -457,6 +457,7 @@ html:not(.phone) #subbar.sbPen{padding-right:max(12px,env(safe-area-inset-right)
 .liveic{display:inline-flex;align-items:center;gap:2px;height:16px;padding:0 3px;border-radius:4px;border:1.5px solid currentColor;font-style:normal;font-size:9px;font-weight:900;letter-spacing:0;line-height:1}
 .liveic b{width:5px;height:5px;border-radius:50%;background:#FF3B30;box-shadow:0 0 0 0 rgba(255,59,48,.6);animation:livep 1.6s infinite}
 @keyframes livep{0%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}70%{box-shadow:0 0 0 6px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+.custnote{margin:8px 2px 0;font-size:12.5px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -822,7 +823,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-18:45</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-19:00</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -1079,6 +1080,7 @@ header.top .sq{width:54px!important;gap:3px!important;padding:0 2px!important}he
   <div class="tags" id="tags"></div>
   <h3>직접 입력</h3>
   <div class="in"><input id="cust" placeholder="예: 간주 8마디" enterkeyhint="done"><button id="custAdd">붙이기</button></div>
+  <p class="note custnote">✍️ 펜으로 쓰면 자동으로 인식됩니다.</p>
  </div>
 </aside>
 </div>
@@ -1859,7 +1861,17 @@ function inkTo(ctx,p,W,H,extra){ctx.clearRect(0,0,W,H);const k=W/p.w;const all=(
 /* 화이트 strokes are painted into the page picture itself, so everything added later sits on top */
 /* 화이트 = real erase: shortly after the last white stroke, everything on the page so far (score, pen, highlighter,
    staves, pictures, text) is merged with the white into one new page picture, like an original. Part boxes stay editable. */
-function whiteFlatten(p){clearTimeout(whiteFlatten.t);whiteFlatten.t=setTimeout(()=>{if(ink){whiteFlatten(p);return}whiteBake(p).catch(e=>console.error(e))},450)}
+/* what a white stroke covers, decided the moment it is drawn — a staff or text placed there later is never whited */
+function whiteMark(p,st){const P=st.pts,r=(st.w||14)/2,segs=[];if(P.length===1)segs.push([P[0][0]*p.w,P[0][1]*p.h,P[0][0]*p.w,P[0][1]*p.h,r]);for(let i=1;i<P.length;i++)segs.push([P[i-1][0]*p.w,P[i-1][1]*p.h,P[i][0]*p.w,P[i][1]*p.h,r]);
+  const dSeg=(x,y,s)=>{const dx=s[2]-s[0],dy=s[3]-s[1],L=dx*dx+dy*dy;let t=L?((x-s[0])*dx+(y-s[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(x-s[0]-t*dx,y-s[1]-t*dy)};
+  const hits=(x0,y0,x1,y1)=>segs.some(s=>{for(const [px,py] of [[s[0],s[1]],[s[2],s[3]],[(s[0]+s[2])/2,(s[1]+s[3])/2]])if(px>=x0-s[4]&&px<=x1+s[4]&&py>=y0-s[4]&&py<=y1+s[4])return true;const cx=Math.max(x0,Math.min(x1,(s[0]+s[2])/2)),cy=Math.max(y0,Math.min(y1,(s[1]+s[3])/2));return dSeg(cx,cy,s)<s[4]});
+  st.ho=(p.objs||[]).filter(o=>hits(o.x*p.w,o.y*p.h,o.x*p.w+o.w*p.w,o.y*p.h+objH(o,p))).map(o=>o.id);
+  st.ht=(p.texts||[]).filter(t=>t.text&&t.text.trim()).filter(t=>{const q=txtPng(t,1);return hits(t.x*p.w,t.y*p.h,t.x*p.w+q.w,t.y*p.h+q.h)}).map(t=>t.id);
+  /* part boxes (편곡 박스) sit above the page, so white can't paint over them: the ones it touches are removed right away */
+  const pr=$("paper").getBoundingClientRect(),k=p.w/(pr.width||1),gone=new Set();
+  $("layer").querySelectorAll(".bx[data-id]").forEach(el=>{const r=el.getBoundingClientRect();if(hits((r.left-pr.left)*k,(r.top-pr.top)*k,(r.right-pr.left)*k,(r.bottom-pr.top)*k))gone.add(el.dataset.id)});
+  if(gone.size){p.boxes=(p.boxes||[]).filter(b=>!gone.has(b.id));if(gone.has(S.sel))S.sel=null;renderBoxes();try{renderTray()}catch(e){}}}
+function whiteFlatten(p){clearTimeout(whiteFlatten.t);whiteFlatten.t=setTimeout(()=>{if(ink){whiteFlatten(p);return}whiteBake(p).catch(e=>console.error(e))},150)}
 async function whiteBake(p){if(ink){whiteFlatten(p);return}if(!S.pages.includes(p)||!(p.ink||[]).some(st=>st.wh))return;
   const s0=SRC.get(p.src);let W=1600;if(s0&&s0.kind==="img"&&s0.img)W=Math.min(2400,Math.max(1200,s0.img.naturalWidth||s0.img.width||1600));else if(s0&&s0.kind==="pdf")W=Math.round(p.w*3);
   const keep=p.ink,whites=keep.filter(st=>st.wh);
@@ -1870,8 +1882,10 @@ async function whiteBake(p){if(ink){whiteFlatten(p);return}if(!S.pages.includes(
   const hitsRect=(x0,y0,x1,y1)=>segs.some(s=>{const cx=Math.max(x0,Math.min(x1,(s[0]+s[2])/2)),cy=Math.max(y0,Math.min(y1,(s[1]+s[3])/2));
     for(const [px,py] of [[s[0],s[1]],[s[2],s[3]],[(s[0]+s[2])/2,(s[1]+s[3])/2]])if(px>=x0-s[4]&&px<=x1+s[4]&&py>=y0-s[4]&&py<=y1+s[4])return true;return dSeg(cx,cy,s)<s[4]});
   /* texts / staves / pictures under the white go into the picture; the rest stay movable */
-  const tIn=[],tOut=[];for(const t of p.texts||[]){if(!t.text.trim()){tOut.push(t);continue}const r=txtPng(t,1);(hitsRect(t.x*p.w,t.y*p.h,t.x*p.w+r.w,t.y*p.h+r.h)?tIn:tOut).push(t)}
-  const oIn=[],oOut=[];for(const o of p.objs||[]){const oh=objH(o,p);(hitsRect(o.x*p.w,o.y*p.h,o.x*p.w+o.w*p.w,o.y*p.h+oh)?oIn:oOut).push(o)}
+  /* only what each white stroke covered when it was drawn (older strokes without that record: by position) */
+  const marked=whites.every(st=>Array.isArray(st.ho)),HO=new Set(whites.flatMap(st=>st.ho||[])),HT=new Set(whites.flatMap(st=>st.ht||[]));
+  const tIn=[],tOut=[];for(const t of p.texts||[]){if(!t.text.trim()){tOut.push(t);continue}const r=txtPng(t,1);(marked?HT.has(t.id):hitsRect(t.x*p.w,t.y*p.h,t.x*p.w+r.w,t.y*p.h+r.h))?tIn.push(t):tOut.push(t)}
+  const oIn=[],oOut=[];for(const o of p.objs||[]){const oh=objH(o,p);(marked?HO.has(o.id):hitsRect(o.x*p.w,o.y*p.h,o.x*p.w+o.w*p.w,o.y*p.h+oh))?oIn.push(o):oOut.push(o)}
   const cv=document.createElement("canvas"),ctx=cv.getContext("2d");
   p.ink=[];await paint(p,cv,W,1);p.ink=keep;const k=cv.width/p.w;
   await objsTo(ctx,{...p,objs:oIn},k);
@@ -2282,7 +2296,7 @@ function endInk(e){if(!ink||e.pointerId!==ink.id)return;e.stopPropagation();cons
   else if(ink.st&&ink.ln&&Math.hypot(ink.st.pts[1][0]-ink.st.pts[0][0],ink.st.pts[1][1]-ink.st.pts[0][1])<.004){undo.pop();renderInk()}
   else if(ink.st&&!ink.st.hl&&!ink.st.wh&&!ink.ln){if(inkRaf){cancelAnimationFrame(inkRaf);inkRaf=0}ink.pred=[];const st=ink.st,P=st.pts,ctx=ic.getContext("2d"),W=ic.width,H=ic.height,k=W/p.w;
     try{if(ink.dn==null)ink.dn=0;const v=vxCtx();for(let i=ink.dn+1;i<P.length;i++){drawSeg(ctx,st,i,W,H,k);if(v)drawSeg(v.x,st,i,v.g.W,v.g.H,v.g.k)}const T={c:st.c,w:st.w,b:st.b,pts:[P[P.length-2],P[P.length-1]]};if(P.length>1){inkTail(ctx,T,W,H,k);if(v)inkTail(v.x,T,v.g.W,v.g.H,v.g.k)}liveClear();p.ink.push(st)}catch(x){p.ink.push(st);liveClear();renderInk()}save()}
-  else if(ink.st){p.ink.push(ink.st);renderInk();if(ink.st.wh)whiteFlatten(p);save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
+  else if(ink.st){p.ink.push(ink.st);if(ink.st.wh)try{whiteMark(p,ink.st)}catch(x){}renderInk();if(ink.st.wh)whiteFlatten(p);save()}else if(ink.er){if(ink.changed){save();if(ink.whGone)renderStage()}else undo.pop()}
   ink=null;pap.lastInk=Date.now();setTimeout(()=>{if(!ink&&!penDown)holdScroll(false)},300);if(e.pointerType==="pen")setTimeout(()=>penDown=false,250)}
 pap.addEventListener("pointerup",endInk,true);pap.addEventListener("pointercancel",endInk,true);pap.addEventListener("lostpointercapture",e=>{if(ink&&e.pointerId===ink.id)endInk(e)},true);
 pap.addEventListener("pointermove",e=>{if(e.pointerType==="pen")pap.penAt=Date.now()},true);
