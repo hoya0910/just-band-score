@@ -497,6 +497,7 @@ html:has(.view.on) #sbBand{background:#1B1D21}
 html.coView #paper{pointer-events:none!important}
 html.coView header.top .toolw,html.coView #subbar,html.coView #bTray,html.coView #bInsImg,html.coView #bKey,html.coView #hUndo,html.coView #hRedo,html.coView #hReset,html.coView #bImp{opacity:.32;filter:grayscale(1)}
 </style>
+<style id="coChipCss">#coChip{display:none!important}</style>
 </head>
 <body><div id="sbBand" aria-hidden="true"></div>
 <style>
@@ -861,7 +862,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 <div class="r1">
   <div class="brand"><div class="lg lgimg lgmask" role="img" aria-label="JUST NOTE"><i class="lgk"></i><i class="lga"></i></div><p class="bcopy">© 2026 JUST NOTE. All rights reserved.<br>무단 복제·배포 금지</p></div>
   <div class="vmw"><button id="bFile">파일 ▾</button>
-    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-21:40</small></div></div>
+    <div class="vmenu fmenu" id="fMenu" hidden><button id="bLib">보관함 열기</button><button id="mNew">새 프로젝트</button><button id="bOpenWork">파일에서 열기</button><button id="bCo" hidden>함께 편집 (실시간 공유)</button><button id="bTurner">페이지터너 연결 확인</button><small class="appver" style="display:block;opacity:.75">피아노 음원: FluidR3 GM (Frank Wen, CC BY 3.0) · 악보 기호: Noto Music (SIL OFL 1.1) · 코드 인식: Tesseract (Apache 2.0)</small><small class="appver">버전 2026.12.28-21:55</small></div></div>
   <div class="pn"><div class="nameBox"><button id="bSave" class="pri">저장</button><div class="vmw thw"><button id="bTheme" class="thbtn" aria-label="레이아웃 색상" title="레이아웃 색상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
     <div class="vmenu thm" id="thMenu" hidden><h4>레이아웃</h4><div class="thr" id="thL"></div><h4>포인트 색</h4><div class="thr" id="thA"></div><button id="thDef" class="thdef"><i></i>기본 색</button></div></div></div><span class="saved" id="saved"></span></div>
   <div class="vmw toolw"><div class="tools" id="tools"><button data-tool="pen">펜<i class="tdot" id="dotPen"></i></button><button data-tool="hl">형광펜<i class="tdot" id="dotHl"></i></button><button data-tool="ln">직선</button><button data-tool="dot" hidden>● 동그라미</button><button data-tool="stf" class="stft" aria-label="한줄 오선"><span class="clef">𝄞</span> 한줄오선</button><button data-tool="stfF" class="stft" aria-label="한줄 베이스"><span class="clef fcl">𝄢</span> 한줄베이스</button><button data-tool="stfP" class="stft" aria-label="한줄 드럼"><svg class="gic" viewBox="0 0 12 14" width="10" height="14"><rect x="2" y="2" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="2" width="2.6" height="10" fill="currentColor"/></svg> 한줄드럼</button><button data-tool="gtr" class="stft" aria-label="한줄 기타"><svg class="gic" viewBox="0 0 22 14" width="22" height="14" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 1.5h20M1 3.7h20M1 5.9h20M1 8.1h20M1 10.3h20M1 12.5h20M1 1.5v11M6 1.5v11M11 1.5v11M16 1.5v11M21 1.5v11"/></svg> 한줄기타</button><button data-tool="er"><i class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 3.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L10 18H6l-2.2-2.2a2 2 0 0 1 0-2.8z"/><path d="M9.5 10.5l4 4"/><path d="M10 18h10"/></svg></i>지우개</button><button data-tool="wh" class="twh"><i class="tic twhic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6-7.2 7.2-6-6z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.3 10.7l6 6-2.1 2.1c-1.6 1.6-4.8 1.9-7.2 1.4.6-1.1.7-2.4.9-3.6.2-1.4.8-2.6 1.7-3.4z" fill="#fff" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round"/></svg></i>화이트</button><button data-tool="txt" class="ttool" aria-label="텍스트">T</button></div>
@@ -2931,9 +2932,7 @@ $("file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
 $("bBlank").onclick=e=>{e.stopPropagation();closeMenus();
   $("bPick").querySelectorAll("button").forEach(b=>{const cv=b.querySelector("canvas"),w=cv.clientWidth||170,k=w/595.28*2;cv.width=Math.round(595.28*k);cv.height=Math.round(841.89*k);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);drawBg(cx,{w:595.28,h:841.89,bg:b.dataset.bg},k)});
   $("mBlank").classList.add("on");requestAnimationFrame(()=>$("bPick").querySelectorAll("button").forEach(b=>{const cv=b.querySelector("canvas"),k=cv.clientWidth/595.28*2;if(Math.abs(cv.width-595.28*k)>2){cv.width=Math.round(595.28*k);cv.height=Math.round(841.89*k);const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);drawBg(cx,{w:595.28,h:841.89,bg:b.dataset.bg},k)}}))};
-$("bPick").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("mBlank").classList.remove("on");if(b.dataset.bg==="omok"){try{if(CO.on&&CO.state==="in"){const others=Object.entries(CO.members||{}).filter(([u,m])=>u!==CO.uid&&m&&m.on!==false);
-      if(others.length===1){ask({title:"함께 둘까요?",text:`방에 ${others[0][1].name||"상대"}님이 있어요. 오목 대국을 신청할까요? '취소'를 누르면 이 아이패드에서 혼자 둬요.`,ok:"대국 신청"}).then(y=>{if(y)coOmokInvite(others[0][0]);else omokGame()});return}
-      if(others.length>1){toast("함께 편집 창에서 같이 둘 사람 옆 '⚫ 오목'을 눌러 주세요",2600);coUI();$("mCo").classList.add("on");return}}}catch(e){}omokGame();return}blankPage(b.dataset.bg)};
+$("bPick").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("mBlank").classList.remove("on");if(b.dataset.bg==="omok"){omokGame();return}blankPage(b.dataset.bg)};
 $("bPickX").onclick=()=>$("mBlank").classList.remove("on");
 $("mBlank").addEventListener("click",e=>{if(e.target.id==="mBlank")$("mBlank").classList.remove("on")});
 document.querySelectorAll("#empty [data-bg]").forEach(b=>b.onclick=()=>blankPage(b.dataset.bg));
@@ -3868,7 +3867,11 @@ document.addEventListener("paste",e=>{const a=document.activeElement;if(a&&a!==K
 const FBCFG={apiKey:"AIzaSyAjFoWaMvd9_Cy84BVnhYGG5M6kz5QJto4",authDomain:"justnote-7b64c.firebaseapp.com",databaseURL:"https://justnote-7b64c-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"justnote-7b64c",storageBucket:"justnote-7b64c.firebasestorage.app",messagingSenderId:"211106165719",appId:"1:211106165719:web:e986f5fe7bc1cd537cd192"};
 const CO={on:false,code:null,role:null,perm:"edit",uid:null,db:null,offs:[],pushed:new Map(),srcUp:new Set(),order:"",lead:true,follow:true,lastFollow:null,members:{},reqs:{},state:""};
 try{window.__CO=CO}catch(e){}
-function coName(){try{return localStorage.getItem("just-co-name")||""}catch(e){return""}}
+function coDevName(){/* a web page can't read the name given to the iPad in Settings, so the device kind + a short number that stays the same on this device */
+  const ua=navigator.userAgent||"";const touchMac=/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
+  const kind=/iPad/.test(ua)||touchMac?"iPad":/iPhone/.test(ua)?"iPhone":/Android/.test(ua)?(/Mobile/.test(ua)?"Android 폰":"Android 태블릿"):/Mac/.test(ua)?"Mac":/Windows/.test(ua)?"Windows PC":"기기";
+  let n="";try{n=localStorage.getItem("just-co-devno")||"";if(!n){n=String(10+Math.floor(Math.random()*90));localStorage.setItem("just-co-devno",n)}}catch(e){}return kind+(n?" "+n:"")}
+function coName(){try{return localStorage.getItem("just-co-name")||coDevName()}catch(e){return coDevName()}}
 function coLoad(){if(window.firebase&&firebase.database&&firebase.auth)return Promise.resolve();const base="https://cdn.jsdelivr.net/npm/firebase@10.12.2/";
   const load=s=>new Promise((res,rej)=>{const e=document.createElement("script");e.src=base+s;e.onload=res;e.onerror=()=>rej(new Error("인터넷 연결을 확인해 주세요"));document.head.appendChild(e)});
   return(window.firebase?Promise.resolve():load("firebase-app-compat.js")).then(()=>Promise.all([firebase.auth?0:load("firebase-auth-compat.js"),firebase.database?0:load("firebase-database-compat.js")]))}
@@ -3930,7 +3933,7 @@ function coSync(){coListen(coR("pages"),"child_added",s=>{const v=s.val();if(v&&
   const me=coR("members/"+CO.uid+"/on");me.set(true);me.onDisconnect().set(false)}
 /* the leader's page goes to everyone who follows */
 setInterval(()=>{if(!CO.on||CO.state!=="in"||!CO.lead||CO.perm==="view")return;let p=null;try{p=V.on?S.pages[V.i]:page()}catch(e){p=page()}if(!p||p.id===CO.lastFollow)return;CO.lastFollow=p.id;coR("follow").set({id:p.id,by:CO.uid,t:Date.now()}).catch(()=>{})},350);
-async function coHost(){const nm=($("coName")&&$("coName").value.trim())||"방장";try{localStorage.setItem("just-co-name",nm)}catch(e){}
+async function coHost(){const nm=($("coName")&&$("coName").value.trim())||coDevName();try{localStorage.setItem("just-co-name",nm)}catch(e){}
   if(!S.pages.length){toast("먼저 악보나 노트를 열어 주세요");return}coStatus("방을 만드는 중…");
   try{await coInit();let code="";for(let t=0;t<8;t++){code=String(Math.floor(100000+Math.random()*900000));if(!(await CO.db.ref("rooms/"+code+"/info").get()).exists())break}
     Object.assign(CO,{on:true,code,role:"host",perm:"edit",state:"in",lead:true,follow:false,order:"",lastFollow:null});CO.pushed.clear();CO.srcUp.clear();coRemote.clear();
@@ -3938,7 +3941,7 @@ async function coHost(){const nm=($("coName")&&$("coName").value.trim())||"방�
     coStatus("악보를 올리는 중…");for(const id of new Set(S.pages.map(p=>p.src).filter(Boolean)))await coUpSrc(id);await coPush();coSync();
     coListen(coR("req"),"value",s=>{CO.reqs=s.val()||{};coUI();if(Object.keys(CO.reqs).length){$("mCo").classList.add("on");toast("참가 요청이 왔어요")}});
     coR("info").onDisconnect().cancel();coStatus("");coUI();toast("방을 만들었어요 · 코드 "+code)}catch(e){coStop();coStatus("방을 만들지 못했어요: "+(e.message||e))}}
-async function coJoin(){const code=($("coCode").value||"").replace(/\D/g,""),nm=($("coName").value||"").trim()||"참가자";if(code.length!==6){coStatus("6자리 방 코드를 넣어 주세요");return}try{localStorage.setItem("just-co-name",nm)}catch(e){}
+async function coJoin(){const code=($("coCode").value||"").replace(/\D/g,""),nm=($("coName").value||"").trim()||coDevName();if(code.length!==6){coStatus("6자리 방 코드를 넣어 주세요");return}try{localStorage.setItem("just-co-name",nm)}catch(e){}
   coStatus("방을 찾는 중…");try{await coInit();const info=(await CO.db.ref("rooms/"+code+"/info").get()).val();if(!info){coStatus("그 코드의 방이 없어요");return}
     Object.assign(CO,{on:true,code,role:"guest",state:"wait",lead:false,follow:true,order:"",lastFollow:null});CO.pushed.clear();coRemote.clear();CO.roomName=info.name;
     await coR("req/"+CO.uid).set({name:nm,t:Date.now()});coR("req/"+CO.uid).onDisconnect().remove();coUI();coStatus("방장이 허락하기를 기다리는 중…");
@@ -3972,7 +3975,6 @@ function coUI(){const chip=$("coChip");if(CO.on&&CO.state==="in"){const n=Object
    
    <p class="cost" id="coStat"></p>`;
   b.querySelectorAll("[data-ok]").forEach(x=>x.onclick=async()=>{const u=x.dataset.ok,r=CO.reqs[u];await coR("members/"+u).set({name:r&&r.name||"참가자",perm:x.dataset.p,on:true});await coR("req/"+u).remove()});
-  b.querySelectorAll("[data-omok]").forEach(x=>x.onclick=()=>coOmokInvite(x.dataset.omok));
   b.querySelectorAll("[data-no]").forEach(x=>x.onclick=()=>coR("req/"+x.dataset.no).remove());
   b.querySelectorAll("[data-sw]").forEach(x=>x.onclick=()=>{const u=x.dataset.sw,m=CO.members[u];coR("members/"+u+"/perm").set(m.perm==="view"?"edit":"view")});
   b.querySelectorAll("[data-kick]").forEach(x=>x.onclick=async()=>{if(await ask({title:"내보낼까요?",text:"이 사람은 더 이상 함께 편집하지 않아요.",ok:"내보내기",danger:true}))coR("members/"+x.dataset.kick).remove()});
@@ -4008,7 +4010,7 @@ function omokGame(on){let ov=$("omokOv");if(!ov){ov=document.createElement("div"
 async function coOmokInvite(u){if(!CO.on||CO.state!=="in")return;const cur=(await coR("omok").get()).val();if(cur&&cur.state==="play"&&!cur.win){if(!(await ask({title:"진행 중인 오목이 있어요",text:"새로 신청하면 지금 대국은 끝나요.",ok:"새로 신청"})))return}
   await coR("omok").set({state:"invite",b:CO.uid,w:u,first:"b",by:CO.uid,t:Date.now()});$("mCo").classList.remove("on");toast(`${(CO.members[u]||{}).name||"상대"}님에게 오목 대국을 신청했어요 · 수락하면 바로 시작돼요`,2600)}
 let coOmokAsked=0;
-function coOmokWatch(v){if(!v){if(window.__OMK&&window.__OMK.online){window.__OMK.close();toast("오목 대국이 끝났어요")}return}
+function coOmokWatch(v){return;if(!v){if(window.__OMK&&window.__OMK.online){window.__OMK.close();toast("오목 대국이 끝났어요")}return}
   const me=CO.uid,inGame=v.b===me||v.w===me;if(!inGame)return;
   if(v.state==="invite"){if(v.w===me&&coOmokAsked!==v.t){coOmokAsked=v.t;const who=(CO.members[v.b]||{}).name||"상대";
       ask({title:"오목 대국 신청",text:`${who}님이 오목 대국을 신청했어요. 흑은 ${who}님, 백은 나예요.`,ok:"수락"}).then(y=>{if(y)coR("omok/state").set("play");else coR("omok").remove()})}return}
