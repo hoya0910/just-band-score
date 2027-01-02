@@ -915,8 +915,11 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 </style>
 <div id="audWarn" class="audwarn" hidden>⚠ 소리가 잠깐 끊겼어요 · 화면을 한 번 누르면(클릭) 바로 다시 울려요</div>
 <style>
-#documents{height:36px;display:flex;align-items:stretch;background:var(--pane);border-bottom:1px solid var(--line);box-sizing:border-box}
-#app{height:calc(100% - 36px)!important}
+#documents{padding-top:var(--sat);height:calc(36px + var(--sat));display:flex;align-items:stretch;background:var(--pane);border-bottom:1px solid var(--line);box-sizing:border-box}
+#app{height:calc(100% - 36px - var(--sat))!important}
+#app header.top .r1{padding-top:10px!important}
+#app header.top .vcorner{top:10px!important}
+.jnVersion{display:inline-flex;align-items:center;flex:none;padding:0 8px;font:700 12px system-ui;color:var(--ink)}
 #documents button,#multi button{min-height:32px;padding:0 9px;font-size:13px;font-weight:700;white-space:nowrap;border:0;background:transparent;color:inherit}
 #documents #openTabs,#multi #deleteMany{color:var(--ac)}
 #tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
@@ -943,7 +946,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 #view.withmet #metbar.inview .vmenu[hidden]{display:none!important}
 #omokOv.on~#mAsk,body #mAsk.on{z-index:900!important}
 </style>
-<nav id="documents" aria-label="열린 문서"><div id="tabs"></div><button id="openTabs">＋ 파일 열기</button></nav>
+<nav id="documents" aria-label="열린 문서"><span class="jnVersion">v1.0.1</span><div id="tabs"></div><button id="openTabs">＋ 파일 열기</button></nav>
 <div class="app noTray metOff" id="app" data-tool="pen">
 <button type="button" id="metTog" class="railshow mettog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 18H5z"/><path d="M12 15l5-9"/></svg><span>메트로놈 열기</span></button>
 <button type="button" id="railShow" class="railshow" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 10l2 2-2 2"/></svg><span>메뉴 보기</span></button>
@@ -1264,7 +1267,7 @@ header.top .sq{width:54px!important;gap:3px!important;padding:0 2px!important}he
 .lempty{text-align:center;color:var(--mute);padding:60px 0}
 </style>
 <section class="lib" id="lib">
-  <div class="lh"><h1>내 보관함</h1><button id="lClose">작업으로 돌아가기</button><button id="lOpen">파일에서 열기</button><button class="pri" id="lNew">새 프로젝트</button></div>
+  <div class="lh"><h1>내 보관함 <span class="jnVersion">v1.0.1</span></h1><button id="lClose">작업으로 돌아가기</button><button id="lOpen">파일에서 열기</button><button class="pri" id="lNew">새 프로젝트</button></div>
   <div class="fbar" id="fbar"></div>
   <div class="grid" id="grid"></div>
 </section>
