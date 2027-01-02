@@ -914,8 +914,38 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
 .tools button.on{background:var(--ac);color:var(--acInk)}
 </style>
 <div id="audWarn" class="audwarn" hidden>⚠ 소리가 잠깐 끊겼어요 · 화면을 한 번 누르면(클릭) 바로 다시 울려요</div>
-<div class="app noTray" id="app">
-<button type="button" id="metTog" class="railshow mettog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 18H5z"/><path d="M12 15l5-9"/></svg><span>메트로놈 가리기</span></button>
+<style>
+#documents{height:36px;display:flex;align-items:stretch;background:var(--pane);border-bottom:1px solid var(--line);box-sizing:border-box}
+#app{height:calc(100% - 36px)!important}
+#documents button,#multi button{min-height:32px;padding:0 9px;font-size:13px;font-weight:700;white-space:nowrap;border:0;background:transparent;color:inherit}
+#documents #openTabs,#multi #deleteMany{color:var(--ac)}
+#tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
+#tabs>div{display:flex;align-items:center;border-right:1px solid var(--line);flex:none}
+#tabs .active{background:var(--chip);box-shadow:inset 0 -3px var(--ac)}
+#tabs button:first-child{max-width:min(42vw,260px);overflow:hidden;text-overflow:ellipsis}
+#documents #tabs button+button{font-size:18px;opacity:.75}
+#multi{display:flex;justify-content:center;flex-wrap:wrap}
+#multi #deleteMany{color:#d54b47}
+#multi button[hidden]{display:none}
+#list .th.picked{outline:3px solid var(--ac);outline-offset:-2px}
+#list .th.picked::after{content:"✓";position:absolute;right:4px;bottom:4px;border-radius:50%;background:var(--ac);color:var(--acInk);width:24px;text-align:center;font-weight:bold}
+#app button,#documents button,.vmenu button,#view button,#list .th{touch-action:manipulation}
+#txh{z-index:12;pointer-events:auto}
+#txh::after{inset:-9px}
+#layer .ob .ofix{display:none}
+#layer .ob.osel .ofix{display:block;position:absolute;bottom:4px;right:16px;min-height:30px;padding:0 10px;background:var(--ac);color:var(--acInk);border:0;border-radius:15px;font-size:13px;font-weight:bold}
+#mDots i:only-child{transform:none!important;transition:none!important}
+#mDots i:only-child.hit{opacity:1!important;box-shadow:inset 0 0 0 3px var(--ink)}
+#view.withmet #vExit{display:none!important}
+#view.withmet #metbar.inview .mr1{flex-wrap:wrap!important;box-sizing:border-box;width:100%;height:auto!important}
+#view.withmet #metbar.inview{height:auto!important;max-height:55vh}
+#view.withmet #metbar.inview .mr1>*{margin-left:0!important}
+#view.withmet #metbar.inview .vmenu[hidden]{display:none!important}
+#omokOv.on~#mAsk,body #mAsk.on{z-index:900!important}
+</style>
+<nav id="documents" aria-label="열린 문서"><div id="tabs"></div><button id="openTabs">＋ 파일 열기</button></nav>
+<div class="app noTray metOff" id="app" data-tool="pen">
+<button type="button" id="metTog" class="railshow mettog"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 18H5z"/><path d="M12 15l5-9"/></svg><span>메트로놈 열기</span></button>
 <button type="button" id="railShow" class="railshow" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 10l2 2-2 2"/></svg><span>메뉴 보기</span></button>
 <header class="top">
 <div class="r1">
@@ -949,7 +979,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   </div>
   <input type="file" id="filePhoto" accept="image/*" multiple hidden><input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
   <input type="file" id="file" accept="application/pdf,image/*,.pdf,application/json,.json" multiple hidden><input type="file" id="fileDoc" accept="application/pdf,.pdf,application/json,.json" multiple hidden>
-  <input type="file" id="wfile" accept="application/pdf,.pdf,application/json,.json" hidden>
+  <input type="file" id="wfile" multiple accept="application/pdf,.pdf,application/json,.json,image/*" hidden>
   <div class="urgrp"><button id="bUndo" disabled aria-label="되돌리기" title="되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>되돌리기</span></button><button id="bRedo" disabled aria-label="앞으로" title="앞으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>앞으로</span></button></div>
   <div class="grp"><button id="zOut" aria-label="축소">−</button><span class="zoom" id="zv">100%</span><button id="zIn" aria-label="확대">+</button></div>
   <button id="bResetSq" class="sq sqA rsq" title="이 페이지 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>초기화</span></button>
@@ -1058,6 +1088,7 @@ header.top .r1{padding-right:max(10px,env(safe-area-inset-right))!important}
   <button type="button" id="mOpen" class="metopen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-2.6-15.5a1.4 1.4 0 0 0-2.8 0z"/><path d="M12 15l5-8"/><path d="M6.5 21h11"/></svg><span>메트로놈 열기</span></button>
   <button type="button" id="railHide" class="railhide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></svg><span>메뉴 가리기</span></button>
   <button type="button" id="bImp" class="impbig" aria-label="페이지 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12 10v7M8.5 13.5h7"/></svg><span class="impL">페이지 추가<small>사진·파일·노트</small></span><b class="impP">+</b><span class="impS">+ 페이지</span></button>
+  <div id="multi"><button id="selectMany">여러 장 선택</button><button id="deleteMany" hidden>삭제</button></div>
   <div class="list" id="list"></div>
   <div class="pact"><div class="vmw padd bw"><button id="bBlank" class="padd"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>빈 페이지 추가</button></div><button id="pUp" hidden>위로</button><button id="pDown" hidden>아래로</button><button id="pDup" class="pico" title="이 페이지 복제" aria-label="복제"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>복제</span></button><button id="pDel" class="pico" title="이 페이지 삭제" aria-label="삭제"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>삭제</span></button></div>
 </aside>
@@ -1715,7 +1746,13 @@ function save(){try{coPushSoon()}catch(e){}if(!S.pid)return;try{thumbRefresh()}c
 async function libThumb(p){if(!p)return"";try{if(p.src&&!SRC.get(p.src)){await hydratePages([p]);for(let i=0;i<50&&!SRC.get(p.src);i++)await new Promise(r=>setTimeout(r,200))}
     if(p.src&&!SRC.get(p.src))return"";const cv=await composite(p,340,2);const d=cv.getContext("2d").getImageData(0,0,cv.width,cv.height).data;let ink=false;
     if(p.src){for(let i=0;i<d.length;i+=24)if(d[i]<230){ink=true;break}}else ink=true;const u=ink?cv.toDataURL("image/jpeg",.86):"";cv.width=0;cv.height=0;return u}catch(e){return""}}
-async function saveNow(){clearTimeout(save.t);if(!S.pid)return;try{const r=rec();let t=S.pages[0]?await libThumb(S.pages[0]):"";if(!t){try{const o=await DB.get("proj:"+S.pid);t=o&&o.thumb||""}catch(e){}}r.thumb=t;await DB.put("proj:"+S.pid,r);await DB.put("last",S.pid);$("saved").textContent="보관함에 저장됨"}catch(e){$("saved").textContent="이 기기에 저장 안 됨"}}
+let saving=Promise.resolve();
+function saveNow(){
+  clearTimeout(save.t);if(!S.pid)return Promise.resolve(true);
+  const r=rec();
+  saving=saving.then(async()=>{try{let t=r.pages[0]?await libThumb(r.pages[0]):"";if(!t){try{const o=await DB.get("proj:"+r.id);t=o&&o.thumb||""}catch(e){}}r.thumb=t;await DB.put("proj:"+r.id,r);if(S.pid===r.id){await DB.put("last",r.id);$("saved").textContent="보관함에 저장됨"}return true}catch(e){$("saved").textContent="이 기기에 저장 안 됨";toast("저장 공간을 확인해 주세요");return false}});
+  return saving
+}
 const redo=[];
 function snap(){undo.push(JSON.stringify({pages:S.pages,cur:S.cur}));if(undo.length>60)undo.shift();redo.length=0;$("bUndo").disabled=false;$("bRedo").disabled=true}
 function doUndo(){if(coView())return;const s=undo.pop();if(!s)return;redo.push(JSON.stringify({pages:S.pages,cur:S.cur}));$("bRedo").disabled=false;const o=JSON.parse(s);S.pages=o.pages;S.cur=Math.min(o.cur,Math.max(0,o.pages.length-1));S.sel=null;$("bUndo").disabled=!undo.length;renderAll();save()}
@@ -1729,7 +1766,7 @@ async function hydrate(r){if(SRC.has(r.id))return;if(r.kind==="pdf"){const doc=a
     let th=null;try{const W=480,H=Math.max(1,Math.round(W*img.naturalHeight/img.naturalWidth));th=document.createElement("canvas");th.width=W;th.height=H;th.getContext("2d").drawImage(img,0,0,W,H)}catch(e){th=null}
     SRC.set(r.id,{...r,img,th})}}
 async function hydratePages(pages){for(const id of new Set(pages.map(p=>p.src).filter(Boolean))){if(SRC.has(id))continue;try{const r=await DB.get("src:"+id);if(r)await hydrate(r)}catch(e){}}}
-async function addFiles(files,plain){
+async function addFiles(files,plain,separate=false){
   files=[...files];
   if(!plain){for(const f of files.filter(f=>/\.pdf$/i.test(f.name)||f.type==="application/pdf")){const o=await pdfProject(f);if(!o)continue;
     const yes=await ask({title:"JUST MUSIC NOTE 작업 파일이에요",text:`'${o.project.name||f.name}'을(를) 메모·파트·메트로놈까지 수정할 수 있는 작업으로 열까요? '취소'를 누르면 지금 프로젝트에 페이지로만 붙여요.`,ok:"작업으로 열기"});
@@ -1737,8 +1774,8 @@ async function addFiles(files,plain){
   const works=files.filter(f=>/\.json$/i.test(f.name)||f.type==="application/json");
   if(works.length){files=files.filter(f=>!works.includes(f));for(const w of works)await importWork(w)}
   if(!files.length)return;
-  if(!S.pid)await newProject();
-  snap();const add=[];let n=0;
+  if(!separate){if(!S.pid)await newProject();snap()}
+  const add=[];let n=0;
   for(const f of files){
     n++;toast(`불러오는 중… ${n}/${files.length}`);
     try{
@@ -1755,8 +1792,18 @@ async function addFiles(files,plain){
       }
     }catch(e){toast(/heic|heif/i.test(f.type+f.name)?`${f.name} · HEIC 사진은 사진 앱에서 JPG로 공유해 주세요`:`${f.name} 을(를) 열 수 없어요`)}
   }
+  if(!add.length)return;
+  if(separate){
+    if(S.pid&&S.pages.length){syncTabs();if(!await saveNow())return;
+      Object.assign(S,{pid:uid(),folder:undefined,created:Date.now(),pages:[],def:DEF(),metDef:MDEF()});
+    }
+    if(!S.pid)await newProject();
+    S.name=files[0].name;S.tsel=S.osel=null;S.armed=null;
+    undo.length=redo.length=0;$("bUndo").disabled=$("bRedo").disabled=true;
+    $("lib").classList.remove("on")
+  }
   const was=S.pages.length,at=was?S.cur+1:0;S.pages.splice(at,0,...add);S.cur=at;S.sel=null;
-  if(!was&&add.length&&/^새 프로젝트/.test(S.name))S.name=files[0].name.replace(/\.[^.]+$/,"");
+  if(!separate&&!was&&add.length&&(/^(새 프로젝트|\d{8}제목없음)/.test(S.name)))S.name=files[0].name;
   toast(`${add.length}페이지를 추가했어요`);renderAll();save();
 }
 async function blankPage(bg){if(typeof bg!=="string")bg="blank";if(!S.pid)await newProject();snap();const p=page();const np={id:uid(),src:null,i:0,w:595.28,h:841.89,bg,boxes:[],ink:[],texts:[]};const at=S.pages.length?S.cur+1:0;S.pages.splice(at,0,np);S.cur=at;S.sel=null;renderAll();save()}
@@ -1887,7 +1934,7 @@ function omokJudge(b,c,r,v){/* stone already on (c,r) */let five=false,over=fals
 function omokTap(p,px,py,L){const o=omokState(p),g=L||omokPageLay(p);o.msg="";
   for(const bt of g.btns)if(px>=bt.x&&px<=bt.x+bt.w&&py>=bt.y&&py<=bt.y+bt.h){
     if(bt.id==="undo"){if(o.mv.length){o.mv.pop();o.win=null}else o.msg="무를 수가 없어요"}
-    else if(bt.id==="new"){if(o.mv.length&&!o.win&&!confirm("새 게임을 시작할까요? 지금 판은 지워져요."))return true;o.mv=[];o.win=null}
+    else if(bt.id==="new"){o.mv=[];o.win=null}
     else if(bt.id==="exit")return"exit";
     else if(bt.id==="first"){if(o.mv.length){o.msg="수를 두기 전에만 바꿀 수 있어요 (새 게임)"}else o.first=o.first==="w"?"b":"w"}
     return true}
@@ -2033,7 +2080,37 @@ function whiteTo(ctx,p,W,H){const k=W/p.w;for(const st of p.ink||[])if(st.wh)dra
 function metOnAt(k){const P=S.pages;for(let i=k;i>=0;i--){const p=P[i];if(!p)return false;if(p.metOn===true||p.metOn===false)return p.metOn;if(!p.cont)return false}return false}
 /* older projects: pages without their own settings used to follow the page before */
 function songMigrate(P,v){if(v===2||!P)return;P.forEach((p,k)=>{if(k>0&&!p.met)p.cont=true})}
+let choosing=false, selectionProject=null;
+const picked=new Set();
+function selectionUI(){
+  for(const el of $("list").querySelectorAll(".th")){
+    el.classList.toggle("picked",picked.has(S.pages[+el.dataset.k]));
+    if(choosing)el.classList.remove("on");
+  }
+  $("selectMany").textContent=choosing?"취소":"여러 장 선택";
+  $("deleteMany").hidden=!choosing;
+  $("deleteMany").disabled=!picked.size;
+  $("deleteMany").textContent=picked.size+"장 삭제";
+  for(const id of ["pUp","pDown","pDup","pDel"])$(id).disabled=choosing||!S.pages.length;
+}
+$("selectMany").onclick=()=>{
+  if(!S.pages.length)return;
+  choosing=!choosing;selectionProject=S.pid;picked.clear();renderThumbs()
+};
+$("deleteMany").onclick=async()=>{
+  if(!picked.size||!choosing)return;
+  if(!await ask({title:picked.size+"장을 삭제할까요?",text:"선택한 페이지와 필기가 함께 삭제됩니다. 되돌리기로 복원할 수 있어요.",ok:"삭제",danger:true}))return;
+  if(selectionProject!==S.pid||!picked.size)return;
+  snap();
+  const current=page(),before=S.pages.slice(0,S.cur).filter(p=>!picked.has(p)).length;
+  S.pages.forEach((p,i)=>{if(i&&picked.has(S.pages[i-1])&&!picked.has(p))songFreeze(i)});
+  S.pages=S.pages.filter(p=>!picked.has(p));
+  S.cur=Math.max(0,S.pages.includes(current)?S.pages.indexOf(current):Math.min(before,S.pages.length-1));
+  S.sel=S.tsel=S.osel=null;choosing=false;picked.clear();renderAll();save()
+};
 function renderThumbs(){
+  if(selectionProject!==S.pid||!S.pages.length){choosing=false;picked.clear()}
+  for(const p of picked)if(!S.pages.includes(p))picked.delete(p);
   /* pages are grouped by song: a group starts at page 1 or at a page with its own tempo (새 곡); following pages continue it */
   const P=S.pages,groups=[];
   /* pages with the metronome on are boxed by song; pages without it are listed on their own */
@@ -2045,7 +2122,7 @@ function renderThumbs(){
     return `<div class="song${gi%2?" alt":""}${cur?" cur":""}"><div class="sh"><span>♩${e.bpm} · ${e.num}/${e.den}${e.drum&&DRUMS[e.drum]?" · 🥁"+DRUMS[e.drum].n:""}</span><i>${g.pages.length}장</i></div>${g.pages.map(thHtml).join("")}</div>`}).join("")+`<button type="button" class="ladd" id="lAdd"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>페이지 추가</span></button>`;$("lAdd").onclick=e=>{e.stopPropagation();$("bBlank").click()};
   $("list").querySelectorAll(".th").forEach(el=>{const k=+el.dataset.k,p=P[k],im=el.querySelector("img");if(p&&p.tn&&im)im.src=p.tn;if(p&&p.tn&&p.tnSig===thumbSig(p))return;thumb(p).then(u=>{if(im&&!(p.tn&&p.tnSig===thumbSig(p)))im.src=u}).catch(()=>{})});
   $("list").querySelector(".on")?.scrollIntoView({block:"nearest"});
-  ["pUp","pDown","pDup","pDel"].forEach(id=>$(id).disabled=!S.pages.length);
+  selectionUI();
 }
 let rTok=0;
 /* ---------- close-up: when zoomed in so far that the whole page can't be drawn sharply, the part on screen
@@ -2119,7 +2196,7 @@ async function objsTo(ctx,p,k){for(const o of p.objs||[]){
   if(o.t==="gtr")drawGuitarAt(ctx,o.x*p.w*k,o.y*p.h*k,o.w*p.w*k,o.sp*k);
   else if(o.t==="img"){const im=objImg(o);await imgReady(im);try{ctx.drawImage(im,o.x*p.w*k,o.y*p.h*k,o.w*p.w*k,o.h*p.h*k)}catch(e){}}}}
 function objsHtml(p,s){return(p.objs||[]).map(o=>{const h=objH(o,p)/p.h;
-  return `<div class="ob${o.id===S.osel?" osel":""}" data-oid="${o.id}" style="left:${o.x*100}%;top:${o.y*100}%;width:${o.w*100}%;height:${h*100}%">${o.t==="img"?`<img alt="" src="${o.src}">`:"<canvas></canvas>"}<span class="oh" data-h="se"></span>${o.t==="stf"||o.t==="gtr"?'<span class="oh" data-h="e"></span>':""}<button class="odel" aria-label="삭제">✕</button>${o.t==="img"?'<button class="ocrop" aria-label="영역 다시 자르기">✂</button>':""}</div>`}).join("")}
+  return `<div class="ob${o.id===S.osel?" osel":""}" data-oid="${o.id}" style="left:${o.x*100}%;top:${o.y*100}%;width:${o.w*100}%;height:${h*100}%">${o.t==="img"?`<img alt="" src="${o.src}">`:"<canvas></canvas>"}<span class="oh" data-h="se"></span>${o.t==="stf"||o.t==="gtr"?'<span class="oh" data-h="e"></span>':""}<button class="odel" aria-label="삭제">✕</button>${o.t==="img"?'<button class="ofix">완료</button><button class="ocrop" aria-label="영역 다시 자르기">✂</button>':""}</div>`}).join("")}
 function paintObjs(){const p=page();if(!p)return;const s=$("paper").clientWidth/p.w,dpr=Math.min(devicePixelRatio||1,2.5);
   $("layer").querySelectorAll(".ob").forEach(el=>{const o=(p.objs||[]).find(x=>x.id===el.dataset.oid);if(!o||(o.t!=="stf"&&o.t!=="gtr"))return;const cv=el.querySelector("canvas");
     const W=Math.max(1,Math.round(el.clientWidth*dpr)),H=Math.max(1,Math.round(el.clientHeight*dpr));cv.width=W;cv.height=H;const cx=cv.getContext("2d");cx.clearRect(0,0,W,H);if(o.t==="gtr")drawGuitarAt(cx,0,0,W,o.sp*s*dpr);else drawStaffAt(cx,0,0,W,o.sp*s*dpr,o.clef)})}
@@ -2156,16 +2233,16 @@ async function insertImage(file,direct){const p=page();if(!p){toast("먼저 페�
     try{if(ou.startsWith("blob:"))URL.revokeObjectURL(ou)}catch(x){}
     const pr=$("paper").getBoundingClientRect(),sr=$("stage").getBoundingClientRect();const w=.4,h=w*p.w*cv.height/cv.width/p.h;
     const cy=((Math.max(pr.top,sr.top)+Math.min(pr.bottom,sr.bottom))/2-pr.top)/pr.height;
-    snap();p.objs=p.objs||[];const o={id:uid(),t:"img",src,orig,crop:cr,x:.3,y:Math.max(0,Math.min(1-h,(isFinite(cy)?cy:.4)-h/2)),w,h};p.objs.push(o);S.osel=o.id;S.tool="sel";renderBoxes();renderTray();save();
+    snap();p.objs=p.objs||[];const o={id:uid(),t:"img",src,orig,crop:cr,x:.3,y:Math.max(0,Math.min(1-h,(isFinite(cy)?cy:.4)-h/2)),w,h};p.objs.push(o);S.osel=o.id;S.tsel=S.sel=S.armed=null;S.tool="sel";renderBoxes();renderTray();save();
     toast("이미지를 넣었어요 · 끌어서 옮기고, 동그라미로 크기를 바꿔요")
   }catch(e){console.error(e);toast("이미지를 넣지 못했어요 · 조금 작은 사진으로 다시 해 주세요")}}
 /* crop picker: returns the chosen area as fractions of the image, or null */
 let CR=null;
-function cropOpenLoading(){try{closeMenus()}catch(e){}["penPop","txtPop"].forEach(id=>{const el=$(id);if(el)el.hidden=true});$("cLoad").hidden=false;$("cWrap").style.visibility="hidden";$("cGo").disabled=true;$("mCrop").classList.add("on");$("cX").onclick=()=>cropClose()}
+function cropOpenLoading(){$("mIns").classList.remove("on");try{closeMenus()}catch(e){}["penPop","txtPop"].forEach(id=>{const el=$(id);if(el)el.hidden=true});$("cLoad").hidden=true;$("cWrap").style.visibility="hidden";$("cGo").disabled=true}
 function cropClose(){$("mCrop").classList.remove("on");$("cLoad").hidden=true}
-function cropAsk(url,start){return new Promise(res=>{CR={...(start||{x:.05,y:.05,w:.9,h:.9}),res};$("cImg").onload=()=>{$("cLoad").hidden=true;$("cWrap").style.visibility="";$("cGo").disabled=false;cropDraw()};$("cImg").src=url;$("mCrop").classList.add("on");if($("cImg").complete&&$("cImg").naturalWidth)$("cImg").onload();
-  const done=v=>{$("mCrop").classList.remove("on");const r=CR&&CR.res;CR=null;r&&r(v)};
-  $("cX").onclick=()=>done(null);$("cGo").onclick=()=>done({x:CR.x,y:CR.y,w:CR.w,h:CR.h});$("cAll").onclick=()=>{Object.assign(CR,{x:0,y:0,w:1,h:1});cropDraw()};
+function cropAsk(url,start){return new Promise(res=>{CR={...(start||{x:.05,y:.05,w:.9,h:.9}),res};$("cImg").onload=()=>{$("cLoad").hidden=true;$("cWrap").style.visibility="";$("cGo").disabled=false;$("mCrop").classList.add("on");cropDraw()};$("cImg").src=url;if($("cImg").complete&&$("cImg").naturalWidth)$("cImg").onload();
+  const done=v=>{$("cImg").onload=null;$("cImg").onerror=null;$("mCrop").classList.remove("on");const r=CR&&CR.res;CR=null;r&&r(v)};
+  $("cImg").onerror=()=>done(null);$("cX").onclick=()=>done(null);$("cGo").onclick=()=>done({x:CR.x,y:CR.y,w:CR.w,h:CR.h});$("cAll").onclick=()=>{Object.assign(CR,{x:0,y:0,w:1,h:1});cropDraw()};
   })}
 function cropDraw(){if(!CR)return;for(const id of ["cBox","cHnd"]){const b=$(id);b.style.left=CR.x*100+"%";b.style.top=CR.y*100+"%";b.style.width=CR.w*100+"%";b.style.height=CR.h*100+"%"}}
 (()=>{let d=null;const box=$("cOv");
@@ -2194,7 +2271,13 @@ $("insX").onclick=()=>$("mIns").classList.remove("on");$("mIns").addEventListene
 $("insDoc").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)insertImage(f).catch(()=>toast("이미지를 넣지 못했어요"))};
 $("insFile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)insertImage(f).catch(()=>toast("이미지를 넣지 못했어요"))};
 let odrag=null;
+document.addEventListener("pointerdown",e=>{
+  if(S.osel&&!odrag&&!e.target.closest(".ob,#mCrop")&&ocur()?.t==="img"){
+    S.osel=null;$("layer").querySelector(".ob.osel")?.classList.remove("osel")
+  }
+},true);
 function objDown(e,el){const p=page(),o=(p.objs||[]).find(x=>x.id===el.dataset.oid);if(!o)return;e.preventDefault();e.stopPropagation();
+  if(e.target.closest(".ofix")){S.osel=null;el.classList.remove("osel");return}
   if(e.target.closest(".ocrop")){recrop(o);return}
   if(e.target.closest(".odel")){snap();p.objs=p.objs.filter(x=>x!==o);S.osel=null;renderBoxes();save();toast("지웠어요 · 되돌리기로 복구할 수 있어요");return}
   const r=$("layer").getBoundingClientRect(),h=e.target.closest(".oh");
@@ -2239,17 +2322,17 @@ function renderTray(){try{const db=$("tools").querySelector('[data-tool="dot"]')
   $("hint").classList.toggle("on",!!S.armed);$("hintT").textContent=S.armed?`'${S.armed}' 넣을 곳을 페이지에서 탭하세요`:"";
   $("layer").classList.toggle("armed",!!S.armed);
 }
-function renderAll(){try{metSync(S.cur)}catch(e){}if(document.activeElement!==$("pname"))$("pname").value=S.name;renderThumbs();renderStage();renderTray();$("zv").textContent=Math.round(S.zoom*100)+"%"}
+function renderAll(){syncTabs();try{metSync(S.cur)}catch(e){}if(document.activeElement!==$("pname"))$("pname").value=S.name;renderThumbs();renderStage();renderTray();$("zv").textContent=Math.round(S.zoom*100)+"%"}
 
 /* ---------- tools ---------- */
 /* Apple Pencil taps on buttons: iPad doesn't always turn a Pencil tap into a click (menus, size and colour buttons),
    so a short Pencil tap on a button presses it directly; the click that may follow is ignored so nothing happens twice */
 (()=>{let pd=null;
-  document.addEventListener("pointerdown",e=>{if(e.pointerType!=="pen"){pd=null;return}const b=e.target.closest("button,[data-wi],[data-c]");pd=b&&!b.disabled&&!b.closest("#pnKeys,.pnkeys")?{b,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
+  document.addEventListener("pointerdown",e=>{const b=e.target.closest("button,[data-wi],[data-c]");if(e.pointerType!=="pen"){if(b)b._pen=0;pd=null;return}pd=b&&!b.disabled&&!b.closest("#pnKeys,.pnkeys")?{b,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
   document.addEventListener("pointerup",e=>{if(e.pointerType!=="pen"||!pd)return;const q=pd;pd=null;if(Math.hypot(e.clientX-q.x,e.clientY-q.y)>12||Date.now()-q.t>700)return;
-    const b=e.target.closest("button,[data-wi],[data-c]");if(b!==q.b)return;setTimeout(()=>{if(Date.now()-(b._clk||0)<500)return;b._pen=Date.now();b.click()},60)},true);
+    const b=e.target.closest("button,[data-wi],[data-c]");if(b!==q.b)return;if(!b.isConnected||b.disabled)return;b._pen=Date.now();b.click()},true);
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button,[data-wi],[data-c]");if(!b)return;
-    if(e.isTrusted&&Date.now()-(b._pen||0)<700){e.stopImmediatePropagation();e.preventDefault();return}if(e.isTrusted)b._clk=Date.now()},true)})();
+    if(e.isTrusted&&Date.now()-(b._pen||0)<450){e.stopImmediatePropagation();e.preventDefault();return}if(e.isTrusted)b._clk=Date.now()},true)})();
 /* hold the T button: a menu to wipe the typed text in one go */
 (()=>{let tm=null,fired=0,sx=0,sy=0;const tb=()=>$("tools").querySelector('[data-tool="txt"]');
   function txMenu(b){document.querySelectorAll(".pgm").forEach(x=>x.remove());const p=page(),n=p?(p.texts||[]).length:0,all=S.pages.reduce((s,q)=>s+((q.texts||[]).length),0);
@@ -2329,6 +2412,7 @@ function inkMode(e){
   return null;
 }
 pap.addEventListener("touchstart",e=>{
+  if(e.target.closest("#txh,#txm"))return;
   const sty=[...e.changedTouches].some(t=>t.touchType==="stylus");
   if(penDown||ink||(sty&&!e.target.closest(".bx"))||(S.tool!=="sel"&&S.finger)){e.preventDefault();holdScroll(true)}
 },{passive:false});
@@ -2393,9 +2477,12 @@ pap.addEventListener("pointerdown",e=>{pap.used=false;const had=!!ink,t0=pap.las
 pap.addEventListener("pointerup",()=>{pap.used=false},true);
 pap.addEventListener("pointermove",e=>{
   /* iPad sometimes drops the start (or the middle) of a Pencil stroke; while the tip is still pressed, carry on writing */
-  if(!ink&&e.pointerType==="pen"&&(e.buttons&1)&&!pap.used&&!e.target.closest(".bx,.tx,.ob,#txh")&&$("penPop").hidden&&["pen","hl","ln","er","wh"].includes(S.tool)){papDown(e);return}
+  if(!ink&&e.pointerType==="pen"&&((e.buttons&1)||e.pressure>0)&&!pap.used&&!e.target.closest(".bx,.tx,.ob,#txh")&&$("penPop").hidden&&["pen","hl","ln","er","wh"].includes(S.tool)){papDown(e);return}
   if(!ink||e.pointerId!==ink.id)return;e.preventDefault();e.stopPropagation();
-  const evs=e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e];
+  let evs=[];
+  try{evs=e.getCoalescedEvents?.()||[]}catch{}
+  const tail=evs[evs.length-1];
+  if(!tail||tail.clientX!==e.clientX||tail.clientY!==e.clientY)evs=[...evs,e];
   if(ink.er){/* follow the whole path, even when the hand moves fast */
     const p=page(),R=((S.er&&S.er.w)||12);for(const ev of evs){const q=inkPt(ev),L=ink.lastE;if(L){const d=Math.hypot((q[0]-L[0])*p.w,(q[1]-L[1])*p.h),n=Math.min(40,Math.floor(d/(R*.5)));for(let j=1;j<=n;j++){const t=j/(n+1);eraseAt([L[0]+(q[0]-L[0])*t,L[1]+(q[1]-L[1])*t])}}eraseAt(q);ink.lastE=q}return}
   if(ink.nhg){const p=page(),ctx=ic.getContext("2d");for(const ev of evs)ink.pts.push(inkPt(ev));inkTo(ctx,p,ic.width,ic.height);ctx.save();ctx.strokeStyle="rgba(120,120,130,.55)";ctx.lineWidth=2*(devicePixelRatio||1);ctx.lineCap=ctx.lineJoin="round";ctx.beginPath();ink.pts.forEach((q,i)=>{const x=q[0]*ic.width,y=q[1]*ic.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.restore();return}
@@ -2406,7 +2493,7 @@ pap.addEventListener("pointermove",e=>{
     else if(ang<4||ang>176)y=a[1];else if(Math.abs(ang-90)<4)x=a[0];
     ink.st.pts[1]=[x,y,.6];livePaint();return}
   const p=page(),ctx=ic.getContext("2d"),k=ic.width/p.w,P=ink.st.pts;
-  for(const ev of evs){const last=P[P.length-1],q=inkPt(ev,last);if(!isFinite(q[0])||!isFinite(q[1]))continue;if(!isFinite(q[2]))q[2]=.5;if(Math.hypot(q[0]-last[0],q[1]-last[1])<.0005)continue;P.push(q)}
+  for(const ev of evs){const last=P[P.length-1],q=inkPt(ev,last);if(!isFinite(q[0])||!isFinite(q[1]))continue;if(!isFinite(q[2]))q[2]=.5;if(Math.hypot(q[0]-last[0],q[1]-last[1])<(e.pointerType==="pen"?.00018:.0005))continue;P.push(q)}
   if(ink.st.hl){livePaint();return}
   /* where the pencil is heading next (if the browser can tell): drawn as a temporary tail so the line keeps up with the tip */
   try{const pe=e.getPredictedEvents?e.getPredictedEvents():[];const L=P[P.length-1];ink.pred=pe.slice(0,2).map(ev=>inkPt(ev,L)).filter(q=>isFinite(q[0])&&isFinite(q[1]))}catch(x){ink.pred=[]}
@@ -2548,19 +2635,21 @@ let tdrag=null,txr=null;
 /* small square at the bottom-right of the selected text: drag it to make the text bigger or smaller */
 function txhPlace(){const L=$("layer");let h=$("txh");const el=S.tsel&&L.querySelector(`.tx[data-tid="${S.tsel}"]`);
   if(!el){if(h)h.remove();$("txm")&&$("txm").remove();return}if(!h){h=document.createElement("i");h.id="txh";h.title="끌어서 글자 크기 조절"}if(h.parentElement!==L)L.appendChild(h);
-  h.style.left=(el.offsetLeft+el.offsetWidth)+"px";h.style.top=(el.offsetTop+el.offsetHeight)+"px";
+  const right=Math.min(L.clientWidth-12,el.offsetLeft+el.offsetWidth);
+  h.style.left=right+"px";h.style.top=Math.min(L.clientHeight-12,el.offsetTop+el.offsetHeight)+"px";
   let m=$("txm");if(!m){m=document.createElement("button");m.type="button";m.id="txm";m.textContent="⋯";m.title="삭제·복사 메뉴"}if(m.parentElement!==L)L.appendChild(m);
-  m.style.left=(el.offsetLeft+el.offsetWidth)+"px";m.style.top=el.offsetTop+"px"}
+  m.style.left=Math.min(right,L.clientWidth-32)+"px";m.style.top=el.offsetTop+"px"}
 function txrDown(e){const p=page(),t=p&&p.texts.find(x=>x.id===S.tsel),el=t&&$("layer").querySelector(`.tx[data-tid="${t.id}"]`);if(!el)return;
-  e.preventDefault();e.stopPropagation();try{$("txh").setPointerCapture(e.pointerId)}catch(x){}snap();
+  e.preventDefault();e.stopPropagation();if(el.isContentEditable){t.text=el.innerText.replace(/\n$/,"");el.onblur=null;el.contentEditable="false"}
+  try{$("layer").setPointerCapture(e.pointerId)}catch(x){}snap();
   txr={t,el,sx:e.clientX,sy:e.clientY,s0:t.size,w0:Math.max(12,el.offsetWidth),h0:Math.max(12,el.offsetHeight),k:($("paper").clientWidth/p.w)||1,id:e.pointerId}}
 (()=>{const fitSB=()=>{const sb=$("subbar"),vc=document.querySelector("header.top .vcorner");if(!sb||!vc||sb.hidden)return;sb.style.paddingRight="";const a=sb.getBoundingClientRect();let cov=null;
     for(const el of [vc,...vc.querySelectorAll("*")]){if(!el.offsetParent)continue;const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;if(r.bottom>a.top+2&&r.top<a.bottom-2&&r.left<a.right)cov=cov?Math.min(cov,r.left):r.left}
     if(cov!=null)sb.style.paddingRight=Math.round(a.right-cov+8)+"px"};
   new MutationObserver(()=>requestAnimationFrame(fitSB)).observe($("subbar"),{attributes:true,attributeFilter:["hidden","style","class"]});addEventListener("resize",()=>setTimeout(fitSB,120));setInterval(fitSB,1500)})();
-$("layer").addEventListener("pointermove",e=>{if(!txr||e.pointerId!==txr.id)return;const d=txr,f=Math.max((d.w0+e.clientX-d.sx)/d.w0,(d.h0+e.clientY-d.sy)/d.h0);
+$("layer").addEventListener("pointermove",e=>{if(!txr||e.pointerId!==txr.id)return;const d=txr,dx=(e.clientX-d.sx)/Math.min(240,d.w0),dy=(e.clientY-d.sy)/Math.max(45,d.h0),f=1+(Math.abs(dx)>Math.abs(dy)?dx:dy);
   d.t.size=Math.max(6,Math.min(400,Math.round(d.s0*Math.max(.15,f)*10)/10));txSize(d.el,d.t);txhPlace();try{$("tSize").value=Math.round(d.t.size);$("tSizeV").textContent=Math.round(d.t.size)}catch(x){}S.text.size=d.t.size;tRemember()});
-["pointerup","pointercancel"].forEach(ev=>$("layer").addEventListener(ev,e=>{if(!txr||e.pointerId!==txr.id)return;txr=null;save();renderBoxes();txtUI()}));
+["pointerup","pointercancel"].forEach(ev=>$("layer").addEventListener(ev,e=>{if(!txr||e.pointerId!==txr.id)return;txr=null;pap.lastPlace=Date.now();save();renderBoxes();txtUI()}));
 function txtDown(e,el){if(el.isContentEditable){const p=page(),t=p.texts.find(x=>x.id===el.dataset.tid),r=$("layer").getBoundingClientRect();tdrag={t,el,sx:e.clientX,sy:e.clientY,ox:t.x,oy:t.y,W:r.width,H:r.height,moved:false,was:true,editing:true};return}
   e.preventDefault();e.stopPropagation();el.setPointerCapture(e.pointerId);
   const p=page(),t=p.texts.find(x=>x.id===el.dataset.tid),r=$("layer").getBoundingClientRect();
@@ -2714,8 +2803,30 @@ $("bResetSq").onclick=e=>{e.stopPropagation();pageReset(S.cur)};$("sbReset").onc
 const PN={ctx:null,lo:48,oct:3,act:new Map(),held:new Map(),sus:false,vol:.8,bus:null,ins:"ap",sf:{},buf:new Map(),load:{}};
 try{const o=JSON.parse(localStorage.getItem("just-piano")||"{}");if(o.kh)PN.kh=o.kh;if(o.lo)PN.lo=o.lo;if(o.vol!=null)PN.vol=o.vol;if(o.ins)PN.ins=o.ins;if(o.kw)PN.kw=o.kw;if(o.on)setTimeout(()=>pnShow(true),0)}catch(e){}
 function pnSave(){try{localStorage.setItem("just-piano",JSON.stringify({lo:PN.lo,vol:PN.vol,ins:PN.ins,kw:PN.kw||0,kh:PN.kh||0,on:!$("piano").hidden}))}catch(e){}}
+function resetPiano(){
+  for(const m of [...PN.act.keys()]){pnMark(m,false);try{PN.act.get(m)?.src?.stop()}catch{}}
+  PN.act.clear();PN.ohh=null;PN.ctx=PN.bus=window.__PNC=null
+}
+function recoverAudio(){
+  if(document.hidden||window.__tunerOn)return;
+  const c=MET.on?MET.ctx:PN.ctx;
+  if(!c||(!MET.on&&$("piano").hidden))return;
+  if(c.state!=="running"&&c.state!=="closed")c.resume().catch(()=>{});
+  if(c.state==="running"&&c!==recoverAudio.ctx){recoverAudio.ctx=c;recoverAudio.time=c.currentTime;recoverAudio.at=performance.now();return}
+  if(c!==recoverAudio.ctx||c.currentTime!==recoverAudio.time){
+    recoverAudio.ctx=c;recoverAudio.time=c.currentTime;recoverAudio.at=performance.now()
+  }else if(!MET.on&&(c.state==="closed"||performance.now()-recoverAudio.at>1600)){
+    resetPiano();if(MET.ctx===c)MET.ctx=null;
+    if(c.state!=="closed")c.close().catch(()=>{});
+    try{pnCtx()}catch{}
+  }
+}
+window.addEventListener("pageshow",recoverAudio);
+document.addEventListener("visibilitychange",recoverAudio);
+document.addEventListener("pointerdown",recoverAudio,{capture:true,passive:true});
+setInterval(()=>{if(!MET.on&&!$("piano").hidden)recoverAudio()},500);
 function pnCtx(){/* one audio clock for the piano and the metronome/drum beat: two clocks drift apart and the iPad gives the second one extra delay */
-  if(PN.ctx&&PN.ctx.state==="closed"){PN.ctx=null;PN.bus=null}
+  if(PN.ctx&&PN.ctx.state==="closed")resetPiano();
   try{if(PN.ctx&&typeof MET!=="undefined"&&MET.ctx&&MET.ctx!==PN.ctx&&MET.ctx.state!=="closed"){PN.ctx=null;PN.bus=null}}catch(e){}
   if(!PN.ctx){const C=window.AudioContext||window.webkitAudioContext;let sh=null;try{sh=(typeof MET!=="undefined"&&MET.ctx&&MET.ctx.state!=="closed")?MET.ctx:null}catch(e){}PN.ctx=sh||new C({latencyHint:"interactive"});window.__PNC=PN.ctx;const c=PN.ctx,comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;PN.bus=c.createGain();PN.bus.gain.value=PN.vol;PN.bus.connect(comp);comp.connect(c.destination)}if(PN.ctx.state!=="running")PN.ctx.resume().catch(()=>{});return PN.ctx}
 const PNAME=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
@@ -2731,7 +2842,7 @@ async function pnBuf(ins,m){const k=ins+":"+m;if(PN.buf.has(k))return PN.buf.get
   const p=(async()=>{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const c=pnCtx();const b=await new Promise((res,rej)=>c.decodeAudioData(u.buffer,res,rej));(PN.ready=PN.ready||new Map()).set(k,b);return b})();PN.buf.set(k,p);try{return await p}catch(e){PN.buf.delete(k);return null}}
 function pnWarm(){if(PN.ins==="dr"){pnDrumPrep();return}const ins=PN.ins,[lo,hi]=pnVis();pnLoad(ins).then(()=>{let m=Math.max(PNLO,lo-2);const step=()=>{if(PN.ins!==ins||m>hi)return;pnBuf(ins,m++).finally(()=>setTimeout(step,25))};step()}).catch(()=>{})}
 function pnPlay(m){const ins=PN.ins,I=PINS[ins],k=ins+":"+m,c=pnCtx();const rb=PN.ready&&PN.ready.get(k);if(!rb){pnBuf(ins,m).catch(()=>{});pnSynth(m);return}pnOff(m,true);const rec={ins,t:c.currentTime,g:null,src:null,pend:true,off:false};PN.act.set(m,rec);pnMark(m,true);
-  const go=buf=>{if(PN.act.get(m)!==rec)return;if(!buf){PN.act.delete(m);pnSynth(m);return}const t=c.currentTime+.003,g=c.createGain(),src=c.createBufferSource();src.buffer=buf;g.gain.setValueAtTime(.9*I.g,t);src.connect(g);g.connect(PN.bus);src.start(t);rec.g=g;rec.src=src;rec.t=t;rec.pend=false;src.onended=()=>{if(PN.act.get(m)===rec){PN.act.delete(m);pnMark(m,false)}};if(rec.off)pnOff(m)};
+  const go=buf=>{if(PN.act.get(m)!==rec||c!==PN.ctx)return;if(!buf){PN.act.delete(m);pnSynth(m);return}const t=c.currentTime+.003,g=c.createGain(),src=c.createBufferSource();src.buffer=buf;g.gain.setValueAtTime(.9*I.g,t);src.connect(g);g.connect(PN.bus);src.start(t);rec.g=g;rec.src=src;rec.t=t;rec.pend=false;src.onended=()=>{if(PN.act.get(m)===rec){PN.act.delete(m);pnMark(m,false)}};if(rec.off)pnOff(m)};
   go(rb)}
 /* DRUMS = acoustic kit (FluidR3 GM standard kit, recorded) in General MIDI order, bass drum on C3; percussion above it.
    Only these keys have a name and a sound; every other key stays silent. */
@@ -2758,7 +2869,7 @@ async function pnDrumPrep(){if(PN.dbuf)return;if(PN.dbusy)return PN.dbusy;
     PN.dbuf=out;PN.dbusy=null;pnStat("")})().catch(e=>{PN.dbusy=null;pnStat("인터넷 연결 후 다시 눌러 주세요");console.warn(e)});
   return PN.dbusy}
 function pnDrum(m){const d=drumOfKey(m);if(!d)return;const c=pnCtx(),n=d[0];pnMark(m,true);clearTimeout(pnDrum.t&&pnDrum.t[m]);(pnDrum.t=pnDrum.t||{})[m]=setTimeout(()=>{if(![...PN.held.values()].includes(m))pnMark(m,false)},140);
-  const go=()=>{const b=PN.dbuf&&PN.dbuf[n];if(!b)return;const t=c.currentTime+.002;
+  const go=()=>{if(c!==PN.ctx)return;const b=PN.dbuf&&PN.dbuf[n];if(!b)return;const t=c.currentTime+.002;
     /* closed / pedal hi-hat cuts the open hi-hat, like a real kit */
     if((n===42||n===44)&&PN.ohh){try{PN.ohh.g.gain.setTargetAtTime(.0001,t,.015);PN.ohh.s.stop(t+.12)}catch(e){}PN.ohh=null}
     const src=c.createBufferSource(),g=c.createGain();src.buffer=b;g.gain.value=n===42?.8:n===53?.55:1.15;src.connect(g);g.connect(PN.bus);src.start(t);if(n===46)PN.ohh={s:src,g}};
@@ -2840,7 +2951,7 @@ let td=null;
 /* press and hold a thumbnail, then drag up/down to move the page */
 let lp=null;
 /* press and hold a page (or a song's header to move the whole song), then drag */
-$("list").addEventListener("pointerdown",e=>{if(td)return;const sh=e.target.closest(".song .sh"),t=sh?null:e.target.closest(".th");if(!t&&!sh)return;
+$("list").addEventListener("pointerdown",e=>{if(td||choosing)return;const sh=e.target.closest(".song .sh"),t=sh?null:e.target.closest(".th");if(!t&&!sh)return;
   lp={x:e.clientX,y:e.clientY,id:e.pointerId,el:t||sh,timer:setTimeout(()=>{if(!lp)return;const L=lp;lp=null;tdStart(L,e)},380)}});
 $("list").addEventListener("pointermove",e=>{if(lp&&e.pointerId===lp.id&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>8){clearTimeout(lp.timer);lp=null}},true);
 ["pointerup","pointercancel"].forEach(ev=>$("list").addEventListener(ev,()=>{if(lp){clearTimeout(lp.timer);lp=null}},true));
@@ -2868,7 +2979,7 @@ $("list").addEventListener("pointermove",e=>{if(!td||e.pointerId!==td.id)return;
 $("list").addEventListener("touchmove",e=>{if(td)e.preventDefault()},{passive:false});
 $("list").addEventListener("dragstart",e=>e.preventDefault());
 $("list").addEventListener("contextmenu",e=>{if(e.target.closest(".th"))e.preventDefault()});
-$("list").addEventListener("click",e=>{if(Date.now()-(td_end||0)<350)return;if(e.target.closest(".hd"))return;const t=e.target.closest(".th");if(!t)return;S.cur=+t.dataset.k;S.sel=null;renderAll()});
+$("list").addEventListener("click",e=>{if(Date.now()-(td_end||0)<350)return;if(e.target.closest(".hd"))return;const t=e.target.closest(".th");if(!t)return;if(choosing){const p=S.pages[+t.dataset.k];if(picked.has(p))picked.delete(p);else picked.add(p);selectionUI();return}S.cur=+t.dataset.k;S.sel=null;renderAll()});
 let td_end=0;
 async function pageReset(k){const p=S.pages[k];if(!p){toast("초기화할 악보가 없어요");return}
 
@@ -3023,7 +3134,7 @@ $("pDel").onclick=()=>{if(!page())return;snap();S.pages.splice(S.cur,1);S.cur=Ma
 $("bLic").onclick=e=>{e.stopPropagation();closeMenus();ask({title:"오픈소스 라이선스",text:"피아노·악기·드럼 음원: FluidR3 GM — Frank Wen (CC BY 3.0)\n악보 기호 글꼴: Noto Music (SIL Open Font License 1.1)\n코드 인식: Tesseract OCR (Apache License 2.0)\nPDF: pdf.js (Apache License 2.0), pdf-lib (MIT)",ok:"닫기",info:true})};
 /* ---------- top bar ---------- */
 const pick=()=>$("file").click();
-$("bImp").onclick=e=>{e.stopPropagation();$("bBlank").click()};$("eImp").onclick=pick;
+$("bImp").onclick=e=>{e.stopPropagation();$("bBlank").click()};$("eImp").onclick=()=>$("wfile").click();
 /* 페이지 추가: photo library, camera, a file, or one of the note pages */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#mBlank [data-src]");if(!b)return;e.stopPropagation();$("mBlank").classList.remove("on");
   $("file").value="";$("file").click()},true);
@@ -3077,13 +3188,13 @@ $("zIn").onclick=()=>{S.zoom=Math.min(ZMAX,+(S.zoom+.25).toFixed(2));renderAll()
   ["gesturestart","gesturechange"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 })();
 $("zOut").onclick=()=>{S.zoom=Math.max(.5,+(S.zoom-.25).toFixed(2));renderAll()};
-$("pname").addEventListener("input",e=>{S.name=e.target.value;save()});
+$("pname").addEventListener("input",e=>{S.name=e.target.value;syncTabs();save()});
 $("pname").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
 $("pname").addEventListener("blur",e=>{if(!S.name.trim()){S.name=defName();e.target.value=S.name;save()}});
 const st=$("stage");
 st.addEventListener("dragover",e=>{e.preventDefault();st.classList.add("drag-over")});
 st.addEventListener("dragleave",()=>st.classList.remove("drag-over"));
-st.addEventListener("drop",e=>{e.preventDefault();st.classList.remove("drag-over");addFiles(e.dataTransfer.files)});
+st.addEventListener("drop",e=>{e.preventDefault();st.classList.remove("drag-over");openFiles([...e.dataTransfer.files])});
 let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(renderStage,120)}).observe(st);
 
 /* ---------- dialogs ---------- */
@@ -3097,16 +3208,52 @@ function ask({title,text,input,ok,danger,info}){return new Promise(res=>{$("askX
 })}
 
 /* ---------- library ---------- */
+const tabs=new Map();
+let switching=false;
+function syncTabs(){
+  if(S.pid){
+    const tab=tabs.get(S.pid)||{};
+    tab.name=S.name;tab.cur=S.cur;tabs.set(S.pid,tab)
+  }
+  const bar=$("tabs");bar.replaceChildren();
+  for(const [id,t] of tabs){
+    const row=document.createElement("div"),label=document.createElement("button"),close=document.createElement("button");
+    if(id===S.pid)row.className="active";
+    label.textContent=t.name||"이름 없는 프로젝트";label.title=label.textContent;
+    label.onclick=()=>changeTab(id);
+    close.textContent="×";close.setAttribute("aria-label",label.textContent+" 탭 닫기");
+    close.onclick=()=>changeTab(id,true);
+    row.append(label,close);bar.append(row)
+  }
+  bar.querySelector(".active")?.scrollIntoView({inline:"nearest",block:"nearest"})
+}
+async function changeTab(id,close=false){
+  if(switching||(!close&&id===S.pid))return;
+  if(CO.on){toast("함께 편집을 종료한 뒤 전환해 주세요");return}
+  switching=true;
+  try{
+    if(close&&id!==S.pid){tabs.delete(id);syncTabs();return}
+    const keys=[...tabs.keys()],i=keys.indexOf(id);
+    const next=close?(keys[i+1]||keys[i-1]):id;
+    if(next)await openProject(next);
+    else if(await saveNow()){
+      Object.assign(S,{pid:null,name:"",pages:[],cur:0,sel:null,tsel:null,osel:null});
+      undo.length=redo.length=0;await DB.del("last");renderAll();await showLib()
+    }
+    if(close&&S.pid!==id){tabs.delete(id);syncTabs()}
+  }catch(e){toast("탭을 전환하지 못했어요")}finally{switching=false}
+}
+$("openTabs").onclick=()=>{if(!switching&&!CO.on)$("wfile").click()};
 async function newProject(){
-  if(S.pid)await saveNow();
-  Object.assign(S,{pid:uid(),folder:(LIBF&&LIBF!=="none"&&$("lib").classList.contains("on"))?LIBF:undefined,name:defName(),created:Date.now(),pages:[],cur:0,sel:null,armed:null,def:DEF(),metDef:MDEF()});undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
+  if(S.pid){syncTabs();if(!await saveNow())return}
+  Object.assign(S,{pid:uid(),tsel:null,osel:null,folder:(LIBF&&LIBF!=="none"&&$("lib").classList.contains("on"))?LIBF:undefined,name:defName(),created:Date.now(),pages:[],cur:0,sel:null,armed:null,def:DEF(),metDef:MDEF()});undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
   await saveNow();$("lib").classList.remove("on");renderAll();
 }
 async function openProject(id){
-  if(S.pid&&S.pid!==id)await saveNow();
+  if(S.pid){syncTabs();if(!await saveNow())return}
   const r=await DB.get("proj:"+id);if(!r){toast("프로젝트를 찾을 수 없어요");return}
   toast("여는 중…");await hydratePages(r.pages);
-  Object.assign(S,{pid:r.id,folder:r.folder,name:r.name,created:r.created,pages:r.pages,cur:0,sel:null,armed:null});
+  Object.assign(S,{pid:r.id,folder:r.folder,name:r.name,created:r.created,pages:r.pages,cur:Math.min(tabs.get(id)?.cur||0,Math.max(0,r.pages.length-1)),sel:null,tsel:null,osel:null,armed:null});
   S.def=r.def&&r.def.v===2?r.def:DEF();S.metDef=r.metDef||MDEF();
   songMigrate(S.pages,r.songV);S.pages.forEach(p=>p.ink=p.ink||[]);undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;
   try{await DB.put("last",id)}catch(e){}
@@ -3146,7 +3293,7 @@ $("grid").addEventListener("click",async e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const id=b.closest(".card").dataset.id,a=b.dataset.a;
   const r=await DB.get("proj:"+id);if(!r)return;
   if(a==="open")openProject(id);
-  if(a==="ren"){const n=await ask({title:"이름 변경",input:r.name,ok:"바꾸기"});if(n){r.name=n;r.updated=Date.now();await DB.put("proj:"+id,r);if(id===S.pid){S.name=n;$("pname").value=n}showLib();toast("이름을 바꿨어요")}}
+  if(a==="ren"){const n=await ask({title:"이름 변경",input:r.name,ok:"바꾸기"});if(n){r.name=n;r.updated=Date.now();await DB.put("proj:"+id,r);if(id===S.pid){S.name=n;$("pname").value=n}if(tabs.has(id))tabs.get(id).name=n;syncTabs();showLib();toast("이름을 바꿨어요")}}
   if(a==="del"){const ok=await ask({title:`'${r.name}' 삭제할까요?`,text:"보관함에서 완전히 지워지고 되돌릴 수 없어요.",ok:"삭제",danger:true});if(ok)delProject(id)}
   if(a==="share")openExport(r);
   if(a==="fold"){const f=await pickFolder(r);if(f===undefined)return;r.folder=f||undefined;await DB.put("proj:"+id,r);if(id===S.pid)S.folder=r.folder;showLib();toast(f?"폴더로 옮겼어요":"폴더에서 뺐어요")}
@@ -3181,7 +3328,7 @@ function pickFolder(r){return new Promise(async res=>{const F=await foldersGet()
   $("mFold").classList.add("on");const done=v=>{$("mFold").classList.remove("on");$("fdList").onclick=null;res(v)};$("fdX").onclick=()=>done(undefined);
   $("fdList").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.new){$("mFold").classList.remove("on");const n=await ask({title:"새 폴더 이름",input:"",ok:"만들기"});if(!n){done(undefined);return}const f={id:uid(),name:n};F.push(f);await foldersPut(F);done(f.id);return}done(b.dataset.id)}})}
 async function delProject(id){
-  await DB.del("proj:"+id);
+  await DB.del("proj:"+id);tabs.delete(id);
   try{const rest=await DB.all("proj:");const used=new Set(rest.flatMap(r=>r.pages.map(p=>p.src)).filter(Boolean));
     for(const k of await DB.keys("src:")){const sid=k.slice(4);if(!used.has(sid)){await DB.del(k);SRC.delete(sid)}}}catch(e){}
   if(id===S.pid){Object.assign(S,{pid:null,name:"",pages:[],cur:0,sel:null});try{await DB.del("last")}catch(e){}renderAll()}
@@ -3345,20 +3492,28 @@ async function pdfProject(file){try{if(!(/\.pdf$/i.test(file.name)||file.type===
 $("bOpenWork").onclick=()=>{closeMenus();$("wfile").click()};
 async function importWork(file){
   let o=null;
-  if(/\.pdf$/i.test(file.name)||file.type==="application/pdf"){o=await pdfProject(file);if(!o){toast("JUST MUSIC NOTE로 저장한 PDF가 아니라서, 페이지로 불러올게요");await addFiles([file],true);return false}}
+  if(/\.pdf$/i.test(file.name)||file.type==="application/pdf"){o=await pdfProject(file);if(!o){await addFiles([file],true,true);return false}}
   else{try{o=JSON.parse(await file.text())}catch(e){toast("작업 파일을 읽을 수 없어요");return false}}
   if(!o||o.app!=="JUST BAND SCORE"||!o.project){toast("JUST MUSIC NOTE 작업 파일이 아니에요");return false}
   toast("작업 파일 여는 중…");
   const map={};
   for(const [old,x] of Object.entries(o.sources||{})){const id=uid();map[old]=id;const r={id,kind:x.kind,mime:x.mime,name:x.name,bytes:unb64(x.data)};try{await DB.put("src:"+id,r)}catch(e){}try{await hydrate(r)}catch(e){}}
   const P=o.project;const pages=(P.pages||[]).map(p=>({...p,id:uid(),src:p.src?map[p.src]||null:null,boxes:(p.boxes||[]).map(b=>({...b,id:uid()})),texts:(p.texts||[]).map(t=>({...t,id:uid()})),ink:p.ink||[]}));
-  if(S.pid)await saveNow();
-  Object.assign(S,{pid:uid(),name:P.name||"불러온 작업",created:P.created||Date.now(),pages,cur:0,sel:null,armed:null});
+  if(S.pid){syncTabs();if(!await saveNow())return false}
+  Object.assign(S,{pid:uid(),folder:undefined,tsel:null,osel:null,name:file.name||P.name||"불러온 작업",created:P.created||Date.now(),pages,cur:0,sel:null,armed:null});
   S.def=P.def&&P.def.v===2?P.def:DEF();S.metDef=P.metDef||MDEF();songMigrate(S.pages,P.songV);
   undo.length=0;redo.length=0;$("bUndo").disabled=true;$("bRedo").disabled=true;await saveNow();$("lib").classList.remove("on");renderAll();toast(`'${S.name}' 작업을 불러왔어요`);return true;
 }
 $("lOpen").onclick=()=>$("wfile").click();
-$("wfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)importWork(f)};
+async function openFiles(files){
+  if(switching||CO.on)return;
+  switching=true;
+  try{for(const f of files){
+    if(f.type.startsWith("image/")||/\.(png|jpe?g|webp|heic|gif)$/i.test(f.name))await addFiles([f],true,true);
+    else await importWork(f)
+  }}catch(e){toast("파일을 열 수 없어요")}finally{switching=false}
+}
+$("wfile").onchange=e=>{const files=[...e.target.files];e.target.value="";openFiles(files)};
 $("expSave").onclick=()=>{if(!readyBlob)return;const f={name:curName(),blob:readyBlob};saveFile(f,false).catch(()=>{$("expMsg").textContent="저장이 취소됐거나 실패했어요. 다시 눌러 주세요."})};
 document.querySelectorAll(".shr button").forEach(btn=>btn.onclick=()=>{
   if(!readyBlob)return;const f={name:curName(),blob:readyBlob},to=btn.dataset.to;
@@ -3434,8 +3589,8 @@ try{setTray(localStorage.getItem("just-tray")==="1")}catch(e){setTray(false)}
    settings follow the nearest earlier page; with none, the project default (S.metDef).
    Editing always writes to that source, so every following page of the same song changes too. */
 const MDEF=()=>({bpm:100,num:4,den:4,sub:1,acc:[1,1,1,1]});
-const MET={vol:.8,sound:"click",mute:false,on:false,ctx:null,next:0,beat:0,step:0,timer:null,taps:[],cfg:MDEF(),src:-1,page:0,noise:null};
-try{const o=JSON.parse(localStorage.getItem("just-met2")||"{}");["vol","sound","flash","fcol","off"].forEach(k=>{if(k in o)MET[k]=o[k]});if(MET.flash==="black"){MET.flash="all";MET.fcol="bk"}if(!["dot","all","edge"].includes(MET.flash))MET.flash="dot";if(MET.fcol!=="bk")MET.fcol="ac";if(!["click","wood","beep","hat","cow"].includes(MET.sound))MET.sound="click"}catch(e){}
+const MET={vol:.8,sound:"click",mute:false,on:false,off:true,ctx:null,next:0,beat:0,step:0,timer:null,taps:[],cfg:MDEF(),src:-1,page:0,noise:null};
+try{const o=JSON.parse(localStorage.getItem("just-met2")||"{}");["vol","sound","flash","fcol"].forEach(k=>{if(k in o)MET[k]=o[k]});if(MET.flash==="black"){MET.flash="all";MET.fcol="bk"}if(!["dot","all","edge"].includes(MET.flash))MET.flash="dot";if(MET.fcol!=="bk")MET.fcol="ac";if(!["click","wood","beep","hat","cow"].includes(MET.sound))MET.sound="click"}catch(e){}
 function metDevSave(){try{localStorage.setItem("just-met2",JSON.stringify({vol:MET.muted&&MET.vol0?MET.vol0:MET.vol,sound:MET.sound,flash:MET.flash,fcol:MET.fcol,off:MET.off}))}catch(e){}}
 function accFor(num,den){return Array.from({length:num},()=>1)}
 function metEff(k){if(!S.metDef)S.metDef=MDEF();for(let i=Math.min(k,S.pages.length-1);i>=0;i--){const p=S.pages[i];if(!p)break;if(p.met)return{src:i,cfg:p.met};
@@ -3444,19 +3599,20 @@ function metEff(k){if(!S.metDef)S.metDef=MDEF();for(let i=Math.min(k,S.pages.len
 function songRange(src){const P=S.pages;let a=src<0?0:src,b=a;while(b+1<P.length&&P[b+1].cont)b++;return[a,b]}
 function metSync(k){
   if(!S.pages.length){MET.cfg=S.metDef||MDEF();MET.src=-1;metUI();return}
-  /* turning to a page whose metronome is off stops it, instead of running silently */
-  if(MET.on&&!metOnAt(k)){metStop();toast(`${k+1}쪽은 메트로놈이 꺼져 있어 멈췄어요`)}
-  const e=metEff(k);const changed=e.src!==MET.src;MET.cfg=e.cfg;MET.src=e.src;MET.page=k;
-  if(changed&&MET.on){metReanchor();MET.beat=0;MET.step=0}
+  // Unconfigured pages inherit live playback until the player presses stop.
+  if(MET.on&&!metOnAt(k)){MET.page=k;MET.src=-1;metUI();return}
+  const e=metEff(k);const changed=e.src!==MET.src||e.cfg!==MET.cfg;MET.cfg=e.cfg;MET.src=e.src;MET.page=k;
+  if(changed&&MET.on)metReanchor(true);
   if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc=accFor(MET.cfg.num,MET.cfg.den);
   metUI();
 }
 /* setting up the metronome on a page switches that page's metronome on */
 function pgMetOn(){let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k];MET.page=k;if(p&&!metOnAt(k)){
+    if(MET.on){p.met=structuredClone(MET.cfg);delete p.cont;MET.cfg=p.met;MET.src=k}
     /* a page whose song before it is switched off starts its own song instead of changing that one */
     if(p.cont){delete p.cont;p.met=JSON.parse(JSON.stringify(MET.cfg));MET.cfg=p.met;MET.src=k}
     p.metOn=true;return true}return false}
-function metEdit(fn){pgMetOn();
+function metEdit(fn){if(MET.on)metKeepAlive();pgMetOn();
   /* changing settings on a continued page starts a new song from here; earlier pages keep theirs */
   {let k=S.cur;try{if(V.on)k=V.i}catch(e){}const p=S.pages[k];if(p&&p.cont&&k>0){snap();delete p.cont;p.met=JSON.parse(JSON.stringify(MET.cfg));p.metOn=true;MET.cfg=p.met;MET.src=k;MET.page=k;toast(`${k+1}쪽부터 바뀌어요 · 앞 곡 설정은 그대로예요`)}}const sig0=[MET.cfg.num,MET.cfg.den,MET.cfg.drum||"",stepsOf(MET.cfg)].join();fn(MET.cfg);if(MET.cfg.acc.length!==MET.cfg.num)MET.cfg.acc=accFor(MET.cfg.num,MET.cfg.den);if(MET.beat>=MET.cfg.num)MET.beat=0;if(MET.step>=stepsOf(MET.cfg))MET.step=0;
   /* a new time signature / groove starts cleanly on the next beat as beat 1; tempo-only changes keep counting */
@@ -3505,13 +3661,13 @@ function bFlash(op,ms){const f=$("bflash");f.classList.toggle("bk",MET.fcol==="b
 function visLoop(){MET.raf=0;if(!MET.on||!MET.ctx)return;const now=MET.ctx.currentTime-(MET.ctx.outputLatency||((MET.ctx.baseLatency||0)+.03));
   while(MET.vq.length&&MET.vq[0].t<=now){const e=MET.vq.shift();
     const ds=[...$("mDots").children];ds.forEach((x,i)=>{if(i!==e.b){x.classList.remove("hit");return}x.classList.remove("hit");void x.offsetWidth;x.classList.add("hit")});
-    if(ds.length===1){const x=ds[0];clearTimeout(MET.blT);MET.blT=setTimeout(()=>x.classList.remove("hit"),Math.max(70,Math.min(180,60000/MET.cfg.bpm*.45)))}
+    if(ds.length===1){const x=ds[0];x.style.setProperty("transform","none","important");clearTimeout(MET.blT);MET.blT=setTimeout(()=>x.classList.remove("hit"),Math.max(70,Math.min(180,60000/MET.cfg.bpm*.45)))}
     if((MET.flash==="all"||MET.flash==="edge")&&e.lvl>0){bFlash(e.lvl===3?.95:.7,Math.min(140,60000/MET.cfg.bpm*.35))}}
   MET.raf=requestAnimationFrame(visLoop)}
 /* cancel notes that are scheduled but not yet heard (after a tempo/beat change) and resume from the first of them */
 function metReanchor(restart){if(!MET.on||!MET.ctx)return;const now=MET.ctx.currentTime+.02,fut=MET.q.filter(e=>e.t>now);if(!fut.length){if(restart){MET.beat=0;MET.step=0}return}
   fut.forEach(e=>{clearTimeout(e.tm);e.nodes.forEach(n=>{try{n.stop(0)}catch(x){}})});MET.q=MET.q.filter(e=>e.t<=now);MET.vq=MET.vq.filter(e=>e.t<=now);
-  const f=fut.find(e=>e.step===0)||fut[0];MET.next=f.t;if(restart){MET.beat=0;MET.step=0}else{MET.beat=f.beat;MET.step=f.step}sched()}
+  const f=fut[0];MET.next=f.t;if(restart){MET.beat=0;MET.step=0}else{MET.beat=f.beat;MET.step=f.step}sched()}
 /* drum grooves: m=[num,den], r=steps per beat, rows: k kick, s snare, h closed hat, o open hat, p pedal hat, y ride, c crash.  X loud, x normal, g ghost */
 const DRUMS={"ballad":{"n": "발라드 1", "g": "발라드", "v": 1, "m": [4, 4], "r": 4, "k": "X.......x.x.....", "s": "....X.......X...", "h": "x.x.x.x.x.x.x.x.", "c": "X..............."},
  "ballad2":{"n": "발라드 2", "g": "발라드", "v": 2, "m": [4, 4], "r": 4, "k": "X.....x...x.....", "rm": "....X.......X...", "h": "x.x.x.x.x.x.x.x."},
@@ -3602,26 +3758,22 @@ function drumSynth(c,t,ins,v){
 const drumOf=cf=>cf.drum&&DRUMS[cf.drum];
 const stepsOf=cf=>{const d=drumOf(cf);return d?d.r:cf.sub};
 const viewPg=()=>{try{if(V.on)return V.i}catch(e){}return S.cur};
-const pageOn=()=>!S.pages.length||metOnAt(MET.page)||metOnAt(viewPg());
-function sched(){try{schedCore()}catch(err){console.warn('sched',err);try{if(MET.ctx){MET.next=MET.ctx.currentTime+.05;MET.q=MET.q||[]}}catch(e){}}}
+
+function sched(){if(!MET.on)return;try{schedCore()}catch(err){console.warn('sched',err);try{if(MET.ctx){MET.next=MET.ctx.currentTime+.05;MET.q=MET.q||[]}}catch(e){}}}
 function schedCore(){
   const c=MET.ctx;if(!c)return;if(c.state!=="running"){metKeepAlive();if(c.state!=="running")return}
   if(MET.next<c.currentTime+.005){const n=stepsOf(MET.cfg),step=60/MET.cfg.bpm/n;const miss=Math.ceil((c.currentTime-MET.next)/step);for(let i=0;i<miss;i++){MET.step++;if(MET.step>=n){MET.step=0;MET.beat=(MET.beat+1)%MET.cfg.num}}MET.next+=miss*step}
   MET.q=MET.q.filter(e=>e.t>c.currentTime-.5);
-  /* never count on silently: if the page in view has its metronome off, really stop */
-  if(S.pages.length&&!pageOn()){if(!MET.offStop){MET.offStop=setTimeout(()=>{MET.offStop=0;if(MET.on&&S.pages.length&&!pageOn()){metStop();toast("이 페이지는 메트로놈이 꺼져 있어 멈췄어요")}},0)}return}
   while(MET.next<c.currentTime+.6){
     const cf=MET.cfg,d=drumOf(cf),n=stepsOf(cf),b=MET.beat,st=MET.step,a=cf.acc[b]??1;
     NODES=[];const entry={t:MET.next,beat:b,step:st,nodes:NODES};
-    const on=pageOn();
     try{
-    if(d&&on){const i=b*n+st;if(st===0)beatFx(b,a===2?3:2,MET.next);
+    if(d){const i=b*n+st;if(st===0)beatFx(b,a===2?3:2,MET.next);
       for(const ins of ["k","s","rm","ft","h","o","p","y","c"]){const row=d[ins];if(!row)continue;const ch=row[i%row.length];if(ch==="X"&&ins==="c"&&(MET.bar||0)%4)continue;if(!DLV[ch])continue;const g=drumHit(MET.next,ins,DLV[ch]);
         /* an open hi-hat closes right after (the foot comes down on the next step) — except in 4비트 락, where it rings */
         if(ins==="o"&&!/^rock4/.test(cf.drum||"")){const t2=MET.next+60/cf.bpm/n,j=i+1,nx=r=>r&&DLV[r[j%r.length]];
           try{if(g){g.gain.setValueAtTime(g.gain.value,t2-.004);g.gain.linearRampToValueAtTime(0,t2+.03)}}catch(e){}
           if(!nx(d.h)&&!nx(d.p)&&!nx(d.o))drumHit(t2,"p",DLV[ch]*.8)}}}
-    else if(!on){if(st===0)beatFx(b,0,MET.next)}
     else if(st===0){const lvl=a===2?3:a===1?2:0;if(lvl)play(MET.next,lvl);beatFx(b,lvl,MET.next)}
     else if(a>0)play(MET.next,1);
     }catch(err){console.warn("note skipped",err)}
@@ -3635,13 +3787,13 @@ function schedCore(){
 let SIL=null;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&MET.on)MET.stale=true;if(!document.hidden&&MET.ctx&&MET.ctx.state!=="running"){try{MET.ctx.resume()}catch(e){}}});
 const IS_TOUCH=(navigator.maxTouchPoints||0)>1;
-function audioUnlock(){if(!IS_TOUCH)return;let hasSess=false;try{if(navigator.audioSession){navigator.audioSession.type="playback";hasSess=true}}catch(e){}
+function audioUnlock(){if(!IS_TOUCH||window.__tunerOn)return;let hasSess=false;try{if(navigator.audioSession){if(navigator.audioSession.type!=="playback")navigator.audioSession.type="playback";hasSess=true}}catch(e){}
   if(hasSess)return;
   try{if(!SIL){SIL=new Audio("data:audio/wav;base64,UklGRsQPAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAPAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA");SIL.loop=true;SIL.setAttribute("playsinline","");SIL.preload="auto";SIL.volume=.01}const r=(window.__tunerOn?Promise.resolve():SIL.play());if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function metStart(){audioUnlock();try{if(MET.ctx&&MET.ctx.state==="closed")MET.ctx=null;MET.ctx=MET.ctx||((window.__PNC&&window.__PNC.state!=="closed")?window.__PNC:new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"}));drumPrep();MET.ctx.onstatechange=()=>{if(MET.on&&MET.ctx.state!=="running")setTimeout(metKeepAlive,150)};MET.ctx.resume();
   const o=MET.ctx.createOscillator(),g=MET.ctx.createGain();g.gain.value=0;o.connect(g).connect(MET.ctx.destination);o.start();o.stop(MET.ctx.currentTime+.01)}catch(e){toast("이 기기에서는 소리를 낼 수 없어요");return}
   MET.on=true;MET.beat=0;MET.step=0;MET.bar=0;MET.q=[];MET.vq=[];MET.next=MET.ctx.currentTime+.08;MET.wAt=performance.now();MET.wLast=-1;metWake(true);metClock(true);sched();metUI()}
-function metStop(){try{SIL&&SIL.pause()}catch(e){}metWake(false);metWarn(false);MET.on=false;MET.preview=false;clearTimeout(MET.pvT);metClock(false);(MET.q||[]).forEach(e=>{clearTimeout(e.tm);e.nodes.forEach(n=>{try{n.stop(0)}catch(x){}})});MET.q=[];MET.vq=[];[...$("mDots").children].forEach(x=>x.classList.remove("hit"));$("bflash").style.opacity=0;metUI()}
+function metStop(){try{if($("piano").hidden)SIL&&SIL.pause()}catch(e){}metWake(false);metWarn(false);MET.on=false;MET.preview=false;clearTimeout(MET.pvT);metClock(false);(MET.q||[]).forEach(e=>{clearTimeout(e.tm);e.nodes.forEach(n=>{try{n.stop(0)}catch(x){}})});MET.q=[];MET.vq=[];[...$("mDots").children].forEach(x=>x.classList.remove("hit"));$("bflash").style.opacity=0;metUI()}
 let clockW=null;
 function metKeepAlive(e){const c=MET.ctx;if(!c||!MET.on)return;if(c.state==="closed"){metRebuild();return}
   try{if(IS_TOUCH&&SIL&&SIL.paused)(window.__tunerOn?Promise.resolve():SIL.play()).catch(()=>{})}catch(x){}
@@ -3671,15 +3823,23 @@ try{const mr1=$("metbar").querySelector(".mr1"),mo=$("metbar").querySelector(".m
   /* volume lives next to the beat boxes */
   const r2=$("metbar").querySelector(".mr2"),v=document.querySelector(".mvol2");if(v&&r2)r2.insertBefore(v,r2.firstChild);window.__fitVol=()=>{}}catch(e){console.error(e)}
 try{$("app").appendChild($("metbar"));$("app").appendChild($("mOpen"));$("app").appendChild($("subbar"))}catch(e){}
-function metRebuild(){const C=window.AudioContext||window.webkitAudioContext;try{if(MET.ctx&&MET.oldNow==null)MET.oldNow=MET.ctx.currentTime}catch(e){}try{if(MET.ctx&&MET.ctx.state!=="closed"){const r=MET.ctx.close();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
+function metRebuild(){
+  if(window.__tunerOn)return;
+  const old=MET.ctx;
+  if(old)old.onstatechange=null;
+  if(PN.ctx===old)resetPiano();
+  const C=window.AudioContext||window.webkitAudioContext;try{if(MET.ctx&&MET.oldNow==null)MET.oldNow=MET.ctx.currentTime}catch(e){}try{if(MET.ctx&&MET.ctx.state!=="closed"){const r=MET.ctx.close();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
   try{MET.ctx=new C({latencyHint:"interactive"})}catch(e){return}
   MET.noise=null;if(DBUF){const b=Object.values(DBUF)[0];if(!b||b.sampleRate!==MET.ctx.sampleRate)DBUF=null}
   MET.ctx.onstatechange=()=>{if(MET.on&&MET.ctx.state!=="running")setTimeout(metKeepAlive,150)};try{MET.ctx.resume()}catch(e){}
   drumPrep();const pend=(MET.q||[]).filter(e=>e.t>(MET.oldNow||0))[0];if(pend){MET.beat=pend.beat;MET.step=pend.step}else MET.step=0;
   MET.q=[];MET.vq=[];MET.next=MET.ctx.currentTime+.08;MET.wLast=-1;MET.wAt=performance.now();MET.stale=false;MET.oldNow=null;try{SIL&&SIL.paused&&(window.__tunerOn?Promise.resolve():SIL.play()).catch(()=>{})}catch(e){}try{sched()}catch(e){}}
-/* a fresh, surely-running sound engine, made inside a tap (iPad only allows it there). Used after full-screen changes,
-   groove changes and coming back to the app, where iPad can leave the old one silent while the count goes on */
-function metRefresh(){if(!MET.on||!MET.ctx)return;try{MET.oldNow=MET.ctx.currentTime}catch(e){}audioUnlock();metRebuild()}
+// Keep the shared piano and click output alive across layout changes.
+function metRefresh(){
+  MET.stale=false;
+  if(!MET.on||!MET.ctx)return;
+  audioUnlock();metKeepAlive();if(MET.ctx.state==="running")sched()
+}
 function metWatch(){if(!MET.on||!MET.ctx)return;const c=MET.ctx,now=performance.now();try{if(IS_TOUCH&&SIL&&SIL.paused)(window.__tunerOn?Promise.resolve():SIL.play()).catch(()=>{})}catch(e){}
   /* scheduler fell behind (timers paused): catch up now */
   try{if(c.state==="running"&&MET.next<c.currentTime-.25)sched()}catch(e){}
@@ -3813,7 +3973,7 @@ async function vRender(){
   if(n===4)vb.classList.add("four");
   const W=vb.clientWidth,H=vb.clientHeight,cols=n===4?2:idx.length,rows=n===4?2:1;
   const cvs=[];
-  if(idx.length===1&&P[idx[0]].bg==="omok"){const p=P[idx[0]],d=Math.min(devicePixelRatio||1,2.5),cv=document.createElement("canvas");cv.width=Math.round(W*d);cv.height=Math.round(H*d);
+  if(idx.length===1&&P[idx[0]].bg==="omok"){const p=P[idx[0]],d=Math.min(devicePixelRatio||1,2.5),cv=document.createElement("canvas");if(cv.width!==Math.round(W*d))cv.width=Math.round(W*d);if(cv.height!==Math.round(H*d))cv.height=Math.round(H*d);
     const x=cv.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);x.scale(d,d);const L=omokScreenLay(p,W,H);omokPaint(x,p,L);cv._L=L;cv.dataset.k=idx[0];cv.dataset.omok="1";cv.style.width=W+"px";cv.style.height=H+"px";
     if(tok!==V.tok)return;if(VZ.s!==1){VZ.s=1;VZ.x=0;VZ.y=0;try{vzApply()}catch(x){}}vb.style.transform="";vb.innerHTML="";vb.appendChild(cv);V.dir=0;$("view").classList.add("omokv");return}
   $("view").classList.remove("omokv");
@@ -3839,12 +3999,11 @@ function vmcFit(){requestAnimationFrame(()=>{const v=$("view"),mb=$("metbar");if
   /* iPad: the close tile is exactly the size of the 전체보기 button, sits beside the first row, and the first row stops before it */
   const vm=document.querySelector("header.top .vcorner .vmain"),W=Math.round((vm&&vm.offsetWidth)||122),H=Math.round((vm&&vm.offsetHeight)||64);
   c.classList.remove("vmsmall");c.classList.add("vmrow");c.style.setProperty("width",W+"px","important");c.style.setProperty("height",H+"px","important");
-  mb.style.setProperty("padding-right","max(12px,env(safe-area-inset-right))","important");r1.style.setProperty("padding-right",(W+14)+"px","important");
+  mb.style.setProperty("padding-right","calc("+ (W+26)+"px + env(safe-area-inset-right))","important");r1.style.setProperty("padding-right","0","important");
   const a2=r1.getBoundingClientRect();c.style.setProperty("top",Math.round(a2.top-vr.top+(a2.height-H)/2)+"px","important")})}
 addEventListener("resize",()=>{try{vmcFit()}catch(e){}});
-function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}try{metRefresh()}catch(e){}
+function vOpen(m,withMet){if(!S.pages.length){toast("볼 페이지가 없어요");return}closeMenus();try{$("subbar").hidden=true}catch(e){}try{metRefresh()}catch(e){}
   const mb=$("metbar");$("view").classList.toggle("withmet",!!withMet);if(withMet){mb.classList.add("inview");try{window.__fitVol&&__fitVol()}catch(e){}$("view").insertBefore(mb,$("vb"));setTimeout(vmcFit,30);if(MET.off){MET.off=false;metUI()}}
-  if(!S.pages.length){toast("볼 페이지가 없어요");return}
   if(S.pid)saveNow();
   vReset();$("vExit").classList.remove("show");$("vCap").classList.remove("show");try{vmcFit()}catch(e){}V.on=true;V.m=m||"1";V.i=S.cur-(S.cur%vStepN());
   const vw=$("view");clearTimeout(vOpen.h);if(V.m!=="all")vw.classList.add("clean");else vw.classList.remove("clean");vw.classList.add("on");try{keyCatchHome();if(document.activeElement!==KEYCATCH)KEYCATCH.focus({preventScroll:true})}catch(e){}
@@ -3856,7 +4015,7 @@ function vOpen(m,withMet){try{$("subbar").hidden=true}catch(e){}try{metRefresh()
   vzReset();try{keyCatchOn()}catch(e){$("vb").focus({preventScroll:true})}vRender();
   $("vhelp").style.display="";clearTimeout(vOpen.t);vOpen.t=setTimeout(()=>$("vhelp").style.display="none",4000);
 }
-function vClose(){setTimeout(()=>{try{keyCatchOn()}catch(e){}},0);try{if(MET.on&&navigator.userActivation&&navigator.userActivation.isActive)metRefresh();else if(MET.on)MET.stale=true}catch(e){}vzReset();setTimeout(()=>{try{subbarUI()}catch(e){}},50);document.body.appendChild($("bflash"));const mb=$("metbar");if(mb.classList.contains("inview")){mb.classList.remove("inview");try{window.__fitVol&&__fitVol()}catch(e){}$("app").appendChild(mb)}V.on=false;V.tok++;$("view").classList.remove("on");try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}S.cur=Math.min(V.i,S.pages.length-1);S.sel=null;renderAll()}
+function vClose(){closeMenus();$("metbar").style.removeProperty("padding-right");$("metbar").querySelector(".mr1").style.removeProperty("padding-right");setTimeout(()=>{try{keyCatchOn()}catch(e){}},0);try{if(MET.on&&navigator.userActivation&&navigator.userActivation.isActive)metRefresh();else if(MET.on)MET.stale=true}catch(e){}vzReset();setTimeout(()=>{try{subbarUI()}catch(e){}},50);document.body.appendChild($("bflash"));const mb=$("metbar");if(mb.classList.contains("inview")){mb.classList.remove("inview");try{window.__fitVol&&__fitVol()}catch(e){}$("app").appendChild(mb)}V.on=false;V.tok++;$("view").classList.remove("on");try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}S.cur=Math.min(V.i,S.pages.length-1);S.sel=null;renderAll()}
 function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
 let wasFs=false;
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(MET.on)MET.stale=true;if(fsEl()){wasFs=true;return}if(wasFs&&V.on&&!V.keepFs){wasFs=false;vClose()}V.keepFs=false;wasFs=false}));
@@ -4008,7 +4167,7 @@ async function coGetSrc(id){if(SRC.has(id))return;try{const loc=await DB.get("sr
 /* 보기만: a member who may only look can't touch the notes at all, until they leave the room */
 function coView(){try{return !!(CO.on&&CO.state==="in"&&CO.perm==="view")}catch(e){return false}}
 setInterval(()=>{const v=coView();if(document.documentElement.classList.contains("coView")!==v){document.documentElement.classList.toggle("coView",v);try{if(v){S.sel=null;renderAll()}}catch(e){}}},300);
-(()=>{const BLOCK="#paper,#tools,#subbar,#tray,#bTray,#bInsImg,#bKey,#bUndo,#bRedo,#hUndo,#hRedo,#hReset,#bResetSq,#clrInk,#tBold,#tDel,#bImp,.pgm,.bx,.tx,.ob";
+(()=>{const BLOCK="#multi,#paper,#tools,#subbar,#tray,#bTray,#bInsImg,#bKey,#bUndo,#bRedo,#hUndo,#hRedo,#hReset,#bResetSq,#clrInk,#tBold,#tDel,#bImp,.pgm,.bx,.tx,.ob";
   const stop=e=>{if(!coView())return;const t=e.target;if(!t||!t.closest||!t.closest(BLOCK))return;e.stopImmediatePropagation();if(e.cancelable&&e.type!=="touchstart"&&e.type!=="pointerdown")e.preventDefault();
     if(e.type==="click"||e.type==="pointerup"){const n=Date.now();if(n-(stop.t||0)>2500){stop.t=n;try{toast("보기만 할 수 있어요 · 방을 나가면 내 악보로 고칠 수 있어요",1800)}catch(x){}}}};
   ["pointerdown","pointerup","mousedown","click","dblclick","contextmenu","dragstart","input","keydown"].forEach(t=>document.addEventListener(t,stop,true))})();
@@ -4111,10 +4270,16 @@ function omokGame(on){let ov=$("omokOv");if(!ov){ov=document.createElement("div"
   const draw=()=>{const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+"px";cv.style.height=H+"px";
     const x=cv.getContext("2d");x.setTransform(1,0,0,1,0,0);x.fillStyle="#000";x.fillRect(0,0,cv.width,cv.height);x.scale(d,d);L=omokScreenLay(G,W,H);
     if(on){const t=omokCol(G.omok,G.omok.mv.length);L.hint[3]=`● ${nm(on.b)} vs ○ ${nm(on.w)} · ${G.omok.win?"대국 끝":t===myCol()?"내 차례":"상대 차례"}`}else L.hint[3]="오목은 손으로 터치해 주세요";omokPaint(x,G,L)};
-  const close=(quiet)=>{ov.classList.remove("on");ov.onclick=null;removeEventListener("resize",rs);if(window.__OMK&&window.__OMK.G===G)window.__OMK=null;try{keyCatchOn()}catch(e){}};
+  const close=(quiet)=>{ov.classList.remove("on");ov.onpointerdown=null;removeEventListener("resize",rs);if(window.__OMK&&window.__OMK.G===G)window.__OMK=null;try{keyCatchOn()}catch(e){}};
   const rs=()=>draw();addEventListener("resize",rs);
   const push=()=>{const o=G.omok;coR("omok").update({mv:o.mv.length?o.mv:null,win:o.win||null,first:o.first,b:on.b,w:on.w,t:Date.now()}).catch(()=>{})};
-  ov.onclick=async e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  ov.onpointerdown=async e=>{
+    if(!e.isPrimary||e.button!==0||!L)return;
+    e.preventDefault();e.stopPropagation();
+    const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+    if(G.omok.mv.length&&!G.omok.win&&L.btns.some(b=>b.id==="new"&&px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h)){
+      if(!await ask({title:"새 게임을 시작할까요?",text:"지금 판은 지워져요.",ok:"새 게임",danger:true}))return
+    }
     if(on){const bt=L.btns.find(b=>px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h);
       if(bt&&bt.id==="exit"){if(await ask({title:"대국을 끝낼까요?",text:"상대 화면의 오목도 함께 닫혀요.",ok:"끝내기",danger:true})){coR("omok").remove().catch(()=>{});close()}return}
       if(bt&&bt.id==="first"&&!G.omok.mv.length){on={...on,b:on.w,w:on.b};G.omok.first="b";push();draw();return}
